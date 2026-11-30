@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10xteam Growth OS | Demo de Componentes Visuales Reutilizables</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens.css">
+  <style>
+    body {
+      margin: 0;
+      background: #F5F7FA;
+      color: #363E4F;
+      font-family: var(--tx-font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .demo-top {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #E2E7F0;
+    }
+    .demo-wrap {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .demo-top-in {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; min-height: 64px; padding: 8px 0;
+    }
+    .demo-brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: #0B0D12; font-family: var(--tx-font-display); font-weight: 700; font-size: 17px;
+      text-decoration: none;
+    }
+    .demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .demo-hero {
+      background: linear-gradient(180deg, #F8F7FF 0%, #FFFFFF 100%);
+      border-bottom: 1px solid #E2E7F0;
+      padding: 40px 0 32px;
+    }
+    .demo-hero h1 {
+      margin: 0 0 10px; font-family: var(--tx-font-display);
+      font-size: clamp(26px, 4vw, 40px); color: #0B0D12; line-height: 1.1;
+    }
+    .demo-hero p { margin: 0; max-width: 760px; font-size: 15.5px; color: #363E4F; }
+    .demo-stack {
+      padding: 32px 0 56px;
+      display: flex; flex-direction: column; gap: 32px;
+    }
+    .demo-section-label {
+      margin: 0 0 10px;
+      font-family: var(--tx-font-display);
+      font-size: 14px; font-weight: 700; color: #5238D6;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .code-box {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E7F0;
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+    .code-box h2 { margin: 0 0 8px; font-family: var(--tx-font-display); font-size: 20px; color: #0B0D12; }
+    .code-box pre {
+      margin: 12px 0 0; padding: 14px 16px;
+      background: #F5F7FA; border: 1px solid #E2E7F0; border-radius: 12px;
+      overflow-x: auto; font-size: 12.5px; color: #0B0D12; line-height: 1.55;
+    }
+    @media (max-width: 520px) {
+      .demo-wrap { width: min(1160px, calc(100% - 20px)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="demo-top">
+    <div class="demo-wrap demo-top-in">
+      <a class="demo-brand" href="/pricing-canon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="8" fill="#F1EEFF"/>
+          <rect x="0.75" y="0.75" width="26.5" height="26.5" rx="7.25" stroke="#D8CEFF" stroke-width="1.5"/>
+          <path d="M7.5 18.5L12.5 9.5L16.5 16L20.5 9.5" stroke="#5238D6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20.5" cy="18.5" r="2.2" fill="#077A4E"/>
+        </svg>
+        <span>10xteam · Visual Components Lab</span>
+      </a>
+      <div class="demo-controls">
+        <button type="button" class="tx-vc-pill" id="btn-lang-es" aria-pressed="true">ES</button>
+        <button type="button" class="tx-vc-pill" id="btn-lang-en" aria-pressed="false">EN</button>
+        <button type="button" class="tx-vc-pill" id="btn-reduced" aria-pressed="false">Movimiento reducido: Off</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="demo-hero">
+    <div class="demo-wrap">
+      <h1 id="demo-title">Recursos visuales interactivos reutilizables</h1>
+      <p id="demo-sub">Tres componentes independientes en sistema Light 10xteam (#7B5CFF, #3DDC97), configurables por datos en ES/EN, sin dependencias externas pesadas, pausados automáticamente fuera de pantalla y compatibles con teclado, táctil y prefers-reduced-motion.</p>
+    </div>
+  </section>
+
+  <main class="demo-wrap demo-stack">
+    <section id="sec-ai-network">
+      <h2 class="demo-section-label">B.1 · AI Network</h2>
+      <div id="mount-ai-network"></div>
+    </section>
+
+    <section id="sec-connected-business">
+      <h2 class="demo-section-label">B.2 · Connected Business</h2>
+      <div id="mount-connected-business"></div>
+    </section>
+
+    <section id="sec-intelligent-workflow">
+      <h2 class="demo-section-label">B.3 · Intelligent Workflow</h2>
+      <div id="mount-intelligent-workflow"></div>
+    </section>
+
+    <section class="code-box">
+      <h2 id="code-title">Integración rápida en cualquier página de 10xteam</h2>
+      <p id="code-sub" style="font-size:14px;color:#525D73;">Cada componente es un módulo ES independiente sin dependencias externas. Puedes pasarle tu propio objeto de datos o cambiar idioma y movimiento en tiempo real.</p>
+<pre><code>&lt;link rel="stylesheet" href="/visual-components/tokens.css"&gt;
+&lt;div id="ai-network"&gt;&lt;/div&gt;
+&lt;script type="module"&gt;
+  import { createAINetwork } from "/visual-components/ai-network.js";
+  import { createConnectedBusiness } from "/visual-components/connected-business.js";
+  import { createIntelligentWorkflow } from "/visual-components/intelligent-workflow.js";
+
+  const ai = createAINetwork(document.getElementById("ai-network"), { lang: "es" });
+  // Optional runtime API: ai.setLang("en"); ai.setReducedMotion(true); ai.destroy();
+&lt;/script&gt;</code></pre>
+    </section>
+  </main>
+
+  <script type="module">
+    import { createAINetwork } from "./ai-network.js";
+    import { createConnectedBusiness } from "./connected-business.js";
+    import { createIntelligentWorkflow } from "./intelligent-workflow.js";
+
+    const initialLang = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "es";
+    let reduced = false;
+
+    const ai = createAINetwork(document.getElementById("mount-ai-network"), { lang: initialLang });
+    const cb = createConnectedBusiness(document.getElementById("mount-connected-business"), { lang: initialLang });
+    const wf = createIntelligentWorkflow(document.getElementById("mount-intelligent-workflow"), { lang: initialLang });
+
+    const btnEs = document.getElementById("btn-lang-es");
+    const btnEn = document.getElementById("btn-lang-en");
+    const btnRed = document.getElementById("btn-reduced");
+    const titleEl = document.getElementById("demo-title");
+    const subEl = document.getElementById("demo-sub");
+    const codeTitleEl = document.getElementById("code-title");
+    const codeSubEl = document.getElementById("code-sub");
+
+    function applyLang(lang) {
+      document.documentElement.lang = lang;
+      btnEs.setAttribute("aria-pressed", lang === "es" ? "true" : "false");
+      btnEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+      if (lang === "en") {
+        titleEl.textContent = "Reusable interactive visual components";
+        subEl.textContent = "Three standalone 10xteam Light components (#7B5CFF, #3DDC97), data-driven in ES/EN, zero heavy dependencies, paused automatically off-screen, and accessible via mouse, touch, keyboard, and prefers-reduced-motion.";
+        codeTitleEl.textContent = "Quick integration into any 10xteam page";
+        codeSubEl.textContent = "Each component ships as a standalone ES module with zero external dependencies. Pass custom JSON data or switch language and reduced-motion mode at runtime.";
+        btnRed.textContent = "Reduced motion: " + (reduced ? "On" : "Off");
+      } else {
+        titleEl.textContent = "Recursos visuales interactivos reutilizables";
+        subEl.textContent = "Tres componentes independientes en sistema Light 10xteam (#7B5CFF, #3DDC97), configurables por datos en ES/EN, sin dependencias externas pesadas, pausados automáticamente fuera de pantalla y compatibles con teclado, táctil y prefers-reduced-motion.";
+        codeTitleEl.textContent = "Integración rápida en cualquier página de 10xteam";
+        codeSubEl.textContent = "Cada componente es un módulo ES independiente sin dependencias externas. Puedes pasarle tu propio objeto de datos o cambiar idioma y movimiento en tiempo real.";
+        btnRed.textContent = "Movimiento reducido: " + (reduced ? "On" : "Off");
+      }
+      ai.setLang(lang);
+      cb.setLang(lang);
+      wf.setLang(lang);
+    }
+
+    btnEs.addEventListener("click", () => applyLang("es"));
+    btnEn.addEventListener("click", () => applyLang("en"));
+    btnRed.addEventListener("click", () => {
+      reduced = !reduced;
+      btnRed.setAttribute("aria-pressed", reduced ? "true" : "false");
+      const isEn = document.documentElement.lang === "en";
+      btnRed.textContent = (isEn ? "Reduced motion: " : "Movimiento reducido: ") + (reduced ? "On" : "Off");
+      ai.setReducedMotion(reduced);
+      cb.setReducedMotion(reduced);
+      wf.setReducedMotion(reduced);
+    });
+
+    if (initialLang === "en") applyLang("en");
+  </script>
+</body>
+</html>

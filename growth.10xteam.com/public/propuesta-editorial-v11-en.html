@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10xteam Growth OS | Plans, Pricing &amp; Capabilities</title>
+  <meta name="description" content="Explore Growth and Scale on 10xteam Growth OS. Everything you need to grow today, with the freedom to expand tomorrow.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --bg-soft: #F5F7FA;
+      --bg-violet: #F1EEFF;
+      --bg-green: #EAF8F1;
+      --border: #E2E7F0;
+      --border-strong: #CBD3E1;
+      --border-violet: #D4C8FF;
+      --border-green: #B2E6CE;
+      --ink: #0B0D12;
+      --body: #363E4F;
+      --muted: #525D73;
+      --brand-violet: #7B5CFF;
+      --violet-cta: #5238D6;
+      --violet-hover: #4228C2;
+      --brand-green: #3DDC97;
+      --green-cta: #077A4E;
+      --green-hover: #05613E;
+      --amber-bg: #FEF6E6;
+      --amber-border: #F5D491;
+      --amber-ink: #825104;
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-xs: 0 1px 2px rgba(11, 13, 18, 0.05);
+      --shadow-sm: 0 6px 20px rgba(11, 13, 18, 0.06);
+      --shadow-md: 0 14px 36px rgba(11, 13, 18, 0.08);
+      --max-w: 1180px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--body);
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+    p { margin: 0; }
+    a { color: var(--violet-cta); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2.5px solid var(--violet-cta);
+      outline-offset: 2px;
+    }
+    .wrap { width: min(var(--max-w), calc(100% - 36px)); margin: 0 auto; }
+
+    /* ===== TOP NAV (100% LIGHT) ===== */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-in {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; min-height: 66px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--ink); font-family: var(--font-display);
+      font-weight: 700; font-size: 17px; letter-spacing: -0.02em;
+      text-decoration: none; flex-shrink: 0;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-tag {
+      font-family: var(--font-body); font-size: 11.5px; font-weight: 600;
+      color: var(--violet-cta); background: var(--bg-violet);
+      border: 1px solid var(--border-violet);
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      color: var(--body); font-size: 14px; font-weight: 500;
+      padding: 6px 2px; border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover, .nav-links a.is-active {
+      color: var(--violet-cta); text-decoration: none; border-bottom-color: var(--violet-cta);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 38px; height: 36px; padding: 0 10px;
+      border-radius: 9px; border: 1px solid var(--border-strong);
+      background: var(--bg); color: var(--ink);
+      font-size: 12.5px; font-weight: 700; text-decoration: none;
+    }
+    .lang-pill:hover { background: var(--bg-soft); text-decoration: none; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 10px 18px; border-radius: 11px;
+      font-family: var(--font-body); font-size: 14.5px; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer; text-decoration: none;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-sm { min-height: 38px; padding: 8px 15px; font-size: 13.5px; }
+    .btn-violet { background: var(--violet-cta); color: #FFFFFF; }
+    .btn-violet:hover { background: var(--violet-hover); color: #FFFFFF; }
+    .btn-green { background: var(--green-cta); color: #FFFFFF; }
+    .btn-green:hover { background: var(--green-hover); color: #FFFFFF; }
+    .btn-outline { background: var(--bg); color: var(--ink); border-color: var(--border-strong); }
+    .btn-outline:hover { background: var(--bg-soft); border-color: var(--violet-cta); color: var(--violet-cta); }
+    .btn-soft-violet { background: var(--bg-violet); color: var(--violet-cta); border-color: var(--border-violet); }
+    .btn-soft-violet:hover { background: #E7E0FF; color: var(--violet-hover); }
+    .btn-soft-green { background: var(--bg-green); color: var(--green-cta); border-color: var(--border-green); }
+    .btn-soft-green:hover { background: #D7F2E4; color: var(--green-hover); }
+
+    /* ===== A. HERO + BALANCED PLAN CARDS ===== */
+    .hero {
+      padding: 52px 0 46px;
+      background: linear-gradient(180deg, #F8F7FF 0%, #FFFFFF 46%, #FFFFFF 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-head { text-align: center; max-width: 760px; margin: 0 auto 24px; }
+    .hero-head h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--body);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .launch-strip {
+      max-width: 820px;
+      margin: 22px auto 32px;
+      background: var(--bg);
+      border: 1px solid var(--border-violet);
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px 18px;
+      box-shadow: var(--shadow-xs);
+    }
+    .launch-lead {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--ink); font-size: 13.5px; font-weight: 600;
+    }
+    .launch-dot {
+      width: 9px; height: 9px; border-radius: 999px;
+      background: var(--violet-cta); flex-shrink: 0;
+    }
+    .counter-box {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13px; color: var(--muted);
+    }
+    .counter-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--bg-green); border: 1px solid var(--border-green);
+      color: var(--green-cta); font-weight: 600; font-size: 12.5px;
+    }
+    .counter-bar { width: 64px; height: 6px; border-radius: 99px; background: #D7E8DF; overflow: hidden; }
+    .counter-fill { height: 100%; width: 0%; background: var(--green-cta); transition: width 0.35s ease; }
+    #tx-fomo-count { visibility: visible; }
+    .tx-fomo-suffix { font-weight: 500; }
+
+    /* Plan Grid — Equal Visual Authority */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+    .plan-card {
+      background: var(--bg);
+      border-radius: var(--radius-lg);
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .plan-card.is-growth { border: 2px solid var(--border-violet); }
+    .plan-card.is-scale { border: 2px solid var(--border-green); }
+    .plan-head {
+      padding: 24px 26px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .is-growth .plan-head { background: var(--bg-violet); border-bottom-color: var(--border-violet); }
+    .is-scale .plan-head { background: var(--bg-green); border-bottom-color: var(--border-green); }
+    .plan-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12.5px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .is-growth .plan-badge { color: var(--violet-cta); }
+    .is-scale .plan-badge { color: var(--green-cta); }
+    .plan-tagline {
+      font-size: clamp(20px, 2.3vw, 24px);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .plan-price-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px;
+    }
+    .plan-price-wrap { display: flex; align-items: baseline; gap: 7px; }
+    .plan-price {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 3.6vw, 42px);
+      font-weight: 700; color: var(--ink); line-height: 1;
+    }
+    .plan-unit { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .plan-regular { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+    .plan-body {
+      padding: 22px 26px 24px;
+      display: flex; flex-direction: column; flex: 1;
+      gap: 16px;
+    }
+    .plan-desc { font-size: 14.5px; color: var(--body); }
+    .plan-list {
+      list-style: none; margin: 0; padding: 0;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .plan-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 14px; line-height: 1.48; color: var(--ink);
+    }
+    .plan-list .ico {
+      flex-shrink: 0; margin-top: 2px;
+      width: 20px; height: 20px; border-radius: 6px;
+      display: grid; place-items: center;
+    }
+    .is-growth .plan-list .ico { background: var(--bg-violet); color: var(--violet-cta); }
+    .is-scale .plan-list .ico { background: var(--bg-green); color: var(--green-cta); }
+    .plan-foot {
+      margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .plan-foot a {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13.5px; font-weight: 600;
+    }
+    .is-scale .plan-foot a { color: var(--green-cta); }
+
+    /* Under-cards common terms & secondary pathways */
+    .common-bar {
+      margin-top: 26px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+    }
+    .common-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .common-list {
+      list-style: none; margin: 14px 0 0; padding: 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px 18px;
+    }
+    .common-list li {
+      display: flex; align-items: flex-start; gap: 7px;
+      font-size: 13px; color: var(--body);
+    }
+    .common-list li svg { color: var(--green-cta); flex-shrink: 0; margin-top: 2px; }
+    .common-secondary {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px 24px; font-size: 13.5px; color: var(--muted);
+    }
+    .common-secondary a { font-weight: 600; margin-left: 6px; }
+
+    /* ===== SHARED SECTION CHROME ===== */
+    .sec { padding: 68px 0; border-bottom: 1px solid var(--border); }
+    .sec-soft { background: var(--bg-soft); }
+    .sec-head { max-width: 740px; margin-bottom: 34px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--violet-cta); margin-bottom: 8px;
+    }
+    .eyebrow-green { color: var(--green-cta); }
+    .sec-head h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.14; margin-bottom: 10px; }
+    .sec-head p { font-size: 16px; color: var(--body); }
+
+    /* ===== B. PLATFORM SYSTEM (RESCUED SECTION 02 RAIL + PANEL, 100% LIGHT) ===== */
+    .rail-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .rail-layout > * { min-width: 0; }
+    .rail-nav {
+      display: flex; flex-direction: column; gap: 8px;
+      position: sticky; top: 86px;
+      max-width: 100%;
+    }
+    .rail-btn {
+      display: flex; align-items: center; gap: 11px;
+      width: 100%; text-align: left;
+      padding: 13px 15px; border-radius: 12px;
+      background: var(--bg); border: 1.5px solid var(--border);
+      color: var(--body); font-family: var(--font-body);
+      font-size: 14.5px; font-weight: 600; cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .rail-btn:hover { background: var(--bg-soft); color: var(--ink); border-color: var(--border-strong); }
+    .rail-btn[aria-selected="true"] {
+      background: var(--bg-violet);
+      border-color: var(--violet-cta);
+      color: var(--violet-cta);
+      box-shadow: var(--shadow-xs);
+    }
+    .rail-ico {
+      width: 32px; height: 32px; border-radius: 9px;
+      display: grid; place-items: center; flex-shrink: 0;
+      background: var(--bg-soft); color: var(--muted);
+    }
+    .rail-btn[aria-selected="true"] .rail-ico {
+      background: var(--violet-cta); color: #FFFFFF;
+    }
+    .rail-panel {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-xs);
+    }
+    .rail-panel[hidden] { display: none; }
+    .panel-title { font-size: clamp(21px, 2.5vw, 26px); line-height: 1.22; margin-bottom: 8px; }
+    .panel-desc { font-size: 15px; color: var(--body); margin-bottom: 20px; }
+    .panel-feats {
+      list-style: none; margin: 0 0 22px; padding: 0;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+    }
+    .panel-feats li {
+      display: flex; align-items: flex-start; gap: 9px;
+      font-size: 14px; color: var(--ink); line-height: 1.45;
+    }
+    .panel-feats li svg { color: var(--violet-cta); flex-shrink: 0; margin-top: 3px; }
+    .panel-flow {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 18px; margin-bottom: 20px;
+    }
+    .mini-label {
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted); margin-bottom: 10px;
+    }
+    .flow-steps {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .flow-step {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px 12px;
+      font-size: 13px; font-weight: 600; color: var(--ink);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .flow-n {
+      width: 22px; height: 22px; border-radius: 999px; flex-shrink: 0;
+      background: var(--bg-violet); color: var(--violet-cta);
+      display: grid; place-items: center; font-size: 11.5px; font-weight: 700;
+    }
+    .panel-meta-grid {
+      display: grid; grid-template-columns: 1.15fr 1fr;
+      gap: 16px; margin-bottom: 20px;
+    }
+    .meta-box {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .meta-box ul { margin: 0; padding-left: 17px; font-size: 13.5px; color: var(--body); }
+    .meta-box li + li { margin-top: 5px; }
+    .metric-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .metric-chip {
+      display: inline-flex; padding: 5px 10px; border-radius: 8px;
+      background: var(--bg-green); border: 1px solid var(--border-green);
+      color: var(--green-cta); font-size: 12.5px; font-weight: 600;
+    }
+    .panel-foot {
+      display: flex; align-items: center; justify-content: flex-end;
+      padding-top: 14px; border-top: 1px solid var(--border);
+    }
+
+    /* ===== C. EXPANSION BLOCK (100% LIGHT) ===== */
+    .exp-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .exp-card {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg); padding: 24px;
+      display: flex; flex-direction: column; gap: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+    .exp-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .exp-ico {
+      width: 40px; height: 40px; border-radius: 11px;
+      display: grid; place-items: center;
+      background: var(--bg-violet); color: var(--violet-cta);
+    }
+    .exp-card:nth-child(2) .exp-ico { background: var(--bg-green); color: var(--green-cta); }
+    .exp-card:nth-child(3) .exp-ico { background: #EEF2FF; color: #3730A3; }
+    .status-pill {
+      display: inline-flex; align-items: center;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700;
+      background: var(--amber-bg); border: 1px solid var(--amber-border);
+      color: var(--amber-ink);
+    }
+    .exp-card h3 { font-size: 21px; line-height: 1.2; }
+    .exp-problem { font-size: 14px; color: var(--body); }
+    .exp-points {
+      list-style: none; margin: 0; padding: 0;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .exp-points li {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 13.5px; color: var(--ink);
+    }
+    .exp-points li svg { color: var(--green-cta); flex-shrink: 0; margin-top: 2px; }
+    .exp-mini-flow {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 11px; padding: 11px 12px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .exp-mini-step {
+      font-size: 12.5px; font-weight: 600; color: var(--ink);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .exp-mini-step span {
+      width: 19px; height: 19px; border-radius: 99px;
+      background: var(--bg); border: 1px solid var(--border-strong);
+      color: var(--violet-cta); font-size: 11px; font-weight: 700;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .exp-note { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: auto; }
+
+    /* ===== D. INTEGRATIONS COMPATIBILITY SECTION ===== */
+    .int-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px; margin-bottom: 24px;
+    }
+    .int-card {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: var(--radius-md); padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    .int-head { display: flex; align-items: center; gap: 10px; }
+    .int-head .ico {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--bg-violet); color: var(--violet-cta);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .int-head h3 { font-size: 16px; }
+    .tool-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tool-tag {
+      display: inline-flex; padding: 4px 9px; border-radius: 8px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      color: var(--ink); font-size: 12.5px; font-weight: 600;
+    }
+    .int-note { font-size: 12.5px; color: var(--muted); }
+    .int-examples {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 20px 22px; margin-bottom: 16px;
+    }
+    .int-ex-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px; margin-top: 12px;
+    }
+    .int-ex {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 11px; padding: 12px 14px;
+      font-size: 13.5px; color: var(--body);
+    }
+    .int-ex strong { display: block; color: var(--ink); margin-bottom: 3px; font-size: 13.5px; }
+    .int-foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding-top: 6px;
+    }
+    .disclaimer-text { font-size: 12.5px; color: var(--muted); max-width: 780px; line-height: 1.55; }
+
+    /* ===== E. BRANDED EMAIL & USAGE ===== */
+    .split-2 {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px; align-items: stretch;
+    }
+    .info-card {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg); padding: 26px 28px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .info-card h3 { font-size: 22px; }
+    .tier-stack { display: flex; flex-direction: column; gap: 11px; }
+    .tier-box {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .tier-box strong { display: block; color: var(--ink); font-size: 14px; margin-bottom: 4px; }
+    .tier-box p { font-size: 13.5px; color: var(--body); }
+    .callout-light {
+      margin-top: auto;
+      background: var(--bg-violet); border: 1px solid var(--border-violet);
+      border-radius: 12px; padding: 13px 15px;
+      font-size: 12.5px; color: var(--ink); line-height: 1.55;
+    }
+
+    /* ===== F. VERTICALS & SEPARATE EXTERNAL SERVICES ===== */
+    .vert-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px; margin: 18px 0 12px;
+    }
+    .vert-card {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .vert-card h4 { font-size: 15.5px; }
+    .vert-card p { font-size: 13px; color: var(--body); line-height: 1.48; }
+    .vert-tag {
+      align-self: flex-start; font-size: 11px; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px;
+      background: var(--bg-violet); color: var(--violet-cta);
+      border: 1px solid var(--border-violet);
+    }
+    .vert-tag.is-beta { background: #FBF0FF; color: #7E22CE; border-color: #E9D5FF; }
+    .premium-box {
+      margin-top: 24px;
+      background: var(--bg); border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md); padding: 22px 24px;
+    }
+    .premium-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .premium-pill {
+      padding: 6px 12px; border-radius: 9px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      font-size: 13px; font-weight: 600; color: var(--ink);
+    }
+    .multi-strip {
+      margin-top: 18px;
+      background: var(--bg-green); border: 1.5px solid var(--border-green);
+      border-radius: var(--radius-md); padding: 20px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px;
+    }
+    .multi-strip h4 { font-size: 18px; margin-bottom: 4px; }
+    .multi-strip p { font-size: 14px; color: var(--body); max-width: 680px; }
+
+    /* ===== G. SCENARIOS ===== */
+    .scen-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .scen-card {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: var(--radius-md); padding: 20px 22px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .scen-card.is-scale { border-color: var(--border-green); }
+    .scen-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .scen-plan {
+      font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      background: var(--bg-violet); color: var(--violet-cta); border: 1px solid var(--border-violet);
+    }
+    .scen-card.is-scale .scen-plan { background: var(--bg-green); color: var(--green-cta); border-color: var(--border-green); }
+    .scen-price { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--ink); }
+    .scen-card h3 { font-size: 17.5px; line-height: 1.25; }
+    .scen-needs { font-size: 13.5px; color: var(--body); }
+    .scen-setup { font-size: 12.5px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); margin-top: auto; }
+    .scen-econ {
+      background: var(--bg-green); border: 1px solid var(--border-green);
+      border-radius: 10px; padding: 10px 12px;
+      font-size: 12.5px; color: var(--green-cta); font-weight: 500;
+    }
+    .calc-link-bar {
+      margin-top: 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 16px 20px; border-radius: 14px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      font-size: 14px; color: var(--ink); font-weight: 500;
+    }
+
+    /* ===== H. FAQ + NEUTRAL CLOSING BAND (100% LIGHT) ===== */
+    .faq-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .faq-item {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 0; overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none; cursor: pointer;
+      padding: 16px 18px; font-weight: 600; font-size: 14.5px; color: var(--ink);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item[open] summary { border-bottom: 1px solid var(--border); background: var(--bg-soft); }
+    .faq-item p { padding: 14px 18px 16px; font-size: 13.8px; color: var(--body); line-height: 1.6; }
+
+    .closing-sec { padding: 64px 0 72px; background: var(--bg); }
+    .closing-card {
+      background: linear-gradient(135deg, #F1EEFF 0%, #FFFFFF 52%, #EAF8F1 100%);
+      border: 1.5px solid var(--border-violet);
+      border-radius: 26px;
+      padding: 44px 36px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .closing-card h2 { font-size: clamp(28px, 3.8vw, 40px); margin-bottom: 12px; }
+    .closing-card p { font-size: 16px; color: var(--body); max-width: 640px; margin: 0 auto 26px; }
+    .closing-ctas {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .closing-sub-links {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 18px; font-size: 14px; font-weight: 600;
+    }
+
+    /* Dormant video slots (hidden when empty — zero fake play buttons) */
+    [data-video-slot][hidden] { display: none !important; }
+
+    /* ===== FOOTER (100% LIGHT) ===== */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-soft);
+      padding: 28px 0 36px;
+      font-size: 13px; color: var(--muted);
+    }
+    .footer-in {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px 24px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a { color: var(--body); font-weight: 500; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .rail-layout { grid-template-columns: 1fr; }
+      .rail-nav { position: static; flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+      .rail-btn { width: auto; flex-shrink: 0; white-space: nowrap; }
+      .exp-grid, .int-grid, .scen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .vert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .plans-grid, .split-2, .faq-grid, .panel-feats, .panel-meta-grid, .flow-steps, .int-ex-grid {
+        grid-template-columns: 1fr;
+      }
+      .exp-grid, .int-grid, .scen-grid, .vert-grid { grid-template-columns: 1fr; }
+      .hero { padding: 34px 0 36px; }
+      .sec { padding: 48px 0; }
+      .plan-head, .plan-body { padding: 20px 18px; }
+      .rail-panel, .info-card, .closing-card { padding: 22px 18px; }
+      .plan-price-row { flex-direction: column; align-items: stretch; }
+      .plan-price-row .btn { width: 100%; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(var(--max-w), calc(100% - 24px)); }
+      .brand-tag { display: none; }
+      .topbar-in { gap: 10px; }
+      .btn { white-space: normal; text-align: center; }
+      .nav-actions .btn { white-space: nowrap; padding: 7px 12px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="/?lang=en">
+        
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+  <rect width="28" height="28" rx="8" fill="#F1EEFF"/>
+  <rect x="0.75" y="0.75" width="26.5" height="26.5" rx="7.25" stroke="#D8CEFF" stroke-width="1.5"/>
+  <path d="M7.5 18.5L12.5 9.5L16.5 16L20.5 9.5" stroke="#5238D6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="20.5" cy="18.5" r="2.2" fill="#077A4E"/>
+</svg>
+        <span>10xteam</span>
+        <span class="brand-tag">Growth OS</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="/?lang=en">Home</a>
+        <a href="#planes" class="is-active">Plans</a>
+        <a href="/pricing-canon/comparar?lang=en">Comparator</a>
+        <a href="#integraciones">Integrations</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="lang-pill" href="/pricing-canon">ES</a>
+        <a class="btn btn-sm btn-violet" href="#early-access" data-pick-source="pricing_nav_neutral">Early Access</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- A. HERO & BALANCED PLAN CARDS -->
+    <section class="hero" id="planes">
+      <div class="wrap">
+        <div class="hero-head">
+          <h1>Your business. Your pace. Your plan.</h1>
+          <p class="hero-sub">All the power to grow today, with the freedom to scale tomorrow.</p>
+        </div>
+
+        <div class="launch-strip" role="region" aria-label="Early Access stage">
+          <div class="launch-lead">
+            <span class="launch-dot" aria-hidden="true"></span>
+            <span>Special launch pricing for 9 months. Standard activation waived ($0).</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-pill">
+              <span id="tx-fomo-count">1,000 <span class="tx-fomo-suffix">launch spots available</span></span>
+            </span>
+            <div class="counter-bar" aria-hidden="true"><div class="counter-fill" id="tx-fomo-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="plans-grid">
+          <!-- GROWTH CARD -->
+          <article class="plan-card is-growth">
+            <div class="plan-head">
+              <div class="plan-badge">Growth Plan</div>
+              <h2 class="plan-tagline">Sell more. Automate your growth.</h2>
+              <div class="plan-price-row">
+                <div class="plan-price-wrap">
+                  <span class="plan-price">$2,990</span>
+                  <span class="plan-unit">MXN / mo</span>
+                </div>
+                <a class="btn btn-violet" href="#early-access" data-pick-plan="growth" data-pick-source="pricing_card_growth">
+                  Start with Growth <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+              <p class="plan-regular">Regular price $3,990 MXN/mo from month 10 · before VAT</p>
+            </div>
+            <div class="plan-body">
+              <p class="plan-desc">CRM, lead capture, marketing, WhatsApp, scheduling, automations, AI, courses, and reporting in one workspace.</p>
+              <ul class="plan-list">
+                <li><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Full CRM, contacts, B2B companies, and multiple sales pipelines</span></li><li><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Websites, A/B-tested funnels, multi-step forms, and QR codes</span></li><li><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Unified inbox with fixed WhatsApp enablement included (messages separate)</span></li><li><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Visual email editor, custom sending domain, and social planner</span></li><li><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Workflows, Conversation AI &amp; Voice AI with $100 MXN/mo AI credit</span></li><li><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Team calendars with external sync, proposals, e-signatures, and payments</span></li><li><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Courses, memberships, communities, client web portal, and attribution reports</span></li>
+              </ul>
+              <div class="plan-foot">
+                <a href="/pricing-canon/comparar?lang=en">View full Growth breakdown <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- SCALE CARD -->
+          <article class="plan-card is-scale">
+            <div class="plan-head">
+              <div class="plan-badge">Scale Plan</div>
+              <h2 class="plan-tagline">Connect and expand your operation.</h2>
+              <div class="plan-price-row">
+                <div class="plan-price-wrap">
+                  <span class="plan-price">$4,290</span>
+                  <span class="plan-unit">MXN / mo</span>
+                </div>
+                <a class="btn btn-green" href="#early-access" data-pick-plan="scale" data-pick-source="pricing_card_scale">
+                  Start with Scale <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+              <p class="plan-regular">Regular price $5,490 MXN/mo from month 10 · before VAT</p>
+            </div>
+            <div class="plan-body">
+              <p class="plan-desc">Everything in Growth, plus higher AI capacity and advanced modules planned subject to certification.</p>
+              <ul class="plan-list">
+                <li><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Everything included in the Growth plan with zero core features removed</span></li><li><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>$200 MXN/mo AI credit included and up to +50% more capacity per recharged peso*</span></li><li><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Planned access to AI Workforce (specialized AI agent builder)*</span></li><li><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Planned access to Commerce Hub (online store &amp; connected commerce)*</span></li><li><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Planned operations suite: Project Management, Ticketing &amp; Business Data*</span></li><li><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Smart Quizzes, Voice Intelligence, and planned beta / Labs capabilities*</span></li><li><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>1 eligible industry add-on included* plus preferential pricing on extras</span></li>
+              </ul>
+              <div class="plan-foot">
+                <a href="/pricing-canon/comparar?lang=en#comp-operacion">See what Scale adds in the comparator <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="common-bar">
+          <div class="common-top">
+            <div>
+              <strong style="color:var(--ink);font-size:15px;">Shared terms across both plans</strong>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:2px;">200 cataloged capabilities · 41 cross-indexed integrations · transparent status labels</p>
+            </div>
+            <a class="btn btn-outline" href="/pricing-canon/comparar?lang=en">
+              Compare all capabilities <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <ul class="common-list">
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 business included (additional businesses by custom quote)</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited users subject to fair technical limits</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fixed WhatsApp enablement included · messaging usage billed separately</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Standard activation $1,990 regular · $0 during launch</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prices in MXN before VAT · 9 launch months direct (12 months via eligible partner)</span></li>
+          </ul>
+          <div class="common-secondary">
+            <div>Working solo as an independent professional? <a href="/?lang=en#independientes">See the solo professional option →</a></div>
+            <div>Running multiple brands or separate business units? <a href="#early-access" data-pick-plan="multi" data-pick-source="pricing_common_multi">Request a multi-business quote →</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. WHAT YOUR SUBSCRIPTION INCLUDES (RESCUED SECTION 02 RAIL + PANEL) -->
+    <section class="sec" id="plataforma">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">What your subscription includes</span>
+          <h2>One platform. A complete growth system.</h2>
+          <p>Both Growth and Scale share a complete operational foundation to capture demand, close deals, follow up consistently, and measure real outcomes.</p>
+        </div>
+
+        <div class="rail-layout">
+          <div class="rail-nav" role="tablist" aria-label="What your subscription includes">
+            
+              <button type="button" class="rail-btn" role="tab" id="tab-captacion" aria-controls="panel-captacion" aria-selected="true" data-tab-target="captacion">
+                <span class="rail-ico"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 4V10A5 5 0 0 0 15 10V4M5 4H8V10A2 2 0 0 0 12 10V4H15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span>Lead capture</span>
+              </button>
+              <button type="button" class="rail-btn" role="tab" id="tab-crm" aria-controls="panel-crm" aria-selected="false" data-tab-target="crm">
+                <span class="rail-ico"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 4V16M12.5 4V16" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                <span>CRM &amp; sales</span>
+              </button>
+              <button type="button" class="rail-btn" role="tab" id="tab-marketing" aria-controls="panel-marketing" aria-selected="false" data-tab-target="marketing">
+                <span class="rail-ico"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6L10 10.8L16.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span>Marketing &amp; messaging</span>
+              </button>
+              <button type="button" class="rail-btn" role="tab" id="tab-ia" aria-controls="panel-ia" aria-selected="false" data-tab-target="ia">
+                <span class="rail-ico"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5L11.8 7.8L17.2 9.5L11.8 11.3L10 16.8L8.2 11.3L2.8 9.5L8.2 7.8L10 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+                <span>AI &amp; automation</span>
+              </button>
+              <button type="button" class="rail-btn" role="tab" id="tab-clientes" aria-controls="panel-clientes" aria-selected="false" data-tab-target="clientes">
+                <span class="rail-ico"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.5 7.5L10 4L17.5 7.5L10 11L2.5 7.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.5 9V13.5C5.5 14.8 7.5 16 10 16C12.5 16 14.5 14.8 14.5 13.5V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                <span>Clients &amp; education</span>
+              </button>
+              <button type="button" class="rail-btn" role="tab" id="tab-operacion" aria-controls="panel-operacion" aria-selected="false" data-tab-target="operacion">
+                <span class="rail-ico"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 16.5H16.5M5.5 16.5V10.5M10 16.5V6.5M14.5 16.5V8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                <span>Reporting &amp; management</span>
+              </button>
+          </div>
+
+          <div>
+            
+              <div class="rail-panel" role="tabpanel" id="panel-captacion" aria-labelledby="tab-captacion" >
+                <h3 class="panel-title">Turn ads, search traffic, and visitors into tracked CRM leads without spreadsheets.</h3>
+                <p class="panel-desc">Bring landing pages, funnels, forms, and ad channels together so every inquiry enters your pipeline cleanly.</p>
+                <ul class="panel-feats">
+                  <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Websites and landing pages on your custom domain, built for mobile</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Multi-step sales funnels with compatible checkout and A/B testing</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Multi-step forms, conditional surveys, and behavioral pop-ups</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Facebook Lead Ads, Google Lead Ads*, and Google Business Profile* capture</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Omnichannel chat widget (web chat, WhatsApp, Instagram, Messenger)</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>QR codes for bookings, forms, payment links, and review requests</span></li>
+                </ul>
+                <div class="panel-flow">
+                  <div class="mini-label">Connected workflow example</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><span class="flow-n">1</span><span>Ad click or QR scan</span></div><div class="flow-step"><span class="flow-n">2</span><span>Form or chat captures details</span></div><div class="flow-step"><span class="flow-n">3</span><span>Lead lands in CRM and auto-assigns</span></div>
+                  </div>
+                </div>
+                <div class="panel-meta-grid">
+                  <div class="meta-box">
+                    <div class="mini-label">Operational impact</div>
+                    <ul><li>Stops leads from leaking between social ads and sales reps.</li><li>Cuts first-response time from hours to minutes.</li></ul>
+                  </div>
+                  <div class="meta-box">
+                    <div class="mini-label">Metrics to watch</div>
+                    <div class="metric-chips"><span class="metric-chip">Valid leads by source</span><span class="metric-chip">Landing page conversion rate</span><span class="metric-chip">Speed to first contact</span></div>
+                  </div>
+                </div>
+                <div data-video-slot="platform-captacion" hidden></div>
+                <div class="panel-foot">
+                  <a class="btn btn-sm btn-soft-violet" href="/pricing-canon/comparar?lang=en#comp-captacion">Explore this family in the comparator <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                </div>
+              </div>
+              <div class="rail-panel" role="tabpanel" id="panel-crm" aria-labelledby="tab-crm" hidden>
+                <h3 class="panel-title">Full visibility into every opportunity, booking, proposal, and payment in one timeline.</h3>
+                <p class="panel-desc">Organize contacts, B2B accounts, team calendars, and collections without paying per-seat penalties.</p>
+                <ul class="panel-feats">
+                  <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Contact records, B2B companies, deduplication, and custom fields</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Multiple sales pipelines by product line plus engagement scoring</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Round-Robin team calendars synced with Google, Outlook &amp; Microsoft 365</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CRM-populated PDF proposals, compatible e-signatures, and tracking</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Payment links, recurring subscriptions, and overdue payment reminders</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CRM tasks with owners, internal notes, and @mentions</span></li>
+                </ul>
+                <div class="panel-flow">
+                  <div class="mini-label">Connected workflow example</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><span class="flow-n">1</span><span>Meeting booked with Zoom link</span></div><div class="flow-step"><span class="flow-n">2</span><span>Proposal sent and e-signed</span></div><div class="flow-step"><span class="flow-n">3</span><span>Online payment logged on deal</span></div>
+                  </div>
+                </div>
+                <div class="panel-meta-grid">
+                  <div class="meta-box">
+                    <div class="mini-label">Operational impact</div>
+                    <ul><li>Unifies scheduling, negotiation, and billing in one customer record.</li><li>Eliminates forgotten follow-ups and stalled quotes.</li></ul>
+                  </div>
+                  <div class="meta-box">
+                    <div class="mini-label">Metrics to watch</div>
+                    <div class="metric-chips"><span class="metric-chip">Stage-by-stage progression</span><span class="metric-chip">Appointment show rate</span><span class="metric-chip">Average sales cycle</span></div>
+                  </div>
+                </div>
+                <div data-video-slot="platform-crm" hidden></div>
+                <div class="panel-foot">
+                  <a class="btn btn-sm btn-soft-violet" href="/pricing-canon/comparar?lang=en#comp-crm">Explore this family in the comparator <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                </div>
+              </div>
+              <div class="rail-panel" role="tabpanel" id="panel-marketing" aria-labelledby="tab-marketing" hidden>
+                <h3 class="panel-title">Omnichannel conversations, branded email campaigns, and reputation in one hub.</h3>
+                <p class="panel-desc">Manage WhatsApp, social DMs, and email from a unified inbox while building audience engagement.</p>
+                <ul class="panel-feats">
+                  <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unified inbox (WhatsApp Business, Instagram, Messenger, email, SMS)</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Visual email editor with merge fields, conditional content, and A/B tests</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Custom sending domain, preference center, and deliverability metrics</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Social Planner for scheduling across Facebook, Instagram, LinkedIn &amp; more</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Automated review requests and verified review widget on your site</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Native blog &amp; site SEO, brand asset library, and affiliate tracking</span></li>
+                </ul>
+                <div class="panel-flow">
+                  <div class="mini-label">Connected workflow example</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><span class="flow-n">1</span><span>Client completes purchase or visit</span></div><div class="flow-step"><span class="flow-n">2</span><span>Automated email &amp; WhatsApp follow-up</span></div><div class="flow-step"><span class="flow-n">3</span><span>Review request sent automatically</span></div>
+                  </div>
+                </div>
+                <div class="panel-meta-grid">
+                  <div class="meta-box">
+                    <div class="mini-label">Operational impact</div>
+                    <ul><li>Keeps customer conversations inside the company rather than personal phones.</li><li>Delivers consistent brand identity across every outbound channel.</li></ul>
+                  </div>
+                  <div class="meta-box">
+                    <div class="mini-label">Metrics to watch</div>
+                    <div class="metric-chips"><span class="metric-chip">Inbox response time</span><span class="metric-chip">Email opens, clicks &amp; unsubscribes</span><span class="metric-chip">New verified reviews per month</span></div>
+                  </div>
+                </div>
+                <div data-video-slot="platform-marketing" hidden></div>
+                <div class="panel-foot">
+                  <a class="btn btn-sm btn-soft-violet" href="/pricing-canon/comparar?lang=en#comp-marketing">Explore this family in the comparator <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                </div>
+              </div>
+              <div class="rail-panel" role="tabpanel" id="panel-ia" aria-labelledby="tab-ia" hidden>
+                <h3 class="panel-title">Repetitive workflows on autopilot with human oversight and transparent usage.</h3>
+                <p class="panel-desc">Pair reliable trigger-based workflows with AI assistance to qualify, answer, schedule, and coordinate your team.</p>
+                <ul class="panel-feats">
+                  <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Visual workflows with triggers, branches, waits, templates, and test mode</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Date-based triggers (renewals, birthdays, policy expirations)</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Embedded AI assistance for emails, calendars, pages, and workflows</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Conversation AI grounded in your knowledge base with human handoff</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Voice AI for automated phone handling and booking on usage</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Inbound/custom webhooks plus Slack and Google Sheets workflow actions*</span></li>
+                </ul>
+                <div class="panel-flow">
+                  <div class="mini-label">Connected workflow example</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><span class="flow-n">1</span><span>Lead messages after hours</span></div><div class="flow-step"><span class="flow-n">2</span><span>Conversation AI qualifies &amp; books</span></div><div class="flow-step"><span class="flow-n">3</span><span>Workflow notifies rep with summary</span></div>
+                  </div>
+                </div>
+                <div class="panel-meta-grid">
+                  <div class="meta-box">
+                    <div class="mini-label">Operational impact</div>
+                    <ul><li>Handles routine inquiries 24/7 while keeping brand voice under control.</li><li>Removes manual data entry, reminders, and handoff friction.</li></ul>
+                  </div>
+                  <div class="meta-box">
+                    <div class="mini-label">Metrics to watch</div>
+                    <div class="metric-chips"><span class="metric-chip">Leads handled automatically</span><span class="metric-chip">After-hours appointments booked</span><span class="metric-chip">Error-free workflow runs</span></div>
+                  </div>
+                </div>
+                <div data-video-slot="platform-ia" hidden></div>
+                <div class="panel-foot">
+                  <a class="btn btn-sm btn-soft-violet" href="/pricing-canon/comparar?lang=en#comp-ia">Explore this family in the comparator <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                </div>
+              </div>
+              <div class="rail-panel" role="tabpanel" id="panel-clientes" aria-labelledby="tab-clientes" hidden>
+                <h3 class="panel-title">Deliver courses, memberships, communities, and client files under your brand.</h3>
+                <p class="panel-desc">Built for academies, consultancies, and service businesses delivering ongoing learning or post-sale portals.</p>
+                <ul class="panel-feats">
+                  <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Courses &amp; memberships with drip release and tiered access levels</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Private communities with discussion groups and member interaction</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Webinars with registration pages, reminders, and CRM tracking</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Branded digital certificates with automated delivery on completion</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Client web portal for documents, internal invoices, and courses</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Opt-in course discovery visibility</span></li>
+                </ul>
+                <div class="panel-flow">
+                  <div class="mini-label">Connected workflow example</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><span class="flow-n">1</span><span>Student completes checkout</span></div><div class="flow-step"><span class="flow-n">2</span><span>Instant course &amp; community access</span></div><div class="flow-step"><span class="flow-n">3</span><span>Certificate issued upon completion</span></div>
+                  </div>
+                </div>
+                <div class="panel-meta-grid">
+                  <div class="meta-box">
+                    <div class="mini-label">Operational impact</div>
+                    <ul><li>Eliminates manual enrollment provisioning by tying payments to access.</li><li>Elevates post-sale experience and member retention.</li></ul>
+                  </div>
+                  <div class="meta-box">
+                    <div class="mini-label">Metrics to watch</div>
+                    <div class="metric-chips"><span class="metric-chip">Access activation rate</span><span class="metric-chip">Course &amp; module completion</span><span class="metric-chip">Membership renewal rate</span></div>
+                  </div>
+                </div>
+                <div data-video-slot="platform-clientes" hidden></div>
+                <div class="panel-foot">
+                  <a class="btn btn-sm btn-soft-violet" href="/pricing-canon/comparar?lang=en#comp-clientes">Explore this family in the comparator <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                </div>
+              </div>
+              <div class="rail-panel" role="tabpanel" id="panel-operacion" aria-labelledby="tab-operacion" hidden>
+                <h3 class="panel-title">Clear visibility by rep, campaign, and channel with role-based permissions.</h3>
+                <p class="panel-desc">Track which channels drive bookings and revenue, manage business calls, and protect records by role.</p>
+                <ul class="panel-feats">
+                  <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Native dashboards for opportunities, pipelines, and team activity</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Source attribution, UTM tracking, and CPL / CPA / ROAS visibility</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rep performance and response-speed reporting</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Business telephony with IVR menus, consented recordings, and routing*</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited users* with roles, filtered views, and module restrictions</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Data governance and export controls to protect company records</span></li>
+                </ul>
+                <div class="panel-flow">
+                  <div class="mini-label">Connected workflow example</div>
+                  <div class="flow-steps">
+                    <div class="flow-step"><span class="flow-n">1</span><span>UTM campaign brings in lead</span></div><div class="flow-step"><span class="flow-n">2</span><span>Rep follows up and closes deal</span></div><div class="flow-step"><span class="flow-n">3</span><span>Dashboard attributes revenue by source</span></div>
+                  </div>
+                </div>
+                <div class="panel-meta-grid">
+                  <div class="meta-box">
+                    <div class="mini-label">Operational impact</div>
+                    <ul><li>Gives leadership clear data on where commercial budget works hardest.</li><li>Lets your team grow without escalating per-seat CRM fees.</li></ul>
+                  </div>
+                  <div class="meta-box">
+                    <div class="mini-label">Metrics to watch</div>
+                    <div class="metric-chips"><span class="metric-chip">Attributed revenue by channel</span><span class="metric-chip">Rep response speed</span><span class="metric-chip">Appointment-to-close conversion</span></div>
+                  </div>
+                </div>
+                <div data-video-slot="platform-operacion" hidden></div>
+                <div class="panel-foot">
+                  <a class="btn btn-sm btn-soft-violet" href="/pricing-canon/comparar?lang=en#comp-operacion">Explore this family in the comparator <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                </div>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. EXPANSION BLOCK (UNIFIED, 100% LIGHT) -->
+    <section class="sec sec-soft" id="expansion">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow eyebrow-green">Expand when your operation calls for it</span>
+          <h2>Expansion modules built for higher operational complexity.</h2>
+          <p>Growth already includes chat/voice AI on usage, websites, funnels, product catalogs, and payment links. When you need specialized AI agents, a full online store, or advanced ops tools, add specific modules or choose Scale.</p>
+        </div>
+
+        <div class="exp-grid">
+          
+            <article class="exp-card">
+              <div class="exp-top">
+                <div class="exp-ico"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5L11.8 7.8L17.2 9.5L11.8 11.3L10 16.8L8.2 11.3L2.8 9.5L8.2 7.8L10 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+                <span class="status-pill">Growth: +$990/mo* · Scale: planned*</span>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;">Specialized agents</div>
+                <h3>AI Workforce</h3>
+              </div>
+              <p class="exp-problem">Handles multi-step business tasks with natural-language agents grounded in your CRM, documents, and authorized actions.</p>
+              <ul class="exp-points">
+                <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Custom AI agent builder (no pre-installed generic bots)</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Controlled access to CRM records, documents, and authorized APIs</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Human approval rules, execution logs, and transparent AI credit limits</span></li>
+              </ul>
+              <div class="exp-mini-flow">
+                <div class="exp-mini-step"><span>1</span>Complex client request arrives</div><div class="exp-mini-step"><span>2</span>Agent checks CRM &amp; policies</div><div class="exp-mini-step"><span>3</span>Draft approved or action executed</div>
+              </div>
+              <p class="exp-note">AI usage billed separately · availability and scope confirmed during diagnosis.</p>
+              <div>
+                <a style="font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;" href="/pricing-canon/comparar?lang=en#comp-ia">
+                  View module details <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+            </article>
+            <article class="exp-card">
+              <div class="exp-top">
+                <div class="exp-ico"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 7.5L4.8 4H15.2L16.5 7.5M3.5 7.5H16.5M4.5 7.5V16H15.5V7.5M8.5 16V11.5H11.5V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="status-pill">Growth: +$990/mo* · Scale: planned*</span>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;">Connected commerce</div>
+                <h3>Commerce Hub</h3>
+              </div>
+              <p class="exp-problem">Unifies your storefront, product variants, stock tracking, shipping rules, and cart recovery directly on your CRM.</p>
+              <ul class="exp-points">
+                <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Customizable online store with catalog, variants, and inventory control</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cart, checkout, taxes, shipping zones, and post-purchase upsells</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Automated abandoned-cart recovery and repeat-purchase campaigns</span></li>
+              </ul>
+              <div class="exp-mini-flow">
+                <div class="exp-mini-step"><span>1</span>Order placed or cart left behind</div><div class="exp-mini-step"><span>2</span>Logged on buyer CRM timeline</div><div class="exp-mini-step"><span>3</span>Fulfillment update &amp; repeat offer</div>
+              </div>
+              <p class="exp-note">Multichannel connectors and permission certification subject to diagnostic validation.</p>
+              <div>
+                <a style="font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;" href="/pricing-canon/comparar?lang=en#comp-commerce">
+                  View module details <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+            </article>
+            <article class="exp-card">
+              <div class="exp-top">
+                <div class="exp-ico"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3L17 6.8L10 10.6L3 6.8L10 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 10.5L10 14.3L17 10.5M3 14L10 17.5L17 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="status-pill">Planned in Scale · subject to certification*</span>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;">Scale operations suite</div>
+                <h3>Advanced operations &amp; custom data</h3>
+              </div>
+              <p class="exp-problem">Coordinates delivery projects, customer support SLAs, and custom business entities inside the same platform.</p>
+              <ul class="exp-points">
+                <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Project Management (Kanban boards, tasks, owners, and due dates)</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ticketing with email-to-ticket, priorities, SLAs, and support metrics</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Business Data (custom objects &amp; automated relationships) and Smart Quizzes</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Voice Intelligence (usage-billed), Social Intelligence (beta) &amp; Client App Builder (Labs)</span></li>
+              </ul>
+              <div class="exp-mini-flow">
+                <div class="exp-mini-step"><span>1</span>Deal marked won in CRM</div><div class="exp-mini-step"><span>2</span>Project &amp; support queue created</div><div class="exp-mini-step"><span>3</span>Tracked against custom entity</div>
+              </div>
+              <p class="exp-note">AI Connect (connecting external AI models via compatible APIs) remains planned for Scale, pending dedicated integration; it does not replace native AI.</p>
+              <div>
+                <a style="font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;" href="/pricing-canon/comparar?lang=en#comp-operacion">
+                  View module details <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. NEW: EXTERNAL INTEGRATIONS COMPATIBILITY -->
+    <section class="sec" id="integraciones">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Compatible ecosystem</span>
+          <h2>Your tech stack doesn't start from scratch.</h2>
+          <p>Connect your calendars, email, payment processors, and everyday work tools directly to your commercial operation.</p>
+        </div>
+
+        <div class="int-grid">
+          
+            <article class="int-card">
+              <div class="int-head">
+                <span class="ico"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 2.5V5.5M13.5 2.5V5.5M3 8.5H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                <h3>Calendars &amp; video meetings</h3>
+              </div>
+              <div class="tool-tags">
+                <span class="tool-tag">Google Calendar</span><span class="tool-tag">Outlook.com</span><span class="tool-tag">Microsoft 365</span><span class="tool-tag">Zoom</span><span class="tool-tag">Microsoft Teams*</span><span class="tool-tag">iCloud*</span>
+              </div>
+              <p class="int-note">Conflict blocking, private-event masking, and disconnection alerts.</p>
+            </article>
+            <article class="int-card">
+              <div class="int-head">
+                <span class="ico"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6L10 10.8L16.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <h3>1-to-1 email &amp; sending</h3>
+              </div>
+              <div class="tool-tags">
+                <span class="tool-tag">Gmail (two-way)</span><span class="tool-tag">Outlook (two-way)</span><span class="tool-tag">Compatible external SMTP*</span>
+              </div>
+              <p class="int-note">Syncs individual 1-to-1 threads cleanly separate from bulk campaigns.</p>
+            </article>
+            <article class="int-card">
+              <div class="int-head">
+                <span class="ico"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 8.5H17.5M6 12.5H9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                <h3>Payments &amp; wallets</h3>
+              </div>
+              <div class="tool-tags">
+                <span class="tool-tag">Stripe</span><span class="tool-tag">Mercado Pago (MX)*</span><span class="tool-tag">PayPal / Square*</span><span class="tool-tag">Apple Pay / Google Pay*</span>
+              </div>
+              <p class="int-note">Availability, currencies, and fees depend on country and your own account.</p>
+            </article>
+            <article class="int-card">
+              <div class="int-head">
+                <span class="ico"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 3.5V7M12.5 3.5V7M5.5 7H14.5V10A4.5 4.5 0 0 1 10 14.5A4.5 4.5 0 0 1 5.5 10V7ZM10 14.5V17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <h3>Productivity &amp; team ops</h3>
+              </div>
+              <div class="tool-tags">
+                <span class="tool-tag">Slack (premium action)</span><span class="tool-tag">Google Sheets (premium action)</span><span class="tool-tag">Google Drive*</span>
+              </div>
+              <p class="int-note">Slack and Google Sheets run as per-execution premium workflow actions.</p>
+            </article>
+            <article class="int-card">
+              <div class="int-head">
+                <span class="ico"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 4V10A5 5 0 0 0 15 10V4M5 4H8V10A2 2 0 0 0 12 10V4H15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <h3>Ads, messaging &amp; social</h3>
+              </div>
+              <div class="tool-tags">
+                <span class="tool-tag">WhatsApp Business</span><span class="tool-tag">Facebook / Instagram / Threads</span><span class="tool-tag">Google Business Profile*</span><span class="tool-tag">Google Lead Ads*</span><span class="tool-tag">LinkedIn</span><span class="tool-tag">TikTok / YouTube*</span>
+              </div>
+              <p class="int-note">Ad spend and channel policies governed by each platform.</p>
+            </article>
+            <article class="int-card">
+              <div class="int-head">
+                <span class="ico"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3L17 6.8L10 10.6L3 6.8L10 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 10.5L10 14.3L17 10.5M3 14L10 17.5L17 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <h3>Accounting, commerce &amp; API</h3>
+              </div>
+              <div class="tool-tags">
+                <span class="tool-tag">QuickBooks*</span><span class="tool-tag">Xero*</span><span class="tool-tag">Compatible external stores*</span><span class="tool-tag">Webhooks (premium action)</span>
+              </div>
+              <p class="int-note">Commerce and accounting connectors subject to validation.</p>
+            </article>
+        </div>
+
+        <div class="int-examples">
+          <div class="mini-label">How integrations work in daily operations</div>
+          <div class="int-ex-grid">
+            
+              <div class="int-ex">
+                <strong>Calendar + video meeting →</strong>
+                <span>A booking confirms and generates a unique Zoom link with zero calendar overlaps.</span>
+              </div>
+              <div class="int-ex">
+                <strong>Payment confirmed →</strong>
+                <span>A Stripe charge updates the CRM record, sends a receipt, and starts onboarding.</span>
+              </div>
+              <div class="int-ex">
+                <strong>High-priority CRM lead →</strong>
+                <span>An automated Slack alert drops into your sales channel within seconds.</span>
+              </div>
+              <div class="int-ex">
+                <strong>Reply in Gmail or Outlook →</strong>
+                <span>The full thread logs automatically inside the opportunity timeline.</span>
+              </div>
+          </div>
+        </div>
+
+        <div class="int-foot">
+          <p class="disclaimer-text">External brand names are shown strictly to indicate technical compatibility; they do not imply partnership, immediate availability, or free access. Every integration is subject to your own third-party account, permissions, setup, country, and/or third-party fees. Slack, Google Sheets, and webhooks are billed as premium per-execution actions (not unlimited). Commerce Hub connectors are subject to certification.</p>
+          <a class="btn btn-soft-violet" href="/pricing-canon/comparar?lang=en#integraciones">View full integrations index in the comparator <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. BRANDED EMAIL & TRANSPARENT AI / USAGE -->
+    <section class="sec sec-soft" id="correo-consumos">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Professional email &amp; transparent usage</span>
+          <h2>Communicate under your own brand. Clear rules on usage.</h2>
+        </div>
+
+        <div class="split-2">
+          <article class="info-card">
+            <div style="display:flex;align-items:center;gap:10px;color:var(--violet-cta);">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5L16 5V9.8C16 13.5 13.4 16.4 10 17.5C6.6 16.4 4 13.5 4 9.8V5L10 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 10.2L9.2 11.9L12.8 8.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <h3>Branded email infrastructure</h3>
+            </div>
+            <p style="font-size:14.5px;color:var(--body);">Send campaigns and follow-ups authenticated from your own domain to reinforce client trust and protect technical sender reputation.</p>
+            <ul class="plan-list">
+              <li><span class="ico" style="background:var(--bg-violet);color:var(--violet-cta);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Dedicated custom sending domain with SPF, DKIM, and DMARC checks*</span></li><li><span class="ico" style="background:var(--bg-violet);color:var(--violet-cta);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Configurable sender name, corporate From address, and default Reply-To</span></li><li><span class="ico" style="background:var(--bg-violet);color:var(--violet-cta);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Dynamic merge fields with fallback values and profile-based conditional blocks</span></li><li><span class="ico" style="background:var(--bg-violet);color:var(--violet-cta);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Live contact preview, test sends, and subject/content A/B testing</span></li><li><span class="ico" style="background:var(--bg-violet);color:var(--violet-cta);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Subscription preference center, domain health checks, and bounce tracking</span></li><li><span class="ico" style="background:var(--bg-violet);color:var(--violet-cta);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.6L13 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Separate optional Dedicated IP for consistent high-volume senders (external quote)</span></li>
+            </ul>
+            <div class="callout-light">A dedicated sending domain and a Dedicated IP are distinct: a sending domain authenticates your brand inside your workspace, whereas a Dedicated IP is a separate external service. No technical setup alone guarantees primary inbox placement without healthy lists and consent.</div>
+          </article>
+
+          <article class="info-card">
+            <div style="display:flex;align-items:center;gap:10px;color:var(--green-cta);">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5L11.8 7.8L17.2 9.5L11.8 11.3L10 16.8L8.2 11.3L2.8 9.5L8.2 7.8L10 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <h3>How subscription, AI credits &amp; usage stay separate</h3>
+            </div>
+            <p style="font-size:14.5px;color:var(--body);">No fine-print surprises: you always know what your monthly plan covers and what is billed strictly on real usage.</p>
+            <div class="tier-stack">
+              
+                <div class="tier-box">
+                  <strong>1. Monthly subscription</strong>
+                  <p>Platform access, CRM, websites, funnels, calendars, workflows, fixed WhatsApp enablement, and unlimited users*.</p>
+                </div>
+                <div class="tier-box">
+                  <strong>2. Included monthly AI credits</strong>
+                  <p>$100 MXN/mo included in Growth · $200 MXN/mo included in Scale. Eligible Scale AI usage contemplates up to +50% more capacity per recharged peso (subject to technical validation). Transparent recharges: $200, $500, $1,000, or $2,000 MXN.</p>
+                </div>
+                <div class="tier-box">
+                  <strong>3. Separate channel &amp; action usage</strong>
+                  <p>WhatsApp messages, SMS, email sending volume, phone numbers &amp; minutes, email validation, domain warm-up, premium workflow actions (Slack, Google Sheets, webhooks), and third-party services are measured separately — they do not drain your AI credit wallet.</p>
+                </div>
+            </div>
+            <div style="margin-top:auto;padding-top:8px;">
+              <a class="btn btn-sm btn-soft-green" href="/pricing-canon/comparar?lang=en#comp-ia">Inspect usage details in the comparator <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. CUSTOMIZE YOUR PLAN: 5 VERTICALS vs SEPARATE EXTERNAL PREMIUM SERVICES -->
+    <section class="sec" id="personaliza">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Tailor your plan</span>
+          <h2>Industry add-ons and external services, kept cleanly apart.</h2>
+          <p>Add specialized vertical modules only when your business model calls for them. We draw a clear line between our 5 vertical add-ons and external-cost premium services.</p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 18px;">
+          <h3 style="font-size:20px;">5 specialized industry add-ons</h3>
+          <span style="font-size:13.5px;font-weight:600;color:var(--violet-cta);">Growth: $390 MXN/mo* each or $1,290 all · Scale: 1 eligible included*, extras $190/mo* each (+$590 all)</span>
+        </div>
+
+        <div class="vert-grid">
+          
+            <article class="vert-card">
+              <span class="vert-tag ">Optional*</span>
+              <h4>Restaurants</h4>
+              <p>Digital menu, direct pickup/in-house delivery orders, table bookings, kitchen flow, and repeat-order campaigns. Excludes third-party delivery aggregators.</p>
+            </article>
+            <article class="vert-card">
+              <span class="vert-tag ">Optional*</span>
+              <h4>Field services</h4>
+              <p>Work orders, estimates, technician dispatch, compatible routing, checklists, and on-completion billing.</p>
+            </article>
+            <article class="vert-card">
+              <span class="vert-tag ">Optional*</span>
+              <h4>Events &amp; ticketing</h4>
+              <p>Event pages, registration, ticket sales, QR passes, door check-in, and speaker schedules.</p>
+            </article>
+            <article class="vert-card">
+              <span class="vert-tag is-beta">Private beta*</span>
+              <h4>Loyalty &amp; referrals</h4>
+              <p>Points programs, rewards, redemptions, consumer referrals, birthday perks, and digital wallet.</p>
+            </article>
+            <article class="vert-card">
+              <span class="vert-tag ">Optional*</span>
+              <h4>Rentals</h4>
+              <p>Asset inventory, live availability, hourly or daily rates, security deposits, and pickup/return tracking.</p>
+            </article>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);">Available only where no incompatible incremental license applies, subject to technical certification in diagnosis.</p>
+
+        <div class="premium-box">
+          <h3 style="font-size:18px;margin-bottom:6px;">Optional external &amp; premium services (quoted separately)</h3>
+          <p style="font-size:13.8px;color:var(--body);">Not part of the 5 verticals and not bundled into base plans. Quoted only on request and upon approval according to country and external licensing:</p>
+          <div class="premium-pills">
+            <span class="premium-pill">Dedicated sending IP</span><span class="premium-pill">Managed WordPress hosting</span><span class="premium-pill">Domain registration &amp; renewal</span><span class="premium-pill">Premium prospecting</span><span class="premium-pill">Directory listings management</span><span class="premium-pill">Advanced SEO suite</span><span class="premium-pill">Custom-branded Client Portal Mobile App</span>
+          </div>
+        </div>
+
+        <div class="multi-strip">
+          <div>
+            <h4>Operating multiple businesses or separate locations?</h4>
+            <p>Each Growth or Scale subscription covers one business. If you run multiple brands or independent units requiring separate workspaces, we build a tailored multi-business quote during diagnosis.</p>
+          </div>
+          <a class="btn btn-green" href="#early-access" data-pick-plan="multi" data-pick-source="pricing_multi_section">Request a multi-business quote <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. CONCRETE CONFIGURATION SCENARIOS -->
+    <section class="sec sec-soft" id="ejemplos">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow eyebrow-green">Examples to help you decide</span>
+          <h2>Illustrative setups based on how businesses operate.</h2>
+          <p>Illustrative launch pricing in MXN before VAT (first 9 direct months). Advanced capabilities and add-ons are confirmed during diagnosis; channel and AI usage billed separately.</p>
+        </div>
+
+        <div class="scen-grid">
+          
+            <article class="scen-card ">
+              <div class="scen-head">
+                <span class="scen-plan">Growth</span>
+                <span class="scen-price">$2,990 / mo</span>
+              </div>
+              <h3>Advisory firm with 5 reps</h3>
+              <p class="scen-needs">Shared CRM without per-seat fees, synced team calendars, e-signed proposals, and centralized WhatsApp.</p>
+              
+              <p class="scen-setup">Base Growth plan (5+ users included subject to fair limits).</p>
+            </article>
+            <article class="scen-card ">
+              <div class="scen-head">
+                <span class="scen-plan">Growth</span>
+                <span class="scen-price">$2,990 / mo</span>
+              </div>
+              <h3>Training academy or school</h3>
+              <p class="scen-needs">Enrollment funnels, webinars, drip-released courses, student community, and digital certificates.</p>
+              
+              <p class="scen-setup">Base Growth plan with client web portal and online checkout.</p>
+            </article>
+            <article class="scen-card ">
+              <div class="scen-head">
+                <span class="scen-plan">Growth + AI Workforce</span>
+                <span class="scen-price">$3,980 / mo*</span>
+              </div>
+              <h3>Agency needing custom AI agents</h3>
+              <p class="scen-needs">Growth commercial stack plus specialized AI agents connected to documents and workflows.</p>
+              
+              <p class="scen-setup">Growth ($2,990) + AI Workforce module (+$990/mo*). AI usage separate.</p>
+            </article>
+            <article class="scen-card is-scale">
+              <div class="scen-head">
+                <span class="scen-plan">Scale</span>
+                <span class="scen-price">$4,290 / mo*</span>
+              </div>
+              <h3>Retail brand with store + AI agents</h3>
+              <p class="scen-needs">Full online storefront synced to CRM, cart recovery, and specialized AI agents.</p>
+              <div class="scen-econ">Contextual math for this setup: adding both premium modules to Growth totals $4,970/mo ($5,970 regular) vs $4,290/mo on Scale ($5,490 regular), plus $200/mo AI credit.</div>
+              <p class="scen-setup">Scale ($4,290/mo*) with planned access to both modules subject to certification.</p>
+            </article>
+            <article class="scen-card is-scale">
+              <div class="scen-head">
+                <span class="scen-plan">Scale</span>
+                <span class="scen-price">$4,290 / mo*</span>
+              </div>
+              <h3>Company needing projects, tickets &amp; custom data</h3>
+              <p class="scen-needs">Post-sale ticketing with SLAs, Kanban delivery projects, and custom objects for policies or assets.</p>
+              
+              <p class="scen-setup">Scale plan with planned advanced operations suite subject to certification.</p>
+            </article>
+            <article class="scen-card ">
+              <div class="scen-head">
+                <span class="scen-plan">Growth + Restaurants</span>
+                <span class="scen-price">$3,380 / mo*</span>
+              </div>
+              <h3>Restaurant with direct orders &amp; tables</h3>
+              <p class="scen-needs">Commission-free direct ordering, table reservations, and repeat-diner campaigns.</p>
+              
+              <p class="scen-setup">Growth ($2,990) + Restaurants vertical add-on (+$390/mo*).</p>
+            </article>
+        </div>
+
+        <div class="calc-link-bar">
+          <span>Want to estimate which standalone tools you could consolidate?</span>
+          <a class="btn btn-sm btn-outline" href="/?lang=en#calculadora">Open the calculator on the main page <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- H. FAQ & NEUTRAL CLOSING CTA -->
+    <section class="sec" id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Frequently asked questions</span>
+          <h2>Clear answers before you take the next step.</h2>
+        </div>
+
+        <div class="faq-grid">
+          
+            <details class="faq-item" open>
+              <summary><span>How do launch pricing and renewal work?</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.2V12.8M3.2 8H12.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+              <p>Direct Early Access signups lock in launch pricing for 9 months ($2,990 MXN/mo on Growth or $4,290 MXN/mo on Scale). Starting month 10, regular pricing applies ($3,990 Growth / $5,490 Scale). Eligible partner referrals receive 12 promotional months.</p>
+            </details>
+            <details class="faq-item" open>
+              <summary><span>Do prices include VAT and onboarding activation?</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.2V12.8M3.2 8H12.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+              <p>All published rates are in Mexican pesos (MXN) before VAT. Standard activation is normally $1,990 MXN and is waived ($0) during the launch stage.</p>
+            </details>
+            <details class="faq-item" >
+              <summary><span>Which variable costs or usage charges are billed separately?</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.2V12.8M3.2 8H12.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+              <p>Your monthly plan covers the platform, fixed WhatsApp enablement, and monthly AI credits ($100 MXN Growth / $200 MXN Scale). Measured separately on actual usage: WhatsApp messages, SMS, email send volume, phone numbers and minutes, email validation, warm-up, per-execution premium actions (Slack, Google Sheets, webhooks), and third-party services.</p>
+            </details>
+            <details class="faq-item" >
+              <summary><span>Can I start on Growth and upgrade to Scale later?</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.2V12.8M3.2 8H12.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+              <p>Yes — the platform is designed so you can start on Growth and evolve as your needs expand. Detailed operational rules for mid-cycle plan changes, proration, and promotional continuity are still being formalized and will be confirmed clearly before contracting.</p>
+            </details>
+            <details class="faq-item" >
+              <summary><span>What do I need to connect my current tools?</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.2V12.8M3.2 8H12.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+              <p>You simply need admin access to the accounts you want to link (such as Google Workspace, Microsoft 365, Zoom, Stripe, Meta, or your DNS provider). During diagnosis we confirm permissions, country coverage, and exact integration scope.</p>
+            </details>
+            <details class="faq-item" >
+              <summary><span>How do onboarding and support work?</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.2V12.8M3.2 8H12.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+              <p>During diagnosis we define the right workspace configuration for your business model, channels, and team, along with onboarding scope and available support channels for your plan.</p>
+            </details>
+            <details class="faq-item" >
+              <summary><span>What happens to my data if I export or move?</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.2V12.8M3.2 8H12.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+              <p>Your contacts, records, and content belong to your business. You can export your data in standard platform-supported formats; exact portability and backup guidelines are reviewed during onboarding.</p>
+            </details>
+            <details class="faq-item" >
+              <summary><span>How are planned, beta, and pending-certification features labeled?</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.2V12.8M3.2 8H12.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+              <p>Both this page and our comparator clearly distinguish confirmed included features, usage-billed capabilities, optional licensed modules, limited beta tools, and planned features pending technical certification. We never promise immediate availability where validation is still underway.</p>
+            </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-sec">
+      <div class="wrap">
+        <div class="closing-card">
+          <span class="eyebrow">Personalized diagnosis</span>
+          <h2>Find the right plan for your business.</h2>
+          <p>Share how you operate today in a quick diagnostic. We help confirm whether Growth or Scale fits best and which integrations to activate first.</p>
+          <div class="closing-ctas">
+            <a class="btn btn-violet" href="#early-access" data-pick-source="pricing_closing_neutral">
+              Find the right plan for your business <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.8 4.2L12.6 8L8.8 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-soft-violet" href="#early-access" data-pick-plan="growth" data-pick-source="pricing_closing_growth">
+              Start with Growth
+            </a>
+            <a class="btn btn-soft-green" href="#early-access" data-pick-plan="scale" data-pick-source="pricing_closing_scale">
+              Start with Scale
+            </a>
+          </div>
+          <div class="closing-sub-links">
+            <a href="/pricing-canon/comparar?lang=en">Explore the full feature comparator →</a>
+          </div>
+          <div data-video-slot="closing-overview" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <span>10xteam Growth OS · All prices in MXN before VAT · Advanced availability and terms confirmed during diagnosis.</span>
+      <div class="footer-links">
+        <a href="/?lang=en">Main landing</a><a href="/pricing-canon/comparar?lang=en">Feature comparator</a><a href="/?lang=en#independientes">Solo professionals</a><a href="https://10xteam.com.mx/legal/privacy" target="_blank" rel="noopener">Privacy Notice</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-tab-target]'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.rail-panel'));
+    function activate(id) {
+      tabs.forEach(function(btn) {
+        var on = btn.getAttribute('data-tab-target') === id;
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        btn.setAttribute('tabindex', on ? '0' : '-1');
+      });
+      panels.forEach(function(p) {
+        p.hidden = p.id !== 'panel-' + id;
+      });
+    }
+    tabs.forEach(function(btn, idx) {
+      btn.addEventListener('click', function() { activate(btn.getAttribute('data-tab-target')); });
+      btn.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          var next = tabs[(idx + 1) % tabs.length];
+          next.focus();
+          activate(next.getAttribute('data-tab-target'));
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          prev.focus();
+          activate(prev.getAttribute('data-tab-target'));
+        }
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

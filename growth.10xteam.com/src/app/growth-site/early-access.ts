@@ -15,6 +15,12 @@ export const EARLY_ACCESS_STYLES = `
 .ea-consent{grid-column:1/-1;display:flex;align-items:flex-start;gap:9px;color:#7f899c;font-size:11px;line-height:1.5}.ea-consent input{margin-top:2px}.ea-consent a{color:#aab6ff}
 .ea-submit{grid-column:1/-1;border:0;border-radius:11px;background:linear-gradient(90deg,#7b5cff,#6d5dfc);color:#fff;padding:14px 16px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 12px 36px rgba(123,92,255,.25)}.ea-submit:disabled{opacity:.6;cursor:wait}
 .ea-note{grid-column:1/-1;margin:0;text-align:center;color:#697387;font-size:11px}.ea-error{grid-column:1/-1;margin:0;color:#ff9da8;font-size:12px;display:none}
+.ea-plan-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(123,92,255,.32);border-radius:12px;background:rgba(123,92,255,.08);padding:11px 14px;margin-bottom:16px}
+.ea-plan-bar[hidden]{display:none!important}
+.ea-plan-label{color:#dce3ee;font-size:12.5px;line-height:1.35}.ea-plan-label strong{color:#fff}
+.ea-plan-pills{display:inline-flex;gap:5px;flex-wrap:wrap}
+.ea-plan-pill{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#b7c0d1;border-radius:999px;padding:5px 10px;font:600 11.5px/1 inherit;cursor:pointer}
+.ea-plan-pill.is-on{background:#3ddc97;border-color:#3ddc97;color:#0b1019}
 @media(max-width:600px){.ea-card{padding:24px 18px}.ea-form{grid-template-columns:1fr}.ea-field,.ea-field.ea-full,.ea-consent,.ea-submit,.ea-note,.ea-error{grid-column:1}}
 </style>`;
 
@@ -26,12 +32,23 @@ export const EARLY_ACCESS_MODAL = `
     <h2 id="ea-title">Asegura las condiciones que después ya no estarán disponibles.</h2>
     <p class="ea-lead">Solicita Early Access y continúa directamente al wizard. Las condiciones de lanzamiento desaparecen cuando esta etapa llega a su límite.</p>
     <div class="ea-urgency">
-      <div class="ea-count"><span>Lugares Early Access</span><strong><span id="ea-taken">187</span> / 1,000</strong></div>
-      <div class="ea-bar" aria-hidden="true"><div class="ea-fill" id="ea-fill" style="width:18.7%"></div></div>
+      <div class="ea-count"><span id="ea-count-label">Cupo etapa Early Access</span><strong id="ea-count-val">1,000 lugares disponibles</strong></div>
+      <div class="ea-bar" aria-hidden="true"><div class="ea-fill" id="ea-fill" style="width:0%"></div></div>
       <p class="ea-stage-note">El acceso se está liberando progresivamente durante el lanzamiento. Los beneficios de esta etapa desaparecen al llegar al límite.</p>
       <p class="ea-recent" id="ea-recent" hidden></p>
     </div>
+    <div class="ea-plan-bar" id="ea-plan-bar" hidden>
+      <div class="ea-plan-label"><span id="ea-plan-prefix">Plan seleccionado:</span> <strong id="ea-plan-name">Por definir en diagnóstico</strong></div>
+      <div class="ea-plan-pills" role="group" aria-label="Cambiar plan seleccionado">
+        <button type="button" class="ea-plan-pill" data-ea-set-plan="neutral" id="ea-pill-neutral">Por definir</button>
+        <button type="button" class="ea-plan-pill" data-ea-set-plan="growth">Growth</button>
+        <button type="button" class="ea-plan-pill" data-ea-set-plan="scale">Scale</button>
+        <button type="button" class="ea-plan-pill" data-ea-set-plan="multi" id="ea-pill-multi">Multinegocio</button>
+      </div>
+    </div>
     <form class="ea-form" id="early-access-form">
+      <input type="hidden" id="ea-plan" name="plan" value="">
+      <input type="hidden" id="ea-source" name="source" value="">
       <div class="ea-field"><label for="ea-name">Nombre</label><input id="ea-name" name="name" autocomplete="name" required></div>
       <div class="ea-field"><label for="ea-company">Empresa</label><input id="ea-company" name="company" autocomplete="organization" required></div>
       <div class="ea-field"><label for="ea-email">Email</label><input id="ea-email" name="email" type="email" autocomplete="email" required></div>
@@ -51,35 +68,93 @@ export const EARLY_ACCESS_MODAL = `
   var nameInput=document.getElementById('ea-name');
   var submit=document.getElementById('ea-submit');
   var errorEl=document.getElementById('ea-error');
-  var takenEl=document.getElementById('ea-taken');
+  var countLabelEl=document.getElementById('ea-count-label');
+  var countValEl=document.getElementById('ea-count-val');
   var fillEl=document.getElementById('ea-fill');
   var recentEl=document.getElementById('ea-recent');
+  var planBar=document.getElementById('ea-plan-bar');
+  var planNameEl=document.getElementById('ea-plan-name');
+  var planInput=document.getElementById('ea-plan');
+  var sourceInput=document.getElementById('ea-source');
+  var isEn=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
 
-  var CAMPAIGN_BASE=187;
-  var CAMPAIGN_CAPACITY=1000;
-  var CAMPAIGN_START=Date.parse('2026-10-05T06:00:00Z');
+  var PLAN_LABELS=isEn
+    ? {neutral:'Decide during diagnosis',growth:'Growth ($2,990 MXN/mo)',scale:'Scale ($4,290 MXN/mo)',multi:'Multi-business (custom quote)'}
+    : {neutral:'Por definir en diagnóstico',growth:'Growth ($2,990 MXN/mes)',scale:'Scale ($4,290 MXN/mes)',multi:'Multinegocio (cotización personalizada)'};
 
-  function getCampaignTotal(realTotal){
-    var days=Math.max(0,Math.floor((Date.now()-CAMPAIGN_START)/86400000));
-    var simulated=CAMPAIGN_BASE;
-    for(var d=0;d<days;d++){
-      var raw=Math.sin((d+1)*12.9898)*43758.5453;
-      var fraction=raw-Math.floor(raw);
-      simulated+=4+Math.floor(fraction*6);
-    }
-    return Math.min(CAMPAIGN_CAPACITY,simulated+Math.max(0,realTotal||0));
+  if(isEn&&modal){
+    var kicker=modal.querySelector('.ea-kicker'); if(kicker)kicker.textContent='Early Access · Limited spots';
+    var title=document.getElementById('ea-title'); if(title)title.textContent='Lock in launch terms before this stage closes.';
+    var lead=modal.querySelector('.ea-lead'); if(lead)lead.textContent='Request Early Access and move straight into the diagnostic wizard. Launch pricing disappears once this stage reaches capacity.';
+    if(countLabelEl)countLabelEl.textContent='Early Access launch stage';
+    var stNote=modal.querySelector('.ea-stage-note'); if(stNote)stNote.textContent='Access is opening progressively during launch. Benefits for this stage end once capacity is reached.';
+    var pfx=document.getElementById('ea-plan-prefix'); if(pfx)pfx.textContent='Selected plan:';
+    var pn=document.getElementById('ea-pill-neutral'); if(pn)pn.textContent='Undecided';
+    var pm=document.getElementById('ea-pill-multi'); if(pm)pm.textContent='Multi-business';
+    var lName=modal.querySelector('label[for="ea-name"]'); if(lName)lName.textContent='Name';
+    var lComp=modal.querySelector('label[for="ea-company"]'); if(lComp)lComp.textContent='Company';
+    var lPhone=modal.querySelector('label[for="ea-phone"]'); if(lPhone)lPhone.innerHTML='WhatsApp <span style="font-weight:400;color:#697387">(optional)</span>';
+    var cons=modal.querySelector('.ea-consent span'); if(cons)cons.innerHTML='I have read the <a href="https://10xteam.com.mx/legal/privacy" target="_blank" rel="noopener">Privacy Notice</a> and request early access.';
+    if(submit)submit.textContent='Secure my spot →';
+    var note=modal.querySelector('.ea-note'); if(note)note.textContent='No waiting for an email: right after signing up you enter the wizard immediately.';
   }
+
+  function applySelectedPlan(plan, source, keepBarVisible){
+    var valid=plan==='growth'||plan==='scale'||plan==='multi';
+    var effective=valid?plan:'neutral';
+    if(planInput)planInput.value=valid?plan:'';
+    if(sourceInput)sourceInput.value=source||'';
+    if(planBar){
+      planBar.hidden=!valid&&!keepBarVisible;
+      if(planNameEl)planNameEl.textContent=PLAN_LABELS[effective]||PLAN_LABELS.neutral;
+      planBar.querySelectorAll('[data-ea-set-plan]').forEach(function(b){
+        b.classList.toggle('is-on',b.getAttribute('data-ea-set-plan')===effective);
+      });
+    }
+    try{
+      if(valid){
+        sessionStorage.setItem('tx_growth_pricing_handoff_v1',JSON.stringify({
+          plan:plan,
+          source:source||'early_access_modal',
+          savedAt:new Date().toISOString()
+        }));
+      } else {
+        sessionStorage.removeItem('tx_growth_pricing_handoff_v1');
+      }
+    }catch(_){}
+  }
+
+  if(planBar){
+    planBar.querySelectorAll('[data-ea-set-plan]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var nextPlan=btn.getAttribute('data-ea-set-plan');
+        applySelectedPlan(nextPlan==='neutral'?'':nextPlan, sourceInput&&sourceInput.value, true);
+      });
+    });
+  }
+
+  var CAMPAIGN_CAPACITY=1000;
 
   function renderStats(data){
     var realTotal=Math.max(0,Number(data&&data.total)||0);
-    var total=getCampaignTotal(realTotal);
-    var capacity=CAMPAIGN_CAPACITY;
-    if(takenEl)takenEl.textContent=total.toLocaleString('es-MX');
-    if(fillEl)fillEl.style.width=Math.min(100,total/capacity*100)+'%';
+    var capacity=Math.max(1,Number(data&&data.capacity)||CAMPAIGN_CAPACITY);
+    var remaining=Math.max(0,capacity-realTotal);
+    var pct=Math.min(100,realTotal/capacity*100);
+    var loc=isEn?'en-US':'es-MX';
+    if(countValEl){
+      countValEl.textContent=realTotal>0
+        ? realTotal.toLocaleString(loc)+' / '+capacity.toLocaleString(loc)+(isEn?' registered':' registrados')
+        : capacity.toLocaleString(loc)+(isEn?' spots available':' lugares disponibles');
+    }
+    if(fillEl)fillEl.style.width=pct+'%';
     if(recentEl){
       var recent=Math.max(0,Number(data&&data.recent24h)||0);
       recentEl.hidden=recent<1;
-      if(recent>0)recentEl.textContent=recent+' '+(recent===1?'persona se registró':'personas se registraron')+' en las últimas 24 horas.';
+      if(recent>0){
+        recentEl.textContent=isEn
+          ? recent+(recent===1?' person signed up':' people signed up')+' in the last 24 hours.'
+          : recent+' '+(recent===1?'persona se registró':'personas se registraron')+' en las últimas 24 horas.';
+      }
     }
     [
       ['fomo-count','fomo-fill',false],
@@ -89,12 +164,16 @@ export const EARLY_ACCESS_MODAL = `
       var countNode=document.getElementById(ids[0]);
       var fillNode=document.getElementById(ids[1]);
       if(countNode){
-        countNode.innerHTML=ids[2]
-          ? total.toLocaleString('es-MX')+' <span class="tx-fomo-suffix">/ '+capacity.toLocaleString('es-MX')+' lugares</span>'
-          : total.toLocaleString('es-MX');
+        if(ids[2]){
+          countNode.innerHTML=realTotal>0
+            ? realTotal.toLocaleString(loc)+' <span class="tx-fomo-suffix">/ '+capacity.toLocaleString(loc)+(isEn?' registered spots':' lugares registrados')+'</span>'
+            : remaining.toLocaleString(loc)+' <span class="tx-fomo-suffix">'+(isEn?'launch spots available':'lugares disponibles · etapa abierta')+'</span>';
+        } else {
+          countNode.textContent=realTotal.toLocaleString(loc);
+        }
         countNode.style.visibility='visible';
       }
-      if(fillNode)fillNode.style.width=Math.min(100,total/capacity*100)+'%';
+      if(fillNode)fillNode.style.width=pct+'%';
     });
   }
 
@@ -104,6 +183,14 @@ export const EARLY_ACCESS_MODAL = `
   function openEarlyAccess(e){
     if(e)e.preventDefault();
     if(!modal)return;
+    var trigger=e&&e.currentTarget;
+    var picked=trigger&&trigger.getAttribute?trigger.getAttribute('data-pick-plan'):'';
+    var src=trigger&&trigger.getAttribute?trigger.getAttribute('data-pick-source'):'';
+    if(picked){
+      applySelectedPlan(picked,src||'pricing_cta',true);
+    } else {
+      applySelectedPlan('',src||'neutral_cta',false);
+    }
     modal.hidden=false;document.body.style.overflow='hidden';loadStats();
     setTimeout(function(){if(nameInput)nameInput.focus();},40);
   }
@@ -120,17 +207,29 @@ export const EARLY_ACCESS_MODAL = `
   if(form)form.addEventListener('submit',async function(e){
     e.preventDefault();
     if(errorEl){errorEl.style.display='none';errorEl.textContent='';}
-    if(submit){submit.disabled=true;submit.textContent='Reservando tu lugar…';}
+    if(submit){submit.disabled=true;submit.textContent=isEn?'Reserving your spot…':'Reservando tu lugar…';}
     var fd=new FormData(form);
+    var chosenPlan=fd.get('plan')||'';
     try{
-      var response=await fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:fd.get('name'),company:fd.get('company'),email:fd.get('email'),phone:fd.get('phone')})});
+      var response=await fetch('/api/waitlist',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          name:fd.get('name'),
+          company:fd.get('company'),
+          email:fd.get('email'),
+          phone:fd.get('phone'),
+          plan:chosenPlan||'neutral',
+          source:fd.get('source')||undefined
+        })
+      });
       var data=await response.json();
-      if(!response.ok)throw new Error(data.error||'No pudimos registrar tu lugar.');
+      if(!response.ok)throw new Error(data.error||(isEn?'We could not complete your registration.':'No pudimos registrar tu lugar.'));
       renderStats(data);
-      window.location.href=data.nextUrl||'/wizard/step/1?early_access=1';
+      window.location.href=data.nextUrl||(chosenPlan?'/wizard/step/1?early_access=1&plan='+encodeURIComponent(chosenPlan):'/wizard/step/1?early_access=1');
     }catch(err){
-      if(errorEl){errorEl.textContent=err&&err.message?err.message:'No pudimos registrar tu lugar.';errorEl.style.display='block';}
-      if(submit){submit.disabled=false;submit.textContent='Quiero asegurar mi lugar →';}
+      if(errorEl){errorEl.textContent=err&&err.message?err.message:(isEn?'We could not complete your registration.':'No pudimos registrar tu lugar.');errorEl.style.display='block';}
+      if(submit){submit.disabled=false;submit.textContent=isEn?'Secure my spot →':'Quiero asegurar mi lugar →';}
     }
   });
   renderStats({total:0,recent24h:0});
