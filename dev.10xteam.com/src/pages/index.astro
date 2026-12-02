@@ -77,7 +77,33 @@ const pageTitle = "10xTeam Dev | Custom Software, AI & Flexible Engineering";
             </div>
             <div class="hero-visual">
               <div class="hero-image-wrap">
-                <img src="/10xteam-dev-hero-final.webp" alt="Architecture Roadmap Preview" class="hero-main-img" />
+                <video
+                  class="hero-main-img dev-ambient-video"
+                  poster="/10xteam-dev-hero-video-poster.webp"
+                  width="1280"
+                  height="720"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-label="Architecture Roadmap Preview"
+                  data-aria-en="Architecture Roadmap Preview"
+                  data-aria-es="Vista previa de arquitectura y automatización"
+                >
+                  <source src="/10xteam-dev-hero.mp4" type="video/mp4" />
+                  <img src="/10xteam-dev-hero-video-poster.webp" alt="Architecture Roadmap Preview" class="hero-main-img" width="1280" height="720" />
+                </video>
+                <img
+                  src="/10xteam-dev-hero-video-poster.webp"
+                  alt="Architecture Roadmap Preview"
+                  data-alt-en="Architecture Roadmap Preview"
+                  data-alt-es="Vista previa de arquitectura y automatización"
+                  class="hero-main-img dev-reduced-motion-fallback"
+                  width="1280"
+                  height="720"
+                  decoding="async"
+                />
               </div>
             </div>
           </div>
@@ -431,7 +457,34 @@ const pageTitle = "10xTeam Dev | Custom Software, AI & Flexible Engineering";
             </div>
             <div class="audit-visual">
               <div class="audit-mockup">
-                <img src="/desk_business_diagram.png" alt="Business Desk Diagram" class="mockup-img" />
+                <video
+                  class="mockup-img dev-ambient-video"
+                  data-lazy-video="true"
+                  poster="/desk_business_diagram-poster.webp"
+                  width="1280"
+                  height="720"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-label="Business Desk Diagram"
+                  data-aria-en="Business Desk Diagram"
+                  data-aria-es="Diagrama de arquitectura de negocio"
+                >
+                  <source src="/desk_business_diagram.mp4" type="video/mp4" />
+                  <img src="/desk_business_diagram-poster.webp" alt="Business Desk Diagram" class="mockup-img" width="1280" height="720" loading="lazy" />
+                </video>
+                <img
+                  src="/desk_business_diagram-poster.webp"
+                  alt="Business Desk Diagram"
+                  data-alt-en="Business Desk Diagram"
+                  data-alt-es="Diagrama de arquitectura de negocio"
+                  class="mockup-img dev-reduced-motion-fallback"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </div>
           </div>
@@ -797,6 +850,12 @@ const pageTitle = "10xTeam Dev | Custom Software, AI & Flexible Engineering";
           document.querySelectorAll('a[data-href-en][data-href-es]').forEach(el => {
             el.setAttribute('href', el.getAttribute(locale === 'es' ? 'data-href-es' : 'data-href-en') || '');
           });
+          document.querySelectorAll('[data-aria-en][data-aria-es]').forEach(el => {
+            el.setAttribute('aria-label', el.getAttribute(locale === 'es' ? 'data-aria-es' : 'data-aria-en') || '');
+          });
+          document.querySelectorAll('img[data-alt-en][data-alt-es]').forEach(el => {
+            el.setAttribute('alt', el.getAttribute(locale === 'es' ? 'data-alt-es' : 'data-alt-en') || '');
+          });
           const indicator = document.getElementById('lang-indicator');
           if (indicator) indicator.textContent = locale.toUpperCase();
           if (langBtn) langBtn.setAttribute('aria-label', locale === 'es' ? 'Cambiar idioma' : 'Switch language');
@@ -817,6 +876,103 @@ const pageTitle = "10xTeam Dev | Custom Software, AI & Flexible Engineering";
         langBtn?.addEventListener('click', () => {
           applyDevLanguage(document.documentElement.lang === 'es' ? 'en' : 'es');
         });
+
+        // ─── CONTROL EFICIENTE DE VÍDEOS AMBIENTALES (VIEWPORT + REDUCED MOTION) ───
+        const ambientVideos = Array.from(document.querySelectorAll('video.dev-ambient-video'));
+        if (ambientVideos.length > 0) {
+          const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+          const visibleVideos = new Set();
+
+          const showStaticFallback = (video) => {
+            video.pause();
+            video.setAttribute('data-video-failed', 'true');
+            const fallback = video.nextElementSibling;
+            if (fallback && fallback.classList.contains('dev-reduced-motion-fallback')) {
+              fallback.classList.add('is-forced-fallback');
+            }
+          };
+
+          const safePlay = (video) => {
+            if (reducedMotionQuery.matches || document.hidden || video.getAttribute('data-video-failed') === 'true') {
+              video.pause();
+              return;
+            }
+            video.muted = true;
+            if (video.preload === 'none') {
+              video.preload = 'auto';
+            }
+            const p = video.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => {});
+            }
+          };
+
+          const syncAllVideos = () => {
+            ambientVideos.forEach((video) => {
+              if (reducedMotionQuery.matches || document.hidden || !visibleVideos.has(video)) {
+                video.pause();
+              } else {
+                safePlay(video);
+              }
+            });
+          };
+
+          ambientVideos.forEach((video) => {
+            video.muted = true;
+            video.addEventListener('error', () => showStaticFallback(video));
+            const source = video.querySelector('source');
+            if (source) {
+              source.addEventListener('error', () => showStaticFallback(video));
+            }
+          });
+
+          if ('IntersectionObserver' in window) {
+            // Precarga eficiente antes de entrar en pantalla para vídeos lazy
+            const preloadObserver = new IntersectionObserver((entries) => {
+              if (reducedMotionQuery.matches) return;
+              entries.forEach((entry) => {
+                if (entry.isIntersecting && entry.target instanceof HTMLVideoElement) {
+                  if (entry.target.preload === 'none') {
+                    entry.target.preload = 'auto';
+                    entry.target.load();
+                  }
+                  preloadObserver.unobserve(entry.target);
+                }
+              });
+            }, { rootMargin: '250px 0px' });
+
+            // Reproduce solo mientras está visible en pantalla
+            const playObserver = new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                if (!(entry.target instanceof HTMLVideoElement)) return;
+                if (entry.isIntersecting) {
+                  visibleVideos.add(entry.target);
+                  safePlay(entry.target);
+                } else {
+                  visibleVideos.delete(entry.target);
+                  entry.target.pause();
+                }
+              });
+            }, { threshold: 0.15 });
+
+            ambientVideos.forEach((video) => {
+              if (video.dataset.lazyVideo === 'true') {
+                preloadObserver.observe(video);
+              }
+              playObserver.observe(video);
+            });
+          } else {
+            ambientVideos.forEach((video) => {
+              visibleVideos.add(video);
+              safePlay(video);
+            });
+          }
+
+          document.addEventListener('visibilitychange', syncAllVideos);
+          if (typeof reducedMotionQuery.addEventListener === 'function') {
+            reducedMotionQuery.addEventListener('change', syncAllVideos);
+          }
+        }
       });
     </script>
     <style>
@@ -862,7 +1018,14 @@ const pageTitle = "10xTeam Dev | Custom Software, AI & Flexible Engineering";
       /* Terminal */
       .hero-visual{position:relative;display:flex;justify-content:flex-end;align-self:center;margin-top:0.75rem}
       .hero-image-wrap{width:min(700px,100%);padding:0;background:transparent;border:0;box-shadow:none;overflow:visible}
-      .hero-main-img{width:100%;display:block;border-radius:var(--radius-md);filter:none}
+      .hero-main-img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:var(--radius-md);filter:none;background:#070b18}
+      .dev-reduced-motion-fallback{display:none !important}
+      .dev-ambient-video[data-video-failed="true"]{display:none !important}
+      .dev-reduced-motion-fallback.is-forced-fallback{display:block !important}
+      @media (prefers-reduced-motion: reduce){
+        .dev-ambient-video{display:none !important}
+        .dev-reduced-motion-fallback{display:block !important}
+      }
       .terminal{padding:0;overflow:hidden;animation:float 6s ease-in-out infinite}
       .terminal-header{display:flex;gap:6px;padding:1rem 1.2rem;border-bottom:1px solid var(--glass-border)}
       .dot{width:10px;height:10px;border-radius:50%}
@@ -974,7 +1137,7 @@ const pageTitle = "10xTeam Dev | Custom Software, AI & Flexible Engineering";
       .audit-closing-last { white-space: nowrap; margin-top: 0.36rem; }
       .audit-visual { position: relative; }
       .audit-mockup { position: relative; padding: 0; border: 0; border-radius: 0; overflow: visible; background: transparent; box-shadow: none; }
-      .mockup-img { width:100%;height:auto;display:block;border:0;border-radius:0;filter:contrast(1.08);mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse at center,#000 65%,rgba(0,0,0,0.95) 76%,rgba(0,0,0,0.7) 88%,transparent 100%);mask-image:radial-gradient(ellipse at center,#000 65%,rgba(0,0,0,0.95) 76%,rgba(0,0,0,0.7) 88%,transparent 100%); }
+      .mockup-img { width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border:0;border-radius:0;filter:contrast(1.08);mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse at center,#000 65%,rgba(0,0,0,0.95) 76%,rgba(0,0,0,0.7) 88%,transparent 100%);mask-image:radial-gradient(ellipse at center,#000 65%,rgba(0,0,0,0.95) 76%,rgba(0,0,0,0.7) 88%,transparent 100%); }
 
       .mockup-overlay { position: absolute; bottom: 1.5rem; right: 1.5rem; }
       .mockup-tag { background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); padding: 0.5rem 1rem; border-radius: var(--radius-pill); font-size: 0.75rem; color: #fff; font-weight: 600; letter-spacing: 0.5px; border: 1px solid rgba(255,255,255,0.1); }
