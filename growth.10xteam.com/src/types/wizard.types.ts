@@ -307,10 +307,13 @@ export interface GeneratedOutputs {
   uniqueMechanism: string;
 }
 
+export type SelectedPlan = "growth" | "scale" | "multi";
+
 export interface WizardState {
   currentStep: WizardStep;
   status: WizardStatus;
   completedSteps: WizardStep[];
+  selectedPlan?: SelectedPlan | null;
   icpType: ICPType | null;
   websiteUrl: string | null;
   scrapedContent: string | null;
@@ -324,6 +327,7 @@ export interface WizardState {
 export type WizardAction =
   | { type: "SET_STEP"; payload: WizardStep }
   | { type: "SET_STATUS"; payload: WizardStatus }
+  | { type: "SET_SELECTED_PLAN"; payload: SelectedPlan | null }
   | { type: "SET_WEBSITE_URL"; payload: string }
   | { type: "SET_SCRAPED_CONTENT"; payload: { content: string; confidence: PrefillConfidence } }
   | { type: "SET_ICP_TYPE"; payload: ICPType }

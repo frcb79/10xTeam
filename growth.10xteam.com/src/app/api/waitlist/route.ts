@@ -27,6 +27,8 @@ export async function GET() {
   return NextResponse.json(stats, { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } });
 }
 
+const VALID_PLANS = new Set(["growth", "scale", "multi"]);
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -34,6 +36,10 @@ export async function POST(request: Request) {
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 200) : "";
     const company = typeof body.company === "string" ? body.company.trim().slice(0, 200) : "";
     const phone = typeof body.phone === "string" ? body.phone.trim().slice(0, 40) : "";
+    const rawPlan = typeof body.plan === "string" ? body.plan.trim().toLowerCase() : "";
+    const plan = VALID_PLANS.has(rawPlan) ? rawPlan : null;
+    const planIntent = plan ?? "neutral";
+    const planSource = typeof body.source === "string" ? body.source.trim().slice(0, 80) : null;
 
     if (!name || !company || !email || !EMAIL_PATTERN.test(email)) {
       return NextResponse.json({ error: "Nombre, empresa y un email válido son obligatorios." }, { status: 400 });
@@ -50,12 +56,16 @@ export async function POST(request: Request) {
       .eq("email", email)
       .maybeSingle();
 
+    const meta: Record<string, string> = { company, plan_intent: planIntent };
+    if (plan) meta.selected_plan = plan;
+    if (planSource) meta.plan_source = planSource;
+
     const payload = {
       name,
       email,
       phone: phone || null,
       service_type: SERVICE_TYPE,
-      message: JSON.stringify({ company }),
+      message: JSON.stringify(meta),
       source: SOURCE,
       status: "waitlist",
       updated_at: new Date().toISOString(),
@@ -73,8 +83,11 @@ export async function POST(request: Request) {
     }
 
     const stats = await getStats();
+    const nextUrl = plan
+      ? `/wizard/step/1?early_access=1&plan=${encodeURIComponent(plan)}`
+      : "/wizard/step/1?early_access=1";
     return NextResponse.json(
-      { ok: true, id, nextUrl: "/wizard/step/1?early_access=1", ...(stats ?? {}) },
+      { ok: true, id, plan, planIntent, nextUrl, ...(stats ?? {}) },
       { status: existing?.id ? 200 : 201 },
     );
   } catch {

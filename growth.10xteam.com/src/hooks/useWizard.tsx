@@ -5,6 +5,7 @@ import type {
   GeneratedOutputs,
   ICPQualityScore,
   ICPType,
+  SelectedPlan,
   Step2Answers,
   Step3B2BAnswers,
   Step3B2CAnswers,
@@ -20,6 +21,7 @@ const initialState: WizardState = {
   currentStep: 1,
   status: "idle",
   completedSteps: [],
+  selectedPlan: null,
   icpType: null,
   websiteUrl: null,
   scrapedContent: null,
@@ -43,6 +45,8 @@ function wizardReducer(state: WizardState, action: WizardAction): WizardState {
       return { ...state, currentStep: action.payload };
     case "SET_STATUS":
       return { ...state, status: action.payload, error: null };
+    case "SET_SELECTED_PLAN":
+      return { ...state, selectedPlan: action.payload };
     case "SET_WEBSITE_URL":
       return { ...state, websiteUrl: action.payload, status: "scraping" };
     case "SET_SCRAPED_CONTENT":
@@ -120,6 +124,13 @@ interface WizardContextValue {
 const WizardContext = createContext<WizardContextValue | null>(null);
 
 const WIZARD_STORAGE_KEY = "growth.wizardState.v1";
+const PRICING_HANDOFF_KEY = "tx_growth_pricing_handoff_v1";
+
+function parseSelectedPlan(value: string | null | undefined): SelectedPlan | null {
+  if (!value) return null;
+  const v = value.trim().toLowerCase();
+  return v === "growth" || v === "scale" || v === "multi" ? v : null;
+}
 
 // Estados transitorios que no deben sobrevivir una recarga de pagina.
 const TRANSIENT_STATUSES: WizardState["status"][] = ["processing", "scraping", "complete", "error"];
@@ -128,6 +139,7 @@ function sanitizePersistedState(parsed: WizardState): WizardState {
   return {
     ...initialState,
     ...parsed,
+    selectedPlan: parseSelectedPlan(parsed.selectedPlan ?? null),
     status: TRANSIENT_STATUSES.includes(parsed.status) ? "in_progress" : parsed.status,
     error: null,
   };
@@ -138,18 +150,42 @@ export function WizardProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   // Hidratar el borrador guardado solo en cliente (despues del primer render
-  // para evitar mismatch de hidratacion SSR).
+  // para evitar mismatch de hidratacion SSR) y capturar el plan desde URL o handoff.
   useEffect(() => {
+    let nextState: WizardState = initialState;
     try {
       const raw = window.sessionStorage.getItem(WIZARD_STORAGE_KEY);
       if (raw) {
-        dispatch({
-          type: "HYDRATE",
-          payload: sanitizePersistedState(JSON.parse(raw) as WizardState),
-        });
+        nextState = sanitizePersistedState(JSON.parse(raw) as WizardState);
       }
     } catch {
       // Storage corrupto o no disponible: se ignora y se arranca limpio.
+    }
+
+    try {
+      const searchParams = new URLSearchParams(window.location.search);
+      const urlPlan = parseSelectedPlan(searchParams.get("plan"));
+      const isFreshEarlyAccess = searchParams.get("early_access") === "1";
+      let handoffPlan: SelectedPlan | null = null;
+      const rawHandoff = window.sessionStorage.getItem(PRICING_HANDOFF_KEY);
+      if (rawHandoff) {
+        const parsedHandoff = JSON.parse(rawHandoff) as { plan?: string };
+        handoffPlan = parseSelectedPlan(parsedHandoff?.plan);
+      }
+      if (isFreshEarlyAccess && !urlPlan && !handoffPlan) {
+        nextState = { ...nextState, selectedPlan: null };
+      } else {
+        const resolvedPlan = urlPlan ?? handoffPlan ?? nextState.selectedPlan ?? null;
+        if (resolvedPlan) {
+          nextState = { ...nextState, selectedPlan: resolvedPlan };
+        }
+      }
+    } catch {
+      // Sin acceso a URL/storage: no bloquear hidratación.
+    }
+
+    if (nextState !== initialState) {
+      dispatch({ type: "HYDRATE", payload: nextState });
     }
     setHydrated(true);
   }, []);

@@ -1,0 +1,1296 @@
+{
+  "es": {
+    "lang": "es",
+    "title": "10xteam Growth OS | Planes, precios y capacidades",
+    "metaDesc": "Conoce Growth y Scale de 10xteam Growth OS. Toda la potencia para crecer hoy, con la libertad de evolucionar mañana.",
+    "nav": {
+      "home": "Inicio",
+      "plans": "Planes",
+      "compare": "Comparador",
+      "integrations": "Integraciones",
+      "faq": "Preguntas",
+      "cta": "Early Access",
+      "switchLabel": "EN",
+      "switchUrl": "/pricing-canon?lang=en",
+      "homeUrl": "/",
+      "compUrl": "/pricing-canon/comparar"
+    },
+    "hero": {
+      "h1": "Tu negocio. Tu ritmo. Tu plan.",
+      "sub": "Toda la potencia para crecer hoy, con la libertad de evolucionar mañana.",
+      "launchLead": "Precio especial de lanzamiento durante 9 meses. Activación estándar sin costo.",
+      "counterLabel": "Etapa Early Access"
+    },
+    "plans": {
+      "growth": {
+        "badge": "Plan Growth",
+        "tagline": "Vende más. Automatiza tu crecimiento.",
+        "price": "$2,990",
+        "unit": "MXN / mes",
+        "regular": "Precio regular $3,990 MXN/mes a partir del mes 10 · antes de IVA",
+        "cta": "Comenzar con Growth",
+        "desc": "CRM, captación, marketing, WhatsApp, citas, automatizaciones, IA, educación y reportes en un solo lugar.",
+        "bullets": [
+          "CRM completo, contactos, empresas B2B y múltiples pipelines",
+          "Sitios web, embudos con pruebas A/B, formularios y códigos QR",
+          "Bandeja unificada con habilitación fija de WhatsApp incluida (mensajes aparte)",
+          "Email marketing con editor visual, dominio propio y calendario social",
+          "Workflows, Conversation AI y Voice AI con $100 MXN/mes de crédito IA",
+          "Calendarios con sincronización externa, propuestas, firmas y cobros",
+          "Cursos, membresías, comunidades, portal web y reportes con atribución"
+        ],
+        "compLabel": "Ver detalle completo de Growth",
+        "compHref": "/pricing-canon/comparar"
+      },
+      "scale": {
+        "badge": "Plan Scale",
+        "tagline": "Conecta y amplía tu operación.",
+        "price": "$4,290",
+        "unit": "MXN / mes",
+        "regular": "Precio regular $5,490 MXN/mes a partir del mes 10 · antes de IVA",
+        "cta": "Comenzar con Scale",
+        "desc": "Todo lo incluido en Growth, más mayor capacidad de IA y módulos avanzados previstos según certificación.",
+        "bullets": [
+          "Todo lo incluido en el plan Growth sin perder ninguna función base",
+          "$200 MXN/mes de crédito IA incluido y hasta +50% capacidad por peso recargado*",
+          "Acceso previsto a AI Workforce (constructor de agentes especializados)*",
+          "Acceso previsto a Commerce Hub (tienda online y comercio conectado)*",
+          "Suite operativa prevista: Project Management, Ticketing y Business Data*",
+          "Smart Quizzes, Voice Intelligence y capacidades beta / Labs previstas*",
+          "1 complemento vertical elegible incluido* y tarifas preferenciales en adicionales"
+        ],
+        "compLabel": "Ver qué añade Scale en el comparador",
+        "compHref": "/pricing-canon/comparar#comp-operacion"
+      },
+      "commonTitle": "Condiciones comunes en ambos planes",
+      "commonItems": [
+        "1 negocio incluido (negocios adicionales por cotización)",
+        "Usuarios ilimitados sujetos a límites técnicos razonables",
+        "Habilitación fija de WhatsApp incluida · mensajes aparte",
+        "Activación estándar $1,990 regular · $0 en lanzamiento",
+        "Precios en MXN antes de IVA · 9 meses promocionales directos (12 meses vía aliado elegible)"
+      ],
+      "compareAllBtn": "Comparar todas las funcionalidades",
+      "compareAllMeta": "{{TOTAL_CAPABILITIES}} capacidades catalogadas · {{TOTAL_INTEGRATIONS}} integraciones indexadas · estados transparentes",
+      "soloText": "¿Eres profesionista independiente o emprendedor individual?",
+      "soloLink": "Conoce la opción para independientes",
+      "soloUrl": "/#independientes",
+      "multiText": "¿Operas varias marcas o sucursales independientes?",
+      "multiLink": "Solicitar cotización multinegocio"
+    },
+    "platform": {
+      "eyebrow": "Qué incluye tu suscripción",
+      "title": "Una plataforma. Todo un sistema de crecimiento.",
+      "sub": "Tanto Growth como Scale comparten un núcleo operativo completo para captar, vender, dar seguimiento y medir resultados desde un mismo espacio.",
+      "flowLabel": "Ejemplo de flujo integrado",
+      "benefitsLabel": "Impacto operativo",
+      "metricsLabel": "Métricas a observar",
+      "deepLinkLabel": "Explorar esta familia en el comparador",
+      "tabs": [
+        {
+          "id": "captacion",
+          "icon": "magnet",
+          "label": "Captación",
+          "headline": "Convierte anuncios, búsquedas y visitas en prospectos registrados sin descargas manuales.",
+          "desc": "Centraliza tus páginas, embudos, formularios y canales de entrada para que ningún interesado quede disperso en hojas de cálculo.",
+          "features": [
+            "Sitios web y landing pages con dominio propio y diseño móvil",
+            "Embudos multipaso con checkout compatible y pruebas A/B",
+            "Formularios multipaso, encuestas con lógica condicional y pop-ups",
+            "Conexión de Facebook Lead Ads, Google Lead Ads* y Google Business Profile*",
+            "Widget multicanal (web chat, WhatsApp, Instagram y Messenger)",
+            "Códigos QR para citas, formularios, pagos y solicitud de reseñas"
+          ],
+          "flow": [
+            "Anuncio o QR en sitio",
+            "Formulario o chat captura datos",
+            "Prospecto entra al CRM y se asigna"
+          ],
+          "benefits": [
+            "Elimina pérdida de leads entre redes sociales y vendedores.",
+            "Acorta el tiempo de primera respuesta a minutos."
+          ],
+          "metrics": [
+            "Leads válidos por fuente",
+            "Tasa de conversión de página",
+            "Tiempo a primer contacto"
+          ],
+          "compHref": "/pricing-canon/comparar#comp-captacion"
+        },
+        {
+          "id": "crm",
+          "icon": "crm",
+          "label": "CRM y ventas",
+          "headline": "Visibilidad real de cada oportunidad, cita, propuesta y cobro en una sola ficha.",
+          "desc": "Organiza contactos, cuentas B2B, calendarios de equipo y cobros sin cobrar licencias adicionales por cada asesor.",
+          "features": [
+            "Perfiles de contacto, empresas B2B, deduplicación y campos personalizados",
+            "Múltiples pipelines por línea de negocio y puntuación de interacción",
+            "Calendarios de equipo, Round-Robin y sincronización Google / Outlook / M365",
+            "Propuestas PDF con datos del CRM, firmas electrónicas y seguimiento",
+            "Enlaces de pago, suscripciones recurrentes y recordatorios de cobro",
+            "Tareas CRM con responsables, notas internas y menciones"
+          ],
+          "flow": [
+            "Cita agendada con enlace Zoom",
+            "Propuesta enviada con firma",
+            "Cobro en línea confirmado en CRM"
+          ],
+          "benefits": [
+            "Unifica agenda, negociación y cobro en el historial del cliente.",
+            "Evita seguimientos olvidados o cotizaciones sin respuesta."
+          ],
+          "metrics": [
+            "Avance por etapa del pipeline",
+            "Tasa de asistencia a citas",
+            "Ciclo promedio de cierre"
+          ],
+          "compHref": "/pricing-canon/comparar#comp-crm"
+        },
+        {
+          "id": "marketing",
+          "icon": "mail",
+          "label": "Marketing y comunicación",
+          "headline": "Conversaciones omnicanal, correo con marca propia y reputación en un mismo centro.",
+          "desc": "Atiende WhatsApp, redes y correo desde una sola bandeja mientras construyes audiencia con campañas medibles.",
+          "features": [
+            "Bandeja unificada (WhatsApp Business, Instagram, Messenger, correo y SMS)",
+            "Editor visual de email con personalización, contenido condicional y pruebas A/B",
+            "Dominio propio de envío, centro de preferencias y métricas de entrega",
+            "Social Planner para programar contenido en Facebook, Instagram, LinkedIn y más",
+            "Solicitudes automáticas de reseñas y widget verificado en tu sitio",
+            "Blog nativo con SEO, biblioteca de marca y programa de afiliados"
+          ],
+          "flow": [
+            "Cliente completa compra o cita",
+            "Secuencia de correo y WhatsApp",
+            "Solicitud automática de reseña"
+          ],
+          "benefits": [
+            "Mantiene continuidad de conversación sin depender del teléfono personal de cada asesor.",
+            "Protege la identidad de marca en cada canal de contacto."
+          ],
+          "metrics": [
+            "Tiempo de respuesta en bandeja",
+            "Aperturas, clics y bajas",
+            "Reseñas recibidas por periodo"
+          ],
+          "compHref": "/pricing-canon/comparar#comp-marketing"
+        },
+        {
+          "id": "ia",
+          "icon": "spark",
+          "label": "IA y automatización",
+          "headline": "Procesos repetitivos en piloto automático con supervisión humana y costos claros.",
+          "desc": "Combina workflows deterministas con asistencia de IA para calificar, responder, agendar y coordinar tareas internas.",
+          "features": [
+            "Workflows visuales con disparadores, condiciones, esperas y modo prueba",
+            "Disparadores por fechas clave (renovaciones, cumpleaños, vencimientos)",
+            "IA asistida en correos, calendarios, sitios y constructor de flujos",
+            "Conversation AI con base de conocimiento, agendamiento y escalamiento",
+            "Voice AI para atención telefónica y calificación por consumo",
+            "Webhooks entrantes/personalizados y acciones en Slack o Google Sheets*"
+          ],
+          "flow": [
+            "Lead escribe fuera de horario",
+            "Conversation AI califica y agenda",
+            "Workflow avisa al asesor con resumen"
+          ],
+          "benefits": [
+            "Atiende consultas frecuentes 24/7 sin perder control ni tono de marca.",
+            "Reduce trabajo manual de captura, recordatorios y asignaciones."
+          ],
+          "metrics": [
+            "Leads atendidos automáticamente",
+            "Citas agendadas fuera de horario",
+            "Ejecuciones sin error"
+          ],
+          "compHref": "/pricing-canon/comparar#comp-ia"
+        },
+        {
+          "id": "clientes",
+          "icon": "edu",
+          "label": "Clientes y educación",
+          "headline": "Entrega cursos, membresías, comunidades y documentación bajo tu propia marca.",
+          "desc": "Ideal para academias, consultoras y negocios de servicio que monetizan conocimiento o acompañan a sus clientes tras la venta.",
+          "features": [
+            "Cursos y membresías con liberación progresiva (drip) y niveles de acceso",
+            "Comunidades privadas con grupos, publicaciones e interacción",
+            "Webinars con registro, recordatorios y seguimiento en CRM",
+            "Certificados digitales con identidad de marca y entrega automatizada",
+            "Portal web de clientes para consultar documentos, facturas internas y cursos",
+            "Publicación voluntaria en descubrimiento de cursos"
+          ],
+          "flow": [
+            "Alumno paga inscripción",
+            "Acceso automático a curso y comunidad",
+            "Certificado al concluir módulos"
+          ],
+          "benefits": [
+            "Elimina altas manuales al conectar cobros directamente con accesos.",
+            "Aumenta retención y orden en la experiencia posventa."
+          ],
+          "metrics": [
+            "Activación de accesos",
+            "Avance de alumnos/miembros",
+            "Renovación de membresías"
+          ],
+          "compHref": "/pricing-canon/comparar#comp-clientes"
+        },
+        {
+          "id": "operacion",
+          "icon": "chart",
+          "label": "Reportes y gestión",
+          "headline": "Control operativo por asesor, campaña y canal con permisos claros por rol.",
+          "desc": "Mide qué canal genera citas y ventas reales, gestiona llamadas con registro y protege tus datos con acceso por puesto.",
+          "features": [
+            "Tableros nativos de oportunidades, embudos y actividad de equipo",
+            "Atribución de fuentes, parámetros UTM y seguimiento de CPL, CPA y ROAS",
+            "Métricas de desempeño y velocidad de respuesta por asesor",
+            "Telefonía con llamadas, menú IVR, grabación con consentimiento y ruteo*",
+            "Usuarios ilimitados* con roles, vistas filtradas y permisos por módulo",
+            "Exportación y gobierno de cartera para proteger la información del negocio"
+          ],
+          "flow": [
+            "Campaña con UTM genera lead",
+            "Asesor atiende y cierra venta",
+            "Tablero atribuye ingreso por fuente"
+          ],
+          "benefits": [
+            "Da claridad directiva sobre dónde invertir presupuesto comercial.",
+            "Permite crecer el equipo sin multiplicar el costo de licencias por asiento."
+          ],
+          "metrics": [
+            "Ingresos atribuidos por canal",
+            "Velocidad de respuesta por asesor",
+            "Conversión cita a cierre"
+          ],
+          "compHref": "/pricing-canon/comparar#comp-operacion"
+        }
+      ]
+    },
+    "expansion": {
+      "eyebrow": "Amplía tu operación cuando lo necesites",
+      "title": "Módulos de expansión diseñados para operaciones más complejas.",
+      "sub": "Growth ya incluye bots de chat/voz por consumo, sitios web, embudos, catálogo de productos y cobros. Cuando necesitas agentes especializados, tienda online completa o gestión operativa avanzada, puedes añadir módulos puntuales o elegir Scale.",
+      "cards": [
+        {
+          "icon": "spark",
+          "tag": "Agentes especializados",
+          "name": "AI Workforce",
+          "statusPill": "Growth: +$990/mes* · Scale: previsto*",
+          "problem": "Resuelve procesos completos con agentes configurados en lenguaje natural que consultan documentos, CRM y acciones autorizadas.",
+          "points": [
+            "Constructor de agentes especializados (no agentes preinstalados)",
+            "Consulta controlada de información CRM, documentos y APIs autorizadas",
+            "Reglas de aprobación humana, bitácora y límites claros de consumo IA"
+          ],
+          "flow": [
+            "Solicitud compleja de cliente",
+            "Agente consulta CRM y política",
+            "Borrador validado o acción ejecutada"
+          ],
+          "note": "Consumo de IA aparte · disponibilidad y alcance confirmados en diagnóstico.",
+          "compHref": "/pricing-canon/comparar#comp-ia"
+        },
+        {
+          "icon": "store",
+          "tag": "Comercio conectado",
+          "name": "Commerce Hub",
+          "statusPill": "Growth: +$990/mes* · Scale: previsto*",
+          "problem": "Unifica tu tienda online, variantes, inventario, envíos y recuperación de carritos directamente sobre tu CRM.",
+          "points": [
+            "Tienda online personalizable con catálogo, variantes y control de stock",
+            "Carrito, checkout, impuestos, zonas de envío y upsells poscompra",
+            "Recuperación automática de carritos y campañas de recompra"
+          ],
+          "flow": [
+            "Compra o carrito abandonado",
+            "Registro en ficha CRM del comprador",
+            "Seguimiento, entrega y recompra"
+          ],
+          "note": "Conectores multicanal y certificación de permisos sujetos a validación en diagnóstico.",
+          "compHref": "/pricing-canon/comparar#comp-commerce"
+        },
+        {
+          "icon": "layers",
+          "tag": "Suite operativa Scale",
+          "name": "Operación avanzada y datos propios",
+          "statusPill": "Previsto en Scale · sujeto a certificación*",
+          "problem": "Coordina entregas, soporte postventa y entidades de negocio complejas sin salir de la plataforma.",
+          "points": [
+            "Project Management (tableros Kanban, tareas, responsables y entregas)",
+            "Ticketing con email-to-ticket, prioridades, SLA y métricas de soporte",
+            "Business Data (objetos personalizados y relaciones automatizadas) y Smart Quizzes",
+            "Voice Intelligence (consumo aparte), Social Intelligence (beta) y Client App Builder (Labs)"
+          ],
+          "flow": [
+            "Venta cerrada en CRM",
+            "Proyecto y ticket creados en automático",
+            "Seguimiento sobre entidad propia"
+          ],
+          "note": "AI Connect (conexión a modelos externos mediante APIs compatibles) permanece previsto en Scale, pendiente de integración propia; no sustituye la IA nativa.",
+          "compHref": "/pricing-canon/comparar#comp-operacion"
+        }
+      ]
+    },
+    "integrations": {
+      "eyebrow": "Ecosistema compatible",
+      "title": "Tu tecnología no empieza de cero.",
+      "sub": "Conecta tus calendarios, correo, pagos y herramientas de trabajo con tu operación comercial.",
+      "groups": [
+        {
+          "icon": "calendar",
+          "name": "Calendarios y videollamadas",
+          "tools": [
+            "Google Calendar",
+            "Outlook.com",
+            "Microsoft 365",
+            "Zoom",
+            "Microsoft Teams*",
+            "iCloud*"
+          ],
+          "note": "Bloqueo por conflictos, privacidad de eventos y alertas de desconexión."
+        },
+        {
+          "icon": "mail",
+          "name": "Correo 1-a-1 y envío",
+          "tools": [
+            "Gmail (bidireccional)",
+            "Outlook (bidireccional)",
+            "SMTP externo compatible*"
+          ],
+          "note": "Sincroniza hilos individuales 1-a-1 sin mezclarlos con campañas masivas."
+        },
+        {
+          "icon": "card",
+          "name": "Pagos y billeteras",
+          "tools": [
+            "Stripe",
+            "Mercado Pago (MX)*",
+            "PayPal / Square*",
+            "Apple Pay / Google Pay*"
+          ],
+          "note": "Disponibilidad, monedas y comisiones según país y cuenta propia."
+        },
+        {
+          "icon": "plug",
+          "name": "Productividad y equipo",
+          "tools": [
+            "Slack (acción premium)",
+            "Google Sheets (acción premium)",
+            "Google Drive*"
+          ],
+          "note": "Slack y Google Sheets operan como acciones premium por ejecución."
+        },
+        {
+          "icon": "magnet",
+          "name": "Anuncios, mensajería y redes",
+          "tools": [
+            "WhatsApp Business",
+            "Facebook / Instagram / Threads",
+            "Google Business Profile*",
+            "Google Lead Ads*",
+            "LinkedIn",
+            "TikTok / YouTube*"
+          ],
+          "note": "Pauta y políticas sujetas a cada red y cuenta comercial."
+        },
+        {
+          "icon": "layers",
+          "name": "Contabilidad, comercio y API",
+          "tools": [
+            "QuickBooks*",
+            "Xero*",
+            "Tiendas externas compatibles*",
+            "Webhooks (acción premium)"
+          ],
+          "note": "Conectores de comercio y contabilidad sujetos a validación."
+        }
+      ],
+      "examplesTitle": "Cómo se conecta en tu operación diaria",
+      "examples": [
+        {
+          "trigger": "Calendario + videollamada",
+          "result": "Se reserva una cita y se genera automáticamente el enlace de Zoom sin empalmes."
+        },
+        {
+          "trigger": "Pago confirmado",
+          "result": "El cobro en Stripe actualiza el CRM, envía recibo y dispara tu bienvenida."
+        },
+        {
+          "trigger": "Lead prioritario en CRM",
+          "result": "Un aviso automático llega al canal de Slack para atender de inmediato."
+        },
+        {
+          "trigger": "Respuesta en Gmail u Outlook",
+          "result": "El hilo queda registrado en el historial comercial de la oportunidad."
+        }
+      ],
+      "disclaimer": "Las marcas externas mostradas representan únicamente compatibilidad técnica; no implican relación comercial, disponibilidad inmediata ni gratuidad. Toda conexión está sujeta a cuenta propia, permisos, configuración, país y/o tarifas de terceros. Slack, Google Sheets y webhooks se facturan como acciones premium por ejecución (no consumo ilimitado). Commerce Hub y sus conectores están sujetos a certificación.",
+      "cta": "Ver índice completo de integraciones en el comparador",
+      "ctaHref": "/pricing-canon/comparar#integraciones"
+    },
+    "brandEmail": {
+      "eyebrow": "Correo profesional y transparencia de consumo",
+      "title": "Comunica con tu propia marca. Paga consumos con reglas claras.",
+      "emailCard": {
+        "title": "Infraestructura de correo con tu marca",
+        "lead": "Envía campañas y seguimientos autenticados desde tu propio dominio para cuidar la confianza de tus clientes y la reputación técnica de tus envíos.",
+        "items": [
+          "Dominio propio dedicado de envío con verificación SPF, DKIM y DMARC*",
+          "Nombre de remitente, correo corporativo y dirección de respuesta (Reply-To) configurables",
+          "Campos dinámicos con valores alternativos (fallbacks) y contenido condicional por perfil",
+          "Vista previa con contacto real, correos de prueba y pruebas A/B de asunto o contenido",
+          "Centro de preferencias de suscripción, monitoreo de salud del dominio y medición de rebotes",
+          "Opción separada de IP dedicada para operaciones de alto volumen constante (cotización externa)"
+        ],
+        "note": "Dominio dedicado de envío e IP dedicada son conceptos distintos: el dominio autentica tu marca y se configura en tu cuenta; la IP dedicada es un servicio externo opcional. Ninguna configuración técnica por sí sola garantiza entrega en bandeja principal sin listas sanas y consentimiento."
+      },
+      "usageCard": {
+        "title": "Cómo se separan suscripción, créditos IA y consumos",
+        "lead": "Sin letras pequeñas ni cargos ocultos: sabes exactamente qué cubre tu mensualidad y qué se mide por uso real.",
+        "tiers": [
+          {
+            "label": "1. Suscripción mensual",
+            "detail": "Acceso a la plataforma, CRM, sitios, embudos, calendarios, workflows, habilitación fija de WhatsApp y usuarios ilimitados*."
+          },
+          {
+            "label": "2. Créditos mensuales de IA incluidos",
+            "detail": "$100 MXN/mes incluidos en Growth · $200 MXN/mes incluidos en Scale. En Scale, usos de IA elegibles contemplan hasta +50% más capacidad por peso recargado (sujeto a validación técnica). Recargas transparentes disponibles: $200, $500, $1,000 o $2,000 MXN."
+          },
+          {
+            "label": "3. Consumos de canal y acciones aparte",
+            "detail": "Envío de mensajes WhatsApp, SMS, volumen de email, telefonía/números, validación de email, warm-up, acciones premium (Slack, Google Sheets, webhooks) y servicios de terceros se miden por consumo real o cuenta externa — no se descuentan de tu bolsa de créditos IA."
+          }
+        ],
+        "linkLabel": "Revisar detalle de consumos en el comparador",
+        "linkHref": "/pricing-canon/comparar#comp-ia"
+      }
+    },
+    "customize": {
+      "eyebrow": "Personaliza tu plan",
+      "title": "Complementos por industria y servicios externos, claramente separados.",
+      "sub": "Activa módulos especializados únicamente si tu giro los necesita. Separamos con total claridad los 5 complementos verticales de los servicios externos con costo independiente.",
+      "verticalsTitle": "5 complementos verticales especializados",
+      "verticalsPrice": "Growth: $390 MXN/mes* c/u o $1,290 todos · Scale: 1 elegible incluido*, adicionales $190/mes* c/u (+$590 todos)",
+      "verticalsNote": "Disponibles únicamente donde no exista licencia incremental incompatible y sujetos a certificación técnica en diagnóstico.",
+      "verticals": [
+        {
+          "name": "Restaurantes",
+          "tag": "Opcional*",
+          "desc": "Menú digital, pedidos directos (recogida y reparto propio), mesas, reservas y campañas de recompra. No incluye agregadores externos de reparto."
+        },
+        {
+          "name": "Servicios en campo",
+          "tag": "Opcional*",
+          "desc": "Órdenes de trabajo, presupuestos, asignación técnica, rutas compatibles, checklists y cobro al concluir servicio."
+        },
+        {
+          "name": "Eventos y boletaje",
+          "tag": "Opcional*",
+          "desc": "Páginas de evento, registro, venta de entradas, boletos con QR, check-in en puerta y agenda de speakers."
+        },
+        {
+          "name": "Lealtad y referidos",
+          "tag": "Beta privada*",
+          "desc": "Programa de puntos, recompensas, canjes, referidos de consumidor, cumpleaños y wallet digital."
+        },
+        {
+          "name": "Alquileres",
+          "tag": "Opcional*",
+          "desc": "Inventario de activos, disponibilidad, tarifas por hora o día, depósitos de garantía y control de entrega/devolución."
+        }
+      ],
+      "premiumTitle": "Servicios externos y premium opcionales (cotización independiente)",
+      "premiumLead": "No forman parte de los 5 verticales ni están incluidos en la mensualidad base. Se cotizan únicamente bajo solicitud y previa aprobación según país y licencia externa:",
+      "premiumItems": [
+        "IP de envío dedicada",
+        "Alojamiento WordPress gestionado",
+        "Compra y renovación de dominios",
+        "Prospección premium",
+        "Gestión de directorios (Listings)",
+        "SEO avanzado",
+        "App de portal de clientes con marca propia"
+      ],
+      "multiTitle": "¿Administras más de un negocio o sucursal independiente?",
+      "multiDesc": "Cada suscripción Growth o Scale cubre un negocio. Si operas varias empresas, marcas o unidades con bases separadas, preparamos una cotización multinegocio a la medida durante tu diagnóstico.",
+      "multiCta": "Solicitar cotización multinegocio"
+    },
+    "scenarios": {
+      "eyebrow": "Ejemplos que ayudan a elegir",
+      "title": "Configuraciones ilustrativas según cómo opera tu negocio.",
+      "sub": "Precios iniciales de lanzamiento en MXN antes de IVA (primeros 9 meses directos). Las capacidades avanzadas y complementos se confirman en el diagnóstico; consumos de canales e IA se miden aparte.",
+      "items": [
+        {
+          "profile": "Despacho con 5 asesores",
+          "plan": "Growth",
+          "tone": "growth",
+          "price": "$2,990 / mes",
+          "needs": "CRM compartido sin costo por asiento, calendarios sincronizados, propuestas con firma y WhatsApp centralizado.",
+          "setup": "Plan Growth base (5+ usuarios incluidos sujetos a límites razonables)."
+        },
+        {
+          "profile": "Academia o centro de formación",
+          "plan": "Growth",
+          "tone": "growth",
+          "price": "$2,990 / mes",
+          "needs": "Embudos de inscripción, webinars, cursos con liberación progresiva, comunidad de alumnos y certificados.",
+          "setup": "Plan Growth base con portal web y pagos en línea conectados."
+        },
+        {
+          "profile": "Agencia con constructor de agentes IA",
+          "plan": "Growth + AI Workforce",
+          "tone": "growth",
+          "price": "$3,980 / mes*",
+          "needs": "Base comercial Growth más creación de agentes especializados conectados a documentos y procesos.",
+          "setup": "Growth ($2,990) + módulo AI Workforce (+$990/mes*). Consumo de IA aparte."
+        },
+        {
+          "profile": "Comercio con tienda conectada y agentes IA",
+          "plan": "Scale",
+          "tone": "scale",
+          "price": "$4,290 / mes*",
+          "needs": "Tienda online completa conectada al CRM, recuperación de carritos y agentes especializados.",
+          "setup": "Scale ($4,290/mes*) con acceso previsto a ambos módulos sujetos a certificación.",
+          "contextualEcon": "Referencia económica para esta configuración: combinar ambos módulos en Growth suma $4,970/mes ($5,970 regular) frente a $4,290/mes en Scale ($5,490 regular), más $200/mes de crédito IA."
+        },
+        {
+          "profile": "Empresa con proyectos, tickets y datos propios",
+          "plan": "Scale",
+          "tone": "scale",
+          "price": "$4,290 / mes*",
+          "needs": "Postventa con mesa de tickets y SLA, proyectos Kanban y objetos personalizados para pólizas o activos.",
+          "setup": "Plan Scale con suite operativa avanzada prevista según certificación."
+        },
+        {
+          "profile": "Restaurante con menú digital y reservas",
+          "plan": "Growth + Restaurantes",
+          "tone": "growth",
+          "price": "$3,380 / mes*",
+          "needs": "Pedidos directos sin comisiones de agregadores, reservas de mesa y campañas de recompra.",
+          "setup": "Growth ($2,990) + complemento vertical Restaurantes (+$390/mes*)."
+        }
+      ],
+      "calcPrompt": "¿Quieres estimar qué herramientas externas podrías consolidar?",
+      "calcLink": "Ir a la calculadora en la página principal",
+      "calcUrl": "/#calculadora"
+    },
+    "faq": {
+      "eyebrow": "Preguntas frecuentes",
+      "title": "Respuestas claras antes de dar el siguiente paso.",
+      "items": [
+        {
+          "q": "¿Cómo funciona el precio de lanzamiento y la renovación?",
+          "a": "Al registrarte directamente en esta etapa obtienes precio especial de lanzamiento durante 9 meses ($2,990 MXN/mes en Growth o $4,290 MXN/mes en Scale). A partir del mes 10 aplica el precio regular vigente ($3,990 en Growth o $5,490 en Scale). Si llegas mediante un aliado elegible, el beneficio promocional se extiende a 12 meses."
+        },
+        {
+          "q": "¿Los precios incluyen IVA y costo de activación?",
+          "a": "Todos los precios publicados están expresados en pesos mexicanos (MXN) antes de IVA. La activación estándar tiene un valor regular de $1,990 MXN, pero es $0 durante la etapa de lanzamiento."
+        },
+        {
+          "q": "¿Qué costos variables o consumos se cobran por separado?",
+          "a": "Tu mensualidad incluye la plataforma, la habilitación fija de WhatsApp y créditos mensuales de IA ($100 MXN en Growth / $200 MXN en Scale). Se miden por uso real aparte: mensajes de WhatsApp, SMS, volumen de envío de correo, renta de números y minutos de telefonía, validación de email, warm-up, acciones premium por ejecución (como Slack, Google Sheets o webhooks) y servicios de terceros."
+        },
+        {
+          "q": "¿Puedo empezar en Growth y cambiar a Scale después?",
+          "a": "Sí, la arquitectura está pensada para que puedas iniciar en Growth y evolucionar cuando tu operación lo requiera. Las reglas operativas detalladas de cambio de plan, prorrateo y vigencia promocional aún están en proceso de formalización y se te confirman con claridad antes de contratar."
+        },
+        {
+          "q": "¿Qué necesito para conectar mis herramientas actuales?",
+          "a": "Solo necesitas contar con acceso administrativo a las cuentas que deseas vincular (por ejemplo Google Workspace, Microsoft 365, Zoom, Stripe, Meta o tu dominio DNS) y validar durante el diagnóstico los permisos, país y alcance específico de cada integración."
+        },
+        {
+          "q": "¿Cómo funciona el soporte y la puesta en marcha?",
+          "a": "Durante el diagnóstico definimos la configuración adecuada para tu giro, tus canales y tu equipo, además del alcance de acompañamiento de puesta en marcha y canales de soporte disponibles para tu suscripción."
+        },
+        {
+          "q": "¿Qué pasa con mis datos si decido exportar o cambiar?",
+          "a": "Tus contactos, registros y contenidos pertenecen a tu negocio. Puedes exportar tu información en formatos estándar compatibles con la plataforma; el detalle de portabilidad y respaldo se revisa contigo durante el alta."
+        },
+        {
+          "q": "¿Cómo se manejan las funciones previstas, en beta o sujetas a certificación?",
+          "a": "En esta página y en el comparador distinguimos con etiquetas claras qué está incluido, qué funciona por consumo, qué es opcional con licencia, qué está en beta limitada y qué permanece previsto sujeto a certificación técnica. Nunca prometemos disponibilidad inmediata donde todavía existe validación pendiente."
+        }
+      ]
+    },
+    "closing": {
+      "eyebrow": "Diagnóstico personalizado",
+      "title": "Encuentra el plan para tu negocio.",
+      "sub": "Cuéntanos cómo operas hoy en un diagnóstico breve. Te ayudamos a confirmar si Growth o Scale se ajusta mejor a tus objetivos y qué integraciones conviene activar primero.",
+      "neutralCta": "Encuentra el plan para tu negocio",
+      "growthCta": "Comenzar con Growth",
+      "scaleCta": "Comenzar con Scale",
+      "compareLink": "Consultar comparador completo"
+    },
+    "footer": {
+      "copy": "10xteam Growth OS · Todos los precios en MXN antes de IVA · Condiciones y disponibilidad avanzada confirmadas en diagnóstico.",
+      "links": [
+        {
+          "label": "Página principal",
+          "href": "/"
+        },
+        {
+          "label": "Comparador completo",
+          "href": "/pricing-canon/comparar"
+        },
+        {
+          "label": "Independientes",
+          "href": "/#independientes"
+        },
+        {
+          "label": "Aviso de Privacidad",
+          "href": "https://10xteam.com.mx/legal/aviso",
+          "ext": true
+        }
+      ]
+    }
+  },
+  "en": {
+    "lang": "en",
+    "title": "10xteam Growth OS | Plans, Pricing & Capabilities",
+    "metaDesc": "Explore Growth and Scale on 10xteam Growth OS. Everything you need to grow today, with the freedom to expand tomorrow.",
+    "nav": {
+      "home": "Home",
+      "plans": "Plans",
+      "compare": "Comparator",
+      "integrations": "Integrations",
+      "faq": "FAQ",
+      "cta": "Early Access",
+      "switchLabel": "ES",
+      "switchUrl": "/pricing-canon",
+      "homeUrl": "/?lang=en",
+      "compUrl": "/pricing-canon/comparar?lang=en"
+    },
+    "hero": {
+      "h1": "Your business. Your pace. Your plan.",
+      "sub": "All the power to grow today, with the freedom to scale tomorrow.",
+      "launchLead": "Special launch pricing for 9 months. Standard activation waived ($0).",
+      "counterLabel": "Early Access stage"
+    },
+    "plans": {
+      "growth": {
+        "badge": "Growth Plan",
+        "tagline": "Sell more. Automate your growth.",
+        "price": "$2,990",
+        "unit": "MXN / mo",
+        "regular": "Regular price $3,990 MXN/mo from month 10 · before VAT",
+        "cta": "Start with Growth",
+        "desc": "CRM, lead capture, marketing, WhatsApp, scheduling, automations, AI, courses, and reporting in one workspace.",
+        "bullets": [
+          "Full CRM, contacts, B2B companies, and multiple sales pipelines",
+          "Websites, A/B-tested funnels, multi-step forms, and QR codes",
+          "Unified inbox with fixed WhatsApp enablement included (messages separate)",
+          "Visual email editor, custom sending domain, and social planner",
+          "Workflows, Conversation AI & Voice AI with $100 MXN/mo AI credit",
+          "Team calendars with external sync, proposals, e-signatures, and payments",
+          "Courses, memberships, communities, client web portal, and attribution reports"
+        ],
+        "compLabel": "View full Growth breakdown",
+        "compHref": "/pricing-canon/comparar?lang=en"
+      },
+      "scale": {
+        "badge": "Scale Plan",
+        "tagline": "Connect and expand your operation.",
+        "price": "$4,290",
+        "unit": "MXN / mo",
+        "regular": "Regular price $5,490 MXN/mo from month 10 · before VAT",
+        "cta": "Start with Scale",
+        "desc": "Everything in Growth, plus higher AI capacity and advanced modules planned subject to certification.",
+        "bullets": [
+          "Everything included in the Growth plan with zero core features removed",
+          "$200 MXN/mo AI credit included and up to +50% more capacity per recharged peso*",
+          "Planned access to AI Workforce (specialized AI agent builder)*",
+          "Planned access to Commerce Hub (online store & connected commerce)*",
+          "Planned operations suite: Project Management, Ticketing & Business Data*",
+          "Smart Quizzes, Voice Intelligence, and planned beta / Labs capabilities*",
+          "1 eligible industry add-on included* plus preferential pricing on extras"
+        ],
+        "compLabel": "See what Scale adds in the comparator",
+        "compHref": "/pricing-canon/comparar?lang=en#comp-operacion"
+      },
+      "commonTitle": "Shared terms across both plans",
+      "commonItems": [
+        "1 business included (additional businesses by custom quote)",
+        "Unlimited users subject to fair technical limits",
+        "Fixed WhatsApp enablement included · messaging usage billed separately",
+        "Standard activation $1,990 regular · $0 during launch",
+        "Prices in MXN before VAT · 9 launch months direct (12 months via eligible partner)"
+      ],
+      "compareAllBtn": "Compare all capabilities",
+      "compareAllMeta": "{{TOTAL_CAPABILITIES}} cataloged capabilities · {{TOTAL_INTEGRATIONS}} cross-indexed integrations · transparent status labels",
+      "soloText": "Working solo as an independent professional?",
+      "soloLink": "See the solo professional option",
+      "soloUrl": "/?lang=en#independientes",
+      "multiText": "Running multiple brands or separate business units?",
+      "multiLink": "Request a multi-business quote"
+    },
+    "platform": {
+      "eyebrow": "What your subscription includes",
+      "title": "One platform. A complete growth system.",
+      "sub": "Both Growth and Scale share a complete operational foundation to capture demand, close deals, follow up consistently, and measure real outcomes.",
+      "flowLabel": "Connected workflow example",
+      "benefitsLabel": "Operational impact",
+      "metricsLabel": "Metrics to watch",
+      "deepLinkLabel": "Explore this family in the comparator",
+      "tabs": [
+        {
+          "id": "captacion",
+          "icon": "magnet",
+          "label": "Lead capture",
+          "headline": "Turn ads, search traffic, and visitors into tracked CRM leads without spreadsheets.",
+          "desc": "Bring landing pages, funnels, forms, and ad channels together so every inquiry enters your pipeline cleanly.",
+          "features": [
+            "Websites and landing pages on your custom domain, built for mobile",
+            "Multi-step sales funnels with compatible checkout and A/B testing",
+            "Multi-step forms, conditional surveys, and behavioral pop-ups",
+            "Facebook Lead Ads, Google Lead Ads*, and Google Business Profile* capture",
+            "Omnichannel chat widget (web chat, WhatsApp, Instagram, Messenger)",
+            "QR codes for bookings, forms, payment links, and review requests"
+          ],
+          "flow": [
+            "Ad click or QR scan",
+            "Form or chat captures details",
+            "Lead lands in CRM and auto-assigns"
+          ],
+          "benefits": [
+            "Stops leads from leaking between social ads and sales reps.",
+            "Cuts first-response time from hours to minutes."
+          ],
+          "metrics": [
+            "Valid leads by source",
+            "Landing page conversion rate",
+            "Speed to first contact"
+          ],
+          "compHref": "/pricing-canon/comparar?lang=en#comp-captacion"
+        },
+        {
+          "id": "crm",
+          "icon": "crm",
+          "label": "CRM & sales",
+          "headline": "Full visibility into every opportunity, booking, proposal, and payment in one timeline.",
+          "desc": "Organize contacts, B2B accounts, team calendars, and collections without paying per-seat penalties.",
+          "features": [
+            "Contact records, B2B companies, deduplication, and custom fields",
+            "Multiple sales pipelines by product line plus engagement scoring",
+            "Round-Robin team calendars synced with Google, Outlook & Microsoft 365",
+            "CRM-populated PDF proposals, compatible e-signatures, and tracking",
+            "Payment links, recurring subscriptions, and overdue payment reminders",
+            "CRM tasks with owners, internal notes, and @mentions"
+          ],
+          "flow": [
+            "Meeting booked with Zoom link",
+            "Proposal sent and e-signed",
+            "Online payment logged on deal"
+          ],
+          "benefits": [
+            "Unifies scheduling, negotiation, and billing in one customer record.",
+            "Eliminates forgotten follow-ups and stalled quotes."
+          ],
+          "metrics": [
+            "Stage-by-stage progression",
+            "Appointment show rate",
+            "Average sales cycle"
+          ],
+          "compHref": "/pricing-canon/comparar?lang=en#comp-crm"
+        },
+        {
+          "id": "marketing",
+          "icon": "mail",
+          "label": "Marketing & messaging",
+          "headline": "Omnichannel conversations, branded email campaigns, and reputation in one hub.",
+          "desc": "Manage WhatsApp, social DMs, and email from a unified inbox while building audience engagement.",
+          "features": [
+            "Unified inbox (WhatsApp Business, Instagram, Messenger, email, SMS)",
+            "Visual email editor with merge fields, conditional content, and A/B tests",
+            "Custom sending domain, preference center, and deliverability metrics",
+            "Social Planner for scheduling across Facebook, Instagram, LinkedIn & more",
+            "Automated review requests and verified review widget on your site",
+            "Native blog & site SEO, brand asset library, and affiliate tracking"
+          ],
+          "flow": [
+            "Client completes purchase or visit",
+            "Automated email & WhatsApp follow-up",
+            "Review request sent automatically"
+          ],
+          "benefits": [
+            "Keeps customer conversations inside the company rather than personal phones.",
+            "Delivers consistent brand identity across every outbound channel."
+          ],
+          "metrics": [
+            "Inbox response time",
+            "Email opens, clicks & unsubscribes",
+            "New verified reviews per month"
+          ],
+          "compHref": "/pricing-canon/comparar?lang=en#comp-marketing"
+        },
+        {
+          "id": "ia",
+          "icon": "spark",
+          "label": "AI & automation",
+          "headline": "Repetitive workflows on autopilot with human oversight and transparent usage.",
+          "desc": "Pair reliable trigger-based workflows with AI assistance to qualify, answer, schedule, and coordinate your team.",
+          "features": [
+            "Visual workflows with triggers, branches, waits, templates, and test mode",
+            "Date-based triggers (renewals, birthdays, policy expirations)",
+            "Embedded AI assistance for emails, calendars, pages, and workflows",
+            "Conversation AI grounded in your knowledge base with human handoff",
+            "Voice AI for automated phone handling and booking on usage",
+            "Inbound/custom webhooks plus Slack and Google Sheets workflow actions*"
+          ],
+          "flow": [
+            "Lead messages after hours",
+            "Conversation AI qualifies & books",
+            "Workflow notifies rep with summary"
+          ],
+          "benefits": [
+            "Handles routine inquiries 24/7 while keeping brand voice under control.",
+            "Removes manual data entry, reminders, and handoff friction."
+          ],
+          "metrics": [
+            "Leads handled automatically",
+            "After-hours appointments booked",
+            "Error-free workflow runs"
+          ],
+          "compHref": "/pricing-canon/comparar?lang=en#comp-ia"
+        },
+        {
+          "id": "clientes",
+          "icon": "edu",
+          "label": "Clients & education",
+          "headline": "Deliver courses, memberships, communities, and client files under your brand.",
+          "desc": "Built for academies, consultancies, and service businesses delivering ongoing learning or post-sale portals.",
+          "features": [
+            "Courses & memberships with drip release and tiered access levels",
+            "Private communities with discussion groups and member interaction",
+            "Webinars with registration pages, reminders, and CRM tracking",
+            "Branded digital certificates with automated delivery on completion",
+            "Client web portal for documents, internal invoices, and courses",
+            "Opt-in course discovery visibility"
+          ],
+          "flow": [
+            "Student completes checkout",
+            "Instant course & community access",
+            "Certificate issued upon completion"
+          ],
+          "benefits": [
+            "Eliminates manual enrollment provisioning by tying payments to access.",
+            "Elevates post-sale experience and member retention."
+          ],
+          "metrics": [
+            "Access activation rate",
+            "Course & module completion",
+            "Membership renewal rate"
+          ],
+          "compHref": "/pricing-canon/comparar?lang=en#comp-clientes"
+        },
+        {
+          "id": "operacion",
+          "icon": "chart",
+          "label": "Reporting & management",
+          "headline": "Clear visibility by rep, campaign, and channel with role-based permissions.",
+          "desc": "Track which channels drive bookings and revenue, manage business calls, and protect records by role.",
+          "features": [
+            "Native dashboards for opportunities, pipelines, and team activity",
+            "Source attribution, UTM tracking, and CPL / CPA / ROAS visibility",
+            "Rep performance and response-speed reporting",
+            "Business telephony with IVR menus, consented recordings, and routing*",
+            "Unlimited users* with roles, filtered views, and module restrictions",
+            "Data governance and export controls to protect company records"
+          ],
+          "flow": [
+            "UTM campaign brings in lead",
+            "Rep follows up and closes deal",
+            "Dashboard attributes revenue by source"
+          ],
+          "benefits": [
+            "Gives leadership clear data on where commercial budget works hardest.",
+            "Lets your team grow without escalating per-seat CRM fees."
+          ],
+          "metrics": [
+            "Attributed revenue by channel",
+            "Rep response speed",
+            "Appointment-to-close conversion"
+          ],
+          "compHref": "/pricing-canon/comparar?lang=en#comp-operacion"
+        }
+      ]
+    },
+    "expansion": {
+      "eyebrow": "Expand when your operation calls for it",
+      "title": "Expansion modules built for higher operational complexity.",
+      "sub": "Growth already includes chat/voice AI on usage, websites, funnels, product catalogs, and payment links. When you need specialized AI agents, a full online store, or advanced ops tools, add specific modules or choose Scale.",
+      "cards": [
+        {
+          "icon": "spark",
+          "tag": "Specialized agents",
+          "name": "AI Workforce",
+          "statusPill": "Growth: +$990/mo* · Scale: planned*",
+          "problem": "Handles multi-step business tasks with natural-language agents grounded in your CRM, documents, and authorized actions.",
+          "points": [
+            "Custom AI agent builder (no pre-installed generic bots)",
+            "Controlled access to CRM records, documents, and authorized APIs",
+            "Human approval rules, execution logs, and transparent AI credit limits"
+          ],
+          "flow": [
+            "Complex client request arrives",
+            "Agent checks CRM & policies",
+            "Draft approved or action executed"
+          ],
+          "note": "AI usage billed separately · availability and scope confirmed during diagnosis.",
+          "compHref": "/pricing-canon/comparar?lang=en#comp-ia"
+        },
+        {
+          "icon": "store",
+          "tag": "Connected commerce",
+          "name": "Commerce Hub",
+          "statusPill": "Growth: +$990/mo* · Scale: planned*",
+          "problem": "Unifies your storefront, product variants, stock tracking, shipping rules, and cart recovery directly on your CRM.",
+          "points": [
+            "Customizable online store with catalog, variants, and inventory control",
+            "Cart, checkout, taxes, shipping zones, and post-purchase upsells",
+            "Automated abandoned-cart recovery and repeat-purchase campaigns"
+          ],
+          "flow": [
+            "Order placed or cart left behind",
+            "Logged on buyer CRM timeline",
+            "Fulfillment update & repeat offer"
+          ],
+          "note": "Multichannel connectors and permission certification subject to diagnostic validation.",
+          "compHref": "/pricing-canon/comparar?lang=en#comp-commerce"
+        },
+        {
+          "icon": "layers",
+          "tag": "Scale operations suite",
+          "name": "Advanced operations & custom data",
+          "statusPill": "Planned in Scale · subject to certification*",
+          "problem": "Coordinates delivery projects, customer support SLAs, and custom business entities inside the same platform.",
+          "points": [
+            "Project Management (Kanban boards, tasks, owners, and due dates)",
+            "Ticketing with email-to-ticket, priorities, SLAs, and support metrics",
+            "Business Data (custom objects & automated relationships) and Smart Quizzes",
+            "Voice Intelligence (usage-billed), Social Intelligence (beta) & Client App Builder (Labs)"
+          ],
+          "flow": [
+            "Deal marked won in CRM",
+            "Project & support queue created",
+            "Tracked against custom entity"
+          ],
+          "note": "AI Connect (connecting external AI models via compatible APIs) remains planned for Scale, pending dedicated integration; it does not replace native AI.",
+          "compHref": "/pricing-canon/comparar?lang=en#comp-operacion"
+        }
+      ]
+    },
+    "integrations": {
+      "eyebrow": "Compatible ecosystem",
+      "title": "Your tech stack doesn't start from scratch.",
+      "sub": "Connect your calendars, email, payment processors, and everyday work tools directly to your commercial operation.",
+      "groups": [
+        {
+          "icon": "calendar",
+          "name": "Calendars & video meetings",
+          "tools": [
+            "Google Calendar",
+            "Outlook.com",
+            "Microsoft 365",
+            "Zoom",
+            "Microsoft Teams*",
+            "iCloud*"
+          ],
+          "note": "Conflict blocking, private-event masking, and disconnection alerts."
+        },
+        {
+          "icon": "mail",
+          "name": "1-to-1 email & sending",
+          "tools": [
+            "Gmail (two-way)",
+            "Outlook (two-way)",
+            "Compatible external SMTP*"
+          ],
+          "note": "Syncs individual 1-to-1 threads cleanly separate from bulk campaigns."
+        },
+        {
+          "icon": "card",
+          "name": "Payments & wallets",
+          "tools": [
+            "Stripe",
+            "Mercado Pago (MX)*",
+            "PayPal / Square*",
+            "Apple Pay / Google Pay*"
+          ],
+          "note": "Availability, currencies, and fees depend on country and your own account."
+        },
+        {
+          "icon": "plug",
+          "name": "Productivity & team ops",
+          "tools": [
+            "Slack (premium action)",
+            "Google Sheets (premium action)",
+            "Google Drive*"
+          ],
+          "note": "Slack and Google Sheets run as per-execution premium workflow actions."
+        },
+        {
+          "icon": "magnet",
+          "name": "Ads, messaging & social",
+          "tools": [
+            "WhatsApp Business",
+            "Facebook / Instagram / Threads",
+            "Google Business Profile*",
+            "Google Lead Ads*",
+            "LinkedIn",
+            "TikTok / YouTube*"
+          ],
+          "note": "Ad spend and channel policies governed by each platform."
+        },
+        {
+          "icon": "layers",
+          "name": "Accounting, commerce & API",
+          "tools": [
+            "QuickBooks*",
+            "Xero*",
+            "Compatible external stores*",
+            "Webhooks (premium action)"
+          ],
+          "note": "Commerce and accounting connectors subject to validation."
+        }
+      ],
+      "examplesTitle": "How integrations work in daily operations",
+      "examples": [
+        {
+          "trigger": "Calendar + video meeting",
+          "result": "A booking confirms and generates a unique Zoom link with zero calendar overlaps."
+        },
+        {
+          "trigger": "Payment confirmed",
+          "result": "A Stripe charge updates the CRM record, sends a receipt, and starts onboarding."
+        },
+        {
+          "trigger": "High-priority CRM lead",
+          "result": "An automated Slack alert drops into your sales channel within seconds."
+        },
+        {
+          "trigger": "Reply in Gmail or Outlook",
+          "result": "The full thread logs automatically inside the opportunity timeline."
+        }
+      ],
+      "disclaimer": "External brand names are shown strictly to indicate technical compatibility; they do not imply partnership, immediate availability, or free access. Every integration is subject to your own third-party account, permissions, setup, country, and/or third-party fees. Slack, Google Sheets, and webhooks are billed as premium per-execution actions (not unlimited). Commerce Hub connectors are subject to certification.",
+      "cta": "View full integrations index in the comparator",
+      "ctaHref": "/pricing-canon/comparar?lang=en#integraciones"
+    },
+    "brandEmail": {
+      "eyebrow": "Professional email & transparent usage",
+      "title": "Communicate under your own brand. Clear rules on usage.",
+      "emailCard": {
+        "title": "Branded email infrastructure",
+        "lead": "Send campaigns and follow-ups authenticated from your own domain to reinforce client trust and protect technical sender reputation.",
+        "items": [
+          "Dedicated custom sending domain with SPF, DKIM, and DMARC checks*",
+          "Configurable sender name, corporate From address, and default Reply-To",
+          "Dynamic merge fields with fallback values and profile-based conditional blocks",
+          "Live contact preview, test sends, and subject/content A/B testing",
+          "Subscription preference center, domain health checks, and bounce tracking",
+          "Separate optional Dedicated IP for consistent high-volume senders (external quote)"
+        ],
+        "note": "A dedicated sending domain and a Dedicated IP are distinct: a sending domain authenticates your brand inside your workspace, whereas a Dedicated IP is a separate external service. No technical setup alone guarantees primary inbox placement without healthy lists and consent."
+      },
+      "usageCard": {
+        "title": "How subscription, AI credits & usage stay separate",
+        "lead": "No fine-print surprises: you always know what your monthly plan covers and what is billed strictly on real usage.",
+        "tiers": [
+          {
+            "label": "1. Monthly subscription",
+            "detail": "Platform access, CRM, websites, funnels, calendars, workflows, fixed WhatsApp enablement, and unlimited users*."
+          },
+          {
+            "label": "2. Included monthly AI credits",
+            "detail": "$100 MXN/mo included in Growth · $200 MXN/mo included in Scale. Eligible Scale AI usage contemplates up to +50% more capacity per recharged peso (subject to technical validation). Transparent recharges: $200, $500, $1,000, or $2,000 MXN."
+          },
+          {
+            "label": "3. Separate channel & action usage",
+            "detail": "WhatsApp messages, SMS, email sending volume, phone numbers & minutes, email validation, domain warm-up, premium workflow actions (Slack, Google Sheets, webhooks), and third-party services are measured separately — they do not drain your AI credit wallet."
+          }
+        ],
+        "linkLabel": "Inspect usage details in the comparator",
+        "linkHref": "/pricing-canon/comparar?lang=en#comp-ia"
+      }
+    },
+    "customize": {
+      "eyebrow": "Tailor your plan",
+      "title": "Industry add-ons and external services, kept cleanly apart.",
+      "sub": "Add specialized vertical modules only when your business model calls for them. We draw a clear line between our 5 vertical add-ons and external-cost premium services.",
+      "verticalsTitle": "5 specialized industry add-ons",
+      "verticalsPrice": "Growth: $390 MXN/mo* each or $1,290 all · Scale: 1 eligible included*, extras $190/mo* each (+$590 all)",
+      "verticalsNote": "Available only where no incompatible incremental license applies, subject to technical certification in diagnosis.",
+      "verticals": [
+        {
+          "name": "Restaurants",
+          "tag": "Optional*",
+          "desc": "Digital menu, direct pickup/in-house delivery orders, table bookings, kitchen flow, and repeat-order campaigns. Excludes third-party delivery aggregators."
+        },
+        {
+          "name": "Field services",
+          "tag": "Optional*",
+          "desc": "Work orders, estimates, technician dispatch, compatible routing, checklists, and on-completion billing."
+        },
+        {
+          "name": "Events & ticketing",
+          "tag": "Optional*",
+          "desc": "Event pages, registration, ticket sales, QR passes, door check-in, and speaker schedules."
+        },
+        {
+          "name": "Loyalty & referrals",
+          "tag": "Private beta*",
+          "desc": "Points programs, rewards, redemptions, consumer referrals, birthday perks, and digital wallet."
+        },
+        {
+          "name": "Rentals",
+          "tag": "Optional*",
+          "desc": "Asset inventory, live availability, hourly or daily rates, security deposits, and pickup/return tracking."
+        }
+      ],
+      "premiumTitle": "Optional external & premium services (quoted separately)",
+      "premiumLead": "Not part of the 5 verticals and not bundled into base plans. Quoted only on request and upon approval according to country and external licensing:",
+      "premiumItems": [
+        "Dedicated sending IP",
+        "Managed WordPress hosting",
+        "Domain registration & renewal",
+        "Premium prospecting",
+        "Directory listings management",
+        "Advanced SEO suite",
+        "Custom-branded Client Portal Mobile App"
+      ],
+      "multiTitle": "Operating multiple businesses or separate locations?",
+      "multiDesc": "Each Growth or Scale subscription covers one business. If you run multiple brands or independent units requiring separate workspaces, we build a tailored multi-business quote during diagnosis.",
+      "multiCta": "Request a multi-business quote"
+    },
+    "scenarios": {
+      "eyebrow": "Examples to help you decide",
+      "title": "Illustrative setups based on how businesses operate.",
+      "sub": "Illustrative launch pricing in MXN before VAT (first 9 direct months). Advanced capabilities and add-ons are confirmed during diagnosis; channel and AI usage billed separately.",
+      "items": [
+        {
+          "profile": "Advisory firm with 5 reps",
+          "plan": "Growth",
+          "tone": "growth",
+          "price": "$2,990 / mo",
+          "needs": "Shared CRM without per-seat fees, synced team calendars, e-signed proposals, and centralized WhatsApp.",
+          "setup": "Base Growth plan (5+ users included subject to fair limits)."
+        },
+        {
+          "profile": "Training academy or school",
+          "plan": "Growth",
+          "tone": "growth",
+          "price": "$2,990 / mo",
+          "needs": "Enrollment funnels, webinars, drip-released courses, student community, and digital certificates.",
+          "setup": "Base Growth plan with client web portal and online checkout."
+        },
+        {
+          "profile": "Agency needing custom AI agents",
+          "plan": "Growth + AI Workforce",
+          "tone": "growth",
+          "price": "$3,980 / mo*",
+          "needs": "Growth commercial stack plus specialized AI agents connected to documents and workflows.",
+          "setup": "Growth ($2,990) + AI Workforce module (+$990/mo*). AI usage separate."
+        },
+        {
+          "profile": "Retail brand with store + AI agents",
+          "plan": "Scale",
+          "tone": "scale",
+          "price": "$4,290 / mo*",
+          "needs": "Full online storefront synced to CRM, cart recovery, and specialized AI agents.",
+          "setup": "Scale ($4,290/mo*) with planned access to both modules subject to certification.",
+          "contextualEcon": "Contextual math for this setup: adding both premium modules to Growth totals $4,970/mo ($5,970 regular) vs $4,290/mo on Scale ($5,490 regular), plus $200/mo AI credit."
+        },
+        {
+          "profile": "Company needing projects, tickets & custom data",
+          "plan": "Scale",
+          "tone": "scale",
+          "price": "$4,290 / mo*",
+          "needs": "Post-sale ticketing with SLAs, Kanban delivery projects, and custom objects for policies or assets.",
+          "setup": "Scale plan with planned advanced operations suite subject to certification."
+        },
+        {
+          "profile": "Restaurant with direct orders & tables",
+          "plan": "Growth + Restaurants",
+          "tone": "growth",
+          "price": "$3,380 / mo*",
+          "needs": "Commission-free direct ordering, table reservations, and repeat-diner campaigns.",
+          "setup": "Growth ($2,990) + Restaurants vertical add-on (+$390/mo*)."
+        }
+      ],
+      "calcPrompt": "Want to estimate which standalone tools you could consolidate?",
+      "calcLink": "Open the calculator on the main page",
+      "calcUrl": "/?lang=en#calculadora"
+    },
+    "faq": {
+      "eyebrow": "Frequently asked questions",
+      "title": "Clear answers before you take the next step.",
+      "items": [
+        {
+          "q": "How do launch pricing and renewal work?",
+          "a": "Direct Early Access signups lock in launch pricing for 9 months ($2,990 MXN/mo on Growth or $4,290 MXN/mo on Scale). Starting month 10, regular pricing applies ($3,990 Growth / $5,490 Scale). Eligible partner referrals receive 12 promotional months."
+        },
+        {
+          "q": "Do prices include VAT and onboarding activation?",
+          "a": "All published rates are in Mexican pesos (MXN) before VAT. Standard activation is normally $1,990 MXN and is waived ($0) during the launch stage."
+        },
+        {
+          "q": "Which variable costs or usage charges are billed separately?",
+          "a": "Your monthly plan covers the platform, fixed WhatsApp enablement, and monthly AI credits ($100 MXN Growth / $200 MXN Scale). Measured separately on actual usage: WhatsApp messages, SMS, email send volume, phone numbers and minutes, email validation, warm-up, per-execution premium actions (Slack, Google Sheets, webhooks), and third-party services."
+        },
+        {
+          "q": "Can I start on Growth and upgrade to Scale later?",
+          "a": "Yes — the platform is designed so you can start on Growth and evolve as your needs expand. Detailed operational rules for mid-cycle plan changes, proration, and promotional continuity are still being formalized and will be confirmed clearly before contracting."
+        },
+        {
+          "q": "What do I need to connect my current tools?",
+          "a": "You simply need admin access to the accounts you want to link (such as Google Workspace, Microsoft 365, Zoom, Stripe, Meta, or your DNS provider). During diagnosis we confirm permissions, country coverage, and exact integration scope."
+        },
+        {
+          "q": "How do onboarding and support work?",
+          "a": "During diagnosis we define the right workspace configuration for your business model, channels, and team, along with onboarding scope and available support channels for your plan."
+        },
+        {
+          "q": "What happens to my data if I export or move?",
+          "a": "Your contacts, records, and content belong to your business. You can export your data in standard platform-supported formats; exact portability and backup guidelines are reviewed during onboarding."
+        },
+        {
+          "q": "How are planned, beta, and pending-certification features labeled?",
+          "a": "Both this page and our comparator clearly distinguish confirmed included features, usage-billed capabilities, optional licensed modules, limited beta tools, and planned features pending technical certification. We never promise immediate availability where validation is still underway."
+        }
+      ]
+    },
+    "closing": {
+      "eyebrow": "Personalized diagnosis",
+      "title": "Find the right plan for your business.",
+      "sub": "Share how you operate today in a quick diagnostic. We help confirm whether Growth or Scale fits best and which integrations to activate first.",
+      "neutralCta": "Find the right plan for your business",
+      "growthCta": "Start with Growth",
+      "scaleCta": "Start with Scale",
+      "compareLink": "Explore the full feature comparator"
+    },
+    "footer": {
+      "copy": "10xteam Growth OS · All prices in MXN before VAT · Advanced availability and terms confirmed during diagnosis.",
+      "links": [
+        {
+          "label": "Main landing",
+          "href": "/?lang=en"
+        },
+        {
+          "label": "Feature comparator",
+          "href": "/pricing-canon/comparar?lang=en"
+        },
+        {
+          "label": "Solo professionals",
+          "href": "/?lang=en#independientes"
+        },
+        {
+          "label": "Privacy Notice",
+          "href": "https://10xteam.com.mx/legal/privacy",
+          "ext": true
+        }
+      ]
+    }
+  }
+}
