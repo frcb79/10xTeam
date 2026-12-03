@@ -1,5 +1,5 @@
 -- PROPOSAL ONLY: not an automatically executed migration.
--- Apply only with specific production approval after the preflight returns no rows.
+-- Apply only with specific production approval after the preflight returns duplicate_groups = 0 and excess_rows = 0.
 -- Scope: Early Access; does not touch DEV or any other service.
 -- Preflight (read only; no personal emails returned):
 select count(*) as duplicate_groups, coalesce(sum(n - 1), 0) as excess_rows

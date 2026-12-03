@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { localizeGrowthHtml } from "./localize";
+import translations from "./translations-en.json";
 import { localizeCommercialScripts } from "./commercial-script-en";
 import { EARLY_ACCESS_STYLES, EARLY_ACCESS_MODAL } from "./early-access";
 
@@ -53,6 +54,17 @@ export async function renderCommercialPage(request:Request,page:Page){
   if(page==="precios"&&/class="brand official-brand"/.test(tag))tag=tag.replace(/href="[^"]+"/,'href="/"');
   return tag.replace(/href="([^"]+)"/i,(_,href:string)=>'href="'+navHref(href.replaceAll("&amp;","&"),lang,page,tag.includes('data-preview-addon="ia"')).replaceAll("&","&amp;")+'"');
  });
+ // Add the English title to the existing bilingual search index for every row,
+ // including late-added capabilities. Keep original Spanish search terms.
+ if(page==="comparador"){
+  const en=translations as Record<string,string>;
+  html=html.replace(/(<div class="cmp-row"[^>]*\bdata-search=")([^"]*)("[^>]*>[\s\S]*?<span class="row-name">)([^<]+)(<\/span>)/g,(_m,before:string,search:string,between:string,name:string,after:string)=>{
+   const title=en[name.replace(/\s+/g," ").trim()];
+   if(!title)return before+search+between+name+after;
+   const safe=title.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+   return before+search+" "+safe+between+name+after;
+  });
+ }
  html=html.replaceAll("/ 1,000 lugares","/ 1,000 · avance estimado");
  html=html.replaceAll("Vista de referencia de la campaña","Indicador promocional estimado; no es un recuento de clientes");
  const previewNote = process.env.VERCEL_ENV !== "production" ? '<p class="ea-stage-note" style="color:#a4e7cc">'+(lang==="en"?"Preview: no lead data is saved or billing activated.":"Preview: no se guardan prospectos ni se activa ningún cobro.")+'</p>' : "";
