@@ -19,3 +19,4 @@ Final static audit: every one of 220 drawers maps all text to English. Eight HTT
 
 ## Pricing visual adjustments requested Dec 03
 Single commit: uniform FAQ accordion, reversed solo gradient, reference-style white plan cards, AI balance first check, AI Workforce/Commerce Hub inline with icons, specialized add-on rates including Scale $200 savings, lighter comparison table, Loyalty commercial rates without beta badge in pricing (technical comparator status preserved pending certification), more visible progress line and concise campaign-progress label. Existing duration remains in FAQ; no change to prices or production.
+Final Scale visual copy: $700 bundle savings, system/multi-business bullets above AI Workforce and Commerce Hub, updated ideal-customer phrase in ES/EN. No production changes.
