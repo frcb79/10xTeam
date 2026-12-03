@@ -1,5 +1,7 @@
 "use client";
 
+import { useWizardCopy } from "@/lib/trial/wizard-copy";
+
 import { useState } from "react";
 import { useWizard } from "@/hooks/useWizard";
 import { ICPScoreMeter } from "@/components/wizard/ICPScoreMeter";
@@ -15,6 +17,7 @@ interface PrefillResponse {
 }
 
 export function Step1Entry() {
+  const t = useWizardCopy();
   const { state, websiteAnalysis, setWebsiteUrl, setScrapedContent, goNext, setError, setStatus } = useWizard();
   const [url, setUrl] = useState(state.websiteUrl ?? "");
   const [loading, setLoading] = useState(false);
@@ -39,7 +42,7 @@ export function Step1Entry() {
       });
 
       if (!scrapeResponse.ok) {
-        throw new Error("No pudimos leer el sitio. Puedes continuar manualmente.");
+        throw new Error(t("No pudimos leer el sitio. Puedes continuar manualmente."));
       }
 
       const scrapePayload = await scrapeResponse.json() as { scrapedContent?: string };
@@ -52,7 +55,7 @@ export function Step1Entry() {
       });
 
       if (!prefillResponse.ok) {
-        throw new Error("No pudimos pre-llenar el formulario. Revisa y continúa manualmente.");
+        throw new Error(t("No pudimos pre-llenar el formulario. Revisa y continúa manualmente."));
       }
 
       const prefill = await prefillResponse.json() as PrefillResponse;
@@ -64,7 +67,7 @@ export function Step1Entry() {
     } catch (error) {
       setPhase("error");
       setStatus("error");
-      setError(error instanceof Error ? error.message : "No pudimos leer el sitio.");
+      setError(error instanceof Error ? error.message : t("No pudimos leer el sitio."));
     } finally {
       setLoading(false);
     }
@@ -79,19 +82,19 @@ export function Step1Entry() {
   return (
     <div className="grid gap-8 md:grid-cols-[1.15fr_0.85fr] md:items-start">
       <section className="rounded-[2rem] border border-white/10 bg-white/5 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.25)] md:p-8">
-        <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">Paso 1 · Inicio</p>
-        <h2 className="mt-3 text-3xl font-semibold text-stone-50 md:text-4xl">Arranquemos con tu negocio</h2>
+        <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">{t("Paso 1 · Inicio")}</p>
+        <h2 className="mt-3 text-3xl font-semibold text-stone-50 md:text-4xl">{t("Arranquemos con tu negocio")}</h2>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-stone-300">
-          {websiteAnalysis ? "Si tienes sitio web, lo analizamos para pre-llenar la mayor parte del formulario. Si no, puedes continuar manualmente." : "Puedes indicar tu sitio web y completar las preguntas manualmente. El análisis automático se confirmará durante la activación."}
+          {websiteAnalysis ? t("Si tienes sitio web, lo analizamos para pre-llenar la mayor parte del formulario. Si no, puedes continuar manualmente.") : t("Puedes indicar tu sitio web y completar las preguntas manualmente. El análisis automático se confirmará durante la activación.")}
         </p>
 
         <div className="mt-8 rounded-3xl border border-cyan-300/15 bg-slate-950/70 p-5">
           <label className="block text-sm text-stone-300">
-            URL del sitio
+            {t("URL del sitio")}
             <input
               value={url}
               onChange={(event) => setUrl(event.target.value)}
-              placeholder="https://tuempresa.com"
+              placeholder={t("https://tuempresa.com")}
               className="mt-2 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none transition focus:border-cyan-300/60"
             />
           </label>
@@ -103,33 +106,33 @@ export function Step1Entry() {
               disabled={loading || !url.trim()}
               className="rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-stone-950 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {loading ? "Analizando..." : "Analizar y pre-llenar"}
+              {loading ? t("Analizando...") : t("Analizar y pre-llenar")}
             </button>}
             <button
               type="button"
               onClick={handleManual}
               className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200"
             >
-              Llenar manualmente
+              {t("Llenar manualmente")}
             </button>
           </div>
 
           <div className="mt-4 text-sm text-stone-400">
-            {phase === "idle" && (websiteAnalysis ? "Puedes usar la URL o pasar directo al formulario." : "No necesitas un sitio web para continuar.")}
-            {phase === "reading" && "Leyendo el sitio..."}
-            {phase === "analyzing" && "Extrayendo campos para pre-llenado..."}
-            {phase === "done" && "Listo. Ya pre-llenamos lo que pudimos."}
-            {phase === "error" && "No pudimos leer el sitio. Puedes continuar manualmente."}
+            {phase === "idle" && (websiteAnalysis ? t("Puedes usar la URL o pasar directo al formulario.") : t("No necesitas un sitio web para continuar."))}
+            {phase === "reading" && t("Leyendo el sitio...")}
+            {phase === "analyzing" && t("Extrayendo campos para pre-llenado...")}
+            {phase === "done" && t("Listo. Ya pre-llenamos lo que pudimos.")}
+            {phase === "error" && t("No pudimos leer el sitio. Puedes continuar manualmente.")}
           </div>
         </div>
       </section>
 
       <aside className="space-y-4 rounded-[2rem] border border-white/10 bg-slate-950/70 p-6">
-        <p className="text-xs uppercase tracking-[0.22em] text-teal-300">Lo que ganas</p>
+        <p className="text-xs uppercase tracking-[0.22em] text-teal-300">{t("Lo que ganas")}</p>
         <div className="space-y-3 text-sm text-stone-300">
-          <InfoCard title="Más velocidad" text={websiteAnalysis ? "Empiezas con datos sugeridos en lugar de llenar todo desde cero." : "Avanza con preguntas concretas sobre tu negocio."} />
-          <InfoCard title="Menos fricción" text="Si el sitio falla, seguimos manualmente sin romper el flujo." />
-          <InfoCard title="Mejor base" text="Tus respuestas ayudan a preparar el contexto para la activación." />
+          <InfoCard title={t("Más velocidad")} text={websiteAnalysis ? t("Empiezas con datos sugeridos en lugar de llenar todo desde cero.") : t("Avanza con preguntas concretas sobre tu negocio.")} />
+          <InfoCard title={t("Menos fricción")} text={t("Si el sitio falla, seguimos manualmente sin romper el flujo.")} />
+          <InfoCard title={t("Mejor base")} text={t("Tus respuestas ayudan a preparar el contexto para la activación.")} />
         </div>
         <ICPScoreMeter total={state.icpScore?.total ?? null} />
       </aside>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useWizardCopy } from "@/lib/trial/wizard-copy";
+
 import { useState } from "react";
 import { useWizard } from "@/hooks/useWizard";
 
@@ -97,6 +99,7 @@ const SOLO_EXAMPLES: Record<string, { profile: string[]; pain: string[]; outcome
 };
 
 export function Step3ICP_Solo() {
+  const t = useWizardCopy();
   const { state, updateStep3B2C, goNext, goPrev } = useWizard();
   const current = state.answers.step3_b2c;
   const industry = state.answers.step2?.industry ?? "otro";
@@ -126,15 +129,15 @@ export function Step3ICP_Solo() {
 
   return (
     <div className="rounded-[2rem] border border-white/10 bg-white/5 p-6 md:p-8">
-      <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">Paso 3 · Buyer Persona negocio</p>
-      <h2 className="mt-3 text-3xl font-semibold text-stone-50">Define el perfil de negocio que más se beneficia</h2>
+      <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">{t("Paso 3 · Buyer Persona negocio")}</p>
+      <h2 className="mt-3 text-3xl font-semibold text-stone-50">{t("Define el perfil de negocio que más se beneficia")}</h2>
       <p className="mt-3 max-w-3xl text-sm leading-6 text-stone-300">
-        Esta ruta es para profesional independiente o negocio pequeño. Aquí no usamos tamaño de empresa: usamos etapa real de negocio.
+        {t("Esta ruta es para profesional independiente o negocio pequeño. Aquí no usamos tamaño de empresa: usamos etapa real de negocio.")}
       </p>
 
       <div className="mt-6 space-y-5">
         <div>
-          <p className="mb-3 text-sm font-medium text-stone-200">1) Etapa del negocio cliente</p>
+          <p className="mb-3 text-sm font-medium text-stone-200">{t("1) Etapa del negocio cliente")}</p>
           <div className="grid gap-3 md:grid-cols-3">
             {BUSINESS_STAGES.map((item) => {
               const active = businessStage === item.value;
@@ -147,8 +150,8 @@ export function Step3ICP_Solo() {
                     active ? "border-cyan-300/60 bg-cyan-300/10" : "border-white/10 bg-white/5"
                   }`}
                 >
-                  <p className="text-sm font-semibold text-stone-100">{item.label}</p>
-                  <p className="mt-1 text-xs text-stone-400">{item.desc}</p>
+                  <p className="text-sm font-semibold text-stone-100">{t(item.label)}</p>
+                  <p className="mt-1 text-xs text-stone-400">{t(item.desc)}</p>
                 </button>
               );
             })}
@@ -156,36 +159,36 @@ export function Step3ICP_Solo() {
         </div>
 
         <label className="block text-sm text-stone-300">
-          2) Buyer Persona de ese cliente
+          {t("2) Buyer Persona de ese cliente")}
           <textarea
             value={clientProfile}
             onChange={(event) => setClientProfile(event.target.value)}
             className="mt-2 min-h-24 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
-            placeholder="Ej. Dueño de negocio local de servicios, con ventas irregulares y alta dependencia de recomendaciones."
+            placeholder={t("Ej. Dueño de negocio local de servicios, con ventas irregulares y alta dependencia de recomendaciones.")}
           />
-          <p className="mt-2 text-xs leading-5 text-stone-400">Ejemplos: {examples.profile.join(" · ")}</p>
+          <p className="mt-2 text-xs leading-5 text-stone-400">{t("Ejemplos:")} {examples.profile.map(t).join(" · ")}</p>
         </label>
 
         <label className="block text-sm text-stone-300">
-          3) Dolor urgente del cliente
+          {t("3) Dolor urgente del cliente")}
           <textarea
             value={mainPain}
             onChange={(event) => setMainPain(event.target.value)}
             className="mt-2 min-h-24 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
-            placeholder="Ej. Tiene interes, pero no seguimiento. Responde tarde, pierde conversaciones y no convierte de forma constante."
+            placeholder={t("Ej. Tiene interes, pero no seguimiento. Responde tarde, pierde conversaciones y no convierte de forma constante.")}
           />
-          <p className="mt-1 text-xs leading-5 text-stone-400">Ejemplos: {examples.pain.join(" · ")}</p>
+          <p className="mt-1 text-xs leading-5 text-stone-400">{t("Ejemplos:")} {examples.pain.map(t).join(" · ")}</p>
         </label>
 
         <label className="block text-sm text-stone-300">
-          4) Resultado concreto esperado
+          {t("4) Resultado concreto esperado")}
           <textarea
             value={mainOutcome}
             onChange={(event) => setMainOutcome(event.target.value)}
             className="mt-2 min-h-24 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
-            placeholder="Ej. Tener flujo semanal de prospectos calificados y un proceso que convierta sin perseguir manualmente cada lead."
+            placeholder={t("Ej. Tener flujo semanal de prospectos calificados y un proceso que convierta sin perseguir manualmente cada lead.")}
           />
-          <p className="mt-1 text-xs leading-5 text-stone-400">Ejemplos: {examples.outcome.join(" · ")}</p>
+          <p className="mt-1 text-xs leading-5 text-stone-400">{t("Ejemplos:")} {examples.outcome.map(t).join(" · ")}</p>
         </label>
       </div>
 
@@ -195,14 +198,14 @@ export function Step3ICP_Solo() {
           onClick={goPrev}
           className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200"
         >
-          Atrás
+          {t("Atrás")}
         </button>
         <button
           type="button"
           onClick={handleContinue}
           className="rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-stone-950"
         >
-          Continuar
+          {t("Continuar")}
         </button>
       </div>
     </div>

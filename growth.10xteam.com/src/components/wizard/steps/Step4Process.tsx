@@ -1,5 +1,7 @@
 "use client";
 
+import { useWizardCopy } from "@/lib/trial/wizard-copy";
+
 import { useState } from "react";
 import { useWizard } from "@/hooks/useWizard";
 
@@ -123,6 +125,7 @@ const INDUSTRY_EXAMPLES: Record<string, {
 };
 
 export function Step4Process() {
+  const t = useWizardCopy();
   const { state, updateStep4, goNext, goPrev } = useWizard();
   const current = state.answers.step4;
   const industry = state.answers.step2?.industry ?? "otro";
@@ -180,44 +183,44 @@ export function Step4Process() {
 
   return (
     <div className="rounded-[2rem] border border-white/10 bg-white/5 p-6 md:p-8">
-      <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">Paso 4 · Proceso</p>
-      <h2 className="mt-3 text-3xl font-semibold text-stone-50">Como vendes y por que te eligen</h2>
+      <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">{t("Paso 4 · Proceso")}</p>
+      <h2 className="mt-3 text-3xl font-semibold text-stone-50">{t("Como vendes y por que te eligen")}</h2>
       <p className="mt-3 max-w-3xl text-sm leading-6 text-stone-300">
-        Este bloque traduce tu metodología a argumentos de conversión: objeciones, costo de inacción y mecanismo único.
+        {t("Este bloque traduce tu metodología a argumentos de conversión: objeciones, costo de inacción y mecanismo único.")}
       </p>
       <div className="mt-6 grid gap-4">
         <label className="block text-sm text-stone-300">
-          Ciclo de venta
+          {t("Ciclo de venta")}
           <select value={salesCycleDuration} onChange={(e) => setSalesCycleDuration(e.target.value as typeof salesCycleDuration)} className="wizard-select mt-2 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60">
-            <option value="same_day">Mismo día</option>
-            <option value="1-7_days">1-7 días</option>
-            <option value="1-4_weeks">1-4 semanas</option>
-            <option value="1-3_months">1-3 meses</option>
-            <option value="3+_months">3+ meses</option>
+            <option value="same_day">{t("Mismo día")}</option>
+            <option value="1-7_days">{t("1-7 días")}</option>
+            <option value="1-4_weeks">{t("1-4 semanas")}</option>
+            <option value="1-3_months">{t("1-3 meses")}</option>
+            <option value="3+_months">{t("3+ meses")}</option>
           </select>
         </label>
         <label className="block text-sm text-stone-300">
-          Objecion principal
-          <textarea value={topObjection} onChange={(e) => setTopObjection(e.target.value)} className="mt-2 min-h-24 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder="Ej. Ya invertimos antes y no funciono; no quiero volver a gastar sin evidencia." />
-          <p className="mt-2 text-xs leading-5 text-stone-400">Ejemplos: {examples.objection.join(" · ")}</p>
+          {t("Objecion principal")}
+          <textarea value={topObjection} onChange={(e) => setTopObjection(e.target.value)} className="mt-2 min-h-24 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder={t("Ej. Ya invertimos antes y no funciono; no quiero volver a gastar sin evidencia.")} />
+          <p className="mt-2 text-xs leading-5 text-stone-400">{t("Ejemplos:")} {examples.objection.map(t).join(" · ")}</p>
         </label>
         <label className="block text-sm text-stone-300">
-          Como la resuelves cuando funciona
-          <textarea value={topObjectionResolution} onChange={(e) => setTopObjectionResolution(e.target.value)} className="mt-2 min-h-24 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder="Ej. Mostramos costo de no actuar con su data actual y proponemos un primer sprint de bajo riesgo con metricas semanales." />
-          <p className="mt-2 text-xs leading-5 text-stone-400">Ejemplos: {examples.resolution.join(" · ")}</p>
+          {t("Como la resuelves cuando funciona")}
+          <textarea value={topObjectionResolution} onChange={(e) => setTopObjectionResolution(e.target.value)} className="mt-2 min-h-24 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder={t("Ej. Mostramos costo de no actuar con su data actual y proponemos un primer sprint de bajo riesgo con metricas semanales.")} />
+          <p className="mt-2 text-xs leading-5 text-stone-400">{t("Ejemplos:")} {examples.resolution.map(t).join(" · ")}</p>
         </label>
         <label className="block text-sm text-stone-300">
-          A quien NO quieres como cliente
-          <textarea value={antiICP} onChange={(e) => setAntiICP(e.target.value)} className="mt-2 min-h-24 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder="Ej. Quien busca solo precio bajo, no implementa y espera resultados sin compromiso operativo." />
+          {t("A quien NO quieres como cliente")}
+          <textarea value={antiICP} onChange={(e) => setAntiICP(e.target.value)} className="mt-2 min-h-24 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder={t("Ej. Quien busca solo precio bajo, no implementa y espera resultados sin compromiso operativo.")} />
         </label>
         <label className="block text-sm text-stone-300">
-          Perfil que parece ideal pero trae riesgo
-          <textarea value={highRiskICP} onChange={(e) => setHighRiskICP(e.target.value)} className="mt-2 min-h-24 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder="Ej. Negocio con urgencia extrema pero sin capacidad de ejecucion ni responsable interno claro." />
+          {t("Perfil que parece ideal pero trae riesgo")}
+          <textarea value={highRiskICP} onChange={(e) => setHighRiskICP(e.target.value)} className="mt-2 min-h-24 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder={t("Ej. Negocio con urgencia extrema pero sin capacidad de ejecucion ni responsable interno claro.")} />
         </label>
         <div className="block text-sm text-stone-300">
-          <p>Con quien te comparan hoy (minimo 5)</p>
+          <p>{t("Con quien te comparan hoy (minimo 5)")}</p>
           <p className="mt-2 text-xs leading-5 text-stone-400">
-            Escribe al menos 5 nombres de competidores o alternativas. Esto alimenta el analisis de fortalezas, debilidades y estrategia.
+            {t("Escribe al menos 5 nombres de competidores o alternativas. Esto alimenta el analisis de fortalezas, debilidades y estrategia.")}
           </p>
           <div className="mt-3 grid gap-2 md:grid-cols-2">
             {mainCompetitors.map((competitor, index) => (
@@ -233,27 +236,27 @@ export function Step4Process() {
                   });
                 }}
                 className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
-                placeholder={`Competidor ${index + 1}${index < 5 ? " (obligatorio)" : " (opcional)"}`}
+                placeholder={`${t("Competidor")} ${index + 1}${index < 5 ? t(" (obligatorio)") : t(" (opcional)")}`}
               />
             ))}
           </div>
           {competitorError && (
-            <p className="mt-2 text-xs text-rose-300">{competitorError}</p>
+            <p className="mt-2 text-xs text-rose-300">{t(competitorError)}</p>
           )}
         </div>
         <label className="block text-sm text-stone-300">
-          Por que fallan esas alternativas
-          <textarea value={whyCompetitorsFail} onChange={(e) => setWhyCompetitorsFail(e.target.value)} className="mt-2 min-h-24 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder="Ej. Se enfocan en tacticas sueltas, no mueven creencias del comprador y no sostienen seguimiento por etapa." />
+          {t("Por que fallan esas alternativas")}
+          <textarea value={whyCompetitorsFail} onChange={(e) => setWhyCompetitorsFail(e.target.value)} className="mt-2 min-h-24 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder={t("Ej. Se enfocan en tacticas sueltas, no mueven creencias del comprador y no sostienen seguimiento por etapa.")} />
         </label>
         <label className="block text-sm text-stone-300">
-          Mecanismo unico (que haces diferente)
-          <textarea value={uniqueDifferentiator} onChange={(e) => setUniqueDifferentiator(e.target.value)} className="mt-2 min-h-24 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder="Ej. Combinamos diagnostico de creencias + secuencia automatizada + seguimiento humano en 72h para convertir interes tibio en decision." />
-          <p className="mt-2 text-xs leading-5 text-amber-200">Ejemplos: {examples.differentiator.join(" · ")}</p>
+          {t("Mecanismo unico (que haces diferente)")}
+          <textarea value={uniqueDifferentiator} onChange={(e) => setUniqueDifferentiator(e.target.value)} className="mt-2 min-h-24 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder={t("Ej. Combinamos diagnostico de creencias + secuencia automatizada + seguimiento humano en 72h para convertir interes tibio en decision.")} />
+          <p className="mt-2 text-xs leading-5 text-amber-200">{t("Ejemplos:")} {examples.differentiator.map(t).join(" · ")}</p>
         </label>
       </div>
       <div className="mt-6 flex gap-3">
-        <button type="button" onClick={goPrev} className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200">Atrás</button>
-        <button type="button" onClick={handleContinue} className="rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-stone-950">Continuar</button>
+        <button type="button" onClick={goPrev} className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200">{t("Atrás")}</button>
+        <button type="button" onClick={handleContinue} className="rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-stone-950">{t("Continuar")}</button>
       </div>
     </div>
   );

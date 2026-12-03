@@ -1,5 +1,7 @@
 "use client";
 
+import { useWizardCopy } from "@/lib/trial/wizard-copy";
+
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { currentCommercialHref } from "@/lib/trial/commercial-context";
@@ -75,6 +77,7 @@ const MARGIN_OPTIONS: Array<{ value: GrossMarginBand; label: string }> = [
 ];
 
 export function Step6Economics() {
+  const t = useWizardCopy();
   const router = useRouter();
   const { state, updateStep6, goPrev, setStatus } = useWizard();
   const current = state.answers.step6;
@@ -155,60 +158,60 @@ export function Step6Economics() {
 
   return (
     <div className="rounded-[2rem] border border-white/10 bg-white/5 p-6 md:p-8">
-      <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">Paso 6 · Economia del negocio</p>
-      <h2 className="mt-3 text-3xl font-semibold text-stone-50">Esta fase aterriza tu potencial de crecimiento.</h2>
+      <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">{t("Paso 6 · Economia del negocio")}</p>
+      <h2 className="mt-3 text-3xl font-semibold text-stone-50">{t("Esta fase aterriza tu potencial de crecimiento.")}</h2>
       <p className="mt-3 max-w-3xl text-sm leading-6 text-stone-300">
-        Cerramos con la oportunidad real de tu negocio.
+        {t("Cerramos con la oportunidad real de tu negocio.")}
       </p>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <Field label="F1. Que vendes exactamente">
+        <Field label={t("F1. Que vendes exactamente")}>
           <textarea
             value={productDescription}
             onChange={(event) => setProductDescription(event.target.value)}
-            placeholder="Ej. Implantes dentales de una sola cita"
+            placeholder={t("Ej. Implantes dentales de una sola cita")}
             className="min-h-24 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
           />
         </Field>
 
-        <Field label="F2. Ticket promedio (MXN)">
+        <Field label={t("F2. Ticket promedio (MXN)")}>
           <input
             value={clientValue}
             onChange={(event) => setClientValue(event.target.value)}
-            placeholder="Ej. 8500 o 5000-15000"
+            placeholder={t("Ej. 8500 o 5000-15000")}
             className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
           />
         </Field>
 
-        <Field label="Contacto de la cuenta (obligatorio)">
+        <Field label={t("Contacto de la cuenta (obligatorio)")}>
           <input
             value={ownerName}
             onChange={(event) => setOwnerName(event.target.value)}
-            placeholder="Nombre completo"
+            placeholder={t("Nombre completo")}
             className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
           />
         </Field>
 
-        <Field label="Email de trabajo (obligatorio)">
+        <Field label={t("Email de trabajo (obligatorio)")}>
           <input
             type="email"
             value={ownerEmail}
             onChange={(event) => setOwnerEmail(event.target.value)}
-            placeholder="nombre@empresa.com"
+            placeholder={t("nombre@empresa.com")}
             className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
           />
         </Field>
 
-        <Field label="Telefono / WhatsApp (obligatorio)">
+        <Field label={t("Telefono / WhatsApp (obligatorio)")}>
           <input
             value={ownerPhone}
             onChange={(event) => setOwnerPhone(event.target.value)}
-            placeholder="Ej. 5512345678"
+            placeholder={t("Ej. 5512345678")}
             className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
           />
         </Field>
 
-        <Field label="Rol de venta hoy">
+        <Field label={t("Rol de venta hoy")}>
           <select
             value={ownerRole}
             onChange={(event) => setOwnerRole(event.target.value as OwnerRole)}
@@ -216,13 +219,13 @@ export function Step6Economics() {
           >
             {OWNER_ROLE_OPTIONS.map((item) => (
               <option key={item.value} value={item.value}>
-                {item.label}
+                {t(item.label)}
               </option>
             ))}
           </select>
         </Field>
 
-        <Field label="Horas semanales en marketing manual">
+        <Field label={t("Horas semanales en marketing manual")}>
           <select
             value={manualMarketingHours}
             onChange={(event) => setManualMarketingHours(event.target.value as ManualMarketingHours)}
@@ -230,13 +233,13 @@ export function Step6Economics() {
           >
             {MANUAL_MARKETING_OPTIONS.map((item) => (
               <option key={item.value} value={item.value}>
-                {item.label}
+                {t(item.label)}
               </option>
             ))}
           </select>
         </Field>
 
-        <Field label="Tiempo de respuesta a leads">
+        <Field label={t("Tiempo de respuesta a leads")}>
           <select
             value={leadResponseTime}
             onChange={(event) => setLeadResponseTime(event.target.value as LeadResponseTime)}
@@ -244,13 +247,13 @@ export function Step6Economics() {
           >
             {RESPONSE_TIME_OPTIONS.map((item) => (
               <option key={item.value} value={item.value}>
-                {item.label}
+                {t(item.label)}
               </option>
             ))}
           </select>
         </Field>
 
-        <Field label="F3. Tipo de venta">
+        <Field label={t("F3. Tipo de venta")}>
           <select
             value={saleType}
             onChange={(event) => setSaleType(event.target.value as SaleType)}
@@ -258,30 +261,30 @@ export function Step6Economics() {
           >
             {SALE_TYPE_OPTIONS.map((item) => (
               <option key={item.value} value={item.value}>
-                {item.label}
+                {t(item.label)}
               </option>
             ))}
           </select>
         </Field>
 
         {renewalRequired && (
-          <Field label="F4. Frecuencia de renovacion">
+          <Field label={t("F4. Frecuencia de renovacion")}>
             <select
               value={renewalFrequency ?? ""}
               onChange={(event) => setRenewalFrequency(event.target.value as RenewalFrequency)}
               className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
             >
-              <option value="">Selecciona frecuencia</option>
+              <option value="">{t("Selecciona frecuencia")}</option>
               {RENEWAL_OPTIONS.map((item) => (
                 <option key={item.value} value={item.value}>
-                  {item.label}
+                  {t(item.label)}
                 </option>
               ))}
             </select>
           </Field>
         )}
 
-        <Field label="F5. Clientes nuevos por mes">
+        <Field label={t("F5. Clientes nuevos por mes")}>
           <select
             value={monthlyNewClients}
             onChange={(event) => setMonthlyNewClients(event.target.value as MonthlyNewClients)}
@@ -289,22 +292,22 @@ export function Step6Economics() {
           >
             {MONTHLY_CLIENT_OPTIONS.map((item) => (
               <option key={item.value} value={item.value}>
-                {item.label}
+                {t(item.label)}
               </option>
             ))}
           </select>
         </Field>
 
-        <Field label="F6. Clientes activos hoy (opcional)">
+        <Field label={t("F6. Clientes activos hoy (opcional)")}>
           <input
             value={activeClients}
             onChange={(event) => setActiveClients(event.target.value)}
-            placeholder="Ej. 28"
+            placeholder={t("Ej. 28")}
             className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
           />
         </Field>
 
-        <Field label="F7. Costo por cliente hoy (opcional)">
+        <Field label={t("F7. Costo por cliente hoy (opcional)")}>
           <select
             value={acquisitionCost}
             onChange={(event) => setAcquisitionCost(event.target.value as AcquisitionCostBand)}
@@ -312,13 +315,13 @@ export function Step6Economics() {
           >
             {CAC_OPTIONS.map((item) => (
               <option key={item.value} value={item.value}>
-                {item.label}
+                {t(item.label)}
               </option>
             ))}
           </select>
         </Field>
 
-        <Field label="F8. Margen bruto (opcional)">
+        <Field label={t("F8. Margen bruto (opcional)")}>
           <select
             value={grossMargin}
             onChange={(event) => setGrossMargin(event.target.value as GrossMarginBand)}
@@ -326,7 +329,7 @@ export function Step6Economics() {
           >
             {MARGIN_OPTIONS.map((item) => (
               <option key={item.value} value={item.value}>
-                {item.label}
+                {t(item.label)}
               </option>
             ))}
           </select>
@@ -339,7 +342,7 @@ export function Step6Economics() {
           onClick={goPrev}
           className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200"
         >
-          Atras
+          {t("Atras")}
         </button>
         <button
           type="button"
@@ -347,7 +350,7 @@ export function Step6Economics() {
           disabled={!valid}
           className="rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-stone-950 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Calcular oportunidad y crear reporte
+          {t("Calcular oportunidad y crear reporte")}
         </button>
       </div>
     </div>

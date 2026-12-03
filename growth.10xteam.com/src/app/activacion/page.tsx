@@ -1,8 +1,10 @@
 "use client";
 
+import { useWizardCopy } from "@/lib/trial/wizard-copy";
+
 import Link from "next/link";
 import { commercialContextHref } from "@/lib/trial/commercial-context";
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { loadCurrentDiagnostic, saveCurrentDiagnostic } from "@/lib/diagnostic-storage";
 import type { DiagnosticRecord } from "@/types/diagnostic.types";
 
@@ -23,7 +25,8 @@ function BlurredLine({ label, value }: { label: string; value: string }) {
   );
 }
 
-export default function ActivacionPage() {
+function ActivationContent() {
+  const t = useWizardCopy();
   const [diagnostic, setDiagnostic] = useState<DiagnosticRecord | null>(null);
   const [commercialSearch, setCommercialSearch] = useState("");
   useEffect(() => { setCommercialSearch(window.location.search); }, []);
@@ -94,18 +97,18 @@ export default function ActivacionPage() {
 
   if (!preview) {
     return (
-      <div className="mx-auto min-h-screen w-full max-w-4xl px-5 py-12 md:px-8">
+      <div lang={t("__language")} className="mx-auto min-h-screen w-full max-w-4xl px-5 py-12 md:px-8">
         <div className="rounded-[2rem] border border-white/10 bg-slate-950/90 p-8">
-          <p className="text-xs uppercase tracking-[0.2em] text-cyan-300">Activación</p>
-          <h1 className="mt-3 text-3xl font-semibold text-stone-50">Aún no hay un diagnóstico activo</h1>
+          <p className="text-xs uppercase tracking-[0.2em] text-cyan-300">{t("Activación")}</p>
+          <h1 className="mt-3 text-3xl font-semibold text-stone-50">{t("Aún no hay un diagnóstico activo")}</h1>
           <p className="mt-3 text-sm text-stone-300">
-            Completa el wizard para generar tu diagnóstico y desbloquear el preview de activación.
+            {t("Completa el wizard para generar tu diagnóstico y desbloquear el preview de activación.")}
           </p>
           <Link
             href={commercialContextHref("/wizard", commercialSearch)}
             className="mt-6 inline-flex rounded-full bg-cyan-300 px-6 py-3 text-sm font-semibold text-slate-950"
           >
-            Ir al wizard
+            {t("Ir al wizard")}
           </Link>
         </div>
       </div>
@@ -115,37 +118,36 @@ export default function ActivacionPage() {
   return (
     <div className="mx-auto min-h-screen w-full max-w-6xl px-5 py-10 md:px-8">
       <div className="rounded-[2rem] border border-white/10 bg-slate-950/85 p-8 shadow-[0_20px_60px_rgba(0,0,0,0.45)] md:p-10">
-        <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">Activación · Preview</p>
+        <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">{t("Activación · Preview")}</p>
         <h1 className="mt-3 text-3xl font-semibold text-stone-50 md:text-4xl">
-          Revisa el resumen de tus respuestas.
+          {t("Revisa el resumen de tus respuestas.")}
         </h1>
         <p className="mt-4 max-w-3xl text-sm leading-6 text-stone-300">
-          Este preview es intencionalmente limitado. En la llamada de activación te presentamos el diagnóstico
-          completo aplicado a tu caso, con prioridades y plan de ejecución.
+          {t("Este preview es intencionalmente limitado. En la llamada de activación te presentamos el diagnóstico completo aplicado a tu caso, con prioridades y plan de ejecución.")}
         </p>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
           <section className="rounded-3xl border border-white/10 bg-white/5 p-5">
-            <p className="text-sm font-medium text-stone-100">Diagnóstico estratégico (vista limitada)</p>
+            <p className="text-sm font-medium text-stone-100">{t("Diagnóstico estratégico (vista limitada)")}</p>
             <div className="mt-4 grid gap-3 md:grid-cols-2">
-              <BlurredLine label="Empresa" value={preview.businessName} />
-              <BlurredLine label="Industria" value={preview.industry} />
-              <BlurredLine label="Propuesta" value={preview.oneLiner} />
-              <BlurredLine label="Perfil ICP" value={preview.profile} />
-              <BlurredLine label="Dolor principal" value={preview.pain} />
-              <BlurredLine label="Resultado esperado" value={preview.outcome} />
-              <BlurredLine label="Objeción crítica" value={preview.objection} />
-              <BlurredLine label="Diferenciador" value={preview.differentiator} />
+              <BlurredLine label={t("Empresa")} value={preview.businessName} />
+              <BlurredLine label={t("Industria")} value={preview.industry} />
+              <BlurredLine label={t("Propuesta")} value={preview.oneLiner} />
+              <BlurredLine label={t("Perfil ICP")} value={preview.profile} />
+              <BlurredLine label={t("Dolor principal")} value={preview.pain} />
+              <BlurredLine label={t("Resultado esperado")} value={preview.outcome} />
+              <BlurredLine label={t("Objeción crítica")} value={preview.objection} />
+              <BlurredLine label={t("Diferenciador")} value={preview.differentiator} />
             </div>
             <p className="mt-4 text-xs text-stone-400">
-              Vista parcial para preparación de llamada. El contenido completo se comparte en activación.
+              {t("Vista parcial para preparación de llamada. El contenido completo se comparte en activación.")}
             </p>
           </section>
 
           <aside className="rounded-3xl border border-white/10 bg-white/5 p-5">
-            <p className="text-sm font-medium text-stone-100">Siguiente paso</p>
+            <p className="text-sm font-medium text-stone-100">{t("Siguiente paso")}</p>
             <p className="mt-2 text-sm text-stone-300">
-              Agenda tu llamada para revisar el diagnóstico completo de tu negocio y activar todo el sistema.
+              {t("Agenda tu llamada para revisar el diagnóstico completo de tu negocio y activar todo el sistema.")}
             </p>
 
             <button
@@ -153,7 +155,7 @@ export default function ActivacionPage() {
               onClick={handleScheduleCall}
               className="mt-5 block rounded-full bg-cyan-300 px-5 py-3 text-center text-sm font-semibold text-slate-950"
             >
-              Agendar llamada de activación
+              {t("Agendar llamada de activación")}
             </button>
 
             <a
@@ -162,18 +164,22 @@ export default function ActivacionPage() {
               rel="noreferrer"
               className="mt-3 block rounded-full border border-cyan-300/40 bg-cyan-300/10 px-5 py-2.5 text-center text-sm font-semibold text-cyan-100"
             >
-              Diagnóstico Completo Muestra
+              {t("Diagnóstico Completo Muestra")}
             </a>
 
             <Link
               href={commercialContextHref("/wizard/complete", commercialSearch)}
               className="mt-3 block rounded-full border border-white/15 px-5 py-2.5 text-center text-sm font-semibold text-stone-200"
             >
-              Volver al resumen
+              {t("Volver al resumen")}
             </Link>
           </aside>
         </div>
       </div>
     </div>
   );
+}
+
+export default function ActivacionPage() {
+  return <Suspense fallback={<div className="min-h-screen" />}><ActivationContent /></Suspense>;
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { useWizardCopy } from "@/lib/trial/wizard-copy";
+
 import { useState } from "react";
 import { useWizard } from "@/hooks/useWizard";
 
@@ -77,6 +79,7 @@ const INDUSTRY_EXAMPLES: Record<string, { profile: string[]; pain: string[]; out
 };
 
 export function Step3ICP_B2C() {
+  const t = useWizardCopy();
   const { state, updateStep3B2C, goNext, goPrev } = useWizard();
   const current = state.answers.step3_b2c;
   const industry = state.answers.step2?.industry ?? "otro";
@@ -104,31 +107,31 @@ export function Step3ICP_B2C() {
 
   return (
     <div className="rounded-[2rem] border border-white/10 bg-white/5 p-6 md:p-8">
-      <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">Paso 3 · Buyer Persona consumidor</p>
-      <h2 className="mt-3 text-3xl font-semibold text-stone-50">Define a la persona que compra para sí misma</h2>
+      <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">{t("Paso 3 · Buyer Persona consumidor")}</p>
+      <h2 className="mt-3 text-3xl font-semibold text-stone-50">{t("Define a la persona que compra para sí misma")}</h2>
       <p className="mt-3 max-w-3xl text-sm leading-6 text-stone-300">
-        Esta ruta aplica cuando el comprador final es una persona. Nos enfocamos en dolor real, deseo y resultado medible.
+        {t("Esta ruta aplica cuando el comprador final es una persona. Nos enfocamos en dolor real, deseo y resultado medible.")}
       </p>
       <div className="mt-6 grid gap-4">
         <label className="block text-sm text-stone-300">
-          Buyer Persona y contexto de vida
-          <input value={ageRange} onChange={(e) => setAgeRange(e.target.value)} className="mt-2 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder="Ej. 28-45" />
-          <p className="mt-2 text-xs leading-5 text-stone-400">Ejemplos: {examples.profile.join(" · ")}</p>
+          {t("Buyer Persona y contexto de vida")}
+          <input value={ageRange} onChange={(e) => setAgeRange(e.target.value)} className="mt-2 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder={t("Ej. 28-45")} />
+          <p className="mt-2 text-xs leading-5 text-stone-400">{t("Ejemplos:")} {examples.profile.map(t).join(" · ")}</p>
         </label>
         <label className="block text-sm text-stone-300">
-          Dolor principal
-          <textarea value={mainPain} onChange={(e) => setMainPain(e.target.value)} className="mt-2 min-h-28 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder="Ej. Intenta resolverlo sola, se frustra por falta de claridad y abandona por no ver avance constante." />
-          <p className="mt-2 text-xs leading-5 text-stone-400">Ejemplos: {examples.pain.join(" · ")}</p>
+          {t("Dolor principal")}
+          <textarea value={mainPain} onChange={(e) => setMainPain(e.target.value)} className="mt-2 min-h-28 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder={t("Ej. Intenta resolverlo sola, se frustra por falta de claridad y abandona por no ver avance constante.")} />
+          <p className="mt-2 text-xs leading-5 text-stone-400">{t("Ejemplos:")} {examples.pain.map(t).join(" · ")}</p>
         </label>
         <label className="block text-sm text-stone-300">
-          Resultado esperado
-          <textarea value={mainOutcome} onChange={(e) => setMainOutcome(e.target.value)} className="mt-2 min-h-28 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder="Ej. Lograr un resultado medible en 8-12 semanas con un metodo que pueda sostener en su rutina real." />
-          <p className="mt-2 text-xs leading-5 text-stone-400">Ejemplos: {examples.outcome.join(" · ")}</p>
+          {t("Resultado esperado")}
+          <textarea value={mainOutcome} onChange={(e) => setMainOutcome(e.target.value)} className="mt-2 min-h-28 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder={t("Ej. Lograr un resultado medible en 8-12 semanas con un metodo que pueda sostener en su rutina real.")} />
+          <p className="mt-2 text-xs leading-5 text-stone-400">{t("Ejemplos:")} {examples.outcome.map(t).join(" · ")}</p>
         </label>
       </div>
       <div className="mt-6 flex gap-3">
-        <button type="button" onClick={goPrev} className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200">Atrás</button>
-        <button type="button" onClick={handleContinue} className="rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-stone-950">Continuar</button>
+        <button type="button" onClick={goPrev} className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200">{t("Atrás")}</button>
+        <button type="button" onClick={handleContinue} className="rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-stone-950">{t("Continuar")}</button>
       </div>
     </div>
   );

@@ -1,5 +1,7 @@
 "use client";
 
+import { useWizardCopy } from "@/lib/trial/wizard-copy";
+
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -17,6 +19,7 @@ const GHL_CALENDAR_URL =
   process.env.NEXT_PUBLIC_GHL_CALENDAR_URL ?? "https://calendar.10xteam.com.mx/activacion";
 
 export function CompleteScreen() {
+  const t = useWizardCopy();
   const { state, reset, liveTools } = useWizard();
   const router = useRouter();
   const hasGeneratedReport = useRef(false);
@@ -29,7 +32,7 @@ export function CompleteScreen() {
   const step6 = state.answers.step6;
   const opportunity = calculateOpportunity(step6, step2?.priceRange);
   const clientIdeal =
-    state.answers.step3_b2b?.primaryDecisionMaker ?? state.answers.step3_b2c?.ageRange ?? "Pendiente";
+    state.answers.step3_b2b?.primaryDecisionMaker ?? state.answers.step3_b2c?.ageRange ?? t("Pendiente");
 
   useEffect(() => {
     const hasRequiredAnswers = Boolean(
@@ -123,102 +126,100 @@ export function CompleteScreen() {
   };
 
   return (
-    <div className="mx-auto flex min-h-[80vh] max-w-6xl flex-col justify-center px-5 py-10 md:px-8">
+    <div lang={t("__language")} className="mx-auto flex min-h-[80vh] max-w-6xl flex-col justify-center px-5 py-10 md:px-8">
       <div className="rounded-[2rem] border border-emerald-400/20 bg-slate-950/85 p-8 shadow-[0_20px_60px_rgba(0,0,0,0.4)] md:p-10">
-        <p className="text-xs uppercase tracking-[0.22em] text-emerald-300">Completado</p>
+        <p className="text-xs uppercase tracking-[0.22em] text-emerald-300">{t("Completado")}</p>
         <h2 className="mt-3 text-3xl font-semibold text-stone-50 md:text-4xl">
-          Tu resumen estratégico está listo para revisar.
+          {t("Tu resumen estratégico está listo para revisar.")}
         </h2>
         <p className="mt-4 max-w-3xl text-sm leading-6 text-stone-300">
-          Ya tienes base estratégica, oportunidad económica y estructura de activación. Revisa, ajusta lo
-          necesario y agenda tu llamada para activar el trial completo de 14 días con todo funcionando.
+          {t("Ya tienes base estratégica, oportunidad económica y estructura de activación. Revisa, ajusta lo necesario y agenda tu llamada para activar el trial completo de 14 días con todo funcionando.")}
         </p>
 
         <div className="mt-8 grid gap-4 md:grid-cols-3">
-          <Card title="ICP Score" value={state.icpScore ? `${state.icpScore.total}/100` : "Pendiente"} />
+          <Card title="ICP Score" value={state.icpScore ? `${state.icpScore.total}/100` : t("Pendiente")} />
           <Card
-            title="Canales elegidos"
-            value={step5?.activeChannels?.length ? `${step5.activeChannels.length}` : "Pendiente"}
+            title={t("Canales elegidos")}
+            value={step5?.activeChannels?.length ? `${step5.activeChannels.length}` : t("Pendiente")}
           />
           <Card
-            title="Oportunidad mensual"
-            value={opportunity ? formatCurrency(opportunity.totalMonthly) : "Pendiente"}
+            title={t("Oportunidad mensual")}
+            value={opportunity ? formatCurrency(opportunity.totalMonthly) : t("Pendiente")}
           />
         </div>
 
         <div className="mt-8 grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
           <section className="rounded-3xl border border-white/10 bg-white/5 p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm font-medium text-stone-100">Resumen estratégico por secciones</p>
+              <p className="text-sm font-medium text-stone-100">{t("Resumen estratégico por secciones")}</p>
               <div className="flex flex-wrap gap-2">
-                <EditLink search={commercialSearch} step={2} label="Editar negocio" />
-                <EditLink search={commercialSearch} step={3} label="Editar cliente" />
-                <EditLink search={commercialSearch} step={4} label="Editar mecanismo" />
-                <EditLink search={commercialSearch} step={5} label="Editar canales" />
-                <EditLink search={commercialSearch} step={6} label="Editar economía" />
+                <EditLink search={commercialSearch} step={2} label={t("Editar negocio")} />
+                <EditLink search={commercialSearch} step={3} label={t("Editar cliente")} />
+                <EditLink search={commercialSearch} step={4} label={t("Editar mecanismo")} />
+                <EditLink search={commercialSearch} step={5} label={t("Editar canales")} />
+                <EditLink search={commercialSearch} step={6} label={t("Editar economía")} />
               </div>
             </div>
 
             <div className="mt-4 grid gap-4 lg:grid-cols-2">
               <SectionCard
-                title="Negocio"
+                title={t("Negocio")}
                 items={[
-                  ["Empresa", step2?.businessName ?? "Pendiente"],
-                  ["Industria", step2?.industry ?? "Pendiente"],
-                  ["Oferta", step2?.productType ?? "Pendiente"],
-                  ["Modelo", step2?.revenueModel ?? "Pendiente"],
+                  [t("Empresa"), step2?.businessName ?? t("Pendiente")],
+                  [t("Industria"), step2?.industry ?? t("Pendiente")],
+                  [t("Oferta"), step2?.productType ?? t("Pendiente")],
+                  [t("Modelo"), step2?.revenueModel ?? t("Pendiente")],
                 ]}
               />
               <SectionCard
-                title="Cliente Ideal"
+                title={t("Cliente Ideal")}
                 items={[
-                  ["Perfil", clientIdeal],
-                  ["Dolor", step3?.mainPain ?? "Pendiente"],
-                  ["Resultado", step3?.mainOutcome ?? "Pendiente"],
-                  ["Frecuencia compra", step2?.purchaseFrequency ?? "Pendiente"],
+                  [t("Perfil"), clientIdeal],
+                  [t("Dolor"), step3?.mainPain ?? t("Pendiente")],
+                  [t("Resultado"), step3?.mainOutcome ?? t("Pendiente")],
+                  [t("Frecuencia compra"), step2?.purchaseFrequency ?? t("Pendiente")],
                 ]}
               />
               <SectionCard
-                title="Mecanismo comercial"
+                title={t("Mecanismo comercial")}
                 items={[
-                  ["Objecion", step4?.topObjection ?? "Pendiente"],
-                  ["Resolucion", step4?.topObjectionResolution ?? "Pendiente"],
-                  ["Competencia", step4?.mainCompetitors?.join(", ") ?? "Pendiente"],
-                  ["Alternativas fallan", step4?.whyCompetitorsFail ?? "Pendiente"],
-                  ["Diferenciador", step4?.uniqueDifferentiator ?? "Pendiente"],
+                  [t("Objecion"), step4?.topObjection ?? t("Pendiente")],
+                  [t("Resolucion"), step4?.topObjectionResolution ?? t("Pendiente")],
+                  [t("Competencia"), step4?.mainCompetitors?.join(", ") ?? t("Pendiente")],
+                  [t("Alternativas fallan"), step4?.whyCompetitorsFail ?? t("Pendiente")],
+                  [t("Diferenciador"), step4?.uniqueDifferentiator ?? t("Pendiente")],
                 ]}
               />
               <SectionCard
-                title="Operación y economía"
+                title={t("Operación y economía")}
                 items={[
-                  ["Canales", step5?.activeChannels?.map((channel) => channel.channel === "custom" ? channel.customName ?? "Canal personalizado" : channel.channel).join(", ") ?? "Pendiente"],
-                  ["Etapas", step5?.selectedFlows?.join(", ") ?? "Pendiente"],
-                  ["Ticket declarado", step6?.clientValue ?? "Pendiente"],
-                  ["Respuesta a leads", step6?.leadResponseTime ?? "Pendiente"],
+                  [t("Canales"), step5?.activeChannels?.map((channel) => channel.channel === "custom" ? channel.customName ?? t("Canal personalizado") : channel.channel).join(", ") ?? t("Pendiente")],
+                  [t("Etapas"), step5?.selectedFlows?.join(", ") ?? t("Pendiente")],
+                  [t("Ticket declarado"), step6?.clientValue ?? t("Pendiente")],
+                  [t("Respuesta a leads"), step6?.leadResponseTime ?? t("Pendiente")],
                 ]}
               />
             </div>
           </section>
 
           <aside className="rounded-3xl border border-white/10 bg-white/5 p-5">
-            <p className="text-sm font-medium text-stone-100">Acceso Pre-Trial</p>
+            <p className="text-sm font-medium text-stone-100">{t("Acceso Pre-Trial")}</p>
             <p className="mt-2 text-sm text-stone-300">
-              Tu resumen de respuestas está disponible en este navegador. Tu prueba de 14 días comienza cuando la plataforma esté lista para operar. Para preparar tu activación,
-              agenda tu Llamada de Activación (30 min).
+              {t("Tu resumen de respuestas está disponible en este navegador. Tu prueba de 14 días comienza cuando la plataforma esté lista para operar. Para preparar tu activación, agenda tu Llamada de Activación (30 min).")}
             </p>
             <ul className="mt-4 space-y-2 text-sm">
-              <li className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-stone-200">Bot de WhatsApp: sujeto a configuración y validación</li>
-              <li className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-stone-200">One-pager: sujeto a preparación y revisión</li>
-              <li className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-stone-200">ICP básico: sujeto a disponibilidad del diagnóstico</li>
-              <li className="rounded-xl border border-amber-300/30 bg-amber-300/10 px-3 py-2 text-amber-100">Activación de módulos: pendiente de confirmación</li>
+              <li className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-stone-200">{t("Bot de WhatsApp: sujeto a configuración y validación")}</li>
+              <li className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-stone-200">{t("One-pager: sujeto a preparación y revisión")}</li>
+              <li className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-stone-200">{t("ICP básico: sujeto a disponibilidad del diagnóstico")}</li>
+              <li className="rounded-xl border border-amber-300/30 bg-amber-300/10 px-3 py-2 text-amber-100">{t("Activación de módulos: pendiente de confirmación")}</li>
             </ul>
 
             {opportunity && (
               <div className="mt-5 rounded-2xl border border-rose-300/30 bg-rose-300/10 p-4">
-                <p className="text-xs uppercase tracking-[0.18em] text-rose-100">Costo de no activar</p>
-                <p className="mt-2 text-lg font-semibold text-white">{formatCurrency(opportunity.totalMonthly)} / mes</p>
+                <p className="text-xs uppercase tracking-[0.18em] text-rose-100">{t("Costo de no activar")}</p>
+                <p className="mt-2 text-lg font-semibold text-white">{formatCurrency(opportunity.totalMonthly)} {t("/ mes")}</p>
                 <p className="mt-2 text-xs text-rose-100/90">
-                  Tiempo: {formatCurrency(opportunity.timeCostMonthly)} · Leads perdidos: {formatCurrency(opportunity.lostLeadsValueMonthly)} · Potencial: {formatCurrency(opportunity.growthValueMonthly)}
+                  {t("Tiempo:")} {formatCurrency(opportunity.timeCostMonthly)} {t("· Leads perdidos:")} {formatCurrency(opportunity.lostLeadsValueMonthly)} {t("· Potencial:")} {formatCurrency(opportunity.growthValueMonthly)}
                 </p>
               </div>
             )}
@@ -228,7 +229,7 @@ export function CompleteScreen() {
               onClick={handleScheduleCall}
               className="mt-5 block rounded-full bg-cyan-300 px-5 py-3 text-center text-sm font-semibold text-stone-950"
             >
-              Agendar mi llamada
+              {t("Agendar mi llamada")}
             </button>
 
             <button
@@ -236,7 +237,7 @@ export function CompleteScreen() {
               onClick={goToActivation}
               className="mt-3 block w-full rounded-full border border-white/15 px-5 py-2.5 text-center text-sm font-semibold text-stone-200"
             >
-              Ver mi activación
+              {t("Ver mi activación")}
             </button>
 
             {liveTools && <button
@@ -244,23 +245,23 @@ export function CompleteScreen() {
               onClick={goToInternalDiagnostic}
               className="mt-3 block w-full rounded-full border border-cyan-300/30 bg-cyan-300/10 px-5 py-2.5 text-center text-sm font-semibold text-cyan-100"
             >
-              Vista interna del diagnóstico
+              {t("Vista interna del diagnóstico")}
             </button>}
             <div className="mt-5 rounded-2xl border border-white/10 bg-slate-950/70 p-4">
-              <p className="text-xs uppercase tracking-[0.18em] text-stone-400">Acciones de sesión</p>
+              <p className="text-xs uppercase tracking-[0.18em] text-stone-400">{t("Acciones de sesión")}</p>
               <div className="mt-3 flex flex-wrap gap-3">
                 <Link
                   href={commercialContextHref("/wizard/step/1", commercialSearch)}
                   className="rounded-full border border-cyan-300/40 bg-cyan-300/10 px-5 py-2.5 text-sm font-semibold text-cyan-100"
                 >
-                  Revisar desde paso 1
+                  {t("Revisar desde paso 1")}
                 </Link>
                 <button
                   type="button"
                   onClick={reset}
                   className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200"
                 >
-                  Limpiar borrador
+                  {t("Limpiar borrador")}
                 </button>
               </div>
             </div>

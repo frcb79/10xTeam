@@ -1,5 +1,7 @@
 "use client";
 
+import { useWizardCopy } from "@/lib/trial/wizard-copy";
+
 import { useMemo, useState } from "react";
 import { useWizard } from "@/hooks/useWizard";
 import type { ChannelConfig, ContentFormat, CustomFlow, FunnelFlow } from "@/types/wizard.types";
@@ -45,6 +47,7 @@ const FLOW_OPTIONS: Array<{ value: FunnelFlow; label: string; description: strin
 ];
 
 export function Step5Channels() {
+  const t = useWizardCopy();
   const { state, updateStep5, goPrev, goNext } = useWizard();
   const current = state.answers.step5;
   const initialCustomChannels = (current?.activeChannels ?? [])
@@ -147,15 +150,15 @@ export function Step5Channels() {
 
   return (
     <div className="rounded-[2rem] border border-white/10 bg-white/5 p-6 md:p-8">
-      <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">Paso 5 · Canales y flujos</p>
-      <h2 className="mt-3 text-3xl font-semibold text-stone-50">Define dónde opera el sistema y cómo avanza tu cliente</h2>
+      <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">{t("Paso 5 · Canales y flujos")}</p>
+      <h2 className="mt-3 text-3xl font-semibold text-stone-50">{t("Define dónde opera el sistema y cómo avanza tu cliente")}</h2>
       <p className="mt-3 max-w-3xl text-sm leading-6 text-stone-300">
-        Aquí elegimos los canales prioritarios, el canal principal de contacto y las etapas reales de tu proceso comercial.
+        {t("Aquí elegimos los canales prioritarios, el canal principal de contacto y las etapas reales de tu proceso comercial.")}
       </p>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-2">
         <section className="rounded-3xl border border-white/10 bg-slate-950/60 p-5">
-          <p className="mb-3 text-sm font-medium text-stone-100">Canales prioritarios</p>
+          <p className="mb-3 text-sm font-medium text-stone-100">{t("Canales prioritarios")}</p>
           <div className="grid gap-2 sm:grid-cols-2">
             {CHANNELS.map((channel) => {
               const active = selectedChannels.includes(channel.value);
@@ -166,20 +169,20 @@ export function Step5Channels() {
                   onClick={() => toggleChannel(channel.value)}
                   className={`rounded-2xl border px-4 py-3 text-left transition ${active ? "border-cyan-300/60 bg-cyan-300/10 text-cyan-100" : "border-white/10 bg-white/5 text-stone-300"}`}
                 >
-                  <div className="text-sm font-semibold">{channel.label}</div>
-                  <div className="mt-1 text-xs text-stone-400">{channel.description}</div>
+                  <div className="text-sm font-semibold">{t(channel.label)}</div>
+                  <div className="mt-1 text-xs text-stone-400">{t(channel.description)}</div>
                 </button>
               );
             })}
           </div>
 
           <div className="mt-5 rounded-2xl border border-white/10 bg-white/5 p-4">
-            <p className="text-xs uppercase tracking-[0.14em] text-cyan-200">Agregar canal prioritario</p>
+            <p className="text-xs uppercase tracking-[0.14em] text-cyan-200">{t("Agregar canal prioritario")}</p>
             <div className="mt-3 flex gap-2">
               <input
                 value={customChannelInput}
                 onChange={(event) => setCustomChannelInput(event.target.value)}
-                placeholder="Ej. Telegram o Llamada telefónica"
+                placeholder={t("Ej. Telegram o Llamada telefónica")}
                 className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2 text-sm text-stone-100 outline-none focus:border-cyan-300/60"
               />
               <button
@@ -187,7 +190,7 @@ export function Step5Channels() {
                 onClick={addCustomChannel}
                 className="rounded-xl border border-cyan-300/40 bg-cyan-300/10 px-3 py-2 text-xs font-semibold text-cyan-100"
               >
-                Agregar
+                {t("Agregar")}
               </button>
             </div>
 
@@ -209,7 +212,7 @@ export function Step5Channels() {
         </section>
 
         <section className="rounded-3xl border border-white/10 bg-slate-950/60 p-5">
-          <p className="mb-3 text-sm font-medium text-stone-100">Canal preferido de contacto</p>
+          <p className="mb-3 text-sm font-medium text-stone-100">{t("Canal preferido de contacto")}</p>
           <div className="grid gap-2 sm:grid-cols-2">
             {CONTACT_METHODS.map((method) => {
               const active = preferredContactMethod === method.value;
@@ -220,8 +223,8 @@ export function Step5Channels() {
                   onClick={() => setPreferredContactMethod(method.value)}
                   className={`rounded-2xl border px-4 py-3 text-left transition ${active ? "border-teal-300/70 bg-teal-300/10 text-teal-100" : "border-white/10 bg-white/5 text-stone-300"}`}
                 >
-                  <div className="text-sm font-semibold">{method.label}</div>
-                  <div className="mt-1 text-xs text-stone-400">El canal que más facilita la respuesta</div>
+                  <div className="text-sm font-semibold">{t(method.label)}</div>
+                  <div className="mt-1 text-xs text-stone-400">{t("El canal que más facilita la respuesta")}</div>
                 </button>
               );
             })}
@@ -229,9 +232,9 @@ export function Step5Channels() {
         </section>
 
         <section className="rounded-3xl border border-white/10 bg-slate-950/60 p-5 xl:col-span-2">
-          <p className="mb-3 text-sm font-medium text-stone-100">Flujos de ventas y etapas del negocio</p>
+          <p className="mb-3 text-sm font-medium text-stone-100">{t("Flujos de ventas y etapas del negocio")}</p>
           <p className="mb-4 text-xs text-stone-400">
-            Selecciona las etapas que ya existen en tu negocio. También puedes agregar una etapa personalizada propia.
+            {t("Selecciona las etapas que ya existen en tu negocio. También puedes agregar una etapa personalizada propia.")}
           </p>
           <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
             {FLOW_OPTIONS.map((flow) => {
@@ -243,23 +246,23 @@ export function Step5Channels() {
                   onClick={() => toggleFlow(flow.value)}
                   className={`rounded-2xl border px-4 py-3 text-left transition ${active ? "border-emerald-300/60 bg-emerald-300/10 text-emerald-100" : "border-white/10 bg-white/5 text-stone-300"}`}
                 >
-                  <div className="text-sm font-semibold">{flow.label}</div>
-                  <div className="mt-1 text-xs text-stone-400">{flow.description}</div>
+                  <div className="text-sm font-semibold">{t(flow.label)}</div>
+                  <div className="mt-1 text-xs text-stone-400">{t(flow.description)}</div>
                 </button>
               );
             })}
           </div>
 
           <div className="mt-6 rounded-3xl border border-white/10 bg-white/5 p-4">
-            <p className="text-sm font-medium text-stone-100">Agregar etapa personalizada</p>
+            <p className="text-sm font-medium text-stone-100">{t("Agregar etapa personalizada")}</p>
             <div className="mt-4 grid gap-3 md:grid-cols-2">
-              <input value={customFlowName} onChange={(event) => setCustomFlowName(event.target.value)} placeholder="Nombre de la etapa" className="rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" />
-              <input value={customFlowStage} onChange={(event) => setCustomFlowStage(event.target.value)} placeholder="Ej. después de demo" className="rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" />
-              <textarea value={customFlowDescription} onChange={(event) => setCustomFlowDescription(event.target.value)} placeholder="Describe qué pasa en esta etapa" className="min-h-24 rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60 md:col-span-1" />
-              <textarea value={customFlowGoal} onChange={(event) => setCustomFlowGoal(event.target.value)} placeholder="Qué debe hacer el documento o material aquí" className="min-h-24 rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60 md:col-span-1" />
+              <input value={customFlowName} onChange={(event) => setCustomFlowName(event.target.value)} placeholder={t("Nombre de la etapa")} className="rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" />
+              <input value={customFlowStage} onChange={(event) => setCustomFlowStage(event.target.value)} placeholder={t("Ej. después de demo")} className="rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" />
+              <textarea value={customFlowDescription} onChange={(event) => setCustomFlowDescription(event.target.value)} placeholder={t("Describe qué pasa en esta etapa")} className="min-h-24 rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60 md:col-span-1" />
+              <textarea value={customFlowGoal} onChange={(event) => setCustomFlowGoal(event.target.value)} placeholder={t("Qué debe hacer el documento o material aquí")} className="min-h-24 rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60 md:col-span-1" />
             </div>
             <button type="button" onClick={addCustomFlow} className="mt-4 rounded-full border border-cyan-300/40 bg-cyan-300/10 px-4 py-2 text-sm font-medium text-cyan-100">
-              Agregar etapa
+              {t("Agregar etapa")}
             </button>
           </div>
 
@@ -270,7 +273,7 @@ export function Step5Channels() {
                   <p className="text-sm font-semibold text-stone-50">{flow.name}</p>
                   <p className="mt-1 text-xs text-stone-400">{flow.contactStage}</p>
                   <p className="mt-2 text-sm text-stone-300">{flow.description}</p>
-                  <p className="mt-2 text-xs text-teal-200">Sirve para: {flow.goalWithMaterials}</p>
+                  <p className="mt-2 text-xs text-teal-200">{t("Sirve para:")} {flow.goalWithMaterials}</p>
                 </article>
               ))}
             </div>
@@ -279,8 +282,8 @@ export function Step5Channels() {
       </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <button type="button" onClick={goPrev} className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200">Atrás</button>
-        <button type="button" onClick={handleContinue} disabled={!valid} className="rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-stone-950 disabled:cursor-not-allowed disabled:opacity-50">Continuar a economia</button>
+        <button type="button" onClick={goPrev} className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200">{t("Atrás")}</button>
+        <button type="button" onClick={handleContinue} disabled={!valid} className="rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-stone-950 disabled:cursor-not-allowed disabled:opacity-50">{t("Continuar a economia")}</button>
       </div>
     </div>
   );
