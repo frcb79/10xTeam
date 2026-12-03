@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { commercialContextHref } from "@/lib/trial/commercial-context";
 import { useEffect, useMemo, useState } from "react";
 import { loadCurrentDiagnostic, saveCurrentDiagnostic } from "@/lib/diagnostic-storage";
 import type { DiagnosticRecord } from "@/types/diagnostic.types";
@@ -24,6 +25,8 @@ function BlurredLine({ label, value }: { label: string; value: string }) {
 
 export default function ActivacionPage() {
   const [diagnostic, setDiagnostic] = useState<DiagnosticRecord | null>(null);
+  const [commercialSearch, setCommercialSearch] = useState("");
+  useEffect(() => { setCommercialSearch(window.location.search); }, []);
 
   const handleScheduleCall = () => {
     if (diagnostic) {
@@ -99,7 +102,7 @@ export default function ActivacionPage() {
             Completa el wizard para generar tu diagnóstico y desbloquear el preview de activación.
           </p>
           <Link
-            href="/wizard"
+            href={commercialContextHref("/wizard", commercialSearch)}
             className="mt-6 inline-flex rounded-full bg-cyan-300 px-6 py-3 text-sm font-semibold text-slate-950"
           >
             Ir al wizard
@@ -163,7 +166,7 @@ export default function ActivacionPage() {
             </a>
 
             <Link
-              href="/wizard/complete"
+              href={commercialContextHref("/wizard/complete", commercialSearch)}
               className="mt-3 block rounded-full border border-white/15 px-5 py-2.5 text-center text-sm font-semibold text-stone-200"
             >
               Volver al resumen

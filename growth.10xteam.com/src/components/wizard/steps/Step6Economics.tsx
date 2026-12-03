@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { currentCommercialHref } from "@/lib/trial/commercial-context";
 import { useWizard } from "@/hooks/useWizard";
 import type {
   AcquisitionCostBand,
@@ -149,7 +150,7 @@ export function Step6Economics() {
     });
 
     setStatus("processing");
-    router.push("/wizard/processing");
+    router.push(currentCommercialHref("/wizard/processing"));
   };
 
   return (

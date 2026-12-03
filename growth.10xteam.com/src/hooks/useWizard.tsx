@@ -94,6 +94,7 @@ function wizardReducer(state: WizardState, action: WizardAction): WizardState {
 
 interface WizardContextValue {
   state: WizardState;
+  hydrated: boolean;
   goToStep: (step: WizardStep) => void;
   goNext: () => void;
   goPrev: () => void;
@@ -183,6 +184,7 @@ export function WizardProvider({ children }: { children: React.ReactNode }) {
 
   const value: WizardContextValue = {
     state,
+    hydrated,
     goToStep,
     goNext,
     goPrev,

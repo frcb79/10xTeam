@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { currentCommercialHref } from "@/lib/trial/commercial-context";
 import { useWizard } from "@/hooks/useWizard";
@@ -23,28 +23,28 @@ const STEP_COMPONENTS = {
 
 export function WizardShell({ initialStep }: { initialStep: 1 | 2 | 3 | 4 | 5 | 6 }) {
   const router = useRouter();
-  const { state, goToStep } = useWizard();
+  const { state, goToStep, hydrated } = useWizard();
+  const syncedRouteStep = useRef<number | null>(null);
 
+  // Wait for session hydration before reconciling URL and state. On a newly
+  // requested step the URL wins; subsequent step changes come from the wizard.
   useEffect(() => {
+    if (!hydrated) return;
+    if (syncedRouteStep.current !== initialStep) {
+      syncedRouteStep.current = initialStep;
+      if (state.currentStep !== initialStep) {
+        goToStep(initialStep);
+        return;
+      }
+    }
+    if (state.status === "processing" || state.status === "complete") {
+      router.replace(currentCommercialHref(state.status === "processing" ? "/wizard/processing" : "/wizard/complete"));
+      return;
+    }
     if (state.currentStep !== initialStep) {
-      goToStep(initialStep);
+      router.replace(currentCommercialHref(`/wizard/step/${state.currentStep}`), { scroll: false });
     }
-    // Solo sincronizar cuando cambia la URL inicial para evitar "rebotes" de step.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialStep, goToStep]);
-
-  useEffect(() => {
-    router.replace(currentCommercialHref(`/wizard/step/${state.currentStep}`), { scroll: false });
-  }, [router, state.currentStep]);
-
-  useEffect(() => {
-    if (state.status === "processing") {
-      router.replace(currentCommercialHref("/wizard/processing"));
-    }
-    if (state.status === "complete") {
-      router.replace(currentCommercialHref("/wizard/complete"));
-    }
-  }, [router, state.status]);
+  }, [hydrated, initialStep, goToStep, router, state.currentStep, state.status]);
 
   const CurrentStep = STEP_COMPONENTS[state.currentStep];
 

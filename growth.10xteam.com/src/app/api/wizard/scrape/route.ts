@@ -5,6 +5,10 @@ interface ScrapeRequestBody {
 }
 
 export async function POST(request: Request) {
+  // Preview QA is manual; never contact external sites or metered AI services.
+  if (process.env.VERCEL_ENV === "preview") {
+    return NextResponse.json({ error: "Preview: use manual wizard entry." }, { status: 409 });
+  }
   try {
     const body = (await request.json()) as ScrapeRequestBody;
     const websiteUrl = body.websiteUrl?.trim();
