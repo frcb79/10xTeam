@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { localizeGrowthHtml } from "./localize";
+import { localizeCommercialScripts } from "./commercial-script-en";
 import { EARLY_ACCESS_STYLES, EARLY_ACCESS_MODAL } from "./early-access";
 
 type Page = "growth" | "precios" | "comparador" | "soluciones";
@@ -56,6 +57,7 @@ export async function renderCommercialPage(request:Request,page:Page){
  html=html.replaceAll("Vista de referencia de la campaña","Indicador promocional estimado; no es un recuento de clientes");
  const previewNote = process.env.VERCEL_ENV !== "production" ? '<p class="ea-stage-note" style="color:#a4e7cc">'+(lang==="en"?"Preview: no lead data is saved or billing activated.":"Preview: no se guardan prospectos ni se activa ningún cobro.")+'</p>' : "";
  html=html.replace("</head>",EARLY_ACCESS_STYLES+STYLE+"</head>").replace("</body>",earlyModal().replace('<form class="ea-form"',previewNote+'<form class="ea-form"')+"</body>");
+ if(lang==="en")html=localizeCommercialScripts(html);
  html=localizeGrowthHtml(html,lang);
  // Native localization currently defaults canonical and switch links to home; make them page-aware.
  html=html.replace(/<span id="growth-language-switch"[^>]*>[\s\S]*?<\/a><\/span>/,switcher(url,page,lang));
