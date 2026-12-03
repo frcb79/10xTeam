@@ -79,6 +79,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true, nextUrl: "/wizard/step/1?" + nextParams.toString() }, { status: 200 });
     }
     const { error } = await supabase.from("contact_leads").insert({ ...payload, status: "waitlist" });
+    // A concurrent insert can win after the lookup. Only the Early Access
+    // unique index is treated as an idempotent registration, never another constraint.
+    if (error?.code === "23505" && error.message.includes("contact_leads_growth_early_access_email_uidx")) {
+      return NextResponse.json({ ok: true, nextUrl: "/wizard/step/1?" + nextParams.toString() }, { status: 200 });
+    }
     if (error) throw error;
     const stats = await getStats();
     return NextResponse.json(
