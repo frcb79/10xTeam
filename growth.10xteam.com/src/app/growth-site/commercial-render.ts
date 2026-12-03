@@ -49,7 +49,8 @@ export async function renderCommercialPage(request:Request,page:Page){
  });
  html=html.replaceAll("/ 1,000 lugares","/ 1,000 · avance estimado");
  html=html.replaceAll("Vista de referencia de la campaña","Indicador promocional estimado; no es un recuento de clientes");
- html=html.replace("</head>",EARLY_ACCESS_STYLES+STYLE+"</head>").replace("</body>",earlyModal()+"</body>");
+ const previewNote = process.env.VERCEL_ENV !== "production" ? '<p class="ea-stage-note" style="color:#a4e7cc">'+(lang==="en"?"Preview: no lead data is saved or billing activated.":"Preview: no se guardan prospectos ni se activa ningún cobro.")+'</p>' : "";
+ html=html.replace("</head>",EARLY_ACCESS_STYLES+STYLE+"</head>").replace("</body>",earlyModal().replace('<form class="ea-form"',previewNote+'<form class="ea-form"')+"</body>");
  html=localizeGrowthHtml(html,lang);
  // Native localization currently defaults canonical and switch links to home; make them page-aware.
  html=html.replace(/<span id="growth-language-switch"[^>]*>[\s\S]*?<\/a><\/span>/,switcher(url,page,lang));
@@ -58,7 +59,7 @@ export async function renderCommercialPage(request:Request,page:Page){
  html=html.replace(/<title>[^<]*<\/title>/,"<title>"+TITLES[page][lang==="en"?1:0]+"</title>");
  html=html.replace(/(href="https:\/\/growth\.10xteam\.com\.mx\/)\?lang=(es|en)"/g,(_,prefix:string,l:string)=>prefix+PATHS[page].slice(1)+"?lang="+l+'"');
  // English dictionary extends the original native dictionary. Full catalogue translation is a separate QA gate.
- if(lang==="en")html=html.replace(/<(?!script|style)([^<>]*)>/g,m=>m);
+
  html=html.replace("</body>","<script>"+RUNTIME+"</script></body>");
  return new Response(html,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store"}});
 }

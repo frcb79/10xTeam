@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { currentCommercialHref } from "@/lib/trial/commercial-context";
 import { useWizard } from "@/hooks/useWizard";
 import { calculateOpportunity, formatCurrency } from "@/lib/utils/opportunity";
 
@@ -45,7 +46,7 @@ export function ProcessingScreen() {
 
   const handleContinue = () => {
     setStatus("complete");
-    router.replace("/wizard/complete");
+    router.replace(currentCommercialHref("/wizard/complete"));
   };
 
   const activeStageIndex = useMemo(() => {

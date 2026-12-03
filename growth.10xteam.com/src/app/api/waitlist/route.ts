@@ -46,6 +46,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Nombre, empresa y un email válido son obligatorios." }, { status: 400 });
     }
 
+    // Preview and local QA must never write lead data to the live project.
+    if (process.env.VERCEL_ENV !== "production") {
+      return NextResponse.json({ok:true,preview:true,nextUrl:"/wizard/step/1?"+nextParams.toString()},{status:200});
+    }
+
     const supabase = createServiceClient();
     if (!supabase) return NextResponse.json({ error: "Servicio temporalmente no disponible." }, { status: 503 });
 

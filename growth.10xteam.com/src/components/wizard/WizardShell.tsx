@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { currentCommercialHref } from "@/lib/trial/commercial-context";
 import { useWizard } from "@/hooks/useWizard";
 import { WizardProgress } from "@/components/wizard/WizardProgress";
 import { Step1Entry } from "@/components/wizard/steps/Step1Entry";
@@ -33,15 +34,15 @@ export function WizardShell({ initialStep }: { initialStep: 1 | 2 | 3 | 4 | 5 | 
   }, [initialStep, goToStep]);
 
   useEffect(() => {
-    router.replace(`/wizard/step/${state.currentStep}`, { scroll: false });
+    router.replace(currentCommercialHref(`/wizard/step/${state.currentStep}`), { scroll: false });
   }, [router, state.currentStep]);
 
   useEffect(() => {
     if (state.status === "processing") {
-      router.replace("/wizard/processing");
+      router.replace(currentCommercialHref("/wizard/processing"));
     }
     if (state.status === "complete") {
-      router.replace("/wizard/complete");
+      router.replace(currentCommercialHref("/wizard/complete"));
     }
   }, [router, state.status]);
 

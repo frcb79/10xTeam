@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import { currentCommercialHref } from "@/lib/trial/commercial-context";
 import { useWizard } from "@/hooks/useWizard";
 import { calculateOpportunity, formatCurrency } from "@/lib/utils/opportunity";
 import {
@@ -104,7 +105,7 @@ export function CompleteScreen() {
     void persistCurrentDiagnostic(diagnostic)
       .then(() => updateDiagnosticStatus(diagnostic, "call_pending"))
       .finally(() => {
-        router.push("/activacion");
+        router.push(currentCommercialHref("/activacion"));
       });
   };
 
@@ -198,7 +199,7 @@ export function CompleteScreen() {
           <aside className="rounded-3xl border border-white/10 bg-white/5 p-5">
             <p className="text-sm font-medium text-stone-100">Acceso Pre-Trial</p>
             <p className="mt-2 text-sm text-stone-300">
-              Tu plataforma está lista y tu bot ya está activo. Para activar tu trial completo de 14 días,
+              Tu diagnóstico está listo. Tu prueba de 14 días comienza cuando la plataforma esté lista para operar. Para preparar tu activación,
               agenda tu Llamada de Activación (30 min).
             </p>
             <ul className="mt-4 space-y-2 text-sm">
