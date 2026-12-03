@@ -20,7 +20,7 @@ export async function GET(request: Request) {
     const requestUrl = new URL(request.url);
     const diagnosticId = requestUrl.searchParams.get("diagnosticId");
 
-    if (diagnosticId) {
+    if (diagnosticId && process.env.VERCEL_ENV !== "preview") {
       const persisted = await findDiagnosticRecordById(diagnosticId);
       if (persisted) {
         return NextResponse.json({ diagnostic: persisted, source: "supabase" });
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "diagnostic is required." }, { status: 400 });
     }
 
-    await upsertDiagnosticRecord(body.diagnostic);
+    if (process.env.VERCEL_ENV !== "preview") await upsertDiagnosticRecord(body.diagnostic);
 
     const response = NextResponse.json({ ok: true, source: "cookie" });
     response.cookies.set(DIAGNOSTIC_COOKIE_KEY, encodeDiagnostic(body.diagnostic), {
@@ -79,7 +79,7 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ error: "status is required." }, { status: 400 });
     }
 
-    if (body.diagnosticId) {
+    if (body.diagnosticId && process.env.VERCEL_ENV !== "preview") {
       const persisted = await updateDiagnosticRecordStatusById(body.diagnosticId, body.status);
       if (persisted) {
         const response = NextResponse.json({ ok: true, diagnostic: persisted, source: "supabase" });
@@ -109,7 +109,7 @@ export async function PATCH(request: Request) {
       status: body.status,
     };
 
-    await upsertDiagnosticRecord(updated);
+    if (process.env.VERCEL_ENV !== "preview") await upsertDiagnosticRecord(updated);
 
     const response = NextResponse.json({ ok: true, diagnostic: updated, source: "cookie" });
     response.cookies.set(DIAGNOSTIC_COOKIE_KEY, encodeDiagnostic(updated), {

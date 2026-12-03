@@ -9,6 +9,10 @@ interface GenerateDiagnosticBody {
 }
 
 export async function POST(request: Request) {
+  // Commercial QA must not invoke live AI or persist diagnostic records.
+  if (process.env.VERCEL_ENV === "preview") {
+    return NextResponse.json({ error: "Preview: live diagnostic generation is disabled." }, { status: 409 });
+  }
   try {
     const body = (await request.json()) as GenerateDiagnosticBody;
     if (!body.answers) return NextResponse.json({ error: "Wizard answers are required." }, { status: 400 });

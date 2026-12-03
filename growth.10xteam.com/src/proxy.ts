@@ -19,7 +19,9 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  return NextResponse.rewrite(new URL("/growth-site", request.url));
+  const destination = request.nextUrl.clone();
+  destination.pathname = "/growth-site";
+  return NextResponse.rewrite(destination);
 }
 
 export const config = {

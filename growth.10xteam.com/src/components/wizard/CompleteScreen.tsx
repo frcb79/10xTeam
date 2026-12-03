@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { currentCommercialHref } from "@/lib/trial/commercial-context";
+import { commercialContextHref, currentCommercialHref } from "@/lib/trial/commercial-context";
 import { useWizard } from "@/hooks/useWizard";
 import { calculateOpportunity, formatCurrency } from "@/lib/utils/opportunity";
 import {
@@ -20,6 +20,8 @@ export function CompleteScreen() {
   const { state, reset } = useWizard();
   const router = useRouter();
   const hasGeneratedReport = useRef(false);
+  const [commercialSearch, setCommercialSearch] = useState("");
+  useEffect(() => { setCommercialSearch(window.location.search); }, []);
   const step2 = state.answers.step2;
   const step3 = state.answers.step3_b2b ?? state.answers.step3_b2c;
   const step4 = state.answers.step4;
@@ -147,11 +149,11 @@ export function CompleteScreen() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm font-medium text-stone-100">Resumen estratégico por secciones</p>
               <div className="flex flex-wrap gap-2">
-                <EditLink step={2} label="Editar negocio" />
-                <EditLink step={3} label="Editar cliente" />
-                <EditLink step={4} label="Editar mecanismo" />
-                <EditLink step={5} label="Editar canales" />
-                <EditLink step={6} label="Editar economía" />
+                <EditLink search={commercialSearch} step={2} label="Editar negocio" />
+                <EditLink search={commercialSearch} step={3} label="Editar cliente" />
+                <EditLink search={commercialSearch} step={4} label="Editar mecanismo" />
+                <EditLink search={commercialSearch} step={5} label="Editar canales" />
+                <EditLink search={commercialSearch} step={6} label="Editar economía" />
               </div>
             </div>
 
@@ -203,10 +205,10 @@ export function CompleteScreen() {
               agenda tu Llamada de Activación (30 min).
             </p>
             <ul className="mt-4 space-y-2 text-sm">
-              <li className="rounded-xl border border-emerald-300/25 bg-emerald-300/10 px-3 py-2 text-emerald-100">✓ Bot de WhatsApp activo</li>
-              <li className="rounded-xl border border-emerald-300/25 bg-emerald-300/10 px-3 py-2 text-emerald-100">✓ One-pager listo para descargar</li>
-              <li className="rounded-xl border border-emerald-300/25 bg-emerald-300/10 px-3 py-2 text-emerald-100">✓ ICP básico visible en dashboard</li>
-              <li className="rounded-xl border border-amber-300/30 bg-amber-300/10 px-3 py-2 text-amber-100">✗ Demás módulos bloqueados hasta llamada</li>
+              <li className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-stone-200">Bot de WhatsApp: sujeto a configuración y validación</li>
+              <li className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-stone-200">One-pager: sujeto a preparación y revisión</li>
+              <li className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-stone-200">ICP básico: sujeto a disponibilidad del diagnóstico</li>
+              <li className="rounded-xl border border-amber-300/30 bg-amber-300/10 px-3 py-2 text-amber-100">Activación de módulos: pendiente de confirmación</li>
             </ul>
 
             {opportunity && (
@@ -246,7 +248,7 @@ export function CompleteScreen() {
               <p className="text-xs uppercase tracking-[0.18em] text-stone-400">Acciones de sesión</p>
               <div className="mt-3 flex flex-wrap gap-3">
                 <Link
-                  href="/wizard/step/1"
+                  href={commercialContextHref("/wizard/step/1", commercialSearch)}
                   className="rounded-full border border-cyan-300/40 bg-cyan-300/10 px-5 py-2.5 text-sm font-semibold text-cyan-100"
                 >
                   Revisar desde paso 1
@@ -298,10 +300,10 @@ function SectionCard({
   );
 }
 
-function EditLink({ step, label }: { step: 2 | 3 | 4 | 5 | 6; label: string }) {
+function EditLink({ step, label, search }: { step: 2 | 3 | 4 | 5 | 6; label: string; search: string }) {
   return (
     <Link
-      href={`/wizard/step/${step}`}
+      href={commercialContextHref(`/wizard/step/${step}`, search)}
       className="rounded-full border border-cyan-300/30 bg-cyan-300/10 px-3 py-1 text-xs font-medium text-cyan-100"
     >
       {label}
