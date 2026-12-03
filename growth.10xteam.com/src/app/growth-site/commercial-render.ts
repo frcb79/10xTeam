@@ -42,6 +42,11 @@ function earlyModal(){
 export async function renderCommercialPage(request:Request,page:Page){
  const url=new URL(request.url),lang=url.searchParams.get("lang")==="en"?"en":"es";
  let html=await readFile(path.join(process.cwd(),"commercial-views",page+".html"),"utf8");
+ // Keep approved templates intact; remove review-only notices and align launch availability.
+ html=html.replace(/<div class="review">Vista de revisión comercial[^<]*<\/div>/g,"").replace(/<p class="preview-note">Vista de revisión cromática local[^<]*<\/p>/g,"");
+ html=html.replaceAll("Acceso inmediato al completar el Wizard","Acceso cuando tu cuenta esté lista");
+ html=html.replaceAll("<span>Términos y condiciones</span>",'<a href="https://10xteam.com.mx/legal/terminos">Términos y condiciones</a>');
+ html=html.replaceAll("<span>Cookies</span>",'<a href="https://10xteam.com.mx/legal/aviso">Cookies y privacidad</a>');
  // Port approved view templates; preserve original production source files and server endpoints.
  html=html.replace(/<a\b[^>]*>/gi,tag=>{
   if(page==="precios"&&/class="brand official-brand"/.test(tag))tag=tag.replace(/href="[^"]+"/,'href="/"');

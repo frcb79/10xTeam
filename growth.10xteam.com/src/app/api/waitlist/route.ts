@@ -54,13 +54,14 @@ export async function POST(request: Request) {
     const supabase = createServiceClient();
     if (!supabase) return NextResponse.json({ error: "Servicio temporalmente no disponible." }, { status: 503 });
 
-    const { data: existing } = await supabase
+    const { data: existing, error: lookupError } = await supabase
       .from("contact_leads")
       .select("id")
       .eq("source", SOURCE)
       .eq("service_type", SERVICE_TYPE)
       .eq("email", email)
       .maybeSingle();
+    if (lookupError) return NextResponse.json({ error: "No se pudo verificar el registro previo. Intenta nuevamente." }, { status: 503 });
 
     const payload = {
       name,
@@ -69,7 +70,6 @@ export async function POST(request: Request) {
       service_type: SERVICE_TYPE,
       message: JSON.stringify({ company, plan, intent, lang, privacyAcceptedAt: new Date().toISOString() }),
       source: SOURCE,
-      status: "waitlist",
       updated_at: new Date().toISOString(),
     };
 
@@ -79,7 +79,7 @@ export async function POST(request: Request) {
       if (error) throw error;
       id = data.id;
     } else {
-      const { data, error } = await supabase.from("contact_leads").insert(payload).select("id").single();
+      const { data, error } = await supabase.from("contact_leads").insert({ ...payload, status: "waitlist" }).select("id").single();
       if (error) throw error;
       id = data.id;
     }
