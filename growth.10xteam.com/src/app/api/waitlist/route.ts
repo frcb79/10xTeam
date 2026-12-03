@@ -73,21 +73,17 @@ export async function POST(request: Request) {
       updated_at: new Date().toISOString(),
     };
 
-    let id: string | null = null;
+    // This is a public registration endpoint. Existing contacts must not be
+    // overwritten by an unauthenticated request, and service_role is insert-only.
     if (existing?.id) {
-      const { data, error } = await supabase.from("contact_leads").update(payload).eq("id", existing.id).select("id").single();
-      if (error) throw error;
-      id = data.id;
-    } else {
-      const { data, error } = await supabase.from("contact_leads").insert({ ...payload, status: "waitlist" }).select("id").single();
-      if (error) throw error;
-      id = data.id;
+      return NextResponse.json({ ok: true, nextUrl: "/wizard/step/1?" + nextParams.toString() }, { status: 200 });
     }
-
+    const { error } = await supabase.from("contact_leads").insert({ ...payload, status: "waitlist" });
+    if (error) throw error;
     const stats = await getStats();
     return NextResponse.json(
-      { ok: true, id, nextUrl: "/wizard/step/1?" + nextParams.toString(), ...(stats ?? {}) },
-      { status: existing?.id ? 200 : 201 },
+      { ok: true, nextUrl: "/wizard/step/1?" + nextParams.toString(), ...(stats ?? {}) },
+      { status: 201 },
     );
   } catch {
     return NextResponse.json({ error: "No pudimos registrar tu lugar. Intenta de nuevo." }, { status: 400 });

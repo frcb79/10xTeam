@@ -3,3 +3,5 @@ Base ab68fd19feb02e28d802c9c5c1bf830309271ed7. Branch preview only; no productio
 
 ## QA follow-up (03 Dec 2026)
 Removed review-only notices in the renderer, corrected immediate-access claim, linked the existing legal documents (cookies are addressed in the privacy notice), and extended English launch CTA and comparison labels. Existing waitlist lookup failures now fail closed rather than inserting a possible duplicate, and repeat registration no longer resets the lead status. Full catalogue translation and live browser/HTTP QA remain pending. No production writes or merge.
+
+Read-only verification of the live contact_leads schema: RLS enabled, service_role SELECT/INSERT allowed, UPDATE denied, no email composite unique index. Public repeat registration now returns success without overwriting an existing lead; chosen plan continues to Wizard but prior contact metadata stays unchanged. No public contact IDs returned. Concurrent duplicate prevention at the database level still requires separate review/authorization; no grant or migration applied.
