@@ -9,3 +9,5 @@ Read-only verification of the live contact_leads schema: RLS enabled, service_ro
 
 ## Bilingual launch and duplicate prevention follow-up
 HTTP QA authenticated via temporary preview access: seven successful responses on the V5 deployment. Wizard entry still renders Spanish for lang=en. Added all 220 feature title translations and corresponding accessibility labels, remaining identified Growth static text and selected Pricing copy. Descriptions/examples and dynamic labels still require review. Prepared a scoped partial unique index proposal in docs (not applied); public registration now treats only that index's unique violation as an idempotent repeat. No production changes.
+
+Pricing static visible text batch: 148 additional entries. Recovered 198 description translations from matching Spanish/English pairs embedded in the catalogue search index, with acronym/brand capitalization; semantic QA still required. Two user-limit descriptions translated from current Spanish source to retain the 10/unlimited rule.
