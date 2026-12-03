@@ -15,13 +15,13 @@ interface PrefillResponse {
 }
 
 export function Step1Entry() {
-  const { state, setWebsiteUrl, setScrapedContent, goNext, setError, setStatus } = useWizard();
+  const { state, websiteAnalysis, setWebsiteUrl, setScrapedContent, goNext, setError, setStatus } = useWizard();
   const [url, setUrl] = useState(state.websiteUrl ?? "");
   const [loading, setLoading] = useState(false);
   const [phase, setPhase] = useState<"idle" | "reading" | "analyzing" | "done" | "error">("idle");
 
   const handleAnalyze = async () => {
-    if (!url.trim()) return;
+    if (!websiteAnalysis || !url.trim()) return;
 
     setLoading(true);
     setError("");
@@ -71,6 +71,7 @@ export function Step1Entry() {
   };
 
   const handleManual = () => {
+    if (url.trim()) setWebsiteUrl(url.trim());
     setStatus("in_progress");
     goNext();
   };
@@ -81,7 +82,7 @@ export function Step1Entry() {
         <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">Paso 1 · Inicio</p>
         <h2 className="mt-3 text-3xl font-semibold text-stone-50 md:text-4xl">Arranquemos con tu negocio</h2>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-stone-300">
-          Si tienes sitio web, lo analizamos para pre-llenar la mayor parte del formulario. Si no, puedes continuar manualmente.
+          {websiteAnalysis ? "Si tienes sitio web, lo analizamos para pre-llenar la mayor parte del formulario. Si no, puedes continuar manualmente." : "Puedes indicar tu sitio web y completar las preguntas manualmente. El análisis automático se confirmará durante la activación."}
         </p>
 
         <div className="mt-8 rounded-3xl border border-cyan-300/15 bg-slate-950/70 p-5">
@@ -96,14 +97,14 @@ export function Step1Entry() {
           </label>
 
           <div className="mt-4 flex flex-wrap gap-3">
-            <button
+            {websiteAnalysis && <button
               type="button"
               onClick={handleAnalyze}
               disabled={loading || !url.trim()}
               className="rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-stone-950 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? "Analizando..." : "Analizar y pre-llenar"}
-            </button>
+            </button>}
             <button
               type="button"
               onClick={handleManual}
@@ -114,7 +115,7 @@ export function Step1Entry() {
           </div>
 
           <div className="mt-4 text-sm text-stone-400">
-            {phase === "idle" && "Puedes usar la URL o pasar directo al formulario."}
+            {phase === "idle" && (websiteAnalysis ? "Puedes usar la URL o pasar directo al formulario." : "No necesitas un sitio web para continuar.")}
             {phase === "reading" && "Leyendo el sitio..."}
             {phase === "analyzing" && "Extrayendo campos para pre-llenado..."}
             {phase === "done" && "Listo. Ya pre-llenamos lo que pudimos."}
@@ -126,9 +127,9 @@ export function Step1Entry() {
       <aside className="space-y-4 rounded-[2rem] border border-white/10 bg-slate-950/70 p-6">
         <p className="text-xs uppercase tracking-[0.22em] text-teal-300">Lo que ganas</p>
         <div className="space-y-3 text-sm text-stone-300">
-          <InfoCard title="Más velocidad" text="Empiezas con datos sugeridos en lugar de llenar todo desde cero." />
+          <InfoCard title="Más velocidad" text={websiteAnalysis ? "Empiezas con datos sugeridos en lugar de llenar todo desde cero." : "Avanza con preguntas concretas sobre tu negocio."} />
           <InfoCard title="Menos fricción" text="Si el sitio falla, seguimos manualmente sin romper el flujo." />
-          <InfoCard title="Mejor base" text="El contexto scrapeado alimenta el resto del wizard y los materiales." />
+          <InfoCard title="Mejor base" text="Tus respuestas ayudan a preparar el contexto para la activación." />
         </div>
         <ICPScoreMeter total={state.icpScore?.total ?? null} />
       </aside>

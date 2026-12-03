@@ -72,7 +72,7 @@ export function ProcessingScreen() {
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="text-sm font-medium text-stone-100">Avance de construccion</p>
-              <p className="text-xs text-stone-400">Etapas reales de procesamiento del diagnóstico</p>
+              <p className="text-xs text-stone-400">Preparación del resumen de tus respuestas</p>
             </div>
             <span className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1 text-sm font-semibold text-cyan-100">
               {progress}%
@@ -114,7 +114,7 @@ export function ProcessingScreen() {
           <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3">
             <p className="text-sm text-stone-300">
               {readyToContinue
-                ? "Tu diagnóstico ya está listo. Ahora puedes revisarlo y ajustar antes de agendar activación."
+                ? "Tu resumen ya está listo. Puedes revisarlo y ajustar antes de agendar activación."
                 : "Estamos terminando los ultimos ajustes para entregarte una version convincente y util."}
             </p>
             <button

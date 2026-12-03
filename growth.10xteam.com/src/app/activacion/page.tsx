@@ -117,7 +117,7 @@ export default function ActivacionPage() {
       <div className="rounded-[2rem] border border-white/10 bg-slate-950/85 p-8 shadow-[0_20px_60px_rgba(0,0,0,0.45)] md:p-10">
         <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">Activación · Preview</p>
         <h1 className="mt-3 text-3xl font-semibold text-stone-50 md:text-4xl">
-          Ya analizamos tu negocio. Aquí está tu preview estratégico.
+          Revisa el resumen de tus respuestas.
         </h1>
         <p className="mt-4 max-w-3xl text-sm leading-6 text-stone-300">
           Este preview es intencionalmente limitado. En la llamada de activación te presentamos el diagnóstico

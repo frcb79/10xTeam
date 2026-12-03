@@ -17,7 +17,7 @@ const GHL_CALENDAR_URL =
   process.env.NEXT_PUBLIC_GHL_CALENDAR_URL ?? "https://calendar.10xteam.com.mx/activacion";
 
 export function CompleteScreen() {
-  const { state, reset } = useWizard();
+  const { state, reset, liveTools } = useWizard();
   const router = useRouter();
   const hasGeneratedReport = useRef(false);
   const [commercialSearch, setCommercialSearch] = useState("");
@@ -38,7 +38,7 @@ export function CompleteScreen() {
         state.answers.step4 &&
         state.answers.step6,
     );
-    if (!hasRequiredAnswers || hasGeneratedReport.current) return;
+    if (!liveTools || !hasRequiredAnswers || hasGeneratedReport.current) return;
     hasGeneratedReport.current = true;
 
     void fetch("/api/diagnostics/generate", {
@@ -54,10 +54,11 @@ export function CompleteScreen() {
       .catch(() => {
         // The existing summary fallback keeps the completion flow available.
       });
-  }, [state.answers, state.generatedOutputs]);
+  }, [liveTools, state.answers, state.generatedOutputs]);
 
   const persistCurrentDiagnostic = async (diagnostic: DiagnosticRecord) => {
     saveCurrentDiagnostic(diagnostic);
+    if (!liveTools) return;
 
     try {
       await fetch("/api/diagnostics/current", {
@@ -77,6 +78,7 @@ export function CompleteScreen() {
     };
 
     saveCurrentDiagnostic(updated);
+    if (!liveTools) return updated;
 
     try {
       await fetch("/api/diagnostics/current", {
@@ -125,7 +127,7 @@ export function CompleteScreen() {
       <div className="rounded-[2rem] border border-emerald-400/20 bg-slate-950/85 p-8 shadow-[0_20px_60px_rgba(0,0,0,0.4)] md:p-10">
         <p className="text-xs uppercase tracking-[0.22em] text-emerald-300">Completado</p>
         <h2 className="mt-3 text-3xl font-semibold text-stone-50 md:text-4xl">
-          Tu Diagnóstico Estratégico 10x está listo para convertir en resultados.
+          Tu resumen estratégico está listo para revisar.
         </h2>
         <p className="mt-4 max-w-3xl text-sm leading-6 text-stone-300">
           Ya tienes base estratégica, oportunidad económica y estructura de activación. Revisa, ajusta lo
@@ -201,7 +203,7 @@ export function CompleteScreen() {
           <aside className="rounded-3xl border border-white/10 bg-white/5 p-5">
             <p className="text-sm font-medium text-stone-100">Acceso Pre-Trial</p>
             <p className="mt-2 text-sm text-stone-300">
-              Tu diagnóstico está listo. Tu prueba de 14 días comienza cuando la plataforma esté lista para operar. Para preparar tu activación,
+              Tu resumen de respuestas está disponible en este navegador. Tu prueba de 14 días comienza cuando la plataforma esté lista para operar. Para preparar tu activación,
               agenda tu Llamada de Activación (30 min).
             </p>
             <ul className="mt-4 space-y-2 text-sm">
@@ -237,13 +239,13 @@ export function CompleteScreen() {
               Ver mi activación
             </button>
 
-            <button
+            {liveTools && <button
               type="button"
               onClick={goToInternalDiagnostic}
               className="mt-3 block w-full rounded-full border border-cyan-300/30 bg-cyan-300/10 px-5 py-2.5 text-center text-sm font-semibold text-cyan-100"
             >
               Vista interna del diagnóstico
-            </button>
+            </button>}
             <div className="mt-5 rounded-2xl border border-white/10 bg-slate-950/70 p-4">
               <p className="text-xs uppercase tracking-[0.18em] text-stone-400">Acciones de sesión</p>
               <div className="mt-3 flex flex-wrap gap-3">

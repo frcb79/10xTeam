@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { hasTeamSession } from "@/lib/security/team-session";
 import type { DiagnosticRecord, DiagnosticStatus } from "@/types/diagnostic.types";
 import {
   findDiagnosticRecordById,
@@ -16,6 +17,7 @@ interface CurrentDiagnosticBody {
 }
 
 export async function GET(request: Request) {
+  if (!(await hasTeamSession())) return NextResponse.json({ error: "Unauthorized." }, { status: 401, headers: { "Cache-Control": "no-store" } });
   try {
     const requestUrl = new URL(request.url);
     const diagnosticId = requestUrl.searchParams.get("diagnosticId");
@@ -41,13 +43,14 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  if (!(await hasTeamSession())) return NextResponse.json({ error: "Unauthorized." }, { status: 401, headers: { "Cache-Control": "no-store" } });
   try {
     const body = (await request.json()) as CurrentDiagnosticBody;
     if (!body.diagnostic) {
       return NextResponse.json({ error: "diagnostic is required." }, { status: 400 });
     }
 
-    if (process.env.VERCEL_ENV !== "preview") await upsertDiagnosticRecord(body.diagnostic);
+    if (process.env.VERCEL_ENV !== "preview" && !(await upsertDiagnosticRecord(body.diagnostic))) return NextResponse.json({ error: "Diagnostic persistence unavailable." }, { status: 503 });
 
     const response = NextResponse.json({ ok: true, source: "cookie" });
     response.cookies.set(DIAGNOSTIC_COOKIE_KEY, encodeDiagnostic(body.diagnostic), {
@@ -73,9 +76,10 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  if (!(await hasTeamSession())) return NextResponse.json({ error: "Unauthorized." }, { status: 401, headers: { "Cache-Control": "no-store" } });
   try {
     const body = (await request.json()) as CurrentDiagnosticBody;
-    if (!body.status) {
+    if (!body.status || !["wizard_completed","call_pending","call_booked","activated","trial_active","paid_active"].includes(body.status)) {
       return NextResponse.json({ error: "status is required." }, { status: 400 });
     }
 
@@ -100,7 +104,7 @@ export async function PATCH(request: Request) {
     const raw = cookieStore.get(DIAGNOSTIC_COOKIE_KEY)?.value;
     const current = raw ? decodeDiagnostic(raw) : null;
 
-    if (!current) {
+    if (!current || (body.diagnosticId && current.id !== body.diagnosticId)) {
       return NextResponse.json({ error: "No current diagnostic found." }, { status: 404 });
     }
 
@@ -109,7 +113,7 @@ export async function PATCH(request: Request) {
       status: body.status,
     };
 
-    if (process.env.VERCEL_ENV !== "preview") await upsertDiagnosticRecord(updated);
+    if (process.env.VERCEL_ENV !== "preview" && !(await upsertDiagnosticRecord(updated))) return NextResponse.json({ error: "Diagnostic persistence unavailable." }, { status: 503 });
 
     const response = NextResponse.json({ ok: true, diagnostic: updated, source: "cookie" });
     response.cookies.set(DIAGNOSTIC_COOKIE_KEY, encodeDiagnostic(updated), {

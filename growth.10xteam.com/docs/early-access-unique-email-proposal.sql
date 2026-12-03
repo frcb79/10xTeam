@@ -1,4 +1,6 @@
--- PROPOSAL ONLY: not an automatically executed migration.
+-- APPLIED via Supabase migration growth_early_access_unique_normalized_email on 2026-12-03.
+-- Table was empty; transactional CREATE UNIQUE INDEX with 3s lock timeout and 15s statement timeout.
+-- Verified indisvalid, indisready, indisunique = true; RLS and existing grants unchanged.
 -- Apply only with specific production approval after the preflight returns duplicate_groups = 0 and excess_rows = 0.
 -- Scope: Early Access; does not touch DEV or any other service.
 -- Preflight (read only; no personal emails returned):

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { hasTeamSession } from "@/lib/security/team-session";
 import { generateDiagnosticReport } from "@/lib/diagnostics/report";
 import type { GeneratedOutputs, WizardAnswers } from "@/types/wizard.types";
 
@@ -13,6 +14,7 @@ export async function POST(request: Request) {
   if (process.env.VERCEL_ENV === "preview") {
     return NextResponse.json({ error: "Preview: live diagnostic generation is disabled." }, { status: 409 });
   }
+  if (!(await hasTeamSession())) return NextResponse.json({ error: "Unauthorized." }, { status: 401, headers: { "Cache-Control": "no-store" } });
   try {
     const body = (await request.json()) as GenerateDiagnosticBody;
     if (!body.answers) return NextResponse.json({ error: "Wizard answers are required." }, { status: 400 });

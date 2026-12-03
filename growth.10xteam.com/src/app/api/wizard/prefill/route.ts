@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { hasTeamSession } from "@/lib/security/team-session";
 import { generateWithAI } from "@/lib/ai/client";
 
 interface PrefillRequestBody {
@@ -42,6 +43,7 @@ export async function POST(request: Request) {
   if (process.env.VERCEL_ENV === "preview") {
     return NextResponse.json({ error: "Preview: use manual wizard entry." }, { status: 409 });
   }
+  if (!(await hasTeamSession())) return NextResponse.json({ error: "Unauthorized." }, { status: 401, headers: { "Cache-Control": "no-store" } });
   try {
     const body = (await request.json()) as PrefillRequestBody;
 
@@ -52,7 +54,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const content = body.scrapedContent ?? `Website: ${body.websiteUrl ?? "N/A"}`;
+    const content = (body.scrapedContent ?? `Website: ${body.websiteUrl ?? "N/A"}`).slice(0, 16000);
 
     const systemPrompt =
       "Eres un analista de onboarding B2B. Extrae solo JSON valido sin markdown.";

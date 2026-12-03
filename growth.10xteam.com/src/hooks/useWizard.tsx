@@ -95,6 +95,8 @@ function wizardReducer(state: WizardState, action: WizardAction): WizardState {
 interface WizardContextValue {
   state: WizardState;
   hydrated: boolean;
+  liveTools: boolean;
+  websiteAnalysis: boolean;
   goToStep: (step: WizardStep) => void;
   goNext: () => void;
   goPrev: () => void;
@@ -134,7 +136,7 @@ function sanitizePersistedState(parsed: WizardState): WizardState {
   };
 }
 
-export function WizardProvider({ children }: { children: React.ReactNode }) {
+export function WizardProvider({ children, liveTools = false, websiteAnalysis = false }: { children: React.ReactNode; liveTools?: boolean; websiteAnalysis?: boolean }) {
   const [state, dispatch] = useReducer(wizardReducer, initialState);
   const [hydrated, setHydrated] = useState(false);
 
@@ -185,6 +187,8 @@ export function WizardProvider({ children }: { children: React.ReactNode }) {
   const value: WizardContextValue = {
     state,
     hydrated,
+    liveTools,
+    websiteAnalysis,
     goToStep,
     goNext,
     goPrev,

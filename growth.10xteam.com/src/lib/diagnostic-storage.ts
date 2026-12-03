@@ -10,7 +10,7 @@ function safeString(value: string | undefined | null): string {
 }
 
 function randomId(): string {
-  return Math.random().toString(36).slice(2, 10);
+  return crypto.randomUUID().replace(/-/g, "");
 }
 
 export function createDiagnosticFromWizardState(state: WizardState): DiagnosticRecord {
@@ -60,13 +60,13 @@ export function createDiagnosticFromWizardState(state: WizardState): DiagnosticR
 
 export function saveCurrentDiagnostic(record: DiagnosticRecord): void {
   if (typeof window === "undefined") return;
-  window.localStorage.setItem(CURRENT_DIAGNOSTIC_KEY, JSON.stringify(record));
+  window.sessionStorage.setItem(CURRENT_DIAGNOSTIC_KEY, JSON.stringify(record));
 }
 
 export function loadCurrentDiagnostic(): DiagnosticRecord | null {
   if (typeof window === "undefined") return null;
 
-  const raw = window.localStorage.getItem(CURRENT_DIAGNOSTIC_KEY);
+  const raw = window.sessionStorage.getItem(CURRENT_DIAGNOSTIC_KEY);
   if (!raw) return null;
 
   try {
