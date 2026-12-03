@@ -35,6 +35,13 @@ export async function POST(request: Request) {
     const company = typeof body.company === "string" ? body.company.trim().slice(0, 200) : "";
     const phone = typeof body.phone === "string" ? body.phone.trim().slice(0, 40) : "";
 
+    const plan = body.plan === "growth" || body.plan === "scale" ? body.plan : "";
+    const intent = ["growth","scale","multi","solo","neutral"].includes(body.intent) ? body.intent : "neutral";
+    const lang = body.lang === "en" ? "en" : "es";
+    if (body.consent !== true) return NextResponse.json({error:"Debes aceptar el aviso de privacidad."},{status:400});
+    const nextParams = new URLSearchParams({early_access:"1",lang,intent});
+    if (plan) nextParams.set("plan",plan);
+
     if (!name || !company || !email || !EMAIL_PATTERN.test(email)) {
       return NextResponse.json({ error: "Nombre, empresa y un email válido son obligatorios." }, { status: 400 });
     }
@@ -55,7 +62,7 @@ export async function POST(request: Request) {
       email,
       phone: phone || null,
       service_type: SERVICE_TYPE,
-      message: JSON.stringify({ company }),
+      message: JSON.stringify({ company, plan, intent, lang, privacyAcceptedAt: new Date().toISOString() }),
       source: SOURCE,
       status: "waitlist",
       updated_at: new Date().toISOString(),
@@ -74,7 +81,7 @@ export async function POST(request: Request) {
 
     const stats = await getStats();
     return NextResponse.json(
-      { ok: true, id, nextUrl: "/wizard/step/1?early_access=1", ...(stats ?? {}) },
+      { ok: true, id, nextUrl: "/wizard/step/1?" + nextParams.toString(), ...(stats ?? {}) },
       { status: existing?.id ? 200 : 201 },
     );
   } catch {
