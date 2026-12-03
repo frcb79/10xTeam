@@ -12,3 +12,5 @@ HTTP QA authenticated via temporary preview access: seven successful responses o
 
 Pricing static visible text batch: 148 additional entries. Recovered 198 description translations from matching Spanish/English pairs embedded in the catalogue search index, with acronym/brand capitalization; semantic QA still required. Two user-limit descriptions translated from current Spanish source to retain the 10/unlimited rule.
 Translated all 20 compact feature drawers (V11-F201–220), module/family names, status accessibility labels and selected dynamic strings from the calculator, animated demo, pricing workflow and comparator. Inline script translations do not change calculation values or selectors; conditional access classification recognizes its English wording. Full semantic/browser QA pending.
+
+All 220 feature drawers now have English dictionary entries for titles, definitions, capabilities, benefits, examples and conditions. Finished residual static text and accessibility labels for commercial templates. Browser and semantic QA remain separate gates.
