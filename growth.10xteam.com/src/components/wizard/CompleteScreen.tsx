@@ -20,11 +20,32 @@ const GHL_CALENDAR_URL =
 
 export function CompleteScreen() {
   const t = useWizardCopy();
-  const { state, reset, liveTools } = useWizard();
+  const { state, reset, liveTools, commercialPreview, hydrated } = useWizard();
   const router = useRouter();
   const hasGeneratedReport = useRef(false);
   const [commercialSearch, setCommercialSearch] = useState("");
   useEffect(() => { setCommercialSearch(window.location.search); }, []);
+  const [qaState,setQaState]=useState<"idle"|"checking"|"validated"|"registration"|"email"|"context"|"failed">("idle");
+  const commercialParams=new URLSearchParams(commercialSearch);
+  const qaEnabled=commercialPreview&&hydrated&&commercialParams.get("early_access")==="1";
+  const qaEnglish=t("__language")==="en";
+  const qaText=(es:string,en:string)=>qaEnglish?en:es;
+  const checkCommercialDraft=async()=>{
+    if(!qaEnabled||qaState==="checking")return;
+    setQaState("checking");
+    try {
+      const response=await fetch("/api/wizard/commercial-draft",{
+        method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",
+        body:JSON.stringify({answers:state.answers,lang:qaEnglish?"en":"es",plan:commercialParams.get("plan")??"",intent:commercialParams.get("intent")??"neutral",consent:true})
+      });
+      const result=await response.json();
+      if(response.ok&&result.validated===true&&result.simulated===true&&result.saved===false)setQaState("validated");
+      else if(result.error==="registration_required")setQaState("registration");
+      else if(result.error==="email_mismatch")setQaState("email");
+      else if(result.error==="context_mismatch")setQaState("context");
+      else setQaState("failed");
+    } catch {setQaState("failed");}
+  };
   const step2 = state.answers.step2;
   const step3 = state.answers.step3_b2b ?? state.answers.step3_b2c;
   const step4 = state.answers.step4;
@@ -136,6 +157,18 @@ export function CompleteScreen() {
           {t("Ya tienes base estratégica, oportunidad económica y estructura de activación. Revisa, ajusta lo necesario y agenda tu llamada para activar el trial completo de 14 días con todo funcionando.")}
         </p>
 
+        {qaEnabled && <section className="mt-6 rounded-2xl border border-cyan-300/20 bg-cyan-300/5 p-4">
+          <p className="text-sm font-semibold text-cyan-100">{qaText("QA · Validación de guardado (simulación)","QA · Save validation (simulation)")}</p>
+          <p className="mt-2 text-sm text-stone-300">{qaText("Sólo para pruebas con datos ficticios. No guardamos datos en Supabase ni verificamos la propiedad del correo.","Synthetic test data only. No Supabase writes or email ownership verification.")}</p>
+          <button type="button" disabled={qaState==="checking"} onClick={()=>void checkCommercialDraft()} className="mt-3 rounded-full border border-cyan-300/40 px-4 py-2 text-sm text-cyan-100 disabled:opacity-50">{qaState==="checking"?qaText("Validando…","Validating…"):qaText("Validar sesión y respuestas","Validate session and answers")}</button>
+          <p role="status" className="mt-2 text-sm text-stone-200">
+          {qaState==="validated"?qaText("Validación correcta. Simulación: no se guardó ningún registro.","Validation passed. Simulation: no record was saved."):
+           qaState==="registration"?qaText("Completa el registro Early Access de este Preview. La sesión de prueba puede haber caducado.","Complete Early Access registration in this Preview. Your test session may have expired."):
+           qaState==="email"?qaText("El correo debe coincidir con el declarado en Early Access. Edita el paso 6.","Use the email entered in Early Access. Edit step 6."):
+           qaState==="context"?qaText("El plan o contexto cambió. Repite el registro de prueba desde la página comercial.","The plan or context changed. Repeat test registration from the commercial page."):
+           qaState==="failed"?qaText("No se pudo validar. Tus respuestas locales se conservan.","Validation failed. Your local answers are preserved."):""}
+          </p>
+        </section>}
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           <Card title="ICP Score" value={state.icpScore ? `${state.icpScore.total}/100` : t("Pendiente")} />
           <Card
