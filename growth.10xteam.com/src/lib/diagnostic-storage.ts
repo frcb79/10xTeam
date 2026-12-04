@@ -1,6 +1,7 @@
 import type { DiagnosticRecord, DiagnosticStatus } from "@/types/diagnostic.types";
 import type { WizardState } from "@/types/wizard.types";
 import { calculateOpportunity } from "@/lib/utils/opportunity";
+import { activeProfile } from "@/lib/trial/wizard-summary-values.mjs";
 
 const CURRENT_DIAGNOSTIC_KEY = "growth.currentDiagnostic";
 
@@ -15,7 +16,7 @@ function randomId(): string {
 
 export function createDiagnosticFromWizardState(state: WizardState): DiagnosticRecord {
   const step2 = state.answers.step2;
-  const step3 = state.answers.step3_b2b ?? state.answers.step3_b2c;
+  const { details: step3, profile } = activeProfile(state.answers);
   const step4 = state.answers.step4;
   const step5 = state.answers.step5;
   const step6 = state.answers.step6;
@@ -35,7 +36,7 @@ export function createDiagnosticFromWizardState(state: WizardState): DiagnosticR
     oneLiner: safeString(step2?.oneLiner),
     icpSummary: {
       profile: safeString(
-        state.answers.step3_b2b?.primaryDecisionMaker ?? state.answers.step3_b2c?.ageRange,
+        profile,
       ),
       pain: safeString(step3?.mainPain),
       outcome: safeString(step3?.mainOutcome),
@@ -60,20 +61,24 @@ export function createDiagnosticFromWizardState(state: WizardState): DiagnosticR
 
 export function saveCurrentDiagnostic(record: DiagnosticRecord): void {
   if (typeof window === "undefined") return;
-  window.sessionStorage.setItem(CURRENT_DIAGNOSTIC_KEY, JSON.stringify(record));
+  try { window.sessionStorage.setItem(CURRENT_DIAGNOSTIC_KEY, JSON.stringify(record)); } catch { /* local storage unavailable */ }
 }
 
 export function loadCurrentDiagnostic(): DiagnosticRecord | null {
   if (typeof window === "undefined") return null;
 
-  const raw = window.sessionStorage.getItem(CURRENT_DIAGNOSTIC_KEY);
-  if (!raw) return null;
-
   try {
+    const raw = window.sessionStorage.getItem(CURRENT_DIAGNOSTIC_KEY);
+    if (!raw) return null;
     return JSON.parse(raw) as DiagnosticRecord;
   } catch {
     return null;
   }
+}
+
+export function clearCurrentDiagnostic(): void {
+  if (typeof window === "undefined") return;
+  try { window.sessionStorage.removeItem(CURRENT_DIAGNOSTIC_KEY); } catch { /* local storage unavailable */ }
 }
 
 export function updateCurrentDiagnosticStatus(status: DiagnosticStatus): DiagnosticRecord | null {

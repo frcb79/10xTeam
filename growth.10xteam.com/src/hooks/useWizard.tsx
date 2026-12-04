@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useReducer, useState } from "react";
+import { clearCurrentDiagnostic } from "@/lib/diagnostic-storage";
 import type {
   GeneratedOutputs,
   ICPQualityScore,
@@ -57,7 +58,7 @@ function wizardReducer(state: WizardState, action: WizardAction): WizardState {
     case "UPDATE_STEP2":
       return {
         ...state,
-        answers: { ...state.answers, step2: action.payload },
+        answers: { ...state.answers, step2: action.payload, ...(state.icpType !== action.payload.icpType ? { step3_b2b: null, step3_b2c: null } : {}) },
         icpType: action.payload.icpType,
       };
     case "UPDATE_STEP3_B2B":
@@ -213,6 +214,7 @@ export function WizardProvider({ children, liveTools = false, websiteAnalysis = 
       dispatch({ type: "SET_GENERATED_OUTPUTS", payload: outputs }),
     setICPScore: (score) => dispatch({ type: "SET_ICP_SCORE", payload: score }),
     reset: () => {
+      clearCurrentDiagnostic();
       try {
         window.sessionStorage.removeItem(WIZARD_STORAGE_KEY);
       } catch {

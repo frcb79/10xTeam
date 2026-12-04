@@ -1,6 +1,7 @@
 "use client";
 
 import { useWizardCopy } from "@/lib/trial/wizard-copy";
+import { activeProfile, systemLabel } from "@/lib/trial/wizard-summary-values.mjs";
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -47,13 +48,13 @@ export function CompleteScreen() {
     } catch {setQaState("failed");}
   };
   const step2 = state.answers.step2;
-  const step3 = state.answers.step3_b2b ?? state.answers.step3_b2c;
+  const { details: step3, profile } = activeProfile(state.answers);
   const step4 = state.answers.step4;
   const step5 = state.answers.step5;
   const step6 = state.answers.step6;
   const opportunity = calculateOpportunity(step6, step2?.priceRange);
   const clientIdeal =
-    state.answers.step3_b2b?.primaryDecisionMaker ?? state.answers.step3_b2c?.ageRange ?? t("Pendiente");
+    profile ?? t("Pendiente");
 
   useEffect(() => {
     const hasRequiredAnswers = Boolean(
@@ -118,7 +119,7 @@ export function CompleteScreen() {
   };
 
   const handleScheduleCall = () => {
-    const existing = updateCurrentDiagnosticStatus("call_pending");
+    const existing = liveTools ? updateCurrentDiagnosticStatus("call_pending") : null;
     const baseDiagnostic = existing ?? createDiagnosticFromWizardState(state);
 
     void persistCurrentDiagnostic(baseDiagnostic)
@@ -154,7 +155,7 @@ export function CompleteScreen() {
           {t("Tu resumen estratégico está listo para revisar.")}
         </h2>
         <p className="mt-4 max-w-3xl text-sm leading-6 text-stone-300">
-          {t("Ya tienes base estratégica, oportunidad económica y estructura de activación. Revisa, ajusta lo necesario y agenda tu llamada para activar el trial completo de 14 días con todo funcionando.")}
+          {t("__language") === "en" ? "Review your answers and estimated opportunity. Book an activation call to prepare your account. Your 14-day trial starts only when the platform is ready to operate." : "Revisa tus respuestas y la oportunidad estimada. Agenda una llamada para preparar tu cuenta. Tus 14 días de prueba comienzan únicamente cuando la plataforma esté lista para operar."}
         </p>
 
         {qaEnabled && <section className="mt-6 rounded-2xl border border-cyan-300/20 bg-cyan-300/5 p-4">
@@ -226,10 +227,10 @@ export function CompleteScreen() {
               <SectionCard
                 title={t("Operación y economía")}
                 items={[
-                  [t("Canales"), step5?.activeChannels?.map((channel) => channel.channel === "custom" ? channel.customName ?? t("Canal personalizado") : channel.channel).join(", ") ?? t("Pendiente")],
-                  [t("Etapas"), step5?.selectedFlows?.join(", ") ?? t("Pendiente")],
+                  [t("Canales"), step5?.activeChannels?.map((channel) => channel.channel === "custom" && channel.customName ? channel.customName : systemLabel("channel", channel.channel, t("__language"))).join(", ") ?? t("Pendiente")],
+                  [t("Etapas"), step5?.selectedFlows?.map((flow) => systemLabel("flow", flow, t("__language"))).join(", ") ?? t("Pendiente")],
                   [t("Ticket declarado"), step6?.clientValue ?? t("Pendiente")],
-                  [t("Respuesta a leads"), step6?.leadResponseTime ?? t("Pendiente")],
+                  [t("Respuesta a leads"), systemLabel("response", step6?.leadResponseTime, t("__language"))],
                 ]}
               />
             </div>

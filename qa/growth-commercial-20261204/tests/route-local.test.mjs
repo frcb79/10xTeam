@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {stripTypeScriptTypes} from 'node:module';
+const root=new URL('../',import.meta.url);
+const receiptPath=new URL('src/lib/trial/commercial-preview-receipt.ts',root);
+await writeFile(new URL('receipt.mjs',import.meta.url),stripTypeScriptTypes((await readFile(receiptPath,'utf8')).replace(/^import "server-only";\s*/,'')));
+const receipt=await import('./receipt.mjs');
+let cookie;
+globalThis.qaCookie=()=>cookie;
+const routeSource=await readFile(new URL('src/app/api/wizard/commercial-draft/route.ts',root),'utf8');
+const replaced=routeSource.replace('import { NextResponse } from "next/server";', 'const NextResponse={json:(body,opts)=>Response.json(body,opts)};').replace('import { cookies } from "next/headers";', 'const cookies=async()=>({get:(name)=>name==="growth_commercial_preview_v1"?{value:globalThis.qaCookie()}:undefined});').replace('@/lib/trial/commercial-preview-receipt','./receipt.mjs').replace('@/lib/trial/commercial-draft-core.mjs','../src/lib/trial/commercial-draft-core.mjs');
+await writeFile(new URL('route-local.mjs',import.meta.url),stripTypeScriptTypes(replaced));
+const {POST}=await import('./route-local.mjs');
+const sample=JSON.parse(await readFile(new URL('sample.json',import.meta.url),'utf8'));
+const origin='https://qa.example.invalid';
+process.env.VERCEL_ENV='preview';process.env.TEAM_SESSION_SECRET='synthetic-test-only';process.env.VERCEL_URL='qa.example.invalid';
+const token=receipt.issuePreviewReceipt({email:sample.answers.step6.ownerEmail,plan:'scale',intent:'scale',lang:'en'});
+function fixture(type='b2b'){const v=structuredClone(sample);v.answers.step2.icpType=type;if(['b2b','mixed'].includes(type))v.answers.step3_b2c=null;else v.answers.step3_b2b=null;return v;}
+async function run({body=fixture(),host=origin,mime='application/json',credential=token,env='preview',raw=false}={}){cookie=credential;process.env.VERCEL_ENV=env;try{const res=await POST(new Request(origin+'/api/wizard/commercial-draft',{method:'POST',headers:{...(host?{origin:host}:{}),...(mime?{'content-type':mime}:{})},body:raw?body:JSON.stringify(body)}));assert.equal(res.headers.get('cache-control'),'private, no-store');return {status:res.status,body:await res.json()};}finally{process.env.VERCEL_ENV='preview';}}
+for(const type of ['b2b','mixed','b2c','freelancer'])test('valid '+type,async()=>{const r=await run({body:fixture(type)});assert.equal(r.status,200);assert.deepEqual(r.body,{validated:true,simulated:true,saved:false,emailVerified:false})});
+test('ES language switch',async()=>{const body=fixture();body.lang='es';assert.equal((await run({body})).status,200)});
+test('no credential',async()=>assert.equal((await run({credential:null})).status,401));
+test('expired credential',async()=>assert.equal((await run({credential:receipt.issuePreviewReceipt({email:sample.answers.step6.ownerEmail,plan:'scale',intent:'scale',lang:'en'},Date.now()-1800000)})).status,401));
+test('forged credential',async()=>assert.equal((await run({credential:token+'a'})).status,401));
+test('wrong origin',async()=>assert.equal((await run({host:'https://other.example.invalid'})).status,403));
+test('missing origin',async()=>assert.equal((await run({host:null})).status,403));
+test('non JSON',async()=>assert.equal((await run({mime:'text/plain'})).status,415));
+test('malformed JSON',async()=>assert.equal((await run({body:'{bad',raw:true})).status,400));
+test('oversized',async()=>assert.equal((await run({body:'x'.repeat(64001),raw:true})).status,413));
+test('other email',async()=>{const body=fixture();body.answers.step6.ownerEmail='other@example.invalid';assert.deepEqual(await run({body}),{status:403,body:{error:'email_mismatch'}})});
+test('other plan',async()=>{const body=fixture();body.plan='growth';assert.deepEqual(await run({body}),{status:409,body:{error:'context_mismatch'}})});
+test('other intent',async()=>{const body=fixture();body.intent='solo';assert.equal((await run({body})).status,409)});
+test('no consent',async()=>{const body=fixture();body.consent=false;assert.equal((await run({body})).status,400)});
+test('privileged field injection',async()=>{const body=fixture();body.owner_user_id='fake';assert.equal((await run({body})).status,400)});
+test('incomplete answers',async()=>{const body=fixture();body.answers.step6=null;assert.equal((await run({body})).status,400)});
+test('production hard block',async()=>assert.deepEqual(await run({env:'production'}),{status:409,body:{error:'persistence_disabled'}}));
+test('local hard block',async()=>assert.equal((await run({env:'development'})).status,409));

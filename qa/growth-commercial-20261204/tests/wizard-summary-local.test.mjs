@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {systemLabel,activeProfile} from '../src/lib/trial/wizard-summary-values.mjs';
+const data={step2:{icpType:'b2b'},step3_b2b:{primaryDecisionMaker:'QA company profile',mainPain:'B2B'},step3_b2c:{ageRange:'QA person profile',mainPain:'B2C'}};
+for(const [type,expected] of [['b2b','QA company profile'],['mixed','QA company profile'],['b2c','QA person profile'],['freelancer','QA person profile']])test('select current profile '+type,()=>assert.equal(activeProfile({...data,step2:{icpType:type}}).profile,expected));
+test('no stale fallback',()=>assert.equal(activeProfile({...data,step2:{icpType:'b2c'},step3_b2c:null}).details,null));
+test('unknown type does not select stale answers',()=>assert.equal(activeProfile({...data,step2:null}).details,null));
+for(const v of ['whatsapp','linkedin','instagram','facebook','email','youtube','tiktok','twitter','custom'])test('channel '+v,()=>{for(const lang of ['en','es'])assert.notEqual(systemLabel('channel',v,lang),lang==='en'?'Pending':'Pendiente');});
+for(const v of ['cold_prospect','warm_prospect','referral','info_requested_no_response','proposal_seen_disappeared','attended_demo','has_objections','ready_to_close','new_client','active_client','at_risk_client','wants_to_cancel','churned_client','referral_program','custom'])test('flow '+v,()=>{for(const lang of ['en','es'])assert.notEqual(systemLabel('flow',v,lang),lang==='en'?'Pending':'Pendiente');});
+for(const v of ['under_5min','5_30min','30min_2hrs','more_2hrs'])test('response '+v,()=>{for(const lang of ['en','es'])assert.notEqual(systemLabel('response',v,lang),lang==='en'?'Pending':'Pendiente');});
+test('unknown enum safe fallback',()=>assert.equal(systemLabel('flow','__proto__','en'),'Pending'));

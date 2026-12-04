@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {catalog,classifyCapability,prepareCapabilityReview} from '../src/lib/trial/commercial-capabilities.mjs';
+const id=n=>`V11-F${String(n).padStart(3,'0')}`;
+test('220 unique sequential canonical IDs',()=>assert.deepEqual(catalog.map(r=>r.id),Array.from({length:220},(_,i)=>id(i+1))));
+const counts={captacion:21,crm:37,marketing:43,ia:21,clientes:13,commerce:14,operacion:29,complementos:22,api:20};
+for(const [family,n] of Object.entries(counts))test(`source family ${family}: ${n}`,()=>assert.equal(catalog.filter(r=>r.family===family).length,n));
+for(const plan of ['growth','scale'])test(`${plan}: no capability grants execution or permission`,()=>{for(const r of catalog){const v=classifyCapability(r.id,plan);assert.equal(v.activation,'blocked');assert.equal(v.permissionId,null);assert.equal(v.entitlementVerified,false);assert.equal(v.requiresOwnerConsent,true)}});
+for(const n of [219,220,112,115,137,149])test(`Growth add-on review ${n}`,()=>assert.equal(classifyCapability(id(n),'growth').commercial,'addon_quote_required'));
+for(const n of [116,117,162,175,177,188,190])test(`uncertified both plans ${n}`,()=>{for(const p of ['growth','scale'])assert.equal(classifyCapability(id(n),p).commercial,'not_certified')});
+for(const [n,p,expected] of [[219,'scale','included_subject_to_conditions'],[220,'scale','included_subject_to_conditions'],[137,'scale','configuration_required'],[179,'growth','optional_quote_required'],[179,'scale','specialized_selection_required'],[194,'scale','optional_quote_required'],[205,'growth','custom_quote_required'],[5,'growth','connection_required']])test(`${n}/${p} ${expected}`,()=>assert.equal(classifyCapability(id(n),p).commercial,expected));
+for(const [ids,p] of [[[id(1),id(1)],'growth'],[[id(221)],'scale'],[[id(1)],'free'],[null,'growth'],[[],'free']])test(`reject invalid request ${JSON.stringify([ids,p])}`,()=>assert.throws(()=>prepareCapabilityReview(ids,p)));
+test('all catalog review produces only read candidates',()=>{const x=prepareCapabilityReview(catalog.map(r=>r.id),'scale');assert.equal(x.items.length,220);assert.equal(x.readOperationCandidates.length,8);for(const k of ['providerWrites','permissionChanges','paidServices','trialStarted'])assert.equal(x[k],false);assert.equal(x.status,'review_only')});
