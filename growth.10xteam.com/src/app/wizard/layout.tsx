@@ -12,7 +12,7 @@ export default async function WizardLayout({ children }: { children: React.React
   const liveTools = teamAccess && process.env.VERCEL_ENV !== "preview";
   const websiteAnalysis = liveTools && Boolean(process.env.WIZARD_ALLOWED_SCRAPE_HOSTS?.trim());
   return (
-    <WizardProvider liveTools={liveTools} websiteAnalysis={websiteAnalysis}>
+    <WizardProvider liveTools={liveTools} websiteAnalysis={websiteAnalysis} commercialPreview={process.env.VERCEL_ENV === "preview"}>
       <div className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(8,15,32,0.92),_rgba(3,6,15,1))] text-stone-100">
         {children}
       </div>
