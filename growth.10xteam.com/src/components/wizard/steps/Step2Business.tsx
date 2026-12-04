@@ -1,5 +1,7 @@
 "use client";
 
+import { useWizardCopy } from "@/lib/trial/wizard-copy";
+
 import { useMemo, useState } from "react";
 import { useWizard } from "@/hooks/useWizard";
 import { ICPScoreMeter } from "@/components/wizard/ICPScoreMeter";
@@ -158,6 +160,7 @@ const INDUSTRY_EXAMPLES: Record<string, { oneLiner: string[] }> = {
 };
 
 export function Step2Business() {
+  const t = useWizardCopy();
   const { state, updateStep2, goPrev, goNext, setICPType } = useWizard();
   const prefill = getPrefill();
   const [businessName, setBusinessName] = useState(state.answers.step2?.businessName ?? prefill.businessName ?? "");
@@ -205,40 +208,40 @@ export function Step2Business() {
   return (
     <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr]">
       <section className="rounded-[2rem] border border-white/10 bg-white/5 p-6 md:p-8">
-        <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">Paso 2 · Negocio</p>
-        <h2 className="mt-3 text-3xl font-semibold text-stone-50">Define la base de tu negocio y de tu oferta</h2>
+        <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">{t("Paso 2 · Negocio")}</p>
+        <h2 className="mt-3 text-3xl font-semibold text-stone-50">{t("Define la base de tu negocio y de tu oferta")}</h2>
         <p className="mt-3 max-w-3xl text-sm leading-6 text-stone-300">
-          Aquí definimos dos bloques: identidad del negocio y economía de la oferta. Esta estructura evita respuestas genéricas y mejora tu diagnóstico final.
+          {t("Aquí definimos dos bloques: identidad del negocio y economía de la oferta. Esta estructura evita respuestas genéricas y mejora tu diagnóstico final.")}
         </p>
 
         <div className="mt-6 grid gap-5 xl:grid-cols-2">
           <div className="rounded-3xl border border-white/10 bg-slate-950/60 p-5">
-            <p className="text-xs uppercase tracking-[0.18em] text-cyan-200">Bloque A · Identidad</p>
+            <p className="text-xs uppercase tracking-[0.18em] text-cyan-200">{t("Bloque A · Identidad")}</p>
             <div className="mt-4 grid gap-4">
-              <Field label="Nombre del negocio">
-                <input value={businessName} onChange={(e) => setBusinessName(e.target.value)} className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder="Ej. Credito Negocios" />
+              <Field label={t("Nombre del negocio")}>
+                <input value={businessName} onChange={(e) => setBusinessName(e.target.value)} className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder={t("Ej. Credito Negocios")} />
               </Field>
 
-              <Field label="One-liner comercial">
-                <textarea value={oneLiner} onChange={(e) => setOneLiner(e.target.value)} className="min-h-28 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder="Ayudamos a [quién] a [resultado] mediante [cómo]." />
+              <Field label={t("One-liner comercial")}>
+                <textarea value={oneLiner} onChange={(e) => setOneLiner(e.target.value)} className="min-h-28 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder={t("Ayudamos a [quién] a [resultado] mediante [cómo].")} />
                 <p className="mt-2 text-xs leading-5 text-stone-400">
-                  Ejemplos: {oneLinerExamples.oneLiner.join(" · ")}
+                  {t("Ejemplos:")} {oneLinerExamples.oneLiner.map(t).join(" · ")}
                 </p>
               </Field>
 
-              <Field label="Industria principal">
+              <Field label={t("Industria principal")}>
                 <select value={industry} onChange={(e) => setIndustry(e.target.value)} className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60">
-                  <option value="">Selecciona una industria</option>
-                  {INDUSTRIES.map((item) => <option key={item} value={item}>{item}</option>)}
+                  <option value="">{t("Selecciona una industria")}</option>
+                  {INDUSTRIES.map((item) => <option key={item} value={item}>{t(item)}</option>)}
                 </select>
               </Field>
 
-              <Field label="A quien le vendes principalmente">
+              <Field label={t("A quien le vendes principalmente")}>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {ICP_TYPES.map((type) => (
                     <button key={type} type="button" onClick={() => setIcpTypeState(type)} className={`rounded-2xl border px-4 py-4 text-left transition ${icpType === type ? "border-cyan-300/60 bg-cyan-300/10" : "border-white/10 bg-white/5"}`}>
-                      <p className="font-medium text-stone-50">{type.toUpperCase()}</p>
-                      <p className="mt-1 text-xs text-stone-400">La Fase 3 se ajustará a esta ruta.</p>
+                      <p className="font-medium text-stone-50">{t(type).toUpperCase()}</p>
+                      <p className="mt-1 text-xs text-stone-400">{t("La Fase 3 se ajustará a esta ruta.")}</p>
                     </button>
                   ))}
                 </div>
@@ -247,40 +250,40 @@ export function Step2Business() {
           </div>
 
           <div className="rounded-3xl border border-white/10 bg-slate-950/60 p-5">
-            <p className="text-xs uppercase tracking-[0.18em] text-teal-300">Bloque B · Economía de la oferta</p>
+            <p className="text-xs uppercase tracking-[0.18em] text-teal-300">{t("Bloque B · Economía de la oferta")}</p>
             <div className="mt-4 grid gap-4">
-              <Field label="Que vendes principalmente">
+              <Field label={t("Que vendes principalmente")}>
                 <select value={productType} onChange={(e) => setProductType(e.target.value)} className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60">
-                  <option value="">Selecciona tipo de oferta</option>
-                  {PRODUCT_TYPES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+                  <option value="">{t("Selecciona tipo de oferta")}</option>
+                  {PRODUCT_TYPES.map((item) => <option key={item.value} value={item.value}>{t(item.label)}</option>)}
                 </select>
               </Field>
 
-              <Field label="Modelo de ingresos">
+              <Field label={t("Modelo de ingresos")}>
                 <select value={revenueModel} onChange={(e) => setRevenueModel(e.target.value)} className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60">
-                  <option value="">Selecciona modelo</option>
-                  {REVENUE_MODELS.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+                  <option value="">{t("Selecciona modelo")}</option>
+                  {REVENUE_MODELS.map((item) => <option key={item.value} value={item.value}>{t(item.label)}</option>)}
                 </select>
               </Field>
 
-              <Field label="Ticket promedio al mercado">
+              <Field label={t("Ticket promedio al mercado")}>
                 <select value={priceRange} onChange={(e) => setPriceRange(e.target.value)} className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60">
-                  <option value="">Selecciona rango de precio</option>
-                  {PRICE_RANGES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+                  <option value="">{t("Selecciona rango de precio")}</option>
+                  {PRICE_RANGES.map((item) => <option key={item.value} value={item.value}>{t(item.label)}</option>)}
                 </select>
               </Field>
 
-              <Field label="Margen estimado de ganancia">
+              <Field label={t("Margen estimado de ganancia")}>
                 <select value={marginBand} onChange={(e) => setMarginBand(e.target.value)} className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60">
-                  <option value="">Selecciona margen</option>
-                  {MARGIN_BANDS.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+                  <option value="">{t("Selecciona margen")}</option>
+                  {MARGIN_BANDS.map((item) => <option key={item.value} value={item.value}>{t(item.label)}</option>)}
                 </select>
               </Field>
 
-              <Field label="Frecuencia de compra del cliente">
+              <Field label={t("Frecuencia de compra del cliente")}>
                 <select value={purchaseFrequency} onChange={(e) => setPurchaseFrequency(e.target.value)} className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60">
-                  <option value="">Selecciona frecuencia</option>
-                  {PURCHASE_FREQUENCIES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+                  <option value="">{t("Selecciona frecuencia")}</option>
+                  {PURCHASE_FREQUENCIES.map((item) => <option key={item.value} value={item.value}>{t(item.label)}</option>)}
                 </select>
               </Field>
             </div>
@@ -289,27 +292,27 @@ export function Step2Business() {
       </section>
 
       <aside className="rounded-[2rem] border border-white/10 bg-slate-950/70 p-6 md:p-8">
-        <p className="text-xs uppercase tracking-[0.22em] text-teal-300">Lo que vamos a construir contigo</p>
+        <p className="text-xs uppercase tracking-[0.22em] text-teal-300">{t("Lo que vamos a construir contigo")}</p>
         <div className="mt-4 space-y-3 text-sm text-stone-300">
-          <Badge label="Prellenado" value={state.scrapedContent ? "Sí" : "No"} />
-          <Badge label="ICP score" value={state.icpScore ? `${state.icpScore.total}/100` : "Pendiente"} />
-          <Badge label="Estado" value={state.status} />
+          <Badge label={t("Prellenado")} value={state.scrapedContent ? t("Sí") : "No"} />
+          <Badge label="ICP score" value={state.icpScore ? `${state.icpScore.total}/100` : t("Pendiente")} />
+          <Badge label={t("Estado")} value={t(state.status)} />
         </div>
         <div className="mt-5 rounded-2xl border border-white/10 bg-white/5 p-4 text-xs leading-6 text-stone-300">
-          En la siguiente fase vamos a aterrizar tu Buyer Persona con el enfoque correcto.
+          {t("En la siguiente fase vamos a aterrizar tu Buyer Persona con el enfoque correcto.")}
           <br />
-          - Empresa: perfil de la persona compradora y contexto del negocio.
+          {t("- Empresa: perfil de la persona compradora y contexto del negocio.")}
           <br />
-          - Negocio: etapa del negocio y realidad operativa.
+          {t("- Negocio: etapa del negocio y realidad operativa.")}
           <br />
-          - Consumidor: perfil de compra y motivación personal.
+          {t("- Consumidor: perfil de compra y motivación personal.")}
         </div>
         <div className="mt-6">
           <ICPScoreMeter total={state.icpScore?.total ?? null} />
         </div>
         <div className="mt-6 flex gap-3">
-          <button type="button" onClick={goPrev} className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200">Atrás</button>
-          <button type="button" onClick={handleContinue} disabled={!valid} className="rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-stone-950 disabled:cursor-not-allowed disabled:opacity-50">Continuar</button>
+          <button type="button" onClick={goPrev} className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200">{t("Atrás")}</button>
+          <button type="button" onClick={handleContinue} disabled={!valid} className="rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-stone-950 disabled:cursor-not-allowed disabled:opacity-50">{t("Continuar")}</button>
         </div>
       </aside>
     </div>

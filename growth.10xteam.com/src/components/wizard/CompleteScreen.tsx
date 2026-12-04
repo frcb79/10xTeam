@@ -1,8 +1,12 @@
 "use client";
 
+import { useWizardCopy } from "@/lib/trial/wizard-copy";
+import { activeProfile, systemLabel } from "@/lib/trial/wizard-summary-values.mjs";
+
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { commercialContextHref, currentCommercialHref } from "@/lib/trial/commercial-context";
 import { useWizard } from "@/hooks/useWizard";
 import { calculateOpportunity, formatCurrency } from "@/lib/utils/opportunity";
 import {
@@ -16,17 +20,41 @@ const GHL_CALENDAR_URL =
   process.env.NEXT_PUBLIC_GHL_CALENDAR_URL ?? "https://calendar.10xteam.com.mx/activacion";
 
 export function CompleteScreen() {
-  const { state, reset } = useWizard();
+  const t = useWizardCopy();
+  const { state, reset, liveTools, commercialPreview, hydrated } = useWizard();
   const router = useRouter();
   const hasGeneratedReport = useRef(false);
+  const [commercialSearch, setCommercialSearch] = useState("");
+  useEffect(() => { setCommercialSearch(window.location.search); }, []);
+  const [qaState,setQaState]=useState<"idle"|"checking"|"validated"|"registration"|"email"|"context"|"failed">("idle");
+  const commercialParams=new URLSearchParams(commercialSearch);
+  const qaEnabled=commercialPreview&&hydrated&&commercialParams.get("early_access")==="1";
+  const qaEnglish=t("__language")==="en";
+  const qaText=(es:string,en:string)=>qaEnglish?en:es;
+  const checkCommercialDraft=async()=>{
+    if(!qaEnabled||qaState==="checking")return;
+    setQaState("checking");
+    try {
+      const response=await fetch("/api/wizard/commercial-draft",{
+        method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",
+        body:JSON.stringify({answers:state.answers,lang:qaEnglish?"en":"es",plan:commercialParams.get("plan")??"",intent:commercialParams.get("intent")??"neutral",consent:true})
+      });
+      const result=await response.json();
+      if(response.ok&&result.validated===true&&result.simulated===true&&result.saved===false)setQaState("validated");
+      else if(result.error==="registration_required")setQaState("registration");
+      else if(result.error==="email_mismatch")setQaState("email");
+      else if(result.error==="context_mismatch")setQaState("context");
+      else setQaState("failed");
+    } catch {setQaState("failed");}
+  };
   const step2 = state.answers.step2;
-  const step3 = state.answers.step3_b2b ?? state.answers.step3_b2c;
+  const { details: step3, profile } = activeProfile(state.answers);
   const step4 = state.answers.step4;
   const step5 = state.answers.step5;
   const step6 = state.answers.step6;
   const opportunity = calculateOpportunity(step6, step2?.priceRange);
   const clientIdeal =
-    state.answers.step3_b2b?.primaryDecisionMaker ?? state.answers.step3_b2c?.ageRange ?? "Pendiente";
+    profile ?? t("Pendiente");
 
   useEffect(() => {
     const hasRequiredAnswers = Boolean(
@@ -35,7 +63,7 @@ export function CompleteScreen() {
         state.answers.step4 &&
         state.answers.step6,
     );
-    if (!hasRequiredAnswers || hasGeneratedReport.current) return;
+    if (!liveTools || !hasRequiredAnswers || hasGeneratedReport.current) return;
     hasGeneratedReport.current = true;
 
     void fetch("/api/diagnostics/generate", {
@@ -51,10 +79,11 @@ export function CompleteScreen() {
       .catch(() => {
         // The existing summary fallback keeps the completion flow available.
       });
-  }, [state.answers, state.generatedOutputs]);
+  }, [liveTools, state.answers, state.generatedOutputs]);
 
   const persistCurrentDiagnostic = async (diagnostic: DiagnosticRecord) => {
     saveCurrentDiagnostic(diagnostic);
+    if (!liveTools) return;
 
     try {
       await fetch("/api/diagnostics/current", {
@@ -74,6 +103,7 @@ export function CompleteScreen() {
     };
 
     saveCurrentDiagnostic(updated);
+    if (!liveTools) return updated;
 
     try {
       await fetch("/api/diagnostics/current", {
@@ -89,7 +119,7 @@ export function CompleteScreen() {
   };
 
   const handleScheduleCall = () => {
-    const existing = updateCurrentDiagnosticStatus("call_pending");
+    const existing = liveTools ? updateCurrentDiagnosticStatus("call_pending") : null;
     const baseDiagnostic = existing ?? createDiagnosticFromWizardState(state);
 
     void persistCurrentDiagnostic(baseDiagnostic)
@@ -104,7 +134,7 @@ export function CompleteScreen() {
     void persistCurrentDiagnostic(diagnostic)
       .then(() => updateDiagnosticStatus(diagnostic, "call_pending"))
       .finally(() => {
-        router.push("/activacion");
+        router.push(currentCommercialHref("/activacion"));
       });
   };
 
@@ -118,102 +148,112 @@ export function CompleteScreen() {
   };
 
   return (
-    <div className="mx-auto flex min-h-[80vh] max-w-6xl flex-col justify-center px-5 py-10 md:px-8">
+    <div lang={t("__language")} className="mx-auto flex min-h-[80vh] max-w-6xl flex-col justify-center px-5 py-10 md:px-8">
       <div className="rounded-[2rem] border border-emerald-400/20 bg-slate-950/85 p-8 shadow-[0_20px_60px_rgba(0,0,0,0.4)] md:p-10">
-        <p className="text-xs uppercase tracking-[0.22em] text-emerald-300">Completado</p>
+        <p className="text-xs uppercase tracking-[0.22em] text-emerald-300">{t("Completado")}</p>
         <h2 className="mt-3 text-3xl font-semibold text-stone-50 md:text-4xl">
-          Tu Diagnóstico Estratégico 10x está listo para convertir en resultados.
+          {t("Tu resumen estratégico está listo para revisar.")}
         </h2>
         <p className="mt-4 max-w-3xl text-sm leading-6 text-stone-300">
-          Ya tienes base estratégica, oportunidad económica y estructura de activación. Revisa, ajusta lo
-          necesario y agenda tu llamada para activar el trial completo de 14 días con todo funcionando.
+          {t("__language") === "en" ? "Review your answers and estimated opportunity. Book an activation call to prepare your account. Your 14-day trial starts only when the platform is ready to operate." : "Revisa tus respuestas y la oportunidad estimada. Agenda una llamada para preparar tu cuenta. Tus 14 días de prueba comienzan únicamente cuando la plataforma esté lista para operar."}
         </p>
 
+        {qaEnabled && <section className="mt-6 rounded-2xl border border-cyan-300/20 bg-cyan-300/5 p-4">
+          <p className="text-sm font-semibold text-cyan-100">{qaText("QA · Validación de guardado (simulación)","QA · Save validation (simulation)")}</p>
+          <p className="mt-2 text-sm text-stone-300">{qaText("Sólo para pruebas con datos ficticios. No guardamos datos en Supabase ni verificamos la propiedad del correo.","Synthetic test data only. No Supabase writes or email ownership verification.")}</p>
+          <button type="button" disabled={qaState==="checking"} onClick={()=>void checkCommercialDraft()} className="mt-3 rounded-full border border-cyan-300/40 px-4 py-2 text-sm text-cyan-100 disabled:opacity-50">{qaState==="checking"?qaText("Validando…","Validating…"):qaText("Validar sesión y respuestas","Validate session and answers")}</button>
+          <p role="status" className="mt-2 text-sm text-stone-200">
+          {qaState==="validated"?qaText("Validación correcta. Simulación: no se guardó ningún registro.","Validation passed. Simulation: no record was saved."):
+           qaState==="registration"?qaText("Completa el registro Early Access de este Preview. La sesión de prueba puede haber caducado.","Complete Early Access registration in this Preview. Your test session may have expired."):
+           qaState==="email"?qaText("El correo debe coincidir con el declarado en Early Access. Edita el paso 6.","Use the email entered in Early Access. Edit step 6."):
+           qaState==="context"?qaText("El plan o contexto cambió. Repite el registro de prueba desde la página comercial.","The plan or context changed. Repeat test registration from the commercial page."):
+           qaState==="failed"?qaText("No se pudo validar. Tus respuestas locales se conservan.","Validation failed. Your local answers are preserved."):""}
+          </p>
+        </section>}
         <div className="mt-8 grid gap-4 md:grid-cols-3">
-          <Card title="ICP Score" value={state.icpScore ? `${state.icpScore.total}/100` : "Pendiente"} />
+          <Card title="ICP Score" value={state.icpScore ? `${state.icpScore.total}/100` : t("Pendiente")} />
           <Card
-            title="Canales elegidos"
-            value={step5?.activeChannels?.length ? `${step5.activeChannels.length}` : "Pendiente"}
+            title={t("Canales elegidos")}
+            value={step5?.activeChannels?.length ? `${step5.activeChannels.length}` : t("Pendiente")}
           />
           <Card
-            title="Oportunidad mensual"
-            value={opportunity ? formatCurrency(opportunity.totalMonthly) : "Pendiente"}
+            title={t("Oportunidad mensual")}
+            value={opportunity ? formatCurrency(opportunity.totalMonthly) : t("Pendiente")}
           />
         </div>
 
         <div className="mt-8 grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
           <section className="rounded-3xl border border-white/10 bg-white/5 p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm font-medium text-stone-100">Resumen estratégico por secciones</p>
+              <p className="text-sm font-medium text-stone-100">{t("Resumen estratégico por secciones")}</p>
               <div className="flex flex-wrap gap-2">
-                <EditLink step={2} label="Editar negocio" />
-                <EditLink step={3} label="Editar cliente" />
-                <EditLink step={4} label="Editar mecanismo" />
-                <EditLink step={5} label="Editar canales" />
-                <EditLink step={6} label="Editar economía" />
+                <EditLink search={commercialSearch} step={2} label={t("Editar negocio")} />
+                <EditLink search={commercialSearch} step={3} label={t("Editar cliente")} />
+                <EditLink search={commercialSearch} step={4} label={t("Editar mecanismo")} />
+                <EditLink search={commercialSearch} step={5} label={t("Editar canales")} />
+                <EditLink search={commercialSearch} step={6} label={t("Editar economía")} />
               </div>
             </div>
 
             <div className="mt-4 grid gap-4 lg:grid-cols-2">
               <SectionCard
-                title="Negocio"
+                title={t("Negocio")}
                 items={[
-                  ["Empresa", step2?.businessName ?? "Pendiente"],
-                  ["Industria", step2?.industry ?? "Pendiente"],
-                  ["Oferta", step2?.productType ?? "Pendiente"],
-                  ["Modelo", step2?.revenueModel ?? "Pendiente"],
+                  [t("Empresa"), step2?.businessName ?? t("Pendiente")],
+                  [t("Industria"), step2?.industry ?? t("Pendiente")],
+                  [t("Oferta"), step2?.productType ?? t("Pendiente")],
+                  [t("Modelo"), step2?.revenueModel ?? t("Pendiente")],
                 ]}
               />
               <SectionCard
-                title="Cliente Ideal"
+                title={t("Cliente Ideal")}
                 items={[
-                  ["Perfil", clientIdeal],
-                  ["Dolor", step3?.mainPain ?? "Pendiente"],
-                  ["Resultado", step3?.mainOutcome ?? "Pendiente"],
-                  ["Frecuencia compra", step2?.purchaseFrequency ?? "Pendiente"],
+                  [t("Perfil"), clientIdeal],
+                  [t("Dolor"), step3?.mainPain ?? t("Pendiente")],
+                  [t("Resultado"), step3?.mainOutcome ?? t("Pendiente")],
+                  [t("Frecuencia compra"), step2?.purchaseFrequency ?? t("Pendiente")],
                 ]}
               />
               <SectionCard
-                title="Mecanismo comercial"
+                title={t("Mecanismo comercial")}
                 items={[
-                  ["Objecion", step4?.topObjection ?? "Pendiente"],
-                  ["Resolucion", step4?.topObjectionResolution ?? "Pendiente"],
-                  ["Competencia", step4?.mainCompetitors?.join(", ") ?? "Pendiente"],
-                  ["Alternativas fallan", step4?.whyCompetitorsFail ?? "Pendiente"],
-                  ["Diferenciador", step4?.uniqueDifferentiator ?? "Pendiente"],
+                  [t("Objecion"), step4?.topObjection ?? t("Pendiente")],
+                  [t("Resolucion"), step4?.topObjectionResolution ?? t("Pendiente")],
+                  [t("Competencia"), step4?.mainCompetitors?.join(", ") ?? t("Pendiente")],
+                  [t("Alternativas fallan"), step4?.whyCompetitorsFail ?? t("Pendiente")],
+                  [t("Diferenciador"), step4?.uniqueDifferentiator ?? t("Pendiente")],
                 ]}
               />
               <SectionCard
-                title="Operación y economía"
+                title={t("Operación y economía")}
                 items={[
-                  ["Canales", step5?.activeChannels?.map((channel) => channel.channel === "custom" ? channel.customName ?? "Canal personalizado" : channel.channel).join(", ") ?? "Pendiente"],
-                  ["Etapas", step5?.selectedFlows?.join(", ") ?? "Pendiente"],
-                  ["Ticket declarado", step6?.clientValue ?? "Pendiente"],
-                  ["Respuesta a leads", step6?.leadResponseTime ?? "Pendiente"],
+                  [t("Canales"), step5?.activeChannels?.map((channel) => channel.channel === "custom" && channel.customName ? channel.customName : systemLabel("channel", channel.channel, t("__language"))).join(", ") ?? t("Pendiente")],
+                  [t("Etapas"), step5?.selectedFlows?.map((flow) => systemLabel("flow", flow, t("__language"))).join(", ") ?? t("Pendiente")],
+                  [t("Ticket declarado"), step6?.clientValue ?? t("Pendiente")],
+                  [t("Respuesta a leads"), systemLabel("response", step6?.leadResponseTime, t("__language"))],
                 ]}
               />
             </div>
           </section>
 
           <aside className="rounded-3xl border border-white/10 bg-white/5 p-5">
-            <p className="text-sm font-medium text-stone-100">Acceso Pre-Trial</p>
+            <p className="text-sm font-medium text-stone-100">{t("Acceso Pre-Trial")}</p>
             <p className="mt-2 text-sm text-stone-300">
-              Tu plataforma está lista y tu bot ya está activo. Para activar tu trial completo de 14 días,
-              agenda tu Llamada de Activación (30 min).
+              {t("Tu resumen de respuestas está disponible en este navegador. Tu prueba de 14 días comienza cuando la plataforma esté lista para operar. Para preparar tu activación, agenda tu Llamada de Activación (30 min).")}
             </p>
             <ul className="mt-4 space-y-2 text-sm">
-              <li className="rounded-xl border border-emerald-300/25 bg-emerald-300/10 px-3 py-2 text-emerald-100">✓ Bot de WhatsApp activo</li>
-              <li className="rounded-xl border border-emerald-300/25 bg-emerald-300/10 px-3 py-2 text-emerald-100">✓ One-pager listo para descargar</li>
-              <li className="rounded-xl border border-emerald-300/25 bg-emerald-300/10 px-3 py-2 text-emerald-100">✓ ICP básico visible en dashboard</li>
-              <li className="rounded-xl border border-amber-300/30 bg-amber-300/10 px-3 py-2 text-amber-100">✗ Demás módulos bloqueados hasta llamada</li>
+              <li className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-stone-200">{t("Bot de WhatsApp: sujeto a configuración y validación")}</li>
+              <li className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-stone-200">{t("One-pager: sujeto a preparación y revisión")}</li>
+              <li className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-stone-200">{t("ICP básico: sujeto a disponibilidad del diagnóstico")}</li>
+              <li className="rounded-xl border border-amber-300/30 bg-amber-300/10 px-3 py-2 text-amber-100">{t("Activación de módulos: pendiente de confirmación")}</li>
             </ul>
 
             {opportunity && (
               <div className="mt-5 rounded-2xl border border-rose-300/30 bg-rose-300/10 p-4">
-                <p className="text-xs uppercase tracking-[0.18em] text-rose-100">Costo de no activar</p>
-                <p className="mt-2 text-lg font-semibold text-white">{formatCurrency(opportunity.totalMonthly)} / mes</p>
+                <p className="text-xs uppercase tracking-[0.18em] text-rose-100">{t("Costo de no activar")}</p>
+                <p className="mt-2 text-lg font-semibold text-white">{formatCurrency(opportunity.totalMonthly)} {t("/ mes")}</p>
                 <p className="mt-2 text-xs text-rose-100/90">
-                  Tiempo: {formatCurrency(opportunity.timeCostMonthly)} · Leads perdidos: {formatCurrency(opportunity.lostLeadsValueMonthly)} · Potencial: {formatCurrency(opportunity.growthValueMonthly)}
+                  {t("Tiempo:")} {formatCurrency(opportunity.timeCostMonthly)} {t("· Leads perdidos:")} {formatCurrency(opportunity.lostLeadsValueMonthly)} {t("· Potencial:")} {formatCurrency(opportunity.growthValueMonthly)}
                 </p>
               </div>
             )}
@@ -223,7 +263,7 @@ export function CompleteScreen() {
               onClick={handleScheduleCall}
               className="mt-5 block rounded-full bg-cyan-300 px-5 py-3 text-center text-sm font-semibold text-stone-950"
             >
-              Agendar mi llamada
+              {t("Agendar mi llamada")}
             </button>
 
             <button
@@ -231,31 +271,31 @@ export function CompleteScreen() {
               onClick={goToActivation}
               className="mt-3 block w-full rounded-full border border-white/15 px-5 py-2.5 text-center text-sm font-semibold text-stone-200"
             >
-              Ver mi activación
+              {t("Ver mi activación")}
             </button>
 
-            <button
+            {liveTools && <button
               type="button"
               onClick={goToInternalDiagnostic}
               className="mt-3 block w-full rounded-full border border-cyan-300/30 bg-cyan-300/10 px-5 py-2.5 text-center text-sm font-semibold text-cyan-100"
             >
-              Vista interna del diagnóstico
-            </button>
+              {t("Vista interna del diagnóstico")}
+            </button>}
             <div className="mt-5 rounded-2xl border border-white/10 bg-slate-950/70 p-4">
-              <p className="text-xs uppercase tracking-[0.18em] text-stone-400">Acciones de sesión</p>
+              <p className="text-xs uppercase tracking-[0.18em] text-stone-400">{t("Acciones de sesión")}</p>
               <div className="mt-3 flex flex-wrap gap-3">
                 <Link
-                  href="/wizard/step/1"
+                  href={commercialContextHref("/wizard/step/1", commercialSearch)}
                   className="rounded-full border border-cyan-300/40 bg-cyan-300/10 px-5 py-2.5 text-sm font-semibold text-cyan-100"
                 >
-                  Revisar desde paso 1
+                  {t("Revisar desde paso 1")}
                 </Link>
                 <button
                   type="button"
                   onClick={reset}
                   className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200"
                 >
-                  Limpiar borrador
+                  {t("Limpiar borrador")}
                 </button>
               </div>
             </div>
@@ -297,10 +337,10 @@ function SectionCard({
   );
 }
 
-function EditLink({ step, label }: { step: 2 | 3 | 4 | 5 | 6; label: string }) {
+function EditLink({ step, label, search }: { step: 2 | 3 | 4 | 5 | 6; label: string; search: string }) {
   return (
     <Link
-      href={`/wizard/step/${step}`}
+      href={commercialContextHref(`/wizard/step/${step}`, search)}
       className="rounded-full border border-cyan-300/30 bg-cyan-300/10 px-3 py-1 text-xs font-medium text-cyan-100"
     >
       {label}

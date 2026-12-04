@@ -1,10 +1,16 @@
 import { NextResponse } from "next/server";
+import { hasTeamSession } from "@/lib/security/team-session";
 
 interface ScrapeRequestBody {
   websiteUrl?: string;
 }
 
 export async function POST(request: Request) {
+  // Preview QA is manual; never contact external sites or metered AI services.
+  if (process.env.VERCEL_ENV === "preview") {
+    return NextResponse.json({ error: "Preview: use manual wizard entry." }, { status: 409 });
+  }
+  if (!(await hasTeamSession())) return NextResponse.json({ error: "Unauthorized." }, { status: 401, headers: { "Cache-Control": "no-store" } });
   try {
     const body = (await request.json()) as ScrapeRequestBody;
     const websiteUrl = body.websiteUrl?.trim();
@@ -24,7 +30,14 @@ export async function POST(request: Request) {
       );
     }
 
+    // Fail closed until a deployment-specific trusted-host list is approved.
+    const target = new URL(normalized);
+    const allowedHosts = (process.env.WIZARD_ALLOWED_SCRAPE_HOSTS ?? "").split(",").map(h => h.trim().toLowerCase()).filter(Boolean);
+    if (target.protocol !== "https:" || target.port || target.username || target.password || !allowedHosts.includes(target.hostname.toLowerCase())) {
+      return NextResponse.json({ error: "Website analysis is not available for this host. Continue manually." }, { status: 403 });
+    }
     const response = await fetch(normalized, {
+      redirect: "error",
       headers: {
         "User-Agent":
           "Mozilla/5.0 (compatible; 10xteam-bot/1.0; +https://growth.10xteam.com)",

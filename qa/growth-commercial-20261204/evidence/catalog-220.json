@@ -1,0 +1,1542 @@
+[
+  {
+    "id": "V11-F001",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "crm"
+  },
+  {
+    "id": "V11-F002",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "crm"
+  },
+  {
+    "id": "V11-F003",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "social"
+  },
+  {
+    "id": "V11-F004",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "crm"
+  },
+  {
+    "id": "V11-F005",
+    "family": "captacion",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "social"
+  },
+  {
+    "id": "V11-F006",
+    "family": "captacion",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "social"
+  },
+  {
+    "id": "V11-F007",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "social"
+  },
+  {
+    "id": "V11-F008",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "social"
+  },
+  {
+    "id": "V11-F009",
+    "family": "captacion",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "social"
+  },
+  {
+    "id": "V11-F010",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "forms"
+  },
+  {
+    "id": "V11-F011",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "forms"
+  },
+  {
+    "id": "V11-F012",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "forms"
+  },
+  {
+    "id": "V11-F013",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "payments"
+  },
+  {
+    "id": "V11-F014",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "forms"
+  },
+  {
+    "id": "V11-F015",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "forms"
+  },
+  {
+    "id": "V11-F016",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "forms"
+  },
+  {
+    "id": "V11-F017",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "forms"
+  },
+  {
+    "id": "V11-F018",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "forms"
+  },
+  {
+    "id": "V11-F019",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F020",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F021",
+    "family": "captacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "crm"
+  },
+  {
+    "id": "V11-F022",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "crm"
+  },
+  {
+    "id": "V11-F023",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "crm"
+  },
+  {
+    "id": "V11-F024",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "crm"
+  },
+  {
+    "id": "V11-F025",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "crm"
+  },
+  {
+    "id": "V11-F026",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "crm"
+  },
+  {
+    "id": "V11-F027",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "crm"
+  },
+  {
+    "id": "V11-F028",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F029",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F030",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "crm"
+  },
+  {
+    "id": "V11-F031",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "crm"
+  },
+  {
+    "id": "V11-F032",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "crm"
+  },
+  {
+    "id": "V11-F033",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "calendar"
+  },
+  {
+    "id": "V11-F034",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "calendar"
+  },
+  {
+    "id": "V11-F035",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "calendar"
+  },
+  {
+    "id": "V11-F036",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "calendar"
+  },
+  {
+    "id": "V11-F037",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "calendar"
+  },
+  {
+    "id": "V11-F038",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "calendar"
+  },
+  {
+    "id": "V11-F039",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "calendar"
+  },
+  {
+    "id": "V11-F040",
+    "family": "crm",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "calendar"
+  },
+  {
+    "id": "V11-F041",
+    "family": "crm",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "calendar"
+  },
+  {
+    "id": "V11-F042",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "calendar"
+  },
+  {
+    "id": "V11-F043",
+    "family": "crm",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "calendar"
+  },
+  {
+    "id": "V11-F044",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "calendar"
+  },
+  {
+    "id": "V11-F045",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "calendar"
+  },
+  {
+    "id": "V11-F046",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "payments"
+  },
+  {
+    "id": "V11-F047",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "payments"
+  },
+  {
+    "id": "V11-F048",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "payments"
+  },
+  {
+    "id": "V11-F049",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "payments"
+  },
+  {
+    "id": "V11-F050",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "payments"
+  },
+  {
+    "id": "V11-F051",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "payments"
+  },
+  {
+    "id": "V11-F052",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "payments"
+  },
+  {
+    "id": "V11-F053",
+    "family": "crm",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "payments"
+  },
+  {
+    "id": "V11-F054",
+    "family": "crm",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "payments"
+  },
+  {
+    "id": "V11-F055",
+    "family": "crm",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "payments"
+  },
+  {
+    "id": "V11-F056",
+    "family": "crm",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "payments"
+  },
+  {
+    "id": "V11-F057",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "crm"
+  },
+  {
+    "id": "V11-F058",
+    "family": "crm",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "crm"
+  },
+  {
+    "id": "V11-F059",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "whatsapp"
+  },
+  {
+    "id": "V11-F060",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F061",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "social"
+  },
+  {
+    "id": "V11-F062",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F063",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "whatsapp"
+  },
+  {
+    "id": "V11-F064",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F065",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F066",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F067",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F068",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F069",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F070",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F071",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F072",
+    "family": "marketing",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F073",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F074",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F075",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "social"
+  },
+  {
+    "id": "V11-F076",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "social"
+  },
+  {
+    "id": "V11-F077",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "social"
+  },
+  {
+    "id": "V11-F078",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "social"
+  },
+  {
+    "id": "V11-F079",
+    "family": "marketing",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "social"
+  },
+  {
+    "id": "V11-F080",
+    "family": "marketing",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "social"
+  },
+  {
+    "id": "V11-F081",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F082",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F083",
+    "family": "marketing",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F084",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F085",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F086",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F087",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F088",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F089",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F090",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F091",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F092",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F093",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F094",
+    "family": "marketing",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F095",
+    "family": "marketing",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F096",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F097",
+    "family": "marketing",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F098",
+    "family": "ia",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "workflows"
+  },
+  {
+    "id": "V11-F099",
+    "family": "ia",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "workflows"
+  },
+  {
+    "id": "V11-F100",
+    "family": "ia",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "workflows"
+  },
+  {
+    "id": "V11-F101",
+    "family": "ia",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "workflows"
+  },
+  {
+    "id": "V11-F102",
+    "family": "ia",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "workflows"
+  },
+  {
+    "id": "V11-F103",
+    "family": "ia",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "ai"
+  },
+  {
+    "id": "V11-F104",
+    "family": "ia",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "ai"
+  },
+  {
+    "id": "V11-F105",
+    "family": "ia",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "ai"
+  },
+  {
+    "id": "V11-F106",
+    "family": "ia",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "ai"
+  },
+  {
+    "id": "V11-F107",
+    "family": "ia",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "ai"
+  },
+  {
+    "id": "V11-F108",
+    "family": "ia",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "ai"
+  },
+  {
+    "id": "V11-F109",
+    "family": "ia",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "ai"
+  },
+  {
+    "id": "V11-F110",
+    "family": "ia",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "ai"
+  },
+  {
+    "id": "V11-F111",
+    "family": "ia",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "ai"
+  },
+  {
+    "id": "V11-F112",
+    "family": "ia",
+    "growth": "—",
+    "scale": "Configurable*",
+    "workstream": "ai_workforce"
+  },
+  {
+    "id": "V11-F113",
+    "family": "ia",
+    "growth": "—",
+    "scale": "Configurable*",
+    "workstream": "ai_workforce"
+  },
+  {
+    "id": "V11-F114",
+    "family": "ia",
+    "growth": "—",
+    "scale": "Configurable*",
+    "workstream": "ai_workforce"
+  },
+  {
+    "id": "V11-F115",
+    "family": "ia",
+    "growth": "—",
+    "scale": "Configurable*",
+    "workstream": "ai_workforce"
+  },
+  {
+    "id": "V11-F116",
+    "family": "ia",
+    "growth": "—",
+    "scale": "Próximamente*",
+    "workstream": "ai_workforce"
+  },
+  {
+    "id": "V11-F117",
+    "family": "ia",
+    "growth": "—",
+    "scale": "Próximamente*",
+    "workstream": "ai_workforce"
+  },
+  {
+    "id": "V11-F118",
+    "family": "api",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F119",
+    "family": "api",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F120",
+    "family": "api",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F121",
+    "family": "api",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F122",
+    "family": "api",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F123",
+    "family": "api",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F124",
+    "family": "clientes",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F125",
+    "family": "clientes",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F126",
+    "family": "clientes",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F127",
+    "family": "clientes",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F128",
+    "family": "clientes",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F129",
+    "family": "clientes",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F130",
+    "family": "clientes",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F131",
+    "family": "clientes",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F132",
+    "family": "clientes",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F133",
+    "family": "clientes",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F134",
+    "family": "clientes",
+    "growth": "Según conexión*",
+    "scale": "Según conexión*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F135",
+    "family": "clientes",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F136",
+    "family": "clientes",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F137",
+    "family": "commerce",
+    "growth": "—",
+    "scale": "Configurable*",
+    "workstream": "commerce_hub"
+  },
+  {
+    "id": "V11-F138",
+    "family": "commerce",
+    "growth": "—",
+    "scale": "Configurable*",
+    "workstream": "commerce_hub"
+  },
+  {
+    "id": "V11-F139",
+    "family": "commerce",
+    "growth": "—",
+    "scale": "Configurable*",
+    "workstream": "commerce_hub"
+  },
+  {
+    "id": "V11-F140",
+    "family": "commerce",
+    "growth": "—",
+    "scale": "Configurable*",
+    "workstream": "commerce_hub"
+  },
+  {
+    "id": "V11-F141",
+    "family": "commerce",
+    "growth": "—",
+    "scale": "Configurable*",
+    "workstream": "commerce_hub"
+  },
+  {
+    "id": "V11-F142",
+    "family": "commerce",
+    "growth": "—",
+    "scale": "Configurable*",
+    "workstream": "commerce_hub"
+  },
+  {
+    "id": "V11-F143",
+    "family": "commerce",
+    "growth": "—",
+    "scale": "Configurable*",
+    "workstream": "commerce_hub"
+  },
+  {
+    "id": "V11-F144",
+    "family": "commerce",
+    "growth": "—",
+    "scale": "Configurable*",
+    "workstream": "commerce_hub"
+  },
+  {
+    "id": "V11-F145",
+    "family": "commerce",
+    "growth": "—",
+    "scale": "Configurable*",
+    "workstream": "commerce_hub"
+  },
+  {
+    "id": "V11-F146",
+    "family": "commerce",
+    "growth": "—",
+    "scale": "Configurable*",
+    "workstream": "commerce_hub"
+  },
+  {
+    "id": "V11-F147",
+    "family": "commerce",
+    "growth": "—",
+    "scale": "Configurable*",
+    "workstream": "commerce_hub"
+  },
+  {
+    "id": "V11-F148",
+    "family": "commerce",
+    "growth": "—",
+    "scale": "Configurable*",
+    "workstream": "commerce_hub"
+  },
+  {
+    "id": "V11-F149",
+    "family": "commerce",
+    "growth": "—",
+    "scale": "Configurable*",
+    "workstream": "commerce_hub"
+  },
+  {
+    "id": "V11-F150",
+    "family": "operacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F151",
+    "family": "operacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F152",
+    "family": "operacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F153",
+    "family": "operacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F154",
+    "family": "operacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F155",
+    "family": "operacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F156",
+    "family": "operacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "permissions"
+  },
+  {
+    "id": "V11-F157",
+    "family": "operacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "permissions"
+  },
+  {
+    "id": "V11-F158",
+    "family": "operacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "permissions"
+  },
+  {
+    "id": "V11-F159",
+    "family": "operacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "telephony"
+  },
+  {
+    "id": "V11-F160",
+    "family": "operacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "telephony"
+  },
+  {
+    "id": "V11-F161",
+    "family": "operacion",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "telephony"
+  },
+  {
+    "id": "V11-F162",
+    "family": "operacion",
+    "growth": "—",
+    "scale": "Próximamente*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F163",
+    "family": "operacion",
+    "growth": "—",
+    "scale": "Próximamente*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F164",
+    "family": "operacion",
+    "growth": "—",
+    "scale": "Próximamente*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F165",
+    "family": "operacion",
+    "growth": "—",
+    "scale": "Próximamente*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F166",
+    "family": "operacion",
+    "growth": "—",
+    "scale": "Próximamente*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F167",
+    "family": "operacion",
+    "growth": "—",
+    "scale": "Próximamente*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F168",
+    "family": "operacion",
+    "growth": "—",
+    "scale": "Próximamente*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F169",
+    "family": "operacion",
+    "growth": "—",
+    "scale": "Próximamente*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F170",
+    "family": "operacion",
+    "growth": "—",
+    "scale": "Próximamente*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F171",
+    "family": "operacion",
+    "growth": "—",
+    "scale": "Próximamente*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F172",
+    "family": "operacion",
+    "growth": "—",
+    "scale": "Próximamente*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F173",
+    "family": "operacion",
+    "growth": "—",
+    "scale": "Beta*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F174",
+    "family": "operacion",
+    "growth": "—",
+    "scale": "Beta*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F175",
+    "family": "operacion",
+    "growth": "—",
+    "scale": "Próximamente*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F176",
+    "family": "operacion",
+    "growth": "—",
+    "scale": "Próximamente*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F177",
+    "family": "operacion",
+    "growth": "—",
+    "scale": "Beta*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F178",
+    "family": "operacion",
+    "growth": "—",
+    "scale": "Beta*",
+    "workstream": "manual_review"
+  },
+  {
+    "id": "V11-F179",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Elegible*",
+    "workstream": "restaurants"
+  },
+  {
+    "id": "V11-F180",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Elegible*",
+    "workstream": "restaurants"
+  },
+  {
+    "id": "V11-F181",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Elegible*",
+    "workstream": "restaurants"
+  },
+  {
+    "id": "V11-F182",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Elegible*",
+    "workstream": "field_services"
+  },
+  {
+    "id": "V11-F183",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Elegible*",
+    "workstream": "field_services"
+  },
+  {
+    "id": "V11-F184",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Elegible*",
+    "workstream": "field_services"
+  },
+  {
+    "id": "V11-F185",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Elegible*",
+    "workstream": "events"
+  },
+  {
+    "id": "V11-F186",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Elegible*",
+    "workstream": "events"
+  },
+  {
+    "id": "V11-F187",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Elegible*",
+    "workstream": "events"
+  },
+  {
+    "id": "V11-F188",
+    "family": "complementos",
+    "growth": "Beta*",
+    "scale": "Beta*",
+    "workstream": "loyalty"
+  },
+  {
+    "id": "V11-F189",
+    "family": "complementos",
+    "growth": "Beta*",
+    "scale": "Beta*",
+    "workstream": "loyalty"
+  },
+  {
+    "id": "V11-F190",
+    "family": "complementos",
+    "growth": "Beta*",
+    "scale": "Beta*",
+    "workstream": "loyalty"
+  },
+  {
+    "id": "V11-F191",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Elegible*",
+    "workstream": "rentals"
+  },
+  {
+    "id": "V11-F192",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Elegible*",
+    "workstream": "rentals"
+  },
+  {
+    "id": "V11-F193",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Elegible*",
+    "workstream": "rentals"
+  },
+  {
+    "id": "V11-F194",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Opcional*",
+    "workstream": "specialized_external"
+  },
+  {
+    "id": "V11-F195",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Opcional*",
+    "workstream": "specialized_external"
+  },
+  {
+    "id": "V11-F196",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Opcional*",
+    "workstream": "specialized_external"
+  },
+  {
+    "id": "V11-F197",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Opcional*",
+    "workstream": "specialized_external"
+  },
+  {
+    "id": "V11-F198",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Opcional*",
+    "workstream": "specialized_external"
+  },
+  {
+    "id": "V11-F199",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Opcional*",
+    "workstream": "specialized_external"
+  },
+  {
+    "id": "V11-F200",
+    "family": "complementos",
+    "growth": "Opcional*",
+    "scale": "Opcional*",
+    "workstream": "specialized_external"
+  },
+  {
+    "id": "V11-F201",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F202",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F203",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F204",
+    "family": "marketing",
+    "growth": "✓",
+    "scale": "✓",
+    "workstream": "email"
+  },
+  {
+    "id": "V11-F205",
+    "family": "api",
+    "growth": "A medida",
+    "scale": "A medida",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F206",
+    "family": "api",
+    "growth": "A medida",
+    "scale": "A medida",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F207",
+    "family": "api",
+    "growth": "A medida",
+    "scale": "A medida",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F208",
+    "family": "api",
+    "growth": "A medida",
+    "scale": "A medida",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F209",
+    "family": "api",
+    "growth": "A medida",
+    "scale": "A medida",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F210",
+    "family": "api",
+    "growth": "A medida",
+    "scale": "A medida",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F211",
+    "family": "api",
+    "growth": "A medida",
+    "scale": "A medida",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F212",
+    "family": "api",
+    "growth": "A medida",
+    "scale": "A medida",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F213",
+    "family": "api",
+    "growth": "A medida",
+    "scale": "A medida",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F214",
+    "family": "api",
+    "growth": "A medida",
+    "scale": "A medida",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F215",
+    "family": "api",
+    "growth": "A medida",
+    "scale": "A medida",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F216",
+    "family": "api",
+    "growth": "A medida",
+    "scale": "A medida",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F217",
+    "family": "api",
+    "growth": "A medida",
+    "scale": "A medida",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F218",
+    "family": "api",
+    "growth": "A medida",
+    "scale": "A medida",
+    "workstream": "integrations"
+  },
+  {
+    "id": "V11-F219",
+    "family": "ia",
+    "growth": "—",
+    "scale": "✓",
+    "workstream": "ai_workforce"
+  },
+  {
+    "id": "V11-F220",
+    "family": "commerce",
+    "growth": "—",
+    "scale": "✓",
+    "workstream": "commerce_hub"
+  }
+]

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { hasTeamSession } from "@/lib/security/team-session";
 import { generateWithAI } from "@/lib/ai/client";
 import type { AITask } from "@/types/ai.types";
 
@@ -11,6 +12,8 @@ interface GenerateRequestBody {
 }
 
 export async function POST(request: Request) {
+  if (process.env.VERCEL_ENV === "preview") return NextResponse.json({ error: "Preview: AI is disabled." }, { status: 409 });
+  if (!(await hasTeamSession())) return NextResponse.json({ error: "Unauthorized." }, { status: 401, headers: { "Cache-Control": "no-store" } });
   try {
     const body = (await request.json()) as GenerateRequestBody;
 

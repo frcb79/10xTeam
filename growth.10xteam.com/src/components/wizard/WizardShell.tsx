@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useWizardCopy } from "@/lib/trial/wizard-copy";
+
+import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import { currentCommercialHref } from "@/lib/trial/commercial-context";
 import { useWizard } from "@/hooks/useWizard";
 import { WizardProgress } from "@/components/wizard/WizardProgress";
 import { Step1Entry } from "@/components/wizard/steps/Step1Entry";
@@ -21,42 +24,49 @@ const STEP_COMPONENTS = {
 } as const;
 
 export function WizardShell({ initialStep }: { initialStep: 1 | 2 | 3 | 4 | 5 | 6 }) {
+  const t = useWizardCopy();
   const router = useRouter();
-  const { state, goToStep } = useWizard();
+  const { state, goToStep, hydrated, setStatus } = useWizard();
+  const syncedRouteStep = useRef<number | null>(null);
 
+  // Wait for session hydration before reconciling URL and state. On a newly
+  // requested step the URL wins; subsequent step changes come from the wizard.
   useEffect(() => {
+    if (!hydrated) return;
+    if (syncedRouteStep.current !== initialStep) {
+      syncedRouteStep.current = initialStep;
+      // An explicit return to a step from the summary must reopen editing.
+      if (state.status === "complete" || state.status === "processing") {
+        setStatus("in_progress");
+        if (state.currentStep !== initialStep) goToStep(initialStep);
+        return;
+      }
+      if (state.currentStep !== initialStep) {
+        goToStep(initialStep);
+        return;
+      }
+    }
+    if (state.status === "processing" || state.status === "complete") {
+      router.replace(currentCommercialHref(state.status === "processing" ? "/wizard/processing" : "/wizard/complete"));
+      return;
+    }
     if (state.currentStep !== initialStep) {
-      goToStep(initialStep);
+      router.replace(currentCommercialHref(`/wizard/step/${state.currentStep}`), { scroll: false });
     }
-    // Solo sincronizar cuando cambia la URL inicial para evitar "rebotes" de step.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialStep, goToStep]);
-
-  useEffect(() => {
-    router.replace(`/wizard/step/${state.currentStep}`, { scroll: false });
-  }, [router, state.currentStep]);
-
-  useEffect(() => {
-    if (state.status === "processing") {
-      router.replace("/wizard/processing");
-    }
-    if (state.status === "complete") {
-      router.replace("/wizard/complete");
-    }
-  }, [router, state.status]);
+  }, [hydrated, initialStep, goToStep, router, setStatus, state.currentStep, state.status]);
 
   const CurrentStep = STEP_COMPONENTS[state.currentStep];
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-5 py-6 md:px-8 md:py-8">
+    <div lang={t("__language")} className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-5 py-6 md:px-8 md:py-8">
       <header className="sticky top-0 z-20 mb-8 rounded-3xl border border-white/10 bg-slate-950/70 px-5 py-4 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
         <div className="mb-4 flex items-center justify-between gap-4">
           <div>
             <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">Wizard ICP</p>
-            <h1 className="text-xl font-semibold text-stone-50 md:text-2xl">Construye tu cliente ideal</h1>
+            <h1 className="text-xl font-semibold text-stone-50 md:text-2xl">{t("Construye tu cliente ideal")}</h1>
           </div>
           <span className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1 text-xs text-cyan-100">
-            Paso {state.currentStep} de 6
+            {t("Paso")} {state.currentStep} {t("de 6")}
           </span>
         </div>
         <WizardProgress currentStep={state.currentStep} completedSteps={state.completedSteps} />
@@ -64,7 +74,7 @@ export function WizardShell({ initialStep }: { initialStep: 1 | 2 | 3 | 4 | 5 | 
 
       {state.error && (
         <div className="mb-6 rounded-2xl border border-rose-700/40 bg-rose-950/25 px-4 py-3 text-sm text-rose-200">
-          {state.error}
+          {t(state.error)}
         </div>
       )}
 

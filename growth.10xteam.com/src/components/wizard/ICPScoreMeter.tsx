@@ -1,8 +1,10 @@
+import { useWizardCopy } from "@/lib/trial/wizard-copy";
 export function ICPScoreMeter({ total }: { total: number | null }) {
+  const t = useWizardCopy();
   if (total === null) {
     return (
       <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-sm text-stone-400">
-        Completa dolor, promesa y diferenciador para calcular el score.
+        {t("Completa dolor, promesa y diferenciador para calcular el score.")}
       </div>
     );
   }

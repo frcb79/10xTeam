@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useReducer, useState } from "react";
+import { clearCurrentDiagnostic } from "@/lib/diagnostic-storage";
 import type {
   GeneratedOutputs,
   ICPQualityScore,
@@ -57,7 +58,7 @@ function wizardReducer(state: WizardState, action: WizardAction): WizardState {
     case "UPDATE_STEP2":
       return {
         ...state,
-        answers: { ...state.answers, step2: action.payload },
+        answers: { ...state.answers, step2: action.payload, ...(state.icpType !== action.payload.icpType ? { step3_b2b: null, step3_b2c: null } : {}) },
         icpType: action.payload.icpType,
       };
     case "UPDATE_STEP3_B2B":
@@ -94,6 +95,10 @@ function wizardReducer(state: WizardState, action: WizardAction): WizardState {
 
 interface WizardContextValue {
   state: WizardState;
+  hydrated: boolean;
+  liveTools: boolean;
+  websiteAnalysis: boolean;
+  commercialPreview: boolean;
   goToStep: (step: WizardStep) => void;
   goNext: () => void;
   goPrev: () => void;
@@ -133,7 +138,7 @@ function sanitizePersistedState(parsed: WizardState): WizardState {
   };
 }
 
-export function WizardProvider({ children }: { children: React.ReactNode }) {
+export function WizardProvider({ children, liveTools = false, websiteAnalysis = false, commercialPreview = false }: { children: React.ReactNode; liveTools?: boolean; websiteAnalysis?: boolean; commercialPreview?: boolean }) {
   const [state, dispatch] = useReducer(wizardReducer, initialState);
   const [hydrated, setHydrated] = useState(false);
 
@@ -183,6 +188,10 @@ export function WizardProvider({ children }: { children: React.ReactNode }) {
 
   const value: WizardContextValue = {
     state,
+    hydrated,
+    liveTools,
+    websiteAnalysis,
+    commercialPreview,
     goToStep,
     goNext,
     goPrev,
@@ -205,6 +214,7 @@ export function WizardProvider({ children }: { children: React.ReactNode }) {
       dispatch({ type: "SET_GENERATED_OUTPUTS", payload: outputs }),
     setICPScore: (score) => dispatch({ type: "SET_ICP_SCORE", payload: score }),
     reset: () => {
+      clearCurrentDiagnostic();
       try {
         window.sessionStorage.removeItem(WIZARD_STORAGE_KEY);
       } catch {

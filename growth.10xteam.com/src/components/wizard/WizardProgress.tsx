@@ -1,3 +1,4 @@
+import { useWizardCopy } from "@/lib/trial/wizard-copy";
 import type { WizardStep } from "@/types/wizard.types";
 
 const LABELS: Record<WizardStep, string> = {
@@ -10,6 +11,7 @@ const LABELS: Record<WizardStep, string> = {
 };
 
 export function WizardProgress({ currentStep, completedSteps }: { currentStep: WizardStep; completedSteps: WizardStep[] }) {
+  const t = useWizardCopy();
   const steps: WizardStep[] = [1, 2, 3, 4, 5, 6];
 
   return (
@@ -26,7 +28,7 @@ export function WizardProgress({ currentStep, completedSteps }: { currentStep: W
               }`}
             />
             <div className={`text-center text-[10px] uppercase tracking-[0.18em] ${isCurrent ? "text-cyan-200" : isDone ? "text-teal-200" : "text-stone-500"}`}>
-              {LABELS[step]}
+              {t(LABELS[step])}
             </div>
           </div>
         );

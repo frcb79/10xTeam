@@ -1,5 +1,7 @@
 "use client";
 
+import { useWizardCopy } from "@/lib/trial/wizard-copy";
+
 import { useState } from "react";
 import { useWizard } from "@/hooks/useWizard";
 
@@ -151,6 +153,7 @@ const INDUSTRY_EXAMPLES: Record<string, {
 };
 
 export function Step3ICP_B2B() {
+  const t = useWizardCopy();
   const { state, updateStep3B2B, goNext, goPrev } = useWizard();
   const current = state.answers.step3_b2b;
   const industry = state.answers.step2?.industry ?? "otro";
@@ -182,19 +185,19 @@ export function Step3ICP_B2B() {
 
   return (
     <div className="rounded-[2rem] border border-white/10 bg-white/5 p-6 md:p-8">
-      <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">Paso 3 · Buyer Persona empresa</p>
-      <h2 className="mt-3 text-3xl font-semibold text-stone-50">Define a la persona compradora y su realidad de compra</h2>
+      <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">{t("Paso 3 · Buyer Persona empresa")}</p>
+      <h2 className="mt-3 text-3xl font-semibold text-stone-50">{t("Define a la persona compradora y su realidad de compra")}</h2>
       <p className="mt-3 max-w-3xl text-sm leading-6 text-stone-300">
-        En esta ruta construimos tu Buyer Persona empresa: quién compra, qué riesgo percibe y qué resultado necesita justificar internamente.
+        {t("En esta ruta construimos tu Buyer Persona empresa: quién compra, qué riesgo percibe y qué resultado necesita justificar internamente.")}
       </p>
       <div className="mt-6 grid gap-4">
         <label className="block text-sm text-stone-300">
-          Buyer Persona principal
-          <input value={primaryDecisionMaker} onChange={(e) => setPrimaryDecisionMaker(e.target.value)} className="mt-2 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder="Ej. Director comercial o dueña de clínica" />
-          <p className="mt-2 text-xs leading-5 text-stone-400">Ejemplos: {examples.buyerPersona.join(" · ")}</p>
+          {t("Buyer Persona principal")}
+          <input value={primaryDecisionMaker} onChange={(e) => setPrimaryDecisionMaker(e.target.value)} className="mt-2 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder={t("Ej. Director comercial o dueña de clínica")} />
+          <p className="mt-2 text-xs leading-5 text-stone-400">{t("Ejemplos:")} {examples.buyerPersona.map(t).join(" · ")}</p>
         </label>
         <label className="block text-sm text-stone-300">
-          Tamaño de empresa cliente (si aplica)
+          {t("Tamaño de empresa cliente (si aplica)")}
           <select value={companySizeRange} onChange={(e) => setCompanySizeRange(e.target.value as typeof companySizeRange)} className="wizard-select mt-2 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60">
             <option value="1-5">1–5</option>
             <option value="6-20">6–20</option>
@@ -205,19 +208,19 @@ export function Step3ICP_B2B() {
           </select>
         </label>
         <label className="block text-sm text-stone-300">
-          Dolor principal
-          <textarea value={mainPain} onChange={(e) => setMainPain(e.target.value)} className="mt-2 min-h-28 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder="Ej. Llegan prospectos, pero no existe seguimiento firme y el pipeline se enfría antes de cerrar." />
-          <p className="mt-2 text-xs leading-5 text-stone-400">Ejemplos: {examples.pain.join(" · ")}</p>
+          {t("Dolor principal")}
+          <textarea value={mainPain} onChange={(e) => setMainPain(e.target.value)} className="mt-2 min-h-28 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder={t("Ej. Llegan prospectos, pero no existe seguimiento firme y el pipeline se enfría antes de cerrar.")} />
+          <p className="mt-2 text-xs leading-5 text-stone-400">{t("Ejemplos:")} {examples.pain.map(t).join(" · ")}</p>
         </label>
         <label className="block text-sm text-stone-300">
-          Resultado esperado
-          <textarea value={mainOutcome} onChange={(e) => setMainOutcome(e.target.value)} className="mt-2 min-h-28 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder="Ej. Subir conversión de lead a cita y ordenar el seguimiento para cerrar con más consistencia." />
-          <p className="mt-2 text-xs leading-5 text-stone-400">Ejemplos: {examples.outcome.join(" · ")}</p>
+          {t("Resultado esperado")}
+          <textarea value={mainOutcome} onChange={(e) => setMainOutcome(e.target.value)} className="mt-2 min-h-28 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder={t("Ej. Subir conversión de lead a cita y ordenar el seguimiento para cerrar con más consistencia.")} />
+          <p className="mt-2 text-xs leading-5 text-stone-400">{t("Ejemplos:")} {examples.outcome.map(t).join(" · ")}</p>
         </label>
       </div>
       <div className="mt-6 flex gap-3">
-        <button type="button" onClick={goPrev} className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200">Atrás</button>
-        <button type="button" onClick={handleContinue} className="rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-stone-950">Continuar</button>
+        <button type="button" onClick={goPrev} className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200">{t("Atrás")}</button>
+        <button type="button" onClick={handleContinue} className="rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-stone-950">{t("Continuar")}</button>
       </div>
     </div>
   );
