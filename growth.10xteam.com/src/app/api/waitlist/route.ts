@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { COMMERCIAL_RECEIPT_COOKIE, issuePreviewReceipt, receiptCookieOptions } from "@/lib/trial/commercial-preview-receipt";
 import { createServiceClient } from "@/lib/supabase/service";
 
 const CAPACITY = 1000;
@@ -48,7 +49,13 @@ export async function POST(request: Request) {
 
     // Preview and local QA must never write lead data to the live project.
     if (process.env.VERCEL_ENV !== "production") {
-      return NextResponse.json({ok:true,preview:true,nextUrl:"/wizard/step/1?"+nextParams.toString()},{status:200});
+      const response = NextResponse.json({ok:true,preview:true,nextUrl:"/wizard/step/1?"+nextParams.toString()},{status:200,headers:{"Cache-Control":"private, no-store"}});
+      // The preview credential does not identify a real lead or authorize a live write.
+      if (process.env.VERCEL_ENV === "preview" && request.headers.get("origin") === new URL(request.url).origin) {
+        const receipt = issuePreviewReceipt({email,plan,intent,lang});
+        if (receipt) response.cookies.set(COMMERCIAL_RECEIPT_COOKIE,receipt,receiptCookieOptions);
+      }
+      return response;
     }
 
     const supabase = createServiceClient();
