@@ -18,7 +18,7 @@ const STAGES = [
 export function ProcessingScreen() {
   const t = useWizardCopy();
   const router = useRouter();
-  const { state, setStatus } = useWizard();
+  const { state, setStatus, liveTools } = useWizard();
   const [progress, setProgress] = useState(8);
   const [readyToContinue, setReadyToContinue] = useState(false);
   const opportunity = useMemo(
@@ -64,9 +64,11 @@ export function ProcessingScreen() {
       <div className="rounded-[2rem] border border-white/10 bg-slate-950/80 p-8 shadow-[0_20px_60px_rgba(0,0,0,0.4)]">
         <p className="text-xs uppercase tracking-[0.22em] text-teal-300">{t("Estamos preparando tu entrega")}</p>
         <h2 className="mt-3 text-3xl font-semibold text-stone-50 md:text-4xl">{t("Transformando tus respuestas en un")}</h2>
-        <p className="mt-2 text-2xl font-semibold text-cyan-300 md:text-3xl">{t("Diagnóstico Estratégico 10x")}</p>
+        <p className="mt-2 text-2xl font-semibold text-cyan-300 md:text-3xl">{liveTools ? t("Diagnóstico Estratégico 10x") : (t("__language") === "en" ? "Strategic response summary" : "Resumen estratégico de tus respuestas")}</p>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-stone-300">
-          {state.scrapedContent
+          {!liveTools
+            ? (t("__language") === "en" ? "We are organizing your answers into a local summary. Automated analysis and the full assessment will be confirmed during activation." : "Estamos organizando tus respuestas en un resumen local. El análisis automático y el diagnóstico completo se confirmarán durante la activación.")
+            : state.scrapedContent
             ? t("Ya tenemos el contexto de tu negocio. Ahora lo convertimos en una version accionable para vender mejor.")
             : t("Estamos estructurando tus respuestas para convertirlas en un diagnóstico claro, vendible y accionable.")}
         </p>
@@ -95,7 +97,7 @@ export function ProcessingScreen() {
                       {isDone ? "✓" : index + 1}
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-stone-50">{stage.title}</p>
+                      <p className="text-sm font-semibold text-stone-50">{t(stage.title)}</p>
                       <p className="text-xs text-stone-400">{t(stage.detail)}</p>
                     </div>
                   </div>
