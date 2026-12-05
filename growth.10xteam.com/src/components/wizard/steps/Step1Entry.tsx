@@ -18,7 +18,7 @@ interface PrefillResponse {
 
 export function Step1Entry() {
   const t = useWizardCopy();
-  const { state, websiteAnalysis, setWebsiteUrl, setScrapedContent, goNext, setError, setStatus } = useWizard();
+  const { state, websiteAnalysis, setWebsiteUrl, setScrapedContent, goNext, setError, setStatus, admissionLab } = useWizard();
   const [url, setUrl] = useState(state.websiteUrl ?? "");
   const [loading, setLoading] = useState(false);
   const [phase, setPhase] = useState<"idle" | "reading" | "analyzing" | "done" | "error">("idle");
@@ -74,6 +74,10 @@ export function Step1Entry() {
   };
 
   const handleManual = () => {
+    if(admissionLab&&url.trim()){
+      try{const value=url.trim(), parsed=new URL(/^https?:\/\//i.test(value)?value:'https://'+value);if(!['http:','https:'].includes(parsed.protocol)||parsed.username||parsed.password||parsed.search||parsed.hash||!parsed.hostname.includes('.')||/[\u0000-\u0020\u007f]/.test(value)||/^[a-z][a-z0-9+.-]*:/i.test(value)&&!/^https?:\/\//i.test(value))throw Error();}
+      catch{setError(t("__language")==="en"?"Enter a website without query parameters or leave it blank.":"Escribe una URL sin parámetros o déjala vacía.");return;}
+    }
     if (url.trim()) setWebsiteUrl(url.trim());
     setStatus("in_progress");
     goNext();

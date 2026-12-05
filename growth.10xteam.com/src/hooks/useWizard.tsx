@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useReducer, useState } from "react";
+import { useAdmissionProgress, AdmissionProgressBoundary } from "@/hooks/useAdmissionProgress";
 import { clearCurrentDiagnostic } from "@/lib/diagnostic-storage";
 import type {
   GeneratedOutputs,
@@ -99,6 +100,8 @@ interface WizardContextValue {
   liveTools: boolean;
   websiteAnalysis: boolean;
   commercialPreview: boolean;
+  admissionLab: boolean;
+  verifiedEmail: string | null;
   goToStep: (step: WizardStep) => void;
   goNext: () => void;
   goPrev: () => void;
@@ -138,13 +141,26 @@ function sanitizePersistedState(parsed: WizardState): WizardState {
   };
 }
 
-export function WizardProvider({ children, liveTools = false, websiteAnalysis = false, commercialPreview = false }: { children: React.ReactNode; liveTools?: boolean; websiteAnalysis?: boolean; commercialPreview?: boolean }) {
-  const [state, dispatch] = useReducer(wizardReducer, initialState);
-  const [hydrated, setHydrated] = useState(false);
+export function WizardProvider({ children, liveTools = false, websiteAnalysis = false, commercialPreview = false, admissionLab = false }: { children: React.ReactNode; liveTools?: boolean; websiteAnalysis?: boolean; commercialPreview?: boolean; admissionLab?: boolean }) {
+  const [state, dispatch] = useReducer((current:WizardState, action:WizardAction) => {
+    const next=wizardReducer(current,action);
+    if(!admissionLab)return next;
+    const fields:Record<string,keyof WizardState["answers"]>={UPDATE_STEP2:"step2",UPDATE_STEP3_B2B:"step3_b2b",UPDATE_STEP3_B2C:"step3_b2c",UPDATE_STEP4:"step4",UPDATE_STEP5:"step5",UPDATE_STEP6:"step6"};
+    const key=fields[action.type];
+    if(!key||JSON.stringify(current.answers[key])===JSON.stringify(next.answers[key]))return next;
+    const stages={step2:2,step3_b2b:3,step3_b2c:3,step4:4,step5:5,step6:6} as const;
+    const stage=stages[key], answers={...next.answers};
+    for(const k of Object.keys(stages) as (keyof typeof stages)[])if(stages[k]>stage)answers[k]=null;
+    return {...next,answers,completedSteps:next.completedSteps.filter(n=>n<=stage),generatedOutputs:null,icpScore:null};
+  },initialState);
+  const [hydrated,setHydrated]=useState(false);
+  const applyRecovery=useCallback((next:WizardState)=>{dispatch({type:"HYDRATE",payload:next});setHydrated(true);},[]);
+  const admission=useAdmissionProgress(admissionLab,state,applyRecovery);
 
   // Hidratar el borrador guardado solo en cliente (despues del primer render
   // para evitar mismatch de hidratacion SSR).
   useEffect(() => {
+    if(admissionLab)return;
     try {
       const raw = window.sessionStorage.getItem(WIZARD_STORAGE_KEY);
       if (raw) {
@@ -157,21 +173,22 @@ export function WizardProvider({ children, liveTools = false, websiteAnalysis = 
       // Storage corrupto o no disponible: se ignora y se arranca limpio.
     }
     setHydrated(true);
-  }, []);
+  }, [admissionLab]);
 
   // Persistir cada cambio del estado como borrador de sesion.
   useEffect(() => {
-    if (!hydrated) return;
+    if (!hydrated || admissionLab) return;
     try {
       window.sessionStorage.setItem(WIZARD_STORAGE_KEY, JSON.stringify(state));
     } catch {
       // Storage lleno o no disponible: no bloquear el flujo.
     }
-  }, [hydrated, state]);
+  }, [hydrated, state, admissionLab]);
 
   const goToStep = useCallback((step: WizardStep) => {
+    if(admissionLab&&step>Math.min(6,state.completedSteps.length+1))return;
     dispatch({ type: "SET_STEP", payload: step });
-  }, []);
+  }, [admissionLab,state.completedSteps.length]);
 
   const goNext = useCallback(() => {
     if (state.currentStep < 6) {
@@ -192,6 +209,8 @@ export function WizardProvider({ children, liveTools = false, websiteAnalysis = 
     liveTools,
     websiteAnalysis,
     commercialPreview,
+    admissionLab,
+    verifiedEmail:admissionLab?admission.context?.email??null:null,
     goToStep,
     goNext,
     goPrev,
@@ -214,6 +233,7 @@ export function WizardProvider({ children, liveTools = false, websiteAnalysis = 
       dispatch({ type: "SET_GENERATED_OUTPUTS", payload: outputs }),
     setICPScore: (score) => dispatch({ type: "SET_ICP_SCORE", payload: score }),
     reset: () => {
+      if(admissionLab)return;
       clearCurrentDiagnostic();
       try {
         window.sessionStorage.removeItem(WIZARD_STORAGE_KEY);
@@ -231,7 +251,7 @@ export function WizardProvider({ children, liveTools = false, websiteAnalysis = 
     },
   };
 
-  return <WizardContext.Provider value={value}>{children}</WizardContext.Provider>;
+  return <WizardContext.Provider value={value}>{admissionLab?<AdmissionProgressBoundary admission={admission} state={state} reopen={()=>dispatch({type:"SET_STATUS",payload:"in_progress"})}>{children}</AdmissionProgressBoundary>:children}</WizardContext.Provider>;
 }
 
 export function useWizard(): WizardContextValue {

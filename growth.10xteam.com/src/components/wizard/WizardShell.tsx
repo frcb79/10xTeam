@@ -26,13 +26,13 @@ const STEP_COMPONENTS = {
 export function WizardShell({ initialStep }: { initialStep: 1 | 2 | 3 | 4 | 5 | 6 }) {
   const t = useWizardCopy();
   const router = useRouter();
-  const { state, goToStep, hydrated, setStatus } = useWizard();
+  const { state, goToStep, hydrated, setStatus, admissionLab } = useWizard();
   const syncedRouteStep = useRef<number | null>(null);
 
   // Wait for session hydration before reconciling URL and state. On a newly
   // requested step the URL wins; subsequent step changes come from the wizard.
   useEffect(() => {
-    if (!hydrated) return;
+    if (!hydrated || admissionLab) return;
     if (syncedRouteStep.current !== initialStep) {
       syncedRouteStep.current = initialStep;
       // An explicit return to a step from the summary must reopen editing.
@@ -53,7 +53,7 @@ export function WizardShell({ initialStep }: { initialStep: 1 | 2 | 3 | 4 | 5 | 
     if (state.currentStep !== initialStep) {
       router.replace(currentCommercialHref(`/wizard/step/${state.currentStep}`), { scroll: false });
     }
-  }, [hydrated, initialStep, goToStep, router, setStatus, state.currentStep, state.status]);
+  }, [admissionLab, hydrated, initialStep, goToStep, router, setStatus, state.currentStep, state.status]);
 
   const CurrentStep = STEP_COMPONENTS[state.currentStep];
 

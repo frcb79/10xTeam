@@ -79,7 +79,7 @@ const MARGIN_OPTIONS: Array<{ value: GrossMarginBand; label: string }> = [
 export function Step6Economics() {
   const t = useWizardCopy();
   const router = useRouter();
-  const { state, updateStep6, goPrev, setStatus } = useWizard();
+  const { state, updateStep6, goPrev, setStatus, completeStep, admissionLab, verifiedEmail } = useWizard();
   const current = state.answers.step6;
 
   const [ownerRole, setOwnerRole] = useState<OwnerRole>(current?.ownerRole ?? "owner_operator");
@@ -92,7 +92,8 @@ export function Step6Economics() {
   const [productDescription, setProductDescription] = useState(current?.productDescription ?? "");
   const [clientValue, setClientValue] = useState(current?.clientValue ?? "");
   const [ownerName, setOwnerName] = useState(current?.ownerName ?? "");
-  const [ownerEmail, setOwnerEmail] = useState(current?.ownerEmail ?? "");
+  const [editableEmail, setOwnerEmail] = useState(current?.ownerEmail ?? "");
+  const ownerEmail=verifiedEmail??editableEmail;
   const [ownerPhone, setOwnerPhone] = useState(current?.ownerPhone ?? "");
   const [saleType, setSaleType] = useState<SaleType>(current?.saleType ?? "one_time");
   const [renewalFrequency, setRenewalFrequency] = useState<RenewalFrequency | null>(
@@ -152,8 +153,9 @@ export function Step6Economics() {
       grossMargin,
     });
 
+    if(admissionLab)completeStep(6);
     setStatus("processing");
-    router.push(currentCommercialHref("/wizard/processing"));
+    if(!admissionLab)router.push(currentCommercialHref("/wizard/processing"));
   };
 
   return (
@@ -196,7 +198,8 @@ export function Step6Economics() {
           <input
             type="email"
             value={ownerEmail}
-            onChange={(event) => setOwnerEmail(event.target.value)}
+            readOnly={verifiedEmail!==null}
+            onChange={(event) => {if(verifiedEmail===null)setOwnerEmail(event.target.value);}}
             placeholder={t("nombre@empresa.com")}
             className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
           />

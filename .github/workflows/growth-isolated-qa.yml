@@ -46,6 +46,32 @@ jobs:
           done
           node scripts/qa-commercial-login.mjs
           node scripts/qa-admission-closed.mjs
+      - name: Install pinned browser runner from reviewed PR1 lockfile
+        run: |
+          git fetch --no-tags --depth=1 origin fb621c77b87d93278a24bab317e76882958829fc
+          git worktree add --detach /tmp/growth-browser fb621c77b87d93278a24bab317e76882958829fc
+          npm ci --prefix /tmp/growth-browser/growth.10xteam.com --ignore-scripts --no-audit --no-fund
+          node /tmp/growth-browser/growth.10xteam.com/node_modules/playwright/cli.js install chromium
+      - name: Browser smoke (intercepted provider; no credentials)
+        working-directory: growth.10xteam.com
+        env:
+          VERCEL: "1"
+          VERCEL_ENV: preview
+          GROWTH_ADMISSION_LAB_ENABLED: "true"
+          GROWTH_ADMISSION_LAB_INGRESS_CERTIFIED: "true"
+          GROWTH_ADMISSION_LAB_EMAILS: fixture@example.invalid
+          NEXT_PUBLIC_SUPABASE_URL: https://aaaaaaaaaaaaaaaaaaaa.supabase.co
+          GROWTH_ADMISSION_LAB_SUPABASE_URL: https://aaaaaaaaaaaaaaaaaaaa.supabase.co
+        run: |
+          set -euo pipefail
+          npm run start -- --hostname 127.0.0.1 --port 3101 > /tmp/growth-qa-browser.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:3101/admission -o /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/qa-wizard-browser.mjs
   historical-strategy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
