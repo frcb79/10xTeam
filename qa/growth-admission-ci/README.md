@@ -1,0 +1,2 @@
+# Admission QA — disposable PostgreSQL
+Port of phase 6 SQL, compacted formatting, with two additional guards (session hash must differ from existing draft hash, version below integer max). Fixed-window limits remain proposals. Tests use historical schema and the confirmed unique index; synthetic identities, no actual OTP or Supabase Auth. Not a deployable migration. No route changes in this commit. Production, email, checkout and GHL remain closed.

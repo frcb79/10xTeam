@@ -65,3 +65,52 @@ jobs:
       - name: Original onboarding and embedded PostgreSQL tests (historical revision only)
         working-directory: /tmp/growth-pr1/growth.10xteam.com
         run: node --import tsx --test tests/onboarding.test.ts tests/database.test.ts
+  admission-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: qa
+          POSTGRES_PASSWORD: qa-only-synthetic
+          POSTGRES_DB: growth_qa
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U qa -d growth_qa"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: ${{ job.services.postgres.ports[5432] }}
+      PGUSER: qa
+      PGPASSWORD: qa-only-synthetic
+      PGDATABASE: growth_qa
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch historical schema only
+        run: |
+          git fetch --no-tags --depth=1 origin fb621c77b87d93278a24bab317e76882958829fc
+          git worktree add --detach /tmp/growth-schema fb621c77b87d93278a24bab317e76882958829fc
+      - name: Apply baseline and candidate only to disposable PostgreSQL
+        run: |
+          set -euo pipefail
+          test "$PGHOST" = 127.0.0.1
+          test "$PGDATABASE" = growth_qa
+          psql -X -v ON_ERROR_STOP=1 -c 'select version()'
+          psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/setup.sql
+          baseline=/tmp/growth-schema/growth.10xteam.com
+          for f in "$baseline"/docs/project/migrations/*.sql; do psql -X -v ON_ERROR_STOP=1 -1 -f "$f"; done
+          for f in 20261107134052_secure_existing_api.sql 20261109173128_intelligent_onboarding.sql 20261110202912_lab_synthetic_form_route_isolation.sql; do
+            psql -X -v ON_ERROR_STOP=1 -1 -f "$baseline/supabase/migrations/$f"
+          done
+          psql -X -v ON_ERROR_STOP=1 -c "create unique index contact_leads_growth_early_access_email_uidx on public.contact_leads(lower(btrim(email))) where source='growth_contact' and service_type='growth_early_access';"
+          for f in qa/growth-admission-ci/0*.sql; do psql -X -v ON_ERROR_STOP=1 -f "$f"; done
+      - name: Real SQL permissions and functional checks
+        run: psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/checks.sql
+      - name: Concurrent saves and no side effects
+        run: bash qa/growth-admission-ci/concurrency.sh
