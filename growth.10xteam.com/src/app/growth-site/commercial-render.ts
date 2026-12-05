@@ -4,6 +4,7 @@ import { localizeGrowthHtml } from "./localize";
 import translations from "./translations-en.json";
 import { localizeCommercialScripts } from "./commercial-script-en";
 import { EARLY_ACCESS_STYLES, EARLY_ACCESS_MODAL } from "./early-access";
+import { addCommercialCustomerLogin } from "./commercial-login.mjs";
 
 type Page = "growth" | "precios" | "comparador" | "soluciones";
 const CASES = new Set(["casos","clinicas","inmobiliarias","despachos","comercio","academias","servicios","b2b","sucursales"]);
@@ -84,6 +85,7 @@ export async function renderCommercialPage(request:Request,page:Page){
  html=html.replace(/(href="https:\/\/growth\.10xteam\.com\.mx\/)\?lang=(es|en)"/g,(_,prefix:string,l:string)=>prefix+PATHS[page].slice(1)+"?lang="+l+'"');
  // English dictionary extends the original native dictionary. Full catalogue translation is a separate QA gate.
 
+ html=addCommercialCustomerLogin(html,page,lang);
  html=html.replace("</body>","<script>"+RUNTIME+"</script></body>");
  return new Response(html,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store"}});
 }

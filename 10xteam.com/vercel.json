@@ -32,5 +32,10 @@
         }
       ]
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "qa/growth-onboarding-ci-20261205": false
+    }
+  }
 }

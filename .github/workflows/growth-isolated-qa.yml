@@ -1,0 +1,67 @@
+name: Growth QA (isolated)
+on:
+  push:
+    branches: [qa/growth-onboarding-ci-20261205]
+permissions:
+  contents: read
+concurrency:
+  group: growth-isolated-qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  commercial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.16.0"
+      - name: Historical regression suite (mocks, not E2E)
+        working-directory: qa/growth-commercial-20261204
+        run: node --test tests/*.test.mjs
+      - name: Install actual locked application dependencies
+        working-directory: growth.10xteam.com
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Next.js build
+        working-directory: growth.10xteam.com
+        run: npm run build
+      - name: Smoke test actual rendered commercial routes
+        working-directory: growth.10xteam.com
+        run: |
+          set -euo pipefail
+          npm run start -- --hostname 127.0.0.1 --port 3100 > /tmp/growth-qa-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:3100/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/qa-commercial-login.mjs
+  historical-strategy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.16.0"
+      - name: Isolate original PR1 at the reviewed revision
+        run: |
+          git fetch --no-tags --depth=1 origin fb621c77b87d93278a24bab317e76882958829fc
+          git worktree add --detach /tmp/growth-pr1 fb621c77b87d93278a24bab317e76882958829fc
+      - name: Install original locked dependencies (including Zod and PGlite)
+        working-directory: /tmp/growth-pr1/growth.10xteam.com
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Original onboarding and embedded PostgreSQL tests (historical revision only)
+        working-directory: /tmp/growth-pr1/growth.10xteam.com
+        run: node --import tsx --test tests/onboarding.test.ts tests/database.test.ts
