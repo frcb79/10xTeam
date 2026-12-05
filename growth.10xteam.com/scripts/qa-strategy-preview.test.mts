@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {createStrategyPreview,interpretDirection} from "../src/lib/trial/strategy-engine/review.ts";
+import {createStrategyPreview,interpretDirection} from "../src/lib/trial/strategy-engine/review";
 const sample=JSON.parse(readFileSync(new URL("../../qa/growth-commercial-20261204/tests/sample.json",import.meta.url),"utf8"));
 const base={found:true,emailVerified:true,version:2,email:"qa@example.invalid",plan:"scale",intent:"scale",lang:"es",completedSteps:[1,2,3,4,5,6],websiteUrl:null,answers:sample.answers};
 const context={goal:"sales",target90Days:"Improve qualified commercial outcomes",bottleneck:"demand",preserve:"Existing website",country:"MX",currency:"MXN",timezone:"America/Mexico_City",budget:"limited",monthlyLeads:0,conversionPercent:null,tools:"",channelResults:"",restrictions:"No paid campaigns",calendarHosts:"QA team Monday",sharedSocialIdentity:false,requiredChannels:[]};

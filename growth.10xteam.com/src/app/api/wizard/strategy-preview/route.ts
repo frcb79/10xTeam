@@ -17,10 +17,10 @@ export async function POST(request:Request){
   let body;try{body=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(Buffer.concat(chunks)));}catch{return reply({error:"invalid_body"},400);}
   if(!body||typeof body!=="object"||Array.isArray(body)||Object.keys(body).length!==2)return reply({error:"invalid_body"},400);
   const recovery=await admissionService().draft.recoverProgress(token);
-  if(!recovery.found||recovery.completedSteps?.join(",")!=="1,2,3,4,5,6")return reply({error:"complete_verified_draft_required"},409);
+  if(!recovery.found||!("completedSteps" in recovery)||recovery.completedSteps?.join(",")!=="1,2,3,4,5,6")return reply({error:"complete_verified_draft_required"},409);
   if(body.action==="interpret"&&Object.hasOwn(body,"direction"))return reply(interpretDirection(body.direction));
   if(body.action!=="preview"||!Object.hasOwn(body,"context"))return reply({error:"invalid_body"},400);
-  const result=createStrategyPreview(recovery,body.context);
+  const result=createStrategyPreview({...recovery,completedSteps:[1,2,3,4,5,6]},body.context);
   return reply(result,"error" in result?400:200);
  }catch(e){const status=(e as {status?:number})?.status;if(status===401||status===429||status===409)return reply({error:status===401?"registration_required":status===429?"too_many_requests":"session_conflict"},status);return reply({error:"strategy_unavailable"},503);}
 }
