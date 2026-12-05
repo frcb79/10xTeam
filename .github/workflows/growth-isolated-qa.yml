@@ -76,7 +76,7 @@ jobs:
           POSTGRES_PASSWORD: qa-only-synthetic
           POSTGRES_DB: growth_qa
         ports:
-          - 5432/tcp
+          - "15432:5432"
         options: >-
           --health-cmd "pg_isready -U qa -d growth_qa"
           --health-interval 5s
@@ -84,7 +84,7 @@ jobs:
           --health-retries 10
     env:
       PGHOST: 127.0.0.1
-      PGPORT: ${{ job.services.postgres.ports[5432] }}
+      PGPORT: "15432"
       PGUSER: qa
       PGPASSWORD: qa-only-synthetic
       PGDATABASE: growth_qa
