@@ -105,6 +105,21 @@ try {
     await cb();
     console.log("PASS", name);
   };
+  await check("LocationUpdate and its retry leave all three tables untouched", async () => {
+    const versions = () => q(`
+      select 'receipt' as kind, digest as id, xmin::text as version from public.ghl_marketplace_receipts
+      union all select 'session', location_id, xmin::text from public.ghl_sessions
+      union all select 'diagnostic', id, xmin::text from public.diagnostic_records
+      order by kind, id
+    `);
+    const before = await versions();
+    const fields = { type: "LocationUpdate", id: "L1", companyId: "A", locationId: undefined };
+    assert.equal(await run(worker, fields), 204);
+    assert.equal(await run(worker, fields), 204);
+    assert.equal(await run(worker, { ...fields, companyId: "B" }), 403);
+    assert.equal(await run(worker, { ...fields, id: "L3" }), 403);
+    assert.deepEqual(await versions(), before);
+  });
   await check(
     "six concurrent deliveries leave one committed receipt and matching scoped status",
     async () => {

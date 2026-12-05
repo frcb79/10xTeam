@@ -35,6 +35,7 @@ const supported = new Set([
   "AppointmentCreate",
   "ContactCreate",
   "OpportunityCreate",
+  "LocationUpdate",
   "INSTALL",
   "UNINSTALL",
 ]);
@@ -115,7 +116,8 @@ export async function receiveMarketplaceWebhook(
     return reply(400);
   const event = decoded as Record<string, unknown>;
   if (typeof event.type !== "string") return reply(400);
-  if (!supported.has(event.type)) return reply(204);
+  // An unrecognised schema cannot establish a trustworthy tenant binding.
+  if (!supported.has(event.type)) return reply(403);
 
   const { company, app } = context;
   const locations = context.locations?.split(",").map((id) => id.trim());
@@ -123,17 +125,25 @@ export async function receiveMarketplaceWebhook(
     return reply(503);
 
   const lifecycle = event.type === "INSTALL" || event.type === "UNINSTALL";
+  const locationUpdate = event.type === "LocationUpdate";
   if ((lifecycle || event.appId !== undefined) && !validId(app))
     return reply(503);
+  if (locationUpdate && !validId(event.companyId)) return reply(400);
   if (event.companyId !== undefined && event.companyId !== company)
     return reply(403);
   if ((event.appId !== undefined || lifecycle) && event.appId !== app)
     return reply(403);
-  // Agency-wide installs have no location to update.
-  if (lifecycle && !event.locationId && event.companyId === company)
-    return reply(204);
-  if (!validId(event.locationId)) return reply(400);
-  if (!locations.includes(event.locationId)) return reply(403);
+  const agencyOnly =
+    lifecycle && event.locationId === undefined && event.companyId === company;
+  let location: string | null = null;
+  if (!agencyOnly) {
+    const id = locationUpdate ? event.id : event.locationId;
+    if (!validId(id)) return reply(400);
+    if (!locations.includes(id)) return reply(403);
+    if (locationUpdate && event.locationId !== undefined && event.locationId !== id)
+      return reply(403);
+    location = id;
+  }
   if (event.webhookId !== undefined && !validId(event.webhookId))
     return reply(400);
   if (event.diagnosticId !== undefined && !validId(event.diagnosticId))
@@ -143,24 +153,28 @@ export async function receiveMarketplaceWebhook(
   hash.update(
     JSON.stringify([
       company,
-      event.locationId,
+      location,
       event.type,
       event.webhookId ?? null,
     ]),
   );
   if (!event.webhookId) hash.update(raw);
-  try {
-    await persist({
-      p_company: company,
-      p_location: event.locationId,
-      p_digest: hash.digest("hex"),
-      p_event: event.type,
-      p_diagnostic: event.diagnosticId ?? null,
-    });
-  } catch {
-    return reply(503);
+  const correlation = hash.digest("hex");
+  if (!locationUpdate && location !== null) {
+    try {
+      await persist({
+        p_company: company,
+        p_location: location,
+        p_digest: correlation,
+        p_event: event.type,
+        p_diagnostic: event.diagnosticId ?? null,
+      });
+    } catch {
+      return reply(503);
+    }
   }
-  // Log only the public key generation to verify the rotation in delivery logs.
-  console.info("ghl.webhook.accepted", signer.name);
-  return reply(204);
+  console.info("ghl.webhook.accepted", signer.name, correlation);
+  const response = reply(204);
+  response.headers.set("X-Webhook-Correlation", correlation);
+  return response;
 }
