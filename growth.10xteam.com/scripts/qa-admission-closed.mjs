@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';
+for(const endpoint of ['admission-otp','admission-progress']){
+ const r=await fetch('http://127.0.0.1:3100/api/wizard/'+endpoint,{method:'POST',headers:{'content-type':'application/json',origin:'http://127.0.0.1:3100'},body:'{}'});
+ assert.equal(r.status,409);assert.deepEqual(await r.json(),{error:'admission_disabled'});assert.equal(r.headers.get('set-cookie'),null);
+ console.log('PASS actual Next route fails closed: '+endpoint);
+}

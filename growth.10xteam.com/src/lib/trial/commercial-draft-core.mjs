@@ -262,3 +262,32 @@ export function validateCommercialDraft(input){
 export function canEditCommercialSession(row,guestHash,expectedVersion){
   return Boolean(row&&typeof guestHash==="string"&&/^[a-f0-9]{64}$/.test(guestHash)&&row.guest_hash===guestHash&&row.owner_user_id===null&&row.version===expectedVersion&&row.draft?.commercial?.source==="growth_early_access_v1"&&row.plan===null&&row.diagnostic===null&&row.provision?.status==="not_started"&&!row.provision?.createAttempted&&!row.provision?.locationId&&row.functional_ready_at===null&&row.commercial_trial_started_at===null&&row.commercial_trial_ends_at===null&&Array.isArray(row.evidence)&&row.evidence.length===0);
 }
+
+// Confirmed-stage snapshots. Discard inactive branches and answers after gaps.
+export function validateCommercialProgress(input){
+ const invalid=()=>{throw new Error('invalid_progress')};
+ const keys=['answers','lang','plan','intent','consent','currentStep','completedSteps','websiteUrl'];
+ if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).length!==keys.length||Object.keys(input).some(k=>!keys.includes(k)))invalid();
+ if(input.consent!==true||!['es','en'].includes(input.lang)||!['growth','scale',''].includes(input.plan)||!['growth','scale','multi','solo','neutral'].includes(input.intent))invalid();
+ if(!Number.isInteger(input.currentStep)||input.currentStep<1||input.currentStep>6||!Array.isArray(input.completedSteps)||input.completedSteps.length>6||input.completedSteps.some(x=>!Number.isInteger(x)||x<1||x>6)||new Set(input.completedSteps).size!==input.completedSteps.length)invalid();
+ let websiteUrl=input.websiteUrl;
+ if(websiteUrl!==null){
+  if(typeof websiteUrl!=='string'||websiteUrl.length>2048||/[\u0000-\u0020\u007f]/.test(websiteUrl))invalid();
+  if(!websiteUrl)websiteUrl=null;
+  else {try{const u=new URL(/^https?:\/\//i.test(websiteUrl)?websiteUrl:'https://'+websiteUrl);if(!['http:','https:'].includes(u.protocol)||u.username||u.password||u.search||u.hash||!u.hostname.includes('.')||/^[a-z][a-z0-9+.-]*:/i.test(websiteUrl)&&!/^https?:\/\//i.test(websiteUrl))invalid();}catch{invalid();}}
+ }
+ const raw=input.answers;
+ if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).length!==Object.keys(specs).length||Object.keys(raw).some(k=>!Object.hasOwn(specs,k)))invalid();
+ const answers=Object.fromEntries(Object.entries(specs).map(([k,s])=>[k,raw[k]===null?null:check(raw[k],s)]));
+ const type=answers.step2?.icpType;
+ const branch=type==='b2b'||type==='mixed'?'step3_b2b':type==='b2c'||type==='freelancer'?'step3_b2c':null;
+ for(const k of ['step3_b2b','step3_b2c'])if(k!==branch)answers[k]=null;
+ const completed=[];
+ if(input.completedSteps.includes(1))completed.push(1);
+ for(const [step,key] of [[2,'step2'],[3,branch],[4,'step4'],[5,'step5'],[6,'step6']]){
+  const value=key?answers[key]:null;
+  if(completed.length===step-1&&value){if(step===2&&(value.businessName.length<2||value.oneLiner.length<8))invalid();completed.push(step);}else if(key)answers[key]=null;
+ }
+ if(completed.length===6)validateCommercialDraft({answers,lang:input.lang,plan:input.plan,intent:input.intent,consent:true});
+ return {currentStep:Math.min(input.currentStep,Math.min(6,completed.length+1)),completedSteps:completed,websiteUrl,answers,commercial:{source:'growth_early_access_v2',lang:input.lang,requestedPlan:input.plan,intent:input.intent,consent:true,emailVerified:false}};
+}

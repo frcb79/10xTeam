@@ -27,6 +27,9 @@ jobs:
       - name: Install actual locked application dependencies
         working-directory: growth.10xteam.com
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Admission HTTP contracts (provider and RPC test doubles)
+        working-directory: growth.10xteam.com
+        run: node --test scripts/qa-admission-http.test.mjs
       - name: Next.js build
         working-directory: growth.10xteam.com
         run: npm run build
@@ -42,6 +45,7 @@ jobs:
             sleep 1
           done
           node scripts/qa-commercial-login.mjs
+          node scripts/qa-admission-closed.mjs
   historical-strategy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
