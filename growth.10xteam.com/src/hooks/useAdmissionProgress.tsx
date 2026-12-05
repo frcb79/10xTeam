@@ -29,7 +29,7 @@ export function useAdmissionProgress(enabled:boolean,state:WizardState,applyReco
   if(!enabled||!context||!currentKey||['blocked','conflict','registration'].includes(phase)||requested.current===currentKey)return;
   const client=coordinator.current;if(!client)return;
   requested.current=currentKey;setPhase('saving');let alive=true;
-  client.enqueue(JSON.parse(currentKey)).then(r=>{if(!alive)return;if(r.phase==='ready'){setSavedKey(currentKey);setPhase('ready');}else setPhase(r.phase==='conflict'?'conflict':'blocked');}).catch(()=>{if(alive)setPhase('blocked');});
+  client.enqueue(JSON.parse(currentKey)).then((r:{phase:string})=>{if(!alive)return;if(r.phase==='ready'){setSavedKey(currentKey);setPhase('ready');}else setPhase(r.phase==='conflict'?'conflict':'blocked');}).catch(()=>{if(alive)setPhase('blocked');});
   return ()=>{alive=false;};
   // eslint-disable-next-line react-hooks/exhaustive-deps
  },[enabled,context,currentKey]);
