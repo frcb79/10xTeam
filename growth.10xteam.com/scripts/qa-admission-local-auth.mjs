@@ -19,6 +19,16 @@ assert.ok(anon&&serviceKey);
 const options={auth:{autoRefreshToken:false,persistSession:false,detectSessionInUrl:false}};
 const fresh=()=>createClient(url,anon,options), db=createClient(url,serviceKey,options);
 const rpc=async(name,args)=>{const {data,error}=await db.rpc(name,args);if(error)console.error('local RPC error',name,error.code,error.message);return {data,error};};
+// A NOTIFY requests an asynchronous PostgREST schema-cache refresh. Poll only
+// this read-only lookup for the expected cache-miss code before any test writes.
+// Never retry an actual admission operation or swallow permission/RPC errors.
+for(let attempt=0;;attempt++){
+ const {data,error}=await db.rpc('growth_resolve_admission',{p_session_hash:'0'.repeat(64)});
+ if(!error){assert.equal(data,null,'disposable database must have no matching session');break;}
+ if(error.code!=='PGRST202'||attempt>=59)throw Error('Local schema readiness failed: '+error.code);
+ await delay(500);
+}
+console.log('PASS local PostgREST schema ready before admission requests');
 const reserve=createAdmissionBudget({rpc,key:randomBytes(32).toString('hex')});
 const email='growth-qa@example.invalid',missing='missing-qa@example.invalid',direct='direct-qa@example.invalid',expired='expired-qa@example.invalid';
 let now=Date.now();

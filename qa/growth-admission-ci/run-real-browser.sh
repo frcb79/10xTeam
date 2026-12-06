@@ -20,7 +20,9 @@ echo "PASS disposable source extracted from exact CI commit"
 cd "$app"
 test ! -e .env.local
 test ! -e .env.production.local
-npm ci --ignore-scripts --no-audit --no-fund
+test -d "$root/growth.10xteam.com/node_modules"
+# Use the identical locked dependencies already installed for this job; the source and build remain disposable.
+ln -s "$root/growth.10xteam.com/node_modules" node_modules
 npm ci --prefix "$work/baseline/growth.10xteam.com" --ignore-scripts --no-audit --no-fund
 export QA_BROWSER_PACKAGE="$work/baseline/growth.10xteam.com/package.json"
 node "$work/baseline/growth.10xteam.com/node_modules/playwright/cli.js" install chromium
@@ -58,5 +60,9 @@ for i in $(seq 1 40); do
  sleep 1
 done
 curl --fail --silent http://127.0.0.1:3102/admission -o /dev/null
-node scripts/qa-wizard-real-browser.mjs
+if ! node scripts/qa-wizard-real-browser.mjs; then
+ # Safe local diagnostics: only route/status/duration and known non-secret error categories.
+ grep -E '^( (GET|POST) /|Error: (admission_disabled|admission_unavailable))' "$work/browser-server.log" | tail -60 | sed -E 's/\?[^ ]*//g' || true
+ exit 1
+fi
 echo 'PASS actual Next route integration in disposable local build (ingress gate replaced only in temporary copy)'
