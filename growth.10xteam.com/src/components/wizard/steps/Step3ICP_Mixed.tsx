@@ -31,7 +31,7 @@ export function Step3ICP_Mixed() {
   const [mainOutcome, setMainOutcome] = useState(state.answers.step3_b2b?.mainOutcome ?? state.answers.step3_b2c?.mainOutcome ?? "");
 
   const handleContinue = () => {
-    updateStep3B2B({
+    if (!updateStep3B2B({
       primaryDecisionMaker,
       secondaryInfluencers: [],
       companySizeRange: "21-50",
@@ -46,7 +46,7 @@ export function Step3ICP_Mixed() {
       typicalInvestmentRange: "Pendiente",
       budgetType: "both",
       decisionAuthority: "needs_approval",
-    });
+    })) return;
     goNext();
   };
 

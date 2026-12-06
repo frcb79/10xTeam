@@ -63,5 +63,18 @@ test("legacy report renders no static economics, fake tool savings, or 72-hour g
  const report:any={id:"qa",createdAt:"2026-12-05T00:00:00Z",answers:sample.answers,icpCard,narratives,opportunity:{totalMonthly:999999,totalAnnual:11999988}};
  const html=await renderDiagnosticHtml(report);
  assert.match(html,/Ingreso incremental mensual/);assert.match(html,/Pendiente de medición/);
+ assert.match(html,/<p class="wt-label">Tiempo invertido hoy<\/p><p class="wt-val">Pendiente<\/p>/);
+ assert.equal(html.includes("2–5 hrs"),false);
  for(const phrase of ["$11.2<span>M</span>","4.8<span>x</span>","+38<span>%</span>","$41<span>K</span>","999999","Tu primera cita calificada en 72 horas","$5,900–$10,600","~30 min<span","Activo al iniciar","Versión 1.0 · Activo"])assert.equal(html.includes(phrase),false,phrase);
+});
+
+
+test("semantic edits preserve reordered persisted answers and identify later completed steps",async()=>{
+ const {sameAnswer,editImpact}=await import("../src/lib/trial/wizard-edit.mjs");
+ const saved={businessName:"QA",nested:{b:2,a:1},items:["a","b"]};
+ const state={answers:{step2:saved},completedSteps:[1,2,3,4,5,6]};
+ assert.equal(sameAnswer(saved,{items:["a","b"],nested:{a:1,b:2},businessName:"QA"}),true);
+ assert.deepEqual(editImpact(state,{type:"UPDATE_STEP2",payload:{items:["a","b"],nested:{a:1,b:2},businessName:"QA"}}),{changed:false,discard:[]});
+ assert.deepEqual(editImpact(state,{type:"UPDATE_STEP2",payload:{...saved,items:["b","a"]}}),{changed:true,discard:[3,4,5,6]});
+ assert.deepEqual(editImpact({answers:{step2:saved},completedSteps:[1,2]},{type:"UPDATE_STEP2",payload:{...saved,businessName:"New"}}),{changed:true,discard:[]});
 });

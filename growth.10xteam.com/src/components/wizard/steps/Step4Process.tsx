@@ -166,7 +166,7 @@ export function Step4Process() {
 
     setCompetitorError(null);
 
-    updateStep4({
+    if (!updateStep4({
       salesCycleDuration,
       salesCycleNotes: "Ciclo definido para el MVP",
       topObjection,
@@ -177,7 +177,7 @@ export function Step4Process() {
       whyChoseUs: "Metodo, seguimiento y ejecucion guiada",
       whyCompetitorsFail,
       uniqueDifferentiator,
-    });
+    })) return;
     goNext();
   };
 

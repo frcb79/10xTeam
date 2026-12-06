@@ -20,9 +20,9 @@ echo "PASS disposable source extracted from exact CI commit"
 cd "$app"
 test ! -e .env.local
 test ! -e .env.production.local
-test -d "$root/growth.10xteam.com/node_modules"
-# Use the identical locked dependencies already installed for this job; the source and build remain disposable.
-ln -s "$root/growth.10xteam.com/node_modules" node_modules
+ # Turbopack requires physical dependencies inside its configured root.
+npm ci --ignore-scripts --no-audit --no-fund
+test -d node_modules && test ! -L node_modules
 npm ci --prefix "$work/baseline/growth.10xteam.com" --ignore-scripts --no-audit --no-fund
 export QA_BROWSER_PACKAGE="$work/baseline/growth.10xteam.com/package.json"
 node "$work/baseline/growth.10xteam.com/node_modules/playwright/cli.js" install chromium

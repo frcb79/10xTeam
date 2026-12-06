@@ -78,7 +78,8 @@ export function Step1Entry() {
       try{const value=url.trim(), parsed=new URL(/^https?:\/\//i.test(value)?value:'https://'+value);if(!['http:','https:'].includes(parsed.protocol)||parsed.username||parsed.password||parsed.search||parsed.hash||!parsed.hostname.includes('.')||/[\u0000-\u0020\u007f]/.test(value)||/^[a-z][a-z0-9+.-]*:/i.test(value)&&!/^https?:\/\//i.test(value))throw Error();}
       catch{setError(t("__language")==="en"?"Enter a website without query parameters or leave it blank.":"Escribe una URL sin parámetros o déjala vacía.");return;}
     }
-    if (url.trim()) setWebsiteUrl(url.trim());
+    if (admissionLab) setWebsiteUrl(url.trim() || null);
+    else if (url.trim()) setWebsiteUrl(url.trim());
     setStatus("in_progress");
     goNext();
   };

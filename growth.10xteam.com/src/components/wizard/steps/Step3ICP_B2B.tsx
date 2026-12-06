@@ -164,7 +164,7 @@ export function Step3ICP_B2B() {
   const [companySizeRange, setCompanySizeRange] = useState(current?.companySizeRange ?? "21-50");
 
   const handleContinue = () => {
-    updateStep3B2B({
+    if (!updateStep3B2B({
       primaryDecisionMaker,
       secondaryInfluencers: [],
       companySizeRange,
@@ -179,7 +179,7 @@ export function Step3ICP_B2B() {
       typicalInvestmentRange: "Pendiente",
       budgetType: "business",
       decisionAuthority: "needs_approval",
-    });
+    })) return;
     goNext();
   };
 

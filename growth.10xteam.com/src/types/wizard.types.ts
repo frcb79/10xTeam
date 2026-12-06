@@ -325,7 +325,7 @@ export interface WizardState {
 export type WizardAction =
   | { type: "SET_STEP"; payload: WizardStep }
   | { type: "SET_STATUS"; payload: WizardStatus }
-  | { type: "SET_WEBSITE_URL"; payload: string }
+  | { type: "SET_WEBSITE_URL"; payload: string | null }
   | { type: "SET_SCRAPED_CONTENT"; payload: { content: string; confidence: PrefillConfidence } }
   | { type: "SET_ICP_TYPE"; payload: ICPType }
   | { type: "UPDATE_STEP2"; payload: Step2Answers }

@@ -111,7 +111,7 @@ export function Step3ICP_Solo() {
   const [mainOutcome, setMainOutcome] = useState(current?.mainOutcome ?? "");
 
   const handleContinue = () => {
-    updateStep3B2C({
+    if (!updateStep3B2C({
       ageRange: clientProfile,
       lifeStage: [businessStage],
       incomeLevel: current?.incomeLevel ?? "pendiente",
@@ -123,7 +123,7 @@ export function Step3ICP_Solo() {
       outcomeTimeline: "90 días",
       typicalInvestmentRange: current?.typicalInvestmentRange ?? "Pendiente",
       paysFromOwnPocket: true,
-    });
+    })) return;
     goNext();
   };
 

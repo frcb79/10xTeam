@@ -143,7 +143,7 @@ export function Step6Economics() {
   const handleContinue = () => {
     if (!valid) return;
 
-    updateStep6({
+    if (!updateStep6({
       ownerRole,
       manualMarketingHours,
       leadResponseTime,
@@ -158,7 +158,7 @@ export function Step6Economics() {
       activeClients: activeClients.trim(),
       acquisitionCost,
       grossMargin,
-    });
+    })) return;
 
     if(admissionLab)completeStep(6);
     setStatus("processing");

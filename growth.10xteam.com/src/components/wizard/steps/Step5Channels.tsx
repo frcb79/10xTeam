@@ -124,7 +124,7 @@ export function Step5Channels() {
   const handleContinue = () => {
     if (!valid) return;
 
-    updateStep5({
+    if (!updateStep5({
       activeChannels: [
         ...selectedChannels.map((channel) => ({
           channel: channel as ChannelConfig["channel"],
@@ -144,7 +144,7 @@ export function Step5Channels() {
       contentFormats: ["text" as ContentFormat],
       selectedFlows,
       customFlows,
-    });
+    })) return;
     goNext();
   };
 

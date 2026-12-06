@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useReducer, useState } from "react";
 import { useAdmissionProgress, AdmissionProgressBoundary } from "@/hooks/useAdmissionProgress";
+import { sameAnswer, editImpact, answerFields, answerStages } from "@/lib/trial/wizard-edit.mjs";
 import { clearCurrentDiagnostic } from "@/lib/diagnostic-storage";
 import type {
   GeneratedOutputs,
@@ -106,15 +107,15 @@ interface WizardContextValue {
   goToStep: (step: WizardStep) => void;
   goNext: () => void;
   goPrev: () => void;
-  setWebsiteUrl: (url: string) => void;
+  setWebsiteUrl: (url: string | null) => void;
   setScrapedContent: (content: string, confidence: WizardState["prefillConfidence"]) => void;
   setICPType: (type: ICPType) => void;
-  updateStep2: (data: Step2Answers) => void;
-  updateStep3B2B: (data: Step3B2BAnswers) => void;
-  updateStep3B2C: (data: Step3B2CAnswers) => void;
-  updateStep4: (data: Step4Answers) => void;
-  updateStep5: (data: Step5Answers) => void;
-  updateStep6: (data: Step6EconomicsAnswers) => void;
+  updateStep2: (data: Step2Answers) => boolean;
+  updateStep3B2B: (data: Step3B2BAnswers) => boolean;
+  updateStep3B2C: (data: Step3B2CAnswers) => boolean;
+  updateStep4: (data: Step4Answers) => boolean;
+  updateStep5: (data: Step5Answers) => boolean;
+  updateStep6: (data: Step6EconomicsAnswers) => boolean;
   setStatus: (status: WizardState["status"]) => void;
   setError: (error: string) => void;
   completeStep: (step: WizardStep) => void;
@@ -146,10 +147,10 @@ export function WizardProvider({ children, liveTools = false, websiteAnalysis = 
   const [state, dispatch] = useReducer((current:WizardState, action:WizardAction) => {
     const next=wizardReducer(current,action);
     if(!admissionLab)return next;
-    const fields:Record<string,keyof WizardState["answers"]>={UPDATE_STEP2:"step2",UPDATE_STEP3_B2B:"step3_b2b",UPDATE_STEP3_B2C:"step3_b2c",UPDATE_STEP4:"step4",UPDATE_STEP5:"step5",UPDATE_STEP6:"step6"};
+    const fields=answerFields as Record<string,keyof WizardState["answers"]>;
     const key=fields[action.type];
-    if(!key||JSON.stringify(current.answers[key])===JSON.stringify(next.answers[key]))return next;
-    const stages={step2:2,step3_b2b:3,step3_b2c:3,step4:4,step5:5,step6:6} as const;
+    if(!key||sameAnswer(current.answers[key],next.answers[key]))return next;
+    const stages=answerStages as Record<keyof WizardState["answers"],number>;
     const stage=stages[key], answers={...next.answers};
     for(const k of Object.keys(stages) as (keyof typeof stages)[])if(stages[k]>stage)answers[k]=null;
     return {...next,answers,completedSteps:next.completedSteps.filter(n=>n<=stage),generatedOutputs:null,icpScore:null};
@@ -191,6 +192,20 @@ export function WizardProvider({ children, liveTools = false, websiteAnalysis = 
     dispatch({ type: "SET_STEP", payload: step });
   }, [admissionLab,state.completedSteps.length]);
 
+  // Confirm only at the explicit Continue action, never inside the reducer.
+  // Cancel leaves the current form, answers and progression intact.
+  const updateAnswer=(action:WizardAction):boolean=>{
+    if(admissionLab){
+      const impact=editImpact(state,action);
+      if(impact.discard.length){
+        const en=new URLSearchParams(window.location.search).get("lang")==="en";
+        const steps=impact.discard.join(", ");
+        if(!window.confirm(en?`Changing these answers will clear saved steps ${steps}. You will need to complete them again. Continue?`:`Cambiar estas respuestas borrará las etapas guardadas ${steps}. Tendrás que completarlas de nuevo. ¿Continuar?`))return false;
+      }
+    }
+    dispatch(action);return true;
+  };
+
   const goNext = useCallback(() => {
     if (state.currentStep < 6) {
       dispatch({ type: "COMPLETE_STEP", payload: state.currentStep });
@@ -222,12 +237,12 @@ export function WizardProvider({ children, liveTools = false, websiteAnalysis = 
       dispatch({ type: "SET_SCRAPED_CONTENT", payload: { content, confidence } });
     },
     setICPType: (type) => dispatch({ type: "SET_ICP_TYPE", payload: type }),
-    updateStep2: (data) => dispatch({ type: "UPDATE_STEP2", payload: data }),
-    updateStep3B2B: (data) => dispatch({ type: "UPDATE_STEP3_B2B", payload: data }),
-    updateStep3B2C: (data) => dispatch({ type: "UPDATE_STEP3_B2C", payload: data }),
-    updateStep4: (data) => dispatch({ type: "UPDATE_STEP4", payload: data }),
-    updateStep5: (data) => dispatch({ type: "UPDATE_STEP5", payload: data }),
-    updateStep6: (data) => dispatch({ type: "UPDATE_STEP6", payload: data }),
+    updateStep2: (data) => updateAnswer({ type: "UPDATE_STEP2", payload: data }),
+    updateStep3B2B: (data) => updateAnswer({ type: "UPDATE_STEP3_B2B", payload: data }),
+    updateStep3B2C: (data) => updateAnswer({ type: "UPDATE_STEP3_B2C", payload: data }),
+    updateStep4: (data) => updateAnswer({ type: "UPDATE_STEP4", payload: data }),
+    updateStep5: (data) => updateAnswer({ type: "UPDATE_STEP5", payload: data }),
+    updateStep6: (data) => updateAnswer({ type: "UPDATE_STEP6", payload: data }),
     setStatus: (status) => dispatch({ type: "SET_STATUS", payload: status }),
     setError: (error) => dispatch({ type: "SET_ERROR", payload: error }),
     completeStep: (step) => dispatch({ type: "COMPLETE_STEP", payload: step }),

@@ -190,7 +190,7 @@ export function Step2Business() {
 
   const handleContinue = () => {
     if (!valid) return;
-    updateStep2({
+    if (!updateStep2({
       businessName: businessName.trim(),
       oneLiner: oneLiner.trim(),
       industry,
@@ -202,7 +202,7 @@ export function Step2Business() {
       ...(admissionLab&&ticketCurrency?{ticketCurrency}:{}),
       marginBand,
       purchaseFrequency,
-    });
+    })) return;
     setICPType(icpType);
     goNext();
   };

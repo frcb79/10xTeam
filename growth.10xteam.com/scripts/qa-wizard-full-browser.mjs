@@ -60,6 +60,28 @@ try{
   await next();await sync(4);
   const b2b=profile==='b2b'||profile==='mixed';assert.ok(stored.answers[b2b?'step3_b2b':'step3_b2c']);assert.equal(stored.answers[b2b?'step3_b2c':'step3_b2b'],null);
   await page.reload();await sync(4);assert.equal(stored.completedSteps.length,3);
+  if(profile==='b2b'){
+   const before=structuredClone(stored.answers.step3_b2b);
+   await next('Atrás');await sync(3);await next('Atrás');await sync(2);
+   const savedVersion=version,original=await main.locator('input').first().inputValue();
+   await main.locator('input').first().fill(original+' changed');
+   let warning='';
+   page.once('dialog',async d=>{warning=d.message();await d.dismiss();});
+   await next();assert.match(warning,/3/);assert.equal(version,savedVersion);
+   assert.equal(stored.answers.step2.businessName,original);assert.deepEqual(stored.answers.step3_b2b,before);
+   await main.locator('input').first().fill(original);
+   await next();await sync(3);assert.deepEqual(stored.answers.step3_b2b,before);
+   await next('Atrás');await sync(2);
+   await main.locator('input').first().fill(original+' changed');
+   page.once('dialog',d=>d.accept());await next();await sync(3);
+   assert.deepEqual(stored.completedSteps,[1,2]);assert.equal(stored.answers.step3_b2b,null);
+   await main.locator('input').first().fill('Fixture target buyer');
+   await main.locator('textarea').nth(0).fill('Slow follow-up causes lost sales');
+   await main.locator('textarea').nth(1).fill('Increase qualified sales and customer retention');
+   await next();await sync(4);
+   console.log('PASS edit warning cancel, unchanged revisit, confirmed invalidation '+lang);
+  }
+
   const competitorInputs=main.locator('input');assert.equal(await competitorInputs.count(),10);
   for(let i=0;i<5;i++)await competitorInputs.nth(i).fill('Fixture competitor '+(i+1));
   for(let i=0;i<await main.locator('textarea').count();i++)await main.locator('textarea').nth(i).fill('Fixture process answer '+i);

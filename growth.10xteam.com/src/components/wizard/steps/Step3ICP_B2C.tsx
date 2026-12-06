@@ -89,7 +89,7 @@ export function Step3ICP_B2C() {
   const [mainOutcome, setMainOutcome] = useState(current?.mainOutcome ?? "");
 
   const handleContinue = () => {
-    updateStep3B2C({
+    if (!updateStep3B2C({
       ageRange,
       lifeStage: [],
       incomeLevel: "",
@@ -101,7 +101,7 @@ export function Step3ICP_B2C() {
       outcomeTimeline: "90 días",
       typicalInvestmentRange: "Pendiente",
       paysFromOwnPocket: false,
-    });
+    })) return;
     goNext();
   };
 
