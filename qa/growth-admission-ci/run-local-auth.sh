@@ -85,3 +85,4 @@ for f in qa/growth-admission-ci/0*.sql; do psql "$QA_DB_URL" -X -v ON_ERROR_STOP
 psql "$QA_DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema';"
 cd "$root/growth.10xteam.com"
 node scripts/qa-admission-local-auth.mjs
+bash "$root/qa/growth-admission-ci/run-real-browser.sh" "$work" "$root"

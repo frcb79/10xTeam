@@ -38,7 +38,7 @@ try{
   await page.getByLabel(t("¿Qué debemos conservar?","What should we preserve?"),{exact:true}).fill("Existing website");
   await page.getByLabel(t("Zona horaria (ej. America/Mexico_City)","Time zone (e.g. America/New_York)"),{exact:true}).fill("America/Mexico_City");
   await page.getByLabel(t("Prospectos al mes (opcional)","Monthly leads (optional)")).fill("100");
-  await page.getByLabel(t("Conversión % (opcional)","Conversion % (optional)")).fill("10");
+  await page.getByLabel(t("Conversión a ventas % (opcional)","Lead-to-sale conversion % (optional)")).fill("10");
   await page.getByLabel(t("Confirmo país, moneda, zona horaria y si compartimos identidad de redes.","I confirm country, currency, time zone and whether we share social identity.")).check();
   await page.getByRole("button",{name:t("Generar recomendaciones","Generate recommendations")}).click();
   await page.getByRole("heading",{name:new RegExp(t("Medir el avance entre etapas","Measure stage-to-stage conversion"))}).waitFor();
