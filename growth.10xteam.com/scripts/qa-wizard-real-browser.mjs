@@ -23,6 +23,8 @@ try{
   const page=await browser.newPage({viewport:en?{width:1280,height:800}:{width:390,height:844},extraHTTPHeaders:{'x-forwarded-for':'192.0.2.20'}});
   page.setDefaultTimeout(20000);
   let stored=null;const errors=[],bad=[];
+  console.log('START real browser '+profile+' '+lang);
+  try{
   page.on('pageerror',e=>errors.push(e.message));
   page.on('response',r=>{if(r.url().startsWith(root+'/api/wizard/')&&r.status()>=400)bad.push({route:new URL(r.url()).pathname,status:r.status()});});
   // Block all browser egress except the local app; allow actual app responses, never fulfill API requests.
@@ -102,7 +104,7 @@ try{
   assert.equal(await page.getByLabel(L('Meta concreta a 90 días','Specific 90-day target'),{exact:true}).inputValue(),'30 bookings in 90 days');
   assert.deepEqual(review(email),saved);assert.deepEqual(bad,[]);assert.deepEqual(errors,[]);
   console.log('PASS real browser + OTP + six stages + strategy review + reload '+profile+' '+lang);
-  await page.close();
+  }catch(e){console.error('FAIL real browser '+profile+' '+lang+'; path='+new URL(page.url()).pathname+'; failed API statuses='+JSON.stringify(bad)+'; page errors='+errors.length);throw e;}finally{await page.close();}
  }
   assert.equal(sql("select count(*) from growth_admission_private.strategy_review s join growth_admission_private.binding b on b.draft_id=s.draft_id where b.email like 'browser-%@example.invalid'"),'8');
   assert.equal(sql("select count(*) from public.onboarding_sessions where plan is not null or diagnostic is not null or commercial_trial_started_at is not null or functional_ready_at is not null"),'0');

@@ -12,7 +12,11 @@ test "$root" = "$(git rev-parse --show-toplevel)"
 app="$work/app"
 mkdir "$app"
 # Never modify the checked-out source or make a deployable artifact.
-git archive HEAD growth.10xteam.com | tar -x -C "$app" --strip-components=1
+test "$(git -C "$root" rev-parse HEAD)" = "$GITHUB_SHA"
+git -C "$root" archive "$GITHUB_SHA" growth.10xteam.com | tar -x -C "$app" --strip-components=1
+test -f "$app/package-lock.json"
+test -f "$app/scripts/qa-wizard-real-browser.mjs"
+echo "PASS disposable source extracted from exact CI commit"
 cd "$app"
 test ! -e .env.local
 test ! -e .env.production.local
