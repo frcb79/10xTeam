@@ -75,6 +75,7 @@ jobs:
             sleep 1
           done
           node scripts/qa-wizard-browser.mjs
+          node --import /tmp/growth-browser/growth.10xteam.com/node_modules/tsx/dist/loader.mjs scripts/qa-strategy-browser.mts
   historical-strategy:
     runs-on: ubuntu-latest
     timeout-minutes: 15

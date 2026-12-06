@@ -1,7 +1,7 @@
 import {cookies} from "next/headers";
 import {progressLabEnabled,SESSION_COOKIE} from "@/lib/trial/commercial-progress-http.mjs";
 import {admissionService} from "@/lib/trial/commercial-admission.server";
-import {createStrategyPreview,interpretDirection} from "@/lib/trial/strategy-engine/review";
+import {createStrategyPreview,interpretDirection,recalculateDirection} from "@/lib/trial/strategy-engine/review";
 export const runtime="nodejs";
 const reply=(data:unknown,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"private, no-store","Vary":"Cookie"}});
 export async function POST(request:Request){
@@ -19,8 +19,9 @@ export async function POST(request:Request){
   const draft=admissionService().draft;
   const recovery=await draft.recoverProgress(token);
   if(!recovery.found||!("completedSteps" in recovery)||recovery.completedSteps?.join(",")!=="1,2,3,4,5,6")return reply({error:"complete_verified_draft_required"},409);
-  if(body.action==="interpret"&&Object.keys(body).length===2&&Object.hasOwn(body,"direction"))return reply(interpretDirection(body.direction));
+  if(body.action==="interpret"&&Object.keys(body).length===2&&typeof body.direction==="string"&&body.direction.length<=1000)return reply(interpretDirection(body.direction));
   const complete={...recovery,completedSteps:[1,2,3,4,5,6]};
+  if(body.action==="recalculate"&&Object.keys(body).length===3&&typeof body.direction==="string"&&body.direction.length<=1000&&Object.hasOwn(body,"context"))return reply(recalculateDirection(complete,body.direction,body.context));
   if(body.action==="recover_review"&&Object.keys(body).length===1){
    const stored=await draft.recoverStrategyReview(token,recovery.version);
    if(!stored.found)return reply(stored);

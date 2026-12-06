@@ -28,9 +28,19 @@ const strings={
 type Recovery={found:boolean;emailVerified:boolean;version:number;email:string;plan:string;intent:string;lang?:string;completedSteps?:number[];websiteUrl?:string|null;answers?:unknown};
 export function interpretDirection(raw:unknown){
  if(typeof raw!=="string"||raw.length>1000)throw new Error("invalid_direction");
- const normalized=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[.!?]+$/,"").trim();
- const exact:Record<string,Goal>={"quiero vender mas":"sales","vender mas":"sales","increase sales":"sales","i want to increase sales":"sales","quiero mas citas":"appointments","conseguir mas citas":"appointments","more appointments":"appointments","i want more appointments":"appointments","quiero mas prospectos":"leads","conseguir mas prospectos":"leads","more leads":"leads","i want more leads":"leads","quiero retener clientes":"retention","retener clientes":"retention","improve retention":"retention","i want to improve retention":"retention"};
- const goal=exact[normalized];return goal?{status:"recognized" as const,goal,requiresTargetReview:true}:{status:"clarify" as const};
+ // Deliberately anchored phrases: negation, competing goals and unrestricted instructions clarify.
+ // A specific target may be supplied explicitly after "; meta:" or "; target:"; preserve its original text.
+ const parts=raw.trim().split(/;\s*(?:meta|target)\s*:\s*/i);
+ if(parts.length>2||parts.length===2&&(parts[1].trim().length<5||parts[1].includes(";")))return {status:"clarify" as const};
+ const normalized=parts[0].normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[.!?]+$/,"").trim();
+ const patterns:Record<Goal,RegExp> = {
+  sales:/^(?:(?:quiero|necesito|prefiero|me interesa|busco) )?(?:vender mas|aumentar (?:las |mis )?ventas|incrementar (?:las |mis )?ventas|cerrar mas ventas|priorizar ventas)$|^(?:(?:i want to|we want to|i need to|we need to|i prefer to) )?(?:increase sales|sell more|close more sales|prioritize sales)$/,
+  leads:/^(?:(?:quiero|necesito|prefiero|me interesa|busco) )?(?:mas prospectos|conseguir mas prospectos|generar mas prospectos|captar mas clientes potenciales|priorizar prospectos)$|^(?:(?:i want|we want|i need|we need) )?more leads$|^(?:(?:i want to|we want to|i need to|we need to) )?(?:generate more leads|get more leads|prioritize leads)$/,
+  appointments:/^(?:(?:quiero|necesito|prefiero|me interesa|busco) )?(?:mas citas|conseguir mas citas|agendar mas citas|reservar mas citas|priorizar citas)$|^(?:(?:i want|we want|i need|we need) )?more appointments$|^(?:(?:i want to|we want to|i need to|we need to) )?(?:book more appointments|get more appointments|prioritize appointments)$/,
+  retention:/^(?:(?:quiero|necesito|prefiero|me interesa|busco) )?(?:retener clientes|retener mas clientes|mejorar (?:la )?retencion|priorizar (?:la )?retencion|aumentar renovaciones)$|^(?:(?:i want to|we want to|i need to|we need to) )?(?:improve retention|retain more customers|retain customers|increase renewals|prioritize retention)$/
+ };
+ const goal=goals.find(g=>patterns[g].test(normalized));
+ return goal?{status:"recognized" as const,goal,requiresTargetReview:true,...(parts.length===2?{target90Days:parts[1].trim()}:{})}:{status:"clarify" as const};
 }
 export function createStrategyPreview(recovery:Recovery,raw:unknown){
  if(!recovery.found||!recovery.emailVerified||recovery.completedSteps?.join(",")!=="1,2,3,4,5,6"||!Number.isSafeInteger(recovery.version)||recovery.version<1||!["es","en"].includes(recovery.lang??""))throw new Error("complete_verified_draft_required");
@@ -54,4 +64,24 @@ export function createStrategyPreview(recovery:Recovery,raw:unknown){
  return {sourceVersion:recovery.version,digest,goal:c.goal,target90Days:c.target90Days,recommendations,modules:result.modules.map(m=>({id:m.id,required:m.required,proposal:m.mode,technicalStatus:"not_certified"})),
  unknowns:{monthlyLeads:c.monthlyLeads===null,conversionPercent:c.conversionPercent===null,channelResults:!c.channelResults},
  saved:false,confirmed:false,execution:{providerEnabled:false,checkoutEnabled:false,paidAiEnabled:false,trialStarted:false}};
+}
+
+/** Recalculate in-session; no missing target or host is silently inferred. */
+export function recalculateDirection(recovery:Recovery,raw:unknown,context:unknown){
+ const direction=interpretDirection(raw);
+ if(direction.status!=="recognized")return direction;
+ if(!context||typeof context!=="object"||Array.isArray(context))return {...direction,proposal:null,missingFields:["context"],target90Days:direction.target90Days??""};
+ const current=context as Record<string,unknown>;
+ const target=direction.target90Days??(current.goal===direction.goal&&typeof current.target90Days==="string"?current.target90Days:"");
+ const host=typeof current.calendarHosts==="string"?current.calendarHosts:"";
+ const missing:string[]=[];
+ if(target.trim().length<5)missing.push("target90Days");
+ if(direction.goal==="appointments"&&!host.trim())missing.push("calendarHosts");
+ const pending=recovery.lang==="en"?"Pending confirmation":"Pendiente de confirmar";
+ const candidate={...current,goal:direction.goal,target90Days:missing.includes("target90Days")?pending:target,calendarHosts:missing.includes("calendarHosts")?pending:host};
+ const result=createStrategyPreview(recovery,candidate);
+ if("error" in result)return {...direction,target90Days:target,proposal:null,missingFields:[...new Set([...missing,...(result.fields??[])])]};
+ const provisional=missing.length>0;
+ return {...direction,target90Days:target,missingFields:missing,proposal:{...result,target90Days:target,provisional,...(provisional?{digest:null}:{}),
+  recommendations:result.recommendations.map(r=>r.id==="appointments"&&missing.includes("calendarHosts")?{...r,rationale:recovery.lang==="en"?"Your objective is appointments; availability and responsible staff still need confirmation.":"Tu objetivo son las citas; falta confirmar la disponibilidad y quién las atiende."}:r)}};
 }
