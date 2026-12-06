@@ -579,5 +579,6 @@
   "Moneda de tu ticket": "Ticket currency",
   "Selecciona una moneda": "Choose a currency",
   "Ticket promedio exacto (opcional)": "Exact average sale value (optional)",
-  "Si lo dejas vacío, usaremos únicamente el rango que elegiste en el paso 2. No inventaremos un promedio.": "Leave blank to use only the range selected in step 2. We will not invent an average."
+  "Si lo dejas vacío, usaremos únicamente el rango que elegiste en el paso 2. No inventaremos un promedio.": "Leave blank to use only the range selected in step 2. We will not invent an average.",
+  "Por confirmar": "Pending confirmation"
 }

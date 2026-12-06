@@ -46,10 +46,22 @@ test("reject invalid funnel numbers, no nonfinite values",()=>{
 });
 test("confirmed wizard permits optional exact amount only with recognized band and currency",()=>{
  const sample=JSON.parse(readFileSync(new URL("../../qa/growth-commercial-20261204/tests/sample.json",import.meta.url),"utf8"));
- sample.answers.step2.ticketCurrency="USD";sample.answers.step2.priceRange="3000_10000";sample.answers.step6.clientValue="";sample.answers.step3_b2c=null;
+ sample.answers.step6.manualMarketingHours="unknown";sample.answers.step6.ownerRole="unknown";sample.answers.step6.leadResponseTime="unknown";sample.answers.step6.monthlyNewClients="unknown";sample.answers.step2.ticketCurrency="USD";sample.answers.step2.priceRange="3000_10000";sample.answers.step6.clientValue="";sample.answers.step3_b2c=null;
  const draft={...sample,currentStep:6,completedSteps:[1,2,3,4,5,6],websiteUrl:null};
  assert.equal(validateCommercialProgress(draft).answers.step2.ticketCurrency,"USD");assert.equal(validateCommercialProgress(draft).answers.step6.clientValue,"");
  for(const value of ["bad 4000","-4000"]){sample.answers.step6.clientValue=value;assert.throws(()=>validateCommercialProgress(draft));}
  sample.answers.step6.clientValue="";sample.answers.step2.priceRange="not_known";assert.throws(()=>validateCommercialProgress(draft));
  assert.equal(validTicketInput("", "50000_plus"),true);
+});
+
+test("legacy report renders no static economics, fake tool savings, or 72-hour guarantee",async()=>{
+ const {renderDiagnosticHtml}=await import("../src/lib/diagnostics/html");
+ const sample=JSON.parse(readFileSync(new URL("../../qa/growth-commercial-20261204/tests/sample.json",import.meta.url),"utf8"));
+ sample.answers.step6.clientValue="5000";sample.answers.step6.manualMarketingHours="unknown";
+ const icpCard:any={icpScore:{total:50},economicProfile:{investmentRange:"Pending",budgetType:"business",decisionAuthority:"Pending"},channels:["email"],mainPain:"QA pain",promise:"QA outcome",trigger:"QA trigger",costOfInaction:"Pending",profileDescription:"QA profile",primaryDecisionMaker:"QA buyer",topFear:"QA fear",highRiskICP:"QA risk",antiICP:"QA excluded",uniqueMechanism:"QA mechanism",previousSolutionsTried:"QA alternatives"};
+ const narratives={executiveSummary:"Legacy inflated USD 999999",buyerPersona:{name:"QA",role:"QA",dayInLife:"QA",unspokenThought:"QA",influences:"QA",twelveMonthVision:"QA"},beliefMap:[{belief:"QA",asset:"QA",signal:"QA"}],voice:{whatsapp:"QA",instagramHook:"QA",instagramCaption:"QA",emailSubject:"QA",emailBody:"QA",reelScript:"QA"}};
+ const report:any={id:"qa",createdAt:"2026-12-05T00:00:00Z",answers:sample.answers,icpCard,narratives,opportunity:{totalMonthly:999999,totalAnnual:11999988}};
+ const html=await renderDiagnosticHtml(report);
+ assert.match(html,/Ingreso incremental mensual/);assert.match(html,/Pendiente de medición/);
+ for(const phrase of ["$11.2<span>M</span>","4.8<span>x</span>","+38<span>%</span>","$41<span>K</span>","999999","Tu primera cita calificada en 72 horas","$5,900–$10,600","~30 min<span","Activo al iniciar","Versión 1.0 · Activo"])assert.equal(html.includes(phrase),false,phrase);
 });

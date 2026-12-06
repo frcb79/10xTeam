@@ -73,6 +73,7 @@ try{
   if(profile!=='freelancer')await controls.first().fill('7500');await next('Calcular oportunidad y crear reporte');
   await page.getByRole('heading',{name:L('Definamos la dirección de tu negocio','Define the direction of your business')}).waitFor();
   assert.deepEqual(stored.completedSteps,[1,2,3,4,5,6]);assert.equal(stored.answers.step6.productDescription,description);assert.equal(stored.answers.step6.ownerName,registration.name);assert.equal(stored.answers.step6.ownerEmail,email);assert.equal(stored.answers.step6.clientValue,profile==='freelancer'?'':'7500');
+  for(const k of ['ownerRole','manualMarketingHours','leadResponseTime','monthlyNewClients'])assert.equal(stored.answers.step6[k],'unknown');
   assert.deepEqual(bad,[]);assert.deepEqual(errors,[]);
   assert.equal(await page.evaluate(()=>sessionStorage.getItem('growth.wizardState.v1')),null);
   await page.reload();await page.getByRole('heading',{name:L('Definamos la dirección de tu negocio','Define the direction of your business')}).waitFor();

@@ -179,17 +179,20 @@ const specs = {
   },
   "step6": {
     "ownerRole": [
+      "unknown",
       "owner_operator",
       "has_team",
       "uses_agencies"
     ],
     "manualMarketingHours": [
+      "unknown",
       "less_2hrs",
       "2_5hrs",
       "5_10hrs",
       "more_10hrs"
     ],
     "leadResponseTime": [
+      "unknown",
       "under_5min",
       "5_30min",
       "30min_2hrs",
@@ -217,6 +220,7 @@ const specs = {
       ]
     },
     "monthlyNewClients": [
+      "unknown",
       "1_3",
       "4_10",
       "11_20",
