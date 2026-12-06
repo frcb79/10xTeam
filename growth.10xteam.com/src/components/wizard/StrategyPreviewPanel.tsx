@@ -1,21 +1,37 @@
 "use client";
-import {useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import type {ReviewInput,Goal} from "@/lib/trial/strategy-engine/review";
 type Proposal={goal:Goal;target90Days:string;sourceVersion:number;digest:string;recommendations:{id:string;title:string;rationale:string;action:string;metric:string;basis:string[]}[];modules:{id:string;required:boolean;proposal:string;technicalStatus:string}[];unknowns:{monthlyLeads:boolean;conversionPercent:boolean;channelResults:boolean};saved:false;confirmed:false};
 export function StrategyPreviewPanel({lang,reopen}:{lang:"es"|"en";reopen:()=>void}){
  const en=lang==="en",t=(es:string,english:string)=>en?english:es;
  const [form,setForm]=useState<ReviewInput>({goal:"leads",target90Days:"",bottleneck:"unknown",preserve:"",country:"MX",currency:"MXN",timezone:"",budget:"unknown",monthlyLeads:null,conversionPercent:null,tools:"",channelResults:"",restrictions:"",calendarHosts:"",sharedSocialIdentity:false,requiredChannels:[]});
  const [explicit,setExplicit]=useState(false),[goalChosen,setGoalChosen]=useState(false),[proposal,setProposal]=useState<Proposal|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[direction,setDirection]=useState(""),[note,setNote]=useState(""),[reviewed,setReviewed]=useState(false);
+ const [revision,setRevision]=useState(0),[loaded,setLoaded]=useState(false),[blocked,setBlocked]=useState(false);
+ const inFlight=useRef(false);
+ useEffect(()=>{
+  let alive=true;
+  fetch("/api/wizard/strategy-preview",{method:"POST",cache:"no-store",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"recover_review"})}).then(async r=>{if(!r.ok)throw Error("recover");return r.json();}).then(data=>{
+   if(!alive)return;
+   if(!Number.isSafeInteger(data.revision)||data.revision<0)throw Error("recover");
+   setRevision(data.revision);
+   if(data.found){setForm(data.context);setExplicit(true);setGoalChosen(true);setDirection(data.direction);setProposal(data.proposal??null);setReviewed(!data.stale&&!!data.proposal);}
+   setLoaded(true);
+  }).catch(()=>{if(alive)setBlocked(true);});
+  return ()=>{alive=false;};
+ },[]);
  const goals:Record<Goal,string>={leads:t("Más prospectos","More leads"),sales:t("Más ventas","More sales"),appointments:t("Más citas","More appointments"),retention:t("Retener clientes","Retain customers")};
  const field="mt-1 w-full rounded-xl border border-white/20 bg-slate-900 p-3 text-stone-100";
  function patch<K extends keyof ReviewInput>(key:K,value:ReviewInput[K]){setForm(v=>({...v,[key]:value}));setReviewed(false);setProposal(null);}
- async function post(body:unknown){setBusy(true);setError("");try{const r=await fetch("/api/wizard/strategy-preview",{method:"POST",cache:"no-store",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Error(data.error??"error");return data;}catch{setError(t("No pudimos generar la propuesta. Revisa tus respuestas y tu sesión.","We could not generate the proposal. Check your answers and session."));return null;}finally{setBusy(false);}}
+ async function post(body:unknown){if(inFlight.current||blocked||!loaded)return null;inFlight.current=true;setBusy(true);setError("");try{const r=await fetch("/api/wizard/strategy-preview",{method:"POST",cache:"no-store",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const data=await r.json();if(!r.ok){if(r.status===409||r.status===401)setBlocked(true);throw Error(data.error??"error");}return data;}catch{setError(t("No pudimos generar la propuesta. Revisa tus respuestas y tu sesión.","We could not generate the proposal. Check your answers and session."));return null;}finally{inFlight.current=false;setBusy(false);}}
  async function generate(){if(!explicit||!goalChosen)return;const data=await post({action:"preview",context:form});if(data){setProposal(data);setReviewed(false);setNote("");}}
+ async function saveReview(){if(!proposal||reviewed)return;const data=await post({action:"review",context:form,direction,sourceVersion:proposal.sourceVersion,digest:proposal.digest,revision});if(data?.saved===true&&data.reviewed===true&&data.digest===proposal.digest){setRevision(data.revision);setReviewed(true);}}
  async function interpret(){const data=await post({action:"interpret",direction});if(data?.status==="recognized"&&Object.hasOwn(goals,data.goal)){const g=data.goal as Goal;patch("goal",g);setGoalChosen(true);setNote(t("Entendimos: ","We understood: ")+goals[g]+t(". Revisa la meta de 90 días y vuelve a generar.",". Review your 90-day target and generate again."));}else if(data)setNote(t("Necesitamos aclararlo. Selecciona el objetivo y describe el resultado que buscas. Conservamos tu texto en esta pantalla.","We need to clarify. Select the goal and describe your desired result. Your original text stays on this screen."));}
  return <section lang={lang} className="mx-auto max-w-5xl p-6 text-stone-100">
  <p className="text-xs uppercase tracking-widest text-cyan-300">10xteam · {t("Revisión estratégica","Strategy review")}</p>
  <h1 className="mt-3 text-3xl font-semibold">{t("Definamos la dirección de tu negocio","Define the direction of your business")}</h1>
  <p className="mt-3 text-sm text-stone-300">{t("Tus respuestas están guardadas. Indica qué quieres lograr; prepararemos hasta tres prioridades explicadas. No se activará ningún servicio.","Your answers are saved. Tell us what you want to achieve; we will prepare up to three explained priorities. No service will be activated.")}</p>
+ {blocked?<div role="alert" className="mt-4 text-amber-200">{t("No se pudo recuperar o confirmar la revisión. No sobrescribiremos otra sesión.","Could not recover or confirm the review. We will not overwrite another session.")} <button type="button" className="underline" onClick={()=>window.location.reload()}>{t("Recuperar estado confirmado","Restore confirmed state")}</button></div>:null}
+ <fieldset disabled={busy||!loaded||blocked} className="min-w-0">
  <form className="mt-6 grid gap-4 sm:grid-cols-2" onSubmit={e=>{e.preventDefault();if(!busy)void generate();}}>
  <label>{t("Objetivo principal","Primary goal")}<select required className={field} value={goalChosen?form.goal:""} onChange={e=>{patch("goal",e.target.value as Goal);setGoalChosen(true);}}><option value="" disabled>{t("Selecciona","Select")}</option>{Object.entries(goals).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
  <label>{t("Meta concreta a 90 días","Specific 90-day target")}<input required minLength={5} maxLength={1000} className={field} value={form.target90Days} onChange={e=>patch("target90Days",e.target.value)}/></label>
@@ -40,9 +56,10 @@ export function StrategyPreviewPanel({lang,reopen}:{lang:"es"|"en";reopen:()=>vo
  {proposal?<div className="mt-8 space-y-4"><h2 className="text-xl font-semibold">{t("Estas son tus prioridades y por qué","Your priorities and why")}</h2><p>{goals[proposal.goal]} · {proposal.target90Days}</p>
  {proposal.recommendations.map((r,i)=><article key={r.id} className="rounded-2xl border border-white/15 bg-slate-900/70 p-5"><h3 className="font-semibold text-cyan-200">{i+1}. {r.title}</h3><p className="mt-2 text-sm">{r.rationale}</p><p className="mt-2 text-sm"><strong>{t("Acción propuesta:","Proposed action:")}</strong> {r.action}</p><p className="mt-2 text-sm"><strong>{t("Indicador:","Metric:")}</strong> {r.metric}</p></article>)}
  <p className="text-sm text-stone-300">{t("Los indicadores son objetivos de seguimiento, no resultados comprobados.","Metrics are tracking targets, not verified results.")}</p>
- <h3 className="font-semibold">{t("¿Consideras que vamos en la dirección correcta?","Are we moving in the right direction?")}</h3><button type="button" className="rounded-xl border p-3" onClick={()=>setReviewed(true)}>{t("Sí, revisar esta dirección","Yes, review this direction")}</button>
- {reviewed?<p role="status" className="text-sm text-amber-200">{t("Revisión en pantalla únicamente. Aún no guardamos ni confirmamos la estrategia.","On-screen review only. Strategy is not yet saved or confirmed.")}</p>:null}</div>:null}
- <div className="mt-7 rounded-2xl border border-white/15 p-5"><label className="block">{t("¿Qué dirección prefieres?","What direction do you prefer?")}<textarea className={field} maxLength={1000} value={direction} onChange={e=>setDirection(e.target.value)}/></label><button type="button" disabled={busy||!direction.trim()} className="mt-3 rounded-xl border p-3" onClick={()=>void interpret()}>{t("Interpretar mi objetivo","Interpret my goal")}</button>{note?<p role="status" className="mt-3 text-sm">{note}</p>:null}</div>
+ <h3 className="font-semibold">{t("¿Consideras que vamos en la dirección correcta?","Are we moving in the right direction?")}</h3><button type="button" className="rounded-xl border p-3" disabled={reviewed||busy} onClick={()=>void saveReview()}>{t("Sí, confirmar esta dirección","Yes, confirm this direction")}</button>
+ {reviewed?<p role="status" className="text-sm text-amber-200">{t("Dirección revisada y guardada. No autoriza activación de servicios.","Direction reviewed and saved. This does not authorize service activation.")}</p>:null}</div>:null}
+ <div className="mt-7 rounded-2xl border border-white/15 p-5"><label className="block">{t("¿Qué dirección prefieres?","What direction do you prefer?")}<textarea className={field} maxLength={1000} value={direction} onChange={e=>{setDirection(e.target.value);setReviewed(false);setProposal(null);}}/></label><button type="button" disabled={busy||!direction.trim()} className="mt-3 rounded-xl border p-3" onClick={()=>void interpret()}>{t("Interpretar mi objetivo","Interpret my goal")}</button>{note?<p role="status" className="mt-3 text-sm">{note}</p>:null}</div>
+ </fieldset>
  {error?<p role="alert" className="mt-4 text-rose-300">{error}</p>:null}
- <p className="mt-5 text-xs text-stone-400">{t("Propuesta de prueba: no se guarda la revisión, no autoriza servicios, no inicia trial.","Test proposal: review is not saved, services are not authorized, trial does not start.")}</p></section>;
+ <p className="mt-5 text-xs text-stone-400">{t("La revisión estratégica no autoriza servicios, cobros ni inicio de trial.","Strategy review does not authorize services, charges or trial start.")}</p></section>;
 }

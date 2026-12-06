@@ -147,3 +147,7 @@ jobs:
         run: psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/checks.sql
       - name: Concurrent saves and no side effects
         run: bash qa/growth-admission-ci/concurrency.sh
+      - name: Transactional strategy review and concurrent CAS
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/strategy-review-checks.sql
+          bash qa/growth-admission-ci/strategy-review-concurrency.sh

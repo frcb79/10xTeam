@@ -33,6 +33,20 @@ export function createAdmissionDraft({rpc,reserve}){
    if(d.currentStep!==r.currentStep||JSON.stringify(d.completedSteps)!==JSON.stringify(r.completedSteps))fail(409,'invalid_progress');
    return {found:true,version:r.version,...context,currentStep:d.currentStep,completedSteps:d.completedSteps,websiteUrl:d.websiteUrl,answers:d.answers,lang:d.commercial.lang};
   },
+  async recoverStrategyReview(token,sourceVersion){
+   const {h}=await scope(token,'recover');
+   const r=accepted(await call('growth_admission_strategy_review',{p_session_hash:h,p_action:'recover',p_source_version:sourceVersion,p_expected_revision:null,p_payload:null}));
+   if(r.found===false&&r.revision===0)return {found:false,revision:0};
+   if(r.found!==true||!Number.isSafeInteger(r.revision)||r.revision<1||!/^[0-9a-f]{64}$/.test(r.digest??'')||!r.context||typeof r.direction!=='string')unavailable();
+   return {found:true,revision:r.revision,digest:r.digest,context:r.context,direction:r.direction};
+  },
+  async saveStrategyReview(token,sourceVersion,revision,payload){
+   if(!Number.isSafeInteger(sourceVersion)||sourceVersion<1||!Number.isSafeInteger(revision)||revision<0||revision>=2147483646)fail(400,'invalid_version');
+   const {h}=await scope(token,'save');
+   const r=accepted(await call('growth_admission_strategy_review',{p_session_hash:h,p_action:'review',p_source_version:sourceVersion,p_expected_revision:revision,p_payload:payload}));
+   if(r.saved!==true||!Number.isSafeInteger(r.revision)||r.revision<1||r.revision<revision||r.revision>revision+1)unavailable();
+   return {saved:true,revision:r.revision};
+  },
   async revoke(token){const r=await action(hash(token),'revoke');if(['revoked','unauthorized'].includes(r?.status))return {revoked:true};unavailable();}
  };
 }
