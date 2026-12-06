@@ -27,3 +27,13 @@ test('progress rejects missing cookie without RPC',async()=>{const h=createAdmis
 test('scope and version enforced before saving',async()=>{const calls=[];const service=createAdmissionDraft({reserve:async()=>true,rpc:async(n,a)=>{calls.push(n);return n==='growth_resolve_admission'?{data:{leadId:id,email,plan:'growth',intent:'growth'}}:{data:{status:'ok',saved:true,version:1}};}});
 const token='a'.repeat(43),progress={answers:{step2:null,step3_b2b:null,step3_b2c:null,step4:null,step5:null,step6:null},currentStep:2,completedSteps:[1],websiteUrl:null,plan:'growth',intent:'growth',lang:'en',consent:true};
 assert.deepEqual(await service.saveProgress(token,0,progress),{saved:true,version:1});await assert.rejects(service.saveProgress(token,0,{...progress,plan:'scale'}),/context_mismatch/);await assert.rejects(service.saveProgress(token,0,{...progress,currentStep:6}),/invalid_progress/);assert.equal(calls.filter(x=>x==='growth_admission_draft').length,1);});
+
+test('shared Auth adapter checks provider failure; recovery remains non-enumerating',async()=>{
+ const {createAdmissionAuth}=await import('../src/lib/trial/commercial-admission-auth.mjs');
+ const make=error=>createAdmissionAuth({client:()=>({auth:{signInWithOtp:async()=>({data:null,error})}})});
+ await assert.rejects(make({code:'unexpected_failure'}).request({email,shouldCreateUser:true}),/admission_unavailable/);
+ await assert.rejects(make({code:'unexpected_failure'}).request({email,shouldCreateUser:false}),/admission_unavailable/);
+ await make({code:'otp_disabled'}).request({email,shouldCreateUser:false});
+ await assert.rejects(make({code:'otp_disabled'}).request({email,shouldCreateUser:true}),/admission_unavailable/);
+ await make(null).request({email,shouldCreateUser:true});
+});

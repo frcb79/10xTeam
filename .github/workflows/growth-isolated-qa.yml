@@ -152,3 +152,21 @@ jobs:
         run: |
           psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/strategy-review-checks.sql
           bash qa/growth-admission-ci/strategy-review-concurrency.sh
+  admission-local-auth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.16.0"
+      - name: Install locked application dependencies
+        working-directory: growth.10xteam.com
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Real disposable Supabase Auth, mail capture and admission RPC
+        run: bash qa/growth-admission-ci/run-local-auth.sh
