@@ -1,4 +1,5 @@
 // Pure commercial draft contract; no network, database, or provider calls.
+import {validTicketInput} from '../utils/ticket-value.mjs';
 const specs = {
   "step2": {
     "businessName": "s",
@@ -14,6 +15,7 @@ const specs = {
     "productType": "s",
     "revenueModel": "s",
     "priceRange": "s",
+    "ticketCurrency": {"optional":["MXN","USD"]},
     "marginBand": "s",
     "purchaseFrequency": "s"
   },
@@ -256,7 +258,7 @@ export function validateCommercialDraft(input){
   if(!answers.step2||!answers.step4||!answers.step5||!answers.step6||((type==="b2b"||type==="mixed")&&!answers.step3_b2b)||((type==="b2c"||type==="freelancer")&&!answers.step3_b2c))throw new Error("incomplete_draft");
   if(type==="b2b"||type==="mixed")answers.step3_b2c=null;else answers.step3_b2b=null;
   const s=answers.step6;
-  if(answers.step2.businessName.length<2||answers.step2.oneLiner.length<8||s.ownerName.length<2||s.ownerEmail.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.ownerEmail)||s.ownerPhone.replace(/\D/g,"").length<10||s.productDescription.length<8||!s.clientValue||(s.saleType!=="one_time"&&s.renewalFrequency===null))throw new Error("incomplete_draft");
+  if(answers.step2.businessName.length<2||answers.step2.oneLiner.length<8||s.ownerName.length<2||s.ownerEmail.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.ownerEmail)||s.ownerPhone.replace(/\D/g,"").length<10||s.productDescription.length<8||!validTicketInput(s.clientValue,answers.step2.priceRange)||(s.saleType!=="one_time"&&s.renewalFrequency===null))throw new Error("incomplete_draft");
   return {currentStep:6,answers,commercial:{source:"growth_early_access_v1",lang:input.lang,requestedPlan:input.plan,intent:input.intent,consent:true,emailVerified:false}};
 }
 export function canEditCommercialSession(row,guestHash,expectedVersion){

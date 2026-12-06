@@ -139,7 +139,7 @@ export default function TeamDiagnosticosPage() {
               <Field label="Canales" value={diagnostic.channels.join(", ") || "Pendiente"} />
               <Field
                 label="Oportunidad mensual estimada"
-                value={`$${Number(diagnostic.estimatedOpportunityMonthly).toLocaleString("es-MX")} MXN`}
+                value="Pendiente de confirmar con datos de conversión"
               />
               <Field
                 label="ICP score"

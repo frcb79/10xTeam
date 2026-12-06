@@ -1,10 +1,11 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import type {ReviewInput,Goal} from "@/lib/trial/strategy-engine/review";
-type Proposal={goal:Goal;target90Days:string;sourceVersion:number;digest:string|null;provisional?:boolean;recommendations:{id:string;title:string;rationale:string;action:string;metric:string;basis:string[]}[];modules:{id:string;required:boolean;proposal:string;technicalStatus:string}[];unknowns:{monthlyLeads:boolean;conversionPercent:boolean;channelResults:boolean};saved:false;confirmed:false};
-export function StrategyPreviewPanel({lang,reopen}:{lang:"es"|"en";reopen:()=>void}){
+import {formatMoneyRange,formatHoursRange,type OpportunityResult,type Currency} from "@/lib/utils/opportunity";
+type Proposal={opportunity:OpportunityResult|null;goal:Goal;target90Days:string;sourceVersion:number;digest:string|null;provisional?:boolean;recommendations:{id:string;title:string;rationale:string;action:string;metric:string;basis:string[]}[];modules:{id:string;required:boolean;proposal:string;technicalStatus:string}[];unknowns:{monthlyLeads:boolean;conversionPercent:boolean;channelResults:boolean};saved:false;confirmed:false};
+export function StrategyPreviewPanel({lang,ticketCurrency="MXN",reopen}:{lang:"es"|"en";ticketCurrency?:Currency;reopen:()=>void}){
  const en=lang==="en",t=(es:string,english:string)=>en?english:es;
- const [form,setForm]=useState<ReviewInput>({goal:"leads",target90Days:"",bottleneck:"unknown",preserve:"",country:"MX",currency:"MXN",timezone:"",budget:"unknown",monthlyLeads:null,conversionPercent:null,tools:"",channelResults:"",restrictions:"",calendarHosts:"",sharedSocialIdentity:false,requiredChannels:[]});
+ const [form,setForm]=useState<ReviewInput>({goal:"leads",target90Days:"",bottleneck:"unknown",preserve:"",country:"MX",currency:ticketCurrency,timezone:"",budget:"unknown",monthlyLeads:null,conversionPercent:null,tools:"",channelResults:"",restrictions:"",calendarHosts:"",sharedSocialIdentity:false,requiredChannels:[]});
  const [explicit,setExplicit]=useState(false),[goalChosen,setGoalChosen]=useState(false),[proposal,setProposal]=useState<Proposal|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[direction,setDirection]=useState(""),[note,setNote]=useState(""),[reviewed,setReviewed]=useState(false);
  const [revision,setRevision]=useState(0),[loaded,setLoaded]=useState(false),[blocked,setBlocked]=useState(false);
  const inFlight=useRef(false);
@@ -65,6 +66,7 @@ export function StrategyPreviewPanel({lang,reopen}:{lang:"es"|"en";reopen:()=>vo
  </form>
  {proposal?<div className="mt-8 space-y-4"><h2 className="text-xl font-semibold">{t("Estas son tus prioridades y por qué","Your priorities and why")}</h2><p>{goals[proposal.goal]} · {proposal.target90Days||t("Meta pendiente de confirmar","Target pending confirmation")}</p>{proposal.provisional?<p role="status" className="text-sm text-amber-200">{t("Recomendaciones provisionales: completa la meta y, si aplica, quién atiende las citas antes de confirmar.","Provisional recommendations: complete the target and, if applicable, who handles appointments before confirming.")}</p>:null}
  {proposal.recommendations.map((r,i)=><article key={r.id} className="rounded-2xl border border-white/15 bg-slate-900/70 p-5"><h3 className="font-semibold text-cyan-200">{i+1}. {r.title}</h3><p className="mt-2 text-sm">{r.rationale}</p><p className="mt-2 text-sm"><strong>{t("Acción propuesta:","Proposed action:")}</strong> {r.action}</p><p className="mt-2 text-sm"><strong>{t("Indicador:","Metric:")}</strong> {r.metric}</p></article>)}
+ {proposal.opportunity?<EconomicScenario opportunity={proposal.opportunity} lang={lang}/>:null}
  <p className="text-sm text-stone-300">{t("Los indicadores son objetivos de seguimiento, no resultados comprobados.","Metrics are tracking targets, not verified results.")}</p>
  <h3 className="font-semibold">{t("¿Consideras que vamos en la dirección correcta?","Are we moving in the right direction?")}</h3><button type="button" className="rounded-xl border p-3" disabled={reviewed||busy||!explicit||!!proposal.provisional||!proposal.digest} onClick={()=>void saveReview()}>{t("Sí, confirmar esta dirección","Yes, confirm this direction")}</button>
  {reviewed?<p role="status" className="text-sm text-amber-200">{t("Dirección revisada y guardada. No autoriza activación de servicios.","Direction reviewed and saved. This does not authorize service activation.")}</p>:null}</div>:null}
@@ -72,4 +74,23 @@ export function StrategyPreviewPanel({lang,reopen}:{lang:"es"|"en";reopen:()=>vo
  </fieldset>
  {error?<p role="alert" className="mt-4 text-rose-300">{error}</p>:null}
  <p className="mt-5 text-xs text-stone-400">{t("La revisión estratégica no autoriza servicios, cobros ni inicio de trial.","Strategy review does not authorize services, charges or trial start.")}</p></section>;
+}
+
+function EconomicScenario({opportunity:o,lang}:{opportunity:OpportunityResult;lang:"es"|"en"}){
+ const en=lang==="en",t=(es:string,english:string)=>en?english:es,s=o.scenario;
+ const num=(n:number)=>new Intl.NumberFormat(en?"en-US":"es-MX",{maximumFractionDigits:2}).format(n);
+ const reason=o.status==="currency_mismatch"?t("La moneda confirmada es distinta de la del ticket. Revisa el paso 2; no haremos una conversión automática.","The confirmed currency differs from the ticket currency. Review step 2; no automatic currency conversion will be made."):o.status==="missing_metrics"?t("Indica tus prospectos mensuales y el porcentaje que se convierte en ventas para calcular un escenario.","Enter monthly leads and the percentage converted to sales to calculate a scenario."):t("Faltan datos válidos del ticket o de conversión.","Valid ticket or conversion data is missing.");
+ return <article className="rounded-2xl border border-white/15 bg-slate-900/70 p-5" aria-label={t("Escenario económico","Economic scenario")}>
+ <h3 className="font-semibold text-cyan-200">{t("Escenario económico","Economic scenario")}</h3>
+ <dl className="mt-3 grid gap-3 sm:grid-cols-2 text-sm">
+ <div><dt className="text-stone-400">{o.ticket?.source==="declared_band"?t("Rango de ticket declarado","Reported ticket band"):t("Ticket declarado","Reported ticket")}</dt><dd>{formatMoneyRange(o.ticket,o.ticketCurrency,lang)}</dd></div>
+ <div><dt className="text-stone-400">{t("Tiempo manual actual declarado","Reported current manual time")}</dt><dd>{formatHoursRange(o.manualHoursWeekly,lang)}</dd></div>
+ {s?<><div><dt className="text-stone-400">{t("Hipótesis de conversión","Conversion assumption")}</dt><dd>{num(s.conversionPercent)}% → {num(s.scenarioConversionPercent)}% (+{num(s.upliftPoints)} {t("puntos porcentuales","percentage points")})</dd></div>
+ <div><dt className="text-stone-400">{t("Ventas adicionales al mes (promedio)","Additional monthly sales (average)")}</dt><dd>{num(s.additionalSalesMonthly)}</dd></div>
+ <div><dt className="text-stone-400">{t("Ingreso incremental mensual","Incremental monthly revenue")}</dt><dd>{formatMoneyRange(s.revenueMonthly,o.currency,lang)}</dd></div>
+ <div><dt className="text-stone-400">{t("Ingreso incremental en 12 meses","Incremental revenue over 12 months")}</dt><dd>{formatMoneyRange(s.revenueAnnual,o.currency,lang)}</dd></div>
+ <div><dt className="text-stone-400">{t("Contribución bruta mensual (antes de otros costos)","Monthly gross contribution (before other costs)")}</dt><dd>{formatMoneyRange(s.grossContributionMonthly,o.currency,lang)}</dd></div></>:null}
+ </dl>
+ {s?<p className="mt-3 text-xs text-stone-300">{t("Ejemplo ilustrativo con volumen constante, hasta +2 puntos de conversión y una venta por cierre. No es una proyección garantizada; no incluye recurrencia, ahorro de nómina, CAC, costos de software, impuestos ni ROI. El tiempo manual no se suma a los ingresos.","Illustrative scenario with constant lead volume, up to +2 conversion points and one sale per close. Not a guaranteed forecast; excludes recurring revenue, payroll savings, CAC, software costs, taxes and ROI. Manual time is not added to revenue.")}</p>:<p className="mt-3 text-sm text-amber-200">{reason}</p>}
+ </article>;
 }

@@ -170,6 +170,7 @@ export function Step2Business() {
   const [productType, setProductType] = useState(state.answers.step2?.productType ?? "");
   const [revenueModel, setRevenueModel] = useState(state.answers.step2?.revenueModel ?? "");
   const [priceRange, setPriceRange] = useState(state.answers.step2?.priceRange ?? "");
+  const [ticketCurrency,setTicketCurrency]=useState<"MXN"|"USD"|"">(state.answers.step2?.ticketCurrency ?? (state.answers.step2||!admissionLab?"MXN":""));
   const [marginBand, setMarginBand] = useState(state.answers.step2?.marginBand ?? "");
   const [purchaseFrequency, setPurchaseFrequency] = useState(state.answers.step2?.purchaseFrequency ?? "");
   const oneLinerExamples = INDUSTRY_EXAMPLES[industry] ?? INDUSTRY_EXAMPLES.otro;
@@ -181,11 +182,11 @@ export function Step2Business() {
       industry.trim().length > 0 &&
       productType.trim().length > 0 &&
       revenueModel.trim().length > 0 &&
-      priceRange.trim().length > 0 &&
+      priceRange.trim().length > 0 && ticketCurrency!=="" &&
       marginBand.trim().length > 0 &&
       purchaseFrequency.trim().length > 0
     );
-  }, [businessName, oneLiner, industry, productType, revenueModel, priceRange, marginBand, purchaseFrequency]);
+  }, [businessName, oneLiner, industry, productType, revenueModel, priceRange, marginBand, purchaseFrequency,ticketCurrency]);
 
   const handleContinue = () => {
     if (!valid) return;
@@ -198,6 +199,7 @@ export function Step2Business() {
       productType,
       revenueModel,
       priceRange,
+      ...(admissionLab&&ticketCurrency?{ticketCurrency}:{}),
       marginBand,
       purchaseFrequency,
     });
@@ -266,10 +268,11 @@ export function Step2Business() {
                 </select>
               </Field>
 
+              {admissionLab?<Field label={t("Moneda de tu ticket")}><select aria-label={t("Moneda de tu ticket")} value={ticketCurrency} onChange={e=>{setTicketCurrency(e.target.value as "MXN"|"USD"|"");setPriceRange("");}} className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100"><option value="">{t("Selecciona una moneda")}</option><option value="MXN">MXN</option><option value="USD">USD</option></select></Field>:null}
               <Field label={t("Ticket promedio al mercado")}>
                 <select value={priceRange} onChange={(e) => setPriceRange(e.target.value)} className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60">
                   <option value="">{t("Selecciona rango de precio")}</option>
-                  {PRICE_RANGES.map((item) => <option key={item.value} value={item.value}>{t(item.label)}</option>)}
+                  {PRICE_RANGES.map((item) => <option key={item.value} value={item.value}>{t(item.label).replace("MXN",ticketCurrency||"")}</option>)}
                 </select>
               </Field>
 

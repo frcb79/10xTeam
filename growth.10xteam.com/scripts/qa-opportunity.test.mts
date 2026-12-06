@@ -1,0 +1,55 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {parseTicketValue,ticketBand,validTicketInput} from "../src/lib/utils/ticket-value.mjs";
+import {calculateOpportunity,formatMoneyRange,formatHoursRange} from "../src/lib/utils/opportunity";
+import {validateCommercialProgress} from "../src/lib/trial/commercial-draft-core.mjs";
+import {readFileSync} from "node:fs";
+const economics={clientValue:"5000",manualMarketingHours:"2_5hrs",grossMargin:"40_60"};
+for(const [raw,expected] of [["7,500",{low:7500,high:7500}],["$7,500.25",{low:7500.25,high:7500.25}],["7.500,25",{low:7500.25,high:7500.25}],["7500,25",{low:7500.25,high:7500.25}],["5000-15000",{low:5000,high:15000}],["$5,000 – $15,000",{low:5000,high:15000}],["0",{low:0,high:0}]] as const)test("parse "+raw,()=>assert.deepEqual(parseTicketValue(raw),expected));
+for(const raw of ["","-100","100-50","abc 123","3x4","1e6","1,2,3","1000-2000-3000","1.234","1000000001","Infinity","500 USD","$-50","1.234.567"])test("reject "+raw,()=>assert.equal(parseTicketValue(raw),null));
+test("range only preserves lower and upper; open band is not midpoint",()=>{
+ assert.deepEqual(ticketBand("50000_plus"),{low:50000,high:null});assert.deepEqual(ticketBand("3000_10000"),{low:3000,high:10000});assert.equal(ticketBand("constructor"),null);
+ const x=calculateOpportunity({...economics,clientValue:""},"3000_10000",{monthlyLeads:100,conversionPercent:10})!;
+ assert.deepEqual(x.ticket,{low:3000,high:10000,source:"declared_band"});assert.deepEqual(x.scenario?.revenueMonthly,{low:6000,high:20000});
+});
+test("invalid explicit ticket never falls back; missing metrics stay unknown",()=>{
+ const x=calculateOpportunity({...economics,clientValue:"bad 5000"},"3000_10000",{monthlyLeads:100,conversionPercent:10})!;
+ assert.equal(x.status,"invalid_ticket");assert.equal(x.scenario,null);
+ assert.equal(calculateOpportunity(economics,"3000_10000")?.status,"missing_metrics");
+ assert.equal(calculateOpportunity(economics,"3000_10000",{monthlyLeads:100,conversionPercent:null})?.scenario,null);
+});
+test("single incremental sales scenario with no duplicate lost leads or time",()=>{
+ const x=calculateOpportunity(economics,null,{monthlyLeads:100,conversionPercent:10})!;
+ assert.deepEqual(x.scenario,{monthlyLeads:100,conversionPercent:10,scenarioConversionPercent:12,upliftPoints:2,additionalSalesMonthly:2,revenueMonthly:{low:10000,high:10000},revenueAnnual:{low:120000,high:120000},grossContributionMonthly:{low:4000,high:6000}});
+ assert.deepEqual(x.manualHoursWeekly,{low:2,high:5});assert.equal(Object.hasOwn(x,"totalMonthly"),false);
+});
+test("saturation, true zero, unknown margin and unknown time",()=>{
+ const x=calculateOpportunity({...economics,manualMarketingHours:"unknown",grossMargin:"prefer_not_say"},null,{monthlyLeads:100,conversionPercent:99})!;
+ assert.equal(x.scenario?.scenarioConversionPercent,100);assert.equal(x.scenario?.additionalSalesMonthly,1);assert.equal(x.scenario?.grossContributionMonthly,null);assert.equal(x.manualHoursWeekly,null);
+ for(const [leads,conversion] of [[0,10],[100,100]])assert.deepEqual(calculateOpportunity(economics,null,{monthlyLeads:leads,conversionPercent:conversion})?.scenario?.revenueMonthly,{low:0,high:0});
+});
+test("open revenue range and no recurring compounding",()=>{
+ const x=calculateOpportunity({...economics,clientValue:""},"50000_plus",{monthlyLeads:100,conversionPercent:10})!;
+ assert.deepEqual(x.scenario?.revenueMonthly,{low:100000,high:null});assert.deepEqual(x.scenario?.revenueAnnual,{low:1200000,high:null});
+ assert.deepEqual(calculateOpportunity({...economics,clientValue:""},"50000_plus",{monthlyLeads:0,conversionPercent:10})?.scenario?.revenueMonthly,{low:0,high:0});
+});
+test("currency explicit; no FX or language inference",()=>{
+ const x=calculateOpportunity(economics,null,{ticketCurrency:"USD",currency:"USD",monthlyLeads:100,conversionPercent:10})!;
+ assert.equal(x.currency,"USD");assert.match(formatMoneyRange(x.scenario?.revenueMonthly,"USD","en"),/USD/);
+ assert.equal(calculateOpportunity(economics,null,{ticketCurrency:"MXN",currency:"USD",monthlyLeads:100,conversionPercent:10})?.status,"currency_mismatch");
+ assert.equal(calculateOpportunity(economics,null,{currency:"USD",monthlyLeads:100,conversionPercent:10})?.scenario,null);
+});
+test("reject invalid funnel numbers, no nonfinite values",()=>{
+ for(const [leads,conversion] of [[-1,10],[1.5,10],[Infinity,10],[10,NaN],[10,101],[10,-1]])assert.equal(calculateOpportunity(economics,null,{monthlyLeads:leads,conversionPercent:conversion})?.status,"invalid_metrics");
+ assert.equal(calculateOpportunity({...economics,manualMarketingHours:"constructor",grossMargin:"constructor"},null,{monthlyLeads:1e7,conversionPercent:0})?.manualHoursWeekly,null);
+ assert.equal(formatHoursRange(null,"en"),"Pending");assert.equal(formatMoneyRange(null,"MXN"),"Pendiente");
+});
+test("confirmed wizard permits optional exact amount only with recognized band and currency",()=>{
+ const sample=JSON.parse(readFileSync(new URL("../../qa/growth-commercial-20261204/tests/sample.json",import.meta.url),"utf8"));
+ sample.answers.step2.ticketCurrency="USD";sample.answers.step2.priceRange="3000_10000";sample.answers.step6.clientValue="";sample.answers.step3_b2c=null;
+ const draft={...sample,currentStep:6,completedSteps:[1,2,3,4,5,6],websiteUrl:null};
+ assert.equal(validateCommercialProgress(draft).answers.step2.ticketCurrency,"USD");assert.equal(validateCommercialProgress(draft).answers.step6.clientValue,"");
+ for(const value of ["bad 4000","-4000"]){sample.answers.step6.clientValue=value;assert.throws(()=>validateCommercialProgress(draft));}
+ sample.answers.step6.clientValue="";sample.answers.step2.priceRange="not_known";assert.throws(()=>validateCommercialProgress(draft));
+ assert.equal(validTicketInput("", "50000_plus"),true);
+});

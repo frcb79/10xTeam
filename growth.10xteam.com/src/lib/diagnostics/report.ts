@@ -67,7 +67,7 @@ export async function generateDiagnosticReport(
   }
 
   const { icpCard } = await generateICPCard(answers, businessId);
-  const opportunity = calculateOpportunity(answers.step6, answers.step2.priceRange);
+  const opportunity = calculateOpportunity(answers.step6, answers.step2.priceRange,{ticketCurrency:answers.step2.ticketCurrency});
   if (!opportunity) throw new Error("Could not calculate the business opportunity.");
 
   const now = new Date().toISOString();
@@ -103,7 +103,7 @@ export async function generateDiagnosticReport(
       differentiator: icpCard.uniqueMechanism,
     },
     channels: icpCard.channels,
-    estimatedOpportunityMonthly: String(Math.round(opportunity.totalMonthly)),
+    estimatedOpportunityMonthly: "Pendiente",
     sourceState: { icpScore: icpCard.icpScore },
     report,
   };
@@ -135,7 +135,7 @@ async function generateNarratives(
     4. Voz: whatsapp, post social (instagramHook e instagramCaption), email y reel deben sonar como mensajes reales de una persona a otra. Ancla cada pieza a una situación concreta distinta extraída del diagnóstico: una tarea manual, canal, competidor, consecuencia, objeción o decisión del comprador. No reutilices la misma pregunta o argumento entre canales. No uses emojis de venta, exceso de signos de exclamación, hashtags genéricos, frases como "descubre cómo optimizar", "no dejes que", "cambiarlo todo", "buen seguimiento", "sistema integrado" o llamados publicitarios vacíos. El WhatsApp debe abrir una conversación sobre una situación puntual; el post debe partir de una observación que el comprador reconocería; el email debe incluir un asunto natural y un mensaje breve que parezca escrito uno a uno; el reel debe indicar una escena, texto en pantalla y giro útil, no sólo una pregunta retórica.
     5. No copies literalmente ni la referencia ni el contexto. Usa la referencia solo para igualar profundidad, especificidad y naturalidad.
     6. Control final silencioso: completa todos los campos con texto; entrega exactamente ocho creencias; ninguna oración completa debe repetirse entre executiveSummary, buyerPersona, beliefMap y voice; cada creencia debe mencionar o implicar un detalle exclusivo del contexto; y elimina cualquier frase que funcione igual para una clínica, restaurante, despacho y consultoría.
-    7. La longitud de cada sección debe reflejar la cantidad de información específica disponible en las respuestas del wizard, no un conteo de palabras fijo. Con pocos datos, sé breve y honesto: no rellenes con texto genérico. Con datos ricos, cubre todo el detalle disponible aunque la sección sea más larga que el ejemplo de referencia. No gastes el espacio repitiendo el contexto ni explicando tus decisiones.
+    7. No inventes importes, ROI, ahorros de nómina, ventas perdidas o proyecciones. Si opportunity.scenario es null, indica que la oportunidad de ingresos está pendiente de prospectos y conversión; no conviertas horas en dinero.\n    8. La longitud de cada sección debe reflejar la cantidad de información específica disponible en las respuestas del wizard, no un conteo de palabras fijo. Con pocos datos, sé breve y honesto: no rellenes con texto genérico. Con datos ricos, cubre todo el detalle disponible aunque la sección sea más larga que el ejemplo de referencia. No gastes el espacio repitiendo el contexto ni explicando tus decisiones.
 
     ${NARRATIVE_QUALITY_REFERENCE}
 
@@ -190,7 +190,7 @@ function createFallbackNarratives(
   const channels = icpCard.channels.join(", ") || "los canales prioritarios";
   const buyer = icpCard.primaryDecisionMaker;
   const beliefMap = [
-    ["El problema actual tiene un costo real y no debe seguir posponiéndose.", `Contenido que muestra el costo mensual de $${Math.round(opportunity.totalMonthly).toLocaleString("es-MX")} MXN.`, "Solicita entender el impacto en su negocio."],
+    ["El problema actual tiene un costo real y no debe seguir posponiéndose.", "Material que revisa prospectos, conversión y ticket antes de cuantificar el impacto.", "Solicita entender el impacto en su negocio."],
     ["Las soluciones que probó antes no resolvieron la causa de fondo.", `Explicación de por qué ${icpCard.previousSolutionsTried.toLowerCase()}`, "Compara su proceso actual con una alternativa."],
     [`${product} es una ruta viable para lograr ${icpCard.promise.toLowerCase()}.`, "Caso de uso y diagnóstico inicial.", "Pregunta cómo aplicaría a su caso."],
     [`El mecanismo ${icpCard.uniqueMechanism} reduce el riesgo de actuar.`, "Demostración del proceso y sus etapas.", "Pide ver cómo funciona."],
@@ -201,7 +201,7 @@ function createFallbackNarratives(
   ].map(([belief, asset, signal]) => ({ belief, asset, signal }));
 
   return {
-    executiveSummary: `${business} puede convertir mejor su demanda actual si ordena el seguimiento alrededor de ${icpCard.mainPain.toLowerCase()}. La oportunidad estimada es de $${Math.round(opportunity.totalMonthly).toLocaleString("es-MX")} MXN al mes al reducir fuga y activar crecimiento de forma consistente.`,
+    executiveSummary: `${business} puede convertir mejor su demanda actual si ordena el seguimiento alrededor de ${icpCard.mainPain.toLowerCase()}. La oportunidad de ingresos está pendiente de confirmar prospectos mensuales y conversión a ventas.`,
     buyerPersona: {
       name: buyer.split(" ")[0] || "Cliente ideal",
       role: buyer,

@@ -575,5 +575,9 @@
   "Combinamos diagnóstico, seguimiento automatizado y activación guiada para mover más oportunidades a cierre.": "Combine assessment, automated follow-up and guided activation to move more opportunities to closing.",
   "Convertimos información del negocio en un sistema comercial accionable, no en un documento bonito.": "Turn business information into an actionable sales system, not a pretty document.",
   "Revisa la descripción recuperada del paso 2. Corrígela solo si necesitas precisar tu oferta.": "Review the description from step 2. Edit it only if your offer needs more detail.",
-  "Recuperado del registro; puedes corregirlo.": "Recovered from registration; you can correct it."
+  "Recuperado del registro; puedes corregirlo.": "Recovered from registration; you can correct it.",
+  "Moneda de tu ticket": "Ticket currency",
+  "Selecciona una moneda": "Choose a currency",
+  "Ticket promedio exacto (opcional)": "Exact average sale value (optional)",
+  "Si lo dejas vacío, usaremos únicamente el rango que elegiste en el paso 2. No inventaremos un promedio.": "Leave blank to use only the range selected in step 2. We will not invent an average."
 }

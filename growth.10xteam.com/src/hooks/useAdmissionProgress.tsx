@@ -45,7 +45,7 @@ export function AdmissionProgressBoundary({admission,state,reopen,children}:{adm
  const onTarget=target!==null&&pathname===target.split('?')[0]&&query===target.slice(target.indexOf('?')+1);
  useEffect(()=>{if(saved&&!final&&target&&!onTarget)router.replace(target,{scroll:false});},[saved,final,target,onTarget,router]);
  if(saved&&!final&&onTarget)return <><p role="status" className="mx-auto max-w-6xl px-5 pt-2 text-xs text-emerald-300">{t("Sesión y progreso sincronizados","Session and progress synchronized")}</p>{children}</>;
- if(saved&&final&&admission.context)return <StrategyPreviewPanel lang={admission.context.lang} reopen={reopen}/>;
+ if(saved&&final&&admission.context)return <StrategyPreviewPanel lang={admission.context.lang} ticketCurrency={state.answers.step2?.ticketCurrency??"MXN"} reopen={reopen}/>;
  const registration=admission.phase==='registration';
  return <section className="mx-auto max-w-2xl p-8 text-stone-100" aria-live="polite">
   <h1 className="text-xl font-semibold">{registration?t("Verifica tu correo para continuar","Verify your email to continue"):failed?t("No se pudo confirmar el progreso","Progress could not be confirmed"):!saved?t("Confirmando tu progreso","Confirming your progress"):final?t("Respuestas guardadas","Answers saved"):t("Recuperando tu etapa","Restoring your step")}</h1>

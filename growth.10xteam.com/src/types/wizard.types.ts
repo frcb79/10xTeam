@@ -78,6 +78,7 @@ export interface Step2Answers {
   productType: string;
   revenueModel: string;
   priceRange: string;
+  ticketCurrency?: "MXN" | "USD";
   marginBand: string;
   purchaseFrequency: string;
 }

@@ -36,3 +36,14 @@ test("explicit target recalculates complete non-executable recommendations in sa
  assert.equal(r.proposal.provisional,false);assert.equal(r.proposal.recommendations[0].id,"retention");assert.equal(r.target90Days,"Renew 20 customer contracts");assert.equal(r.proposal.confirmed,false);
  const expected=createStrategyPreview({...base,lang:"en"},{...context,goal:"retention",target90Days:r.target90Days});assert.ok(!("error" in expected)&&expected.digest===r.proposal.digest);
 });
+
+test("economic scenario is included in deterministic digest, with declared currency and missing inputs",()=>{
+ const answers=structuredClone(sample.answers);answers.step2.ticketCurrency="USD";answers.step6.clientValue="500";answers.step6.grossMargin="40_60";
+ const r=createStrategyPreview({...base,answers},{...context,currency:"USD",monthlyLeads:100,conversionPercent:10});
+ assert.ok(!("error" in r));if("error" in r)throw Error("context");
+ assert.equal(r.opportunity?.status,"ready");assert.equal(r.opportunity?.currency,"USD");assert.deepEqual(r.opportunity?.scenario?.revenueMonthly,{low:1000,high:1000});
+ const missing=createStrategyPreview({...base,answers},{...context,currency:"USD",monthlyLeads:100,conversionPercent:null});
+ assert.ok(!("error" in missing));if("error" in missing)throw Error("context");
+ assert.equal(missing.opportunity?.scenario,null);assert.notEqual(r.digest,missing.digest);
+ const mismatch=createStrategyPreview({...base,answers},{...context,currency:"MXN",monthlyLeads:100,conversionPercent:10});assert.ok(!("error" in mismatch)&&mismatch.opportunity?.status==="currency_mismatch");
+});

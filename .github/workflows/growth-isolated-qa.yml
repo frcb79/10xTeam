@@ -54,7 +54,7 @@ jobs:
           node /tmp/growth-browser/growth.10xteam.com/node_modules/playwright/cli.js install chromium
       - name: Integrated strategy real Zod matrix
         working-directory: growth.10xteam.com
-        run: node --import /tmp/growth-browser/growth.10xteam.com/node_modules/tsx/dist/loader.mjs --test scripts/qa-strategy-preview.test.mts
+        run: node --import /tmp/growth-browser/growth.10xteam.com/node_modules/tsx/dist/loader.mjs --test scripts/qa-strategy-preview.test.mts scripts/qa-opportunity.test.mts
       - name: Browser smoke (intercepted provider; no credentials)
         working-directory: growth.10xteam.com
         env:

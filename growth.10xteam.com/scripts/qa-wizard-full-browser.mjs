@@ -46,11 +46,12 @@ try{
   assert.equal(await main.locator('input').first().inputValue(),registration.company);
   const description=L('Ayudamos a clientes a mejorar ventas con consultoría especializada.','We help customers improve sales through specialized consulting.');
   await main.locator('textarea').first().fill(description);
-  const options=['consultoria','servicio','venta_unica','3000_10000','40_60','unica'];
+  const currency=en&&profile==='b2c'?'USD':'MXN';
+  const options=['consultoria','servicio','venta_unica',currency,'3000_10000','40_60','unica'];
   assert.equal(await main.locator('select').count(),options.length);
   for(let i=0;i<options.length;i++)await main.locator('select').nth(i).selectOption(options[i]);
   await main.getByRole('button').filter({hasText:t(profile).toUpperCase()}).click();
-  await next();await sync(3);assert.equal(stored.answers.step2.icpType,profile);
+  await next();await sync(3);assert.equal(stored.answers.step2.icpType,profile);assert.equal(stored.answers.step2.ticketCurrency,currency);
   const persona=profile==='freelancer'?main.locator('textarea').first():main.locator('input').first();
   await persona.fill('Fixture target buyer');
   const offset=profile==='freelancer'?1:0;
@@ -69,9 +70,9 @@ try{
   assert.equal(await controls.nth(2).inputValue(),email);assert.equal(await controls.nth(2).getAttribute('readonly'),'');
   assert.equal(await controls.nth(3).inputValue(),registration.phone);
   if(!registration.phone)await controls.nth(3).fill('5512345678');
-  await controls.first().fill('7500');await next('Calcular oportunidad y crear reporte');
+  if(profile!=='freelancer')await controls.first().fill('7500');await next('Calcular oportunidad y crear reporte');
   await page.getByRole('heading',{name:L('Definamos la dirección de tu negocio','Define the direction of your business')}).waitFor();
-  assert.deepEqual(stored.completedSteps,[1,2,3,4,5,6]);assert.equal(stored.answers.step6.productDescription,description);assert.equal(stored.answers.step6.ownerName,registration.name);assert.equal(stored.answers.step6.ownerEmail,email);
+  assert.deepEqual(stored.completedSteps,[1,2,3,4,5,6]);assert.equal(stored.answers.step6.productDescription,description);assert.equal(stored.answers.step6.ownerName,registration.name);assert.equal(stored.answers.step6.ownerEmail,email);assert.equal(stored.answers.step6.clientValue,profile==='freelancer'?'':'7500');
   assert.deepEqual(bad,[]);assert.deepEqual(errors,[]);
   assert.equal(await page.evaluate(()=>sessionStorage.getItem('growth.wizardState.v1')),null);
   await page.reload();await page.getByRole('heading',{name:L('Definamos la dirección de tu negocio','Define the direction of your business')}).waitFor();

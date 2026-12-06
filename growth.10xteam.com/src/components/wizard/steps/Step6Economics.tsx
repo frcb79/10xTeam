@@ -3,6 +3,7 @@
 import { useWizardCopy } from "@/lib/trial/wizard-copy";
 
 import { useMemo, useState } from "react";
+import {validTicketInput} from "@/lib/utils/ticket-value.mjs";
 import { useRouter } from "next/navigation";
 import { currentCommercialHref } from "@/lib/trial/commercial-context";
 import { useWizard } from "@/hooks/useWizard";
@@ -81,6 +82,8 @@ export function Step6Economics() {
   const router = useRouter();
   const { state, updateStep6, goPrev, setStatus, completeStep, admissionLab, verifiedEmail, registrationProfile } = useWizard();
   const current = state.answers.step6;
+  const ticketCurrency=state.answers.step2?.ticketCurrency??"MXN";
+  const priceRange=state.answers.step2?.priceRange;
 
   const [ownerRole, setOwnerRole] = useState<OwnerRole>(current?.ownerRole ?? "owner_operator");
   const [manualMarketingHours, setManualMarketingHours] = useState<ManualMarketingHours>(
@@ -117,14 +120,14 @@ export function Step6Economics() {
 
     return (
       productDescription.trim().length >= 8 &&
-      clientValue.trim().length >= 1 &&
+      (admissionLab?validTicketInput(clientValue,priceRange):clientValue.trim().length>=1&&validTicketInput(clientValue,priceRange)) &&
       ownerName.trim().length >= 2 &&
       hasValidEmail &&
       phoneDigits.length >= 10 &&
       (!renewalRequired || renewalFrequency !== null)
     );
   }, [
-    clientValue,
+    clientValue, admissionLab, priceRange,
     ownerEmail,
     ownerName,
     ownerPhone,
@@ -177,7 +180,8 @@ export function Step6Economics() {
           />
         </Field>
 
-        <Field label={t("F2. Ticket promedio (MXN)")}>
+        <Field label={admissionLab?t("Ticket promedio exacto (opcional)")+" · "+ticketCurrency:t("F2. Ticket promedio (MXN)")}>
+          {admissionLab?<p className="mb-2 text-xs text-stone-400">{t("Si lo dejas vacío, usaremos únicamente el rango que elegiste en el paso 2. No inventaremos un promedio.")}</p>:null}
           <input
             value={clientValue}
             onChange={(event) => setClientValue(event.target.value)}

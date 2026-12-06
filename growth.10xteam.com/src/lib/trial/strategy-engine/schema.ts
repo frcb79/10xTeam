@@ -69,6 +69,7 @@ export const answersSchema = z.object({
       productType: short,
       revenueModel: short,
       priceRange: short,
+      ticketCurrency: z.enum(["MXN","USD"]).optional(),
       marginBand: short,
       purchaseFrequency: short,
     })

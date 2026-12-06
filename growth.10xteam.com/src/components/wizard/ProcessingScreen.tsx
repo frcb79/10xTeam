@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { currentCommercialHref } from "@/lib/trial/commercial-context";
 import { useWizard } from "@/hooks/useWizard";
-import { calculateOpportunity, formatCurrency } from "@/lib/utils/opportunity";
+import { calculateOpportunity, formatHoursRange, formatMoneyRange } from "@/lib/utils/opportunity";
 
 const STAGES = [
   { title: "Consolidando respuestas", detail: "Unimos negocio, ICP y proceso para una lectura util." },
@@ -22,7 +22,7 @@ export function ProcessingScreen() {
   const [progress, setProgress] = useState(8);
   const [readyToContinue, setReadyToContinue] = useState(false);
   const opportunity = useMemo(
-    () => calculateOpportunity(state.answers.step6, state.answers.step2?.priceRange),
+    () => calculateOpportunity(state.answers.step6, state.answers.step2?.priceRange,{ticketCurrency:state.answers.step2?.ticketCurrency}),
     [state.answers.step2?.priceRange, state.answers.step6]
   );
 
@@ -107,14 +107,13 @@ export function ProcessingScreen() {
           </div>
 
           {opportunity && (
-            <div className="mt-5 rounded-2xl border border-rose-300/30 bg-rose-300/10 p-4">
-              <p className="text-xs uppercase tracking-[0.2em] text-rose-100">{t("Costo de no actuar")}</p>
-              <p className="mt-2 text-2xl font-semibold text-white">{formatCurrency(opportunity.totalMonthly)}{t("/mes")}</p>
-              <p className="mt-2 text-xs text-rose-100/90">
-                {t("Tiempo:")} {formatCurrency(opportunity.timeCostMonthly)} {t("· Leads perdidos:")} {formatCurrency(opportunity.lostLeadsValueMonthly)} {t("· Crecimiento:")} {formatCurrency(opportunity.growthValueMonthly)}
-              </p>
-            </div>
-          )}
+              <div className="mt-5 rounded-2xl border border-white/15 bg-slate-900/70 p-4">
+                <p className="text-xs uppercase text-cyan-200">{t("__language")==="en"?"Economic context":"Contexto económico"}</p>
+                <p className="mt-2 text-sm">{t("__language")==="en"?"Reported ticket: ":"Ticket declarado: "}{formatMoneyRange(opportunity.ticket,opportunity.ticketCurrency,t("__language")==="en"?"en":"es")}</p>
+                <p className="mt-2 text-sm">{t("__language")==="en"?"Manual time: ":"Tiempo manual: "}{formatHoursRange(opportunity.manualHoursWeekly,t("__language")==="en"?"en":"es")}</p>
+                <p className="mt-2 text-xs text-stone-300">{t("__language")==="en"?"Monthly revenue opportunity pending lead and sales conversion data.":"Oportunidad de ingresos pendiente de conocer prospectos y conversión a ventas."}</p>
+              </div>
+            )}
 
           <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3">
             <p className="text-sm text-stone-300">

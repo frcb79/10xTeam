@@ -11,7 +11,7 @@ const sample=JSON.parse(readFileSync(new URL("../../qa/growth-commercial-2026120
 try{
  for(const profile of ["b2b","b2c","mixed","freelancer"])for(const lang of ["es","en"]){
   const en=lang==="en",t=(es:string,english:string)=>en?english:es;
-  const answers=structuredClone(sample.answers);answers.step2.icpType=profile;answers.step6.ownerEmail=email;
+  const answers=structuredClone(sample.answers);answers.step2.icpType=profile;answers.step6.ownerEmail=email;answers.step6.clientValue="500";answers.step2.ticketCurrency=en?"USD":"MXN";
   if(profile==="b2b"||profile==="mixed")answers.step3_b2c=null;else answers.step3_b2b=null;
   const recovery={found:true,version:6,plan:"growth",intent:"growth",email,emailVerified:true,registration:{name:'Fixture User',company:'Fixture Business',phone:''},lang,answers,currentStep:6,completedSteps:[1,2,3,4,5,6],websiteUrl:null};
   let stored:any=null;const page=await browser.newPage({viewport:en?{width:1280,height:800}:{width:390,height:844}});
@@ -37,9 +37,13 @@ try{
   await page.getByLabel(t("Meta concreta a 90 días","Specific 90-day target"),{exact:true}).fill("20 sales in 90 days");
   await page.getByLabel(t("¿Qué debemos conservar?","What should we preserve?"),{exact:true}).fill("Existing website");
   await page.getByLabel(t("Zona horaria (ej. America/Mexico_City)","Time zone (e.g. America/New_York)"),{exact:true}).fill("America/Mexico_City");
+  await page.getByLabel(t("Prospectos al mes (opcional)","Monthly leads (optional)")).fill("100");
+  await page.getByLabel(t("Conversión % (opcional)","Conversion % (optional)")).fill("10");
   await page.getByLabel(t("Confirmo país, moneda, zona horaria y si compartimos identidad de redes.","I confirm country, currency, time zone and whether we share social identity.")).check();
   await page.getByRole("button",{name:t("Generar recomendaciones","Generate recommendations")}).click();
   await page.getByRole("heading",{name:new RegExp(t("Medir el avance entre etapas","Measure stage-to-stage conversion"))}).waitFor();
+  const economic=page.getByRole("article",{name:t("Escenario económico","Economic scenario")});await economic.waitFor();
+  assert.match(await economic.innerText(),en?/USD/:/MXN/);assert.match(await economic.innerText(),/1,000/);assert.match(await economic.innerText(),/10% → 12%/);
   await page.getByLabel(t("¿Qué dirección prefieres?","What direction do you prefer?")).fill(t("Necesito agendar más citas","We need to book more appointments"));
   await page.getByRole("button",{name:t("Interpretar mi objetivo","Interpret my goal")}).click();
   await page.getByText(t("Recomendaciones provisionales:","Provisional recommendations:"),{exact:false}).waitFor();

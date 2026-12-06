@@ -2,6 +2,7 @@ import {createHash} from "node:crypto";
 import {z} from "zod";
 import {contextSchema,requireCompleteAnswers} from "./schema";
 import {buildPlan} from "./plan";
+import {calculateOpportunity} from "../../utils/opportunity";
 const goals=["leads","sales","appointments","retention"] as const;
 export type Goal=typeof goals[number];
 const inputSchema=z.strictObject({
@@ -60,8 +61,9 @@ export function createStrategyPreview(recovery:Recovery,raw:unknown){
   return {id:r.id,title:english?copy[0]:r.title,rationale:english?copy[1]:r.rationale,action:english?copy[2]:r.action,metric:english?copy[3]:r.metric,
    basis:r.evidenceKeys.filter(k=>k.startsWith("context.")||["step2.oneLiner","step4.topObjection","step6.leadResponseTime","step6.saleType"].includes(k))};
  });
- const digest=createHash("sha256").update(JSON.stringify({version:recovery.version,id,answers:a,context:validated.data,recommendations})).digest("hex");
- return {sourceVersion:recovery.version,digest,goal:c.goal,target90Days:c.target90Days,recommendations,modules:result.modules.map(m=>({id:m.id,required:m.required,proposal:m.mode,technicalStatus:"not_certified"})),
+ const opportunity=calculateOpportunity(a.step6,a.step2?.priceRange,{ticketCurrency:a.step2?.ticketCurrency??"MXN",currency:c.currency,monthlyLeads:c.monthlyLeads,conversionPercent:c.conversionPercent});
+ const digest=createHash("sha256").update(JSON.stringify({version:recovery.version,id,answers:a,context:validated.data,recommendations,opportunity})).digest("hex");
+ return {sourceVersion:recovery.version,digest,goal:c.goal,target90Days:c.target90Days,recommendations,opportunity,modules:result.modules.map(m=>({id:m.id,required:m.required,proposal:m.mode,technicalStatus:"not_certified"})),
  unknowns:{monthlyLeads:c.monthlyLeads===null,conversionPercent:c.conversionPercent===null,channelResults:!c.channelResults},
  saved:false,confirmed:false,execution:{providerEnabled:false,checkoutEnabled:false,paidAiEnabled:false,trialStarted:false}};
 }

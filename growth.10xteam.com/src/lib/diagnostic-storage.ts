@@ -1,6 +1,5 @@
 import type { DiagnosticRecord, DiagnosticStatus } from "@/types/diagnostic.types";
 import type { WizardState } from "@/types/wizard.types";
-import { calculateOpportunity } from "@/lib/utils/opportunity";
 import { activeProfile } from "@/lib/trial/wizard-summary-values.mjs";
 
 const CURRENT_DIAGNOSTIC_KEY = "growth.currentDiagnostic";
@@ -20,7 +19,6 @@ export function createDiagnosticFromWizardState(state: WizardState): DiagnosticR
   const step4 = state.answers.step4;
   const step5 = state.answers.step5;
   const step6 = state.answers.step6;
-  const opportunity = calculateOpportunity(step6, step2?.priceRange);
 
   return {
     id: `diag_${randomId()}`,
@@ -49,10 +47,7 @@ export function createDiagnosticFromWizardState(state: WizardState): DiagnosticR
       step5?.activeChannels?.map((channel) =>
         channel.channel === "custom" ? channel.customName ?? "Canal personalizado" : channel.channel,
       ) ?? [],
-    estimatedOpportunityMonthly:
-      opportunity && Number.isFinite(opportunity.totalMonthly)
-        ? String(Math.max(0, Math.round(opportunity.totalMonthly)))
-        : "0",
+    estimatedOpportunityMonthly: "Pendiente",
     sourceState: {
       icpScore: state.icpScore,
     },

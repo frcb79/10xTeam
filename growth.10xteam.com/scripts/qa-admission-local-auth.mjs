@@ -72,7 +72,7 @@ jar.set(CHALLENGE_COOKIE,challenge);await send('otp',{action:'verify',code},401)
 console.log('PASS real OTP delivered locally, incorrect code, tampered challenge, confirmed identity and single-use provider code');
 const empty=await send('progress',{action:'recover'},200);assert.equal(empty.found,false);assert.deepEqual(empty.registration,{name:'Fixture User',company:'Fixture Company',phone:'5555555555'});
 const sample=JSON.parse(readFileSync(new URL('../../qa/growth-commercial-20261204/tests/sample.json',import.meta.url),'utf8'));
-const answers=structuredClone(sample.answers);answers.step6.ownerEmail=email;answers.step3_b2c=null;
+const answers=structuredClone(sample.answers);answers.step6.ownerEmail=email;answers.step6.clientValue='7500';answers.step2.ticketCurrency='MXN';answers.step3_b2c=null;
 const progress={answers,currentStep:6,completedSteps:[1,2,3,4,5,6],websiteUrl:null,plan:'growth',intent:'growth',lang:'en',consent:true};
 assert.deepEqual(await send('progress',{action:'save',version:0,progress},200),{saved:true,version:1});
 await send('progress',{action:'save',version:0,progress},409);
