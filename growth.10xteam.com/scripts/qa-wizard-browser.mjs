@@ -17,7 +17,7 @@ async function mock(route){
   return route.fulfill({status:401,json:{error:'verification_failed'}});
  }
  if(!verified)return route.fulfill({status:401,json:{error:'registration_required'}});
- if(b.action==='recover')return route.fulfill({json:{found:!!stored,version,plan:'growth',intent:'growth',email,emailVerified:true,...(stored?{...stored}:{} )}});
+ if(b.action==='recover')return route.fulfill({json:{found:!!stored,version,plan:'growth',intent:'growth',email,emailVerified:true,registration:{name:'Fixture User',company:'Fixture Business',phone:''},...(stored?{...stored}:{} )}});
  if(b.action==='save'){
   if(conflict||b.version!==version)return route.fulfill({status:409,json:{error:'session_conflict'}});
   stored=b.progress;version++;return route.fulfill({json:{saved:true,version}});

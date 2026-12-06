@@ -4,7 +4,8 @@ import {usePathname,useRouter,useSearchParams} from "next/navigation";
 import type {WizardState} from "@/types/wizard.types";
 import {StrategyPreviewPanel} from "@/components/wizard/StrategyPreviewPanel";
 import {createProgressClient,sendCommercialProgress,wizardProgressSnapshot,wizardRecoveryState,verifiedRecoveryEmail} from "@/lib/trial/commercial-progress-client.mjs";
-type Context={plan:string;intent:string;lang:"es"|"en";email:string};
+import {verifiedRegistration} from '@/lib/trial/registration-profile.mjs';
+type Context={plan:string;intent:string;lang:"es"|"en";email:string;registration:{name:string;company:string;phone:string}};
 type View={phase:string;context:Context|null;currentKey:string|null;savedKey:string|null};
 export function useAdmissionProgress(enabled:boolean,state:WizardState,applyRecovery:(s:WizardState)=>void):View{
  const coordinator=useRef<ReturnType<typeof createProgressClient>|null>(null),recovery=useRef<Promise<any>|null>(null),requested=useRef<string|null>(null);
@@ -20,7 +21,7 @@ export function useAdmissionProgress(enabled:boolean,state:WizardState,applyReco
    if(!['growth','scale',''].includes(r.plan)||!['growth','scale','multi','solo','neutral'].includes(r.intent))throw Error('invalid_context');
    const lang=r.found?r.lang:(new URLSearchParams(window.location.search).get('lang')==='en'?'en':'es');
    if(lang!=='es'&&lang!=='en')throw Error('invalid_language');
-   const c:Context={plan:r.plan,intent:r.intent,lang,email:verifiedRecoveryEmail(r)},restored=wizardRecoveryState(r) as WizardState,key=JSON.stringify(wizardProgressSnapshot(restored,c));
+   const c:Context={plan:r.plan,intent:r.intent,lang,email:verifiedRecoveryEmail(r),registration:verifiedRegistration(r)},restored=wizardRecoveryState(r) as WizardState,key=JSON.stringify(wizardProgressSnapshot(restored,c));
    client.acceptRecovery();requested.current=key;setSavedKey(key);setContext(c);applyRecovery(restored);setPhase('ready');
   }).catch(e=>{if(mounted)setPhase(e?.message==='registration_required'?'registration':'blocked');});
   return ()=>{mounted=false;};

@@ -1,5 +1,6 @@
 import {createHash,randomBytes} from 'node:crypto';
 import {fail,unavailable,normalize,uuid} from './commercial-admission-budget.mjs';
+import {verifiedRegistration} from './registration-profile.mjs';
 import {validateCommercialProgress} from './commercial-draft-core.mjs';
 const pattern=/^[A-Za-z0-9_-]{43}$/;
 const digest=(kind,token)=>createHash('sha256').update('10xteam/admission/v2/'+kind+'\0'+token).digest('hex');
@@ -26,7 +27,8 @@ export function createAdmissionDraft({rpc,reserve}){
   async recoverProgress(token){
    const {a,h}=await scope(token,'recover'),r=accepted(await action(h,'recover_progress'));
    if(r.emailVerified!==true||r.plan!==a.plan||r.intent!==a.intent)unavailable();
-   const context={plan:a.plan,intent:a.intent,email:a.email,emailVerified:true};
+   let registration;try{registration=verifiedRegistration(r);}catch{unavailable();}
+   const context={plan:a.plan,intent:a.intent,email:a.email,emailVerified:true,registration};
    if(r.found===false&&r.version===0)return {found:false,version:0,...context};
    if(r.found!==true||!Number.isSafeInteger(r.version)||r.version<1)unavailable();
    const d=checked({answers:r.answers,lang:r.lang,plan:r.plan,intent:r.intent,consent:true,currentStep:r.currentStep,completedSteps:r.completedSteps,websiteUrl:r.websiteUrl},a,409);

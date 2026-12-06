@@ -10,12 +10,15 @@ CREATE TABLE growth_admission_private.binding (
  verified_at timestamptz NOT NULL, expires_at timestamptz NOT NULL, revoked_at timestamptz,
  plan text NOT NULL CHECK(plan IN ('growth','scale','')),
  intent text NOT NULL CHECK(intent IN ('growth','scale','multi','solo','neutral')),
- consent_version text NOT NULL CHECK(length(consent_version) BETWEEN 1 AND 100)
+ consent_version text NOT NULL CHECK(length(consent_version) BETWEEN 1 AND 100),
+ registration_name text NOT NULL CHECK(length(btrim(registration_name)) BETWEEN 2 AND 160),
+ registration_company text NOT NULL CHECK(length(btrim(registration_company)) BETWEEN 2 AND 200),
+ registration_phone text NOT NULL CHECK(length(registration_phone)<=40)
 );
 ALTER TABLE growth_admission_private.binding ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON growth_admission_private.binding FROM PUBLIC,anon,authenticated;
 GRANT SELECT,INSERT,UPDATE ON growth_admission_private.binding TO service_role;
-CREATE FUNCTION public.growth_bind_verified_admission(p_user uuid,p_email text,p_name text,p_phone text,p_plan text,p_intent text,p_consent_version text,p_session_hash text,p_draft_hash text)
+CREATE FUNCTION public.growth_bind_verified_admission(p_user uuid,p_email text,p_name text,p_phone text,p_plan text,p_intent text,p_consent_version text,p_session_hash text,p_draft_hash text,p_company text)
 RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
 DECLARE b growth_admission_private.binding%ROWTYPE; v_lead uuid; v_now timestamptz:=clock_timestamp();
 BEGIN
@@ -23,6 +26,8 @@ BEGIN
  OR p_email !~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$'
  OR p_name IS NULL OR length(btrim(p_name)) NOT BETWEEN 2 AND 160
  OR (p_phone IS NOT NULL AND length(p_phone)>40)
+ OR p_company IS NULL OR length(btrim(p_company)) NOT BETWEEN 2 AND 200
+ OR p_name ~ '[[:cntrl:]]' OR p_company ~ '[[:cntrl:]]' OR coalesce(p_phone,'') ~ '[[:cntrl:]]'
  OR p_plan IS NULL OR p_plan NOT IN ('growth','scale','')
  OR p_intent IS NULL OR p_intent NOT IN ('growth','scale','multi','solo','neutral')
  OR p_consent_version IS NULL OR length(p_consent_version) NOT BETWEEN 1 AND 100
@@ -46,8 +51,8 @@ BEGIN
  SELECT id INTO v_lead FROM public.contact_leads WHERE source='growth_contact' AND service_type='growth_early_access' AND lower(btrim(email))=p_email;
  END IF;
  IF v_lead IS NULL THEN RAISE EXCEPTION USING ERRCODE='P7102',MESSAGE='admission_conflict'; END IF;
- INSERT INTO growth_admission_private.binding(auth_user_id,email,lead_id,draft_hash,session_hash,verified_at,expires_at,plan,intent,consent_version)
- VALUES(p_user,p_email,v_lead,p_draft_hash,p_session_hash,v_now,v_now+interval '8 hours',p_plan,p_intent,p_consent_version);
+ INSERT INTO growth_admission_private.binding(auth_user_id,email,lead_id,draft_hash,session_hash,verified_at,expires_at,plan,intent,consent_version,registration_name,registration_company,registration_phone)
+ VALUES(p_user,p_email,v_lead,p_draft_hash,p_session_hash,v_now,v_now+interval '8 hours',p_plan,p_intent,p_consent_version,btrim(p_name),btrim(p_company),btrim(coalesce(p_phone,'')));
  RETURN jsonb_build_object('admitted',true,'existing',false);
 END $$;
 CREATE FUNCTION public.growth_resolve_admission(p_session_hash text)
@@ -77,8 +82,8 @@ BEGIN
  OR d.functional_ready_at IS NOT NULL OR d.commercial_trial_started_at IS NOT NULL OR d.commercial_trial_ends_at IS NOT NULL OR d.evidence IS DISTINCT FROM '[]'::jsonb
  THEN RETURN jsonb_build_object('status','conflict'); END IF; END IF;
  IF p_action='recover_progress' THEN
- IF b.draft_id IS NULL THEN RETURN jsonb_build_object('status','ok','found',false,'version',0,'plan',b.plan,'intent',b.intent,'emailVerified',true); END IF;
- RETURN jsonb_build_object('status','ok','found',true,'version',d.version,'answers',d.draft->'answers','lang',d.draft#>>'{commercial,lang}','plan',b.plan,'intent',b.intent,'emailVerified',true,'currentStep',coalesce(d.draft->'currentStep','6'::jsonb),'completedSteps',coalesce(d.draft->'completedSteps','[1,2,3,4,5,6]'::jsonb),'websiteUrl',coalesce(d.draft->'websiteUrl','null'::jsonb));
+ IF b.draft_id IS NULL THEN RETURN jsonb_build_object('status','ok','found',false,'version',0,'plan',b.plan,'intent',b.intent,'emailVerified',true,'registration',jsonb_build_object('name',b.registration_name,'company',b.registration_company,'phone',b.registration_phone)); END IF;
+ RETURN jsonb_build_object('status','ok','found',true,'version',d.version,'answers',d.draft->'answers','lang',d.draft#>>'{commercial,lang}','plan',b.plan,'intent',b.intent,'emailVerified',true,'registration',jsonb_build_object('name',b.registration_name,'company',b.registration_company,'phone',b.registration_phone),'currentStep',coalesce(d.draft->'currentStep','6'::jsonb),'completedSteps',coalesce(d.draft->'completedSteps','[1,2,3,4,5,6]'::jsonb),'websiteUrl',coalesce(d.draft->'websiteUrl','null'::jsonb));
  END IF;
  IF p_action='recover' THEN
  IF b.draft_id IS NULL THEN RETURN jsonb_build_object('status','ok','found',false,'version',0); END IF;
@@ -115,10 +120,10 @@ BEGIN
  INSERT INTO public.onboarding_events(session_id,event_key,event_type,actor_id,details) VALUES(v_id,'growth_admission_v2_save_'||v_version,'commercial_draft_saved','commercial:'||b.auth_user_id::text,jsonb_build_object('version',v_version));
  RETURN jsonb_build_object('status','ok','saved',true,'version',v_version);
 END $$;
-REVOKE ALL ON FUNCTION public.growth_bind_verified_admission(uuid,text,text,text,text,text,text,text,text) FROM PUBLIC,anon,authenticated;
+REVOKE ALL ON FUNCTION public.growth_bind_verified_admission(uuid,text,text,text,text,text,text,text,text,text) FROM PUBLIC,anon,authenticated;
 REVOKE ALL ON FUNCTION public.growth_resolve_admission(text) FROM PUBLIC,anon,authenticated;
 REVOKE ALL ON FUNCTION public.growth_admission_draft(text,text,integer,jsonb) FROM PUBLIC,anon,authenticated;
-GRANT EXECUTE ON FUNCTION public.growth_bind_verified_admission(uuid,text,text,text,text,text,text,text,text) TO service_role;
+GRANT EXECUTE ON FUNCTION public.growth_bind_verified_admission(uuid,text,text,text,text,text,text,text,text,text) TO service_role;
 GRANT EXECUTE ON FUNCTION public.growth_resolve_admission(text) TO service_role;
 GRANT EXECUTE ON FUNCTION public.growth_admission_draft(text,text,integer,jsonb) TO service_role;
 COMMIT;

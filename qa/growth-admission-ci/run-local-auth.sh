@@ -40,7 +40,7 @@ assert config['inbucket']['enabled'] and config['api']['port']==54321 and config
 Path('supabase/templates').mkdir(exist_ok=True)
 Path('supabase/templates/otp.html').write_text('<p>Growth QA code: {{ .Token }}</p>')
 PY
-trap '"$sb" stop --no-backup >/dev/null 2>&1 || true; rm -rf "$work"' EXIT
+trap 'cd "$work/local"; "$sb" stop --no-backup >/dev/null 2>&1 || true; cd "$root"; git worktree remove --force "$work/baseline" >/dev/null 2>&1 || true; rm -rf "$work"' EXIT
 "$sb" start --help > "$work/start-help"
 grep -q -- '--exclude' "$work/start-help"
 # Only local Postgres, Kong, GoTrue, PostgREST and mail capture required.

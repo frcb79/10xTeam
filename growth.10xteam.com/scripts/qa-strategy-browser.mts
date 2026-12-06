@@ -13,7 +13,7 @@ try{
   const en=lang==="en",t=(es:string,english:string)=>en?english:es;
   const answers=structuredClone(sample.answers);answers.step2.icpType=profile;answers.step6.ownerEmail=email;
   if(profile==="b2b"||profile==="mixed")answers.step3_b2c=null;else answers.step3_b2b=null;
-  const recovery={found:true,version:6,plan:"growth",intent:"growth",email,emailVerified:true,lang,answers,currentStep:6,completedSteps:[1,2,3,4,5,6],websiteUrl:null};
+  const recovery={found:true,version:6,plan:"growth",intent:"growth",email,emailVerified:true,registration:{name:'Fixture User',company:'Fixture Business',phone:''},lang,answers,currentStep:6,completedSteps:[1,2,3,4,5,6],websiteUrl:null};
   let stored:any=null;const page=await browser.newPage({viewport:en?{width:1280,height:800}:{width:390,height:844}});
   const errors:string[]=[];page.on("pageerror",(e:Error)=>errors.push(e.message));
   await page.route((u:URL)=>!u.href.startsWith(root+"/"),(route:any)=>route.abort());

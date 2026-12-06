@@ -23,7 +23,7 @@ export function createCommercialOtp({key,consentVersion,reserve,auth,rpc,allowed
    let proof;try{proof=await auth.verify({email:c.email,token:code});}catch{unavailable();}
    if(!proof||!uuid.test(proof.id??'')||normalize(proof.email)!==c.email||!Number.isFinite(Date.parse(proof.emailConfirmedAt)))fail(401,'verification_failed');
    const {token,sessionHash,draftHash}=newAdmissionSecrets();
-   let r;try{r=c.mode==='register'?await rpc('growth_bind_verified_admission',{p_user:proof.id,p_email:c.email,p_name:c.name,p_phone:c.phone,p_plan:c.plan,p_intent:c.intent,p_consent_version:c.consentVersion,p_session_hash:sessionHash,p_draft_hash:draftHash}):await rpc('growth_resume_verified_admission',{p_user:proof.id,p_email:c.email,p_session_hash:sessionHash});}catch{unavailable();}
+   let r;try{r=c.mode==='register'?await rpc('growth_bind_verified_admission',{p_user:proof.id,p_email:c.email,p_name:c.name,p_phone:c.phone,p_plan:c.plan,p_intent:c.intent,p_consent_version:c.consentVersion,p_session_hash:sessionHash,p_draft_hash:draftHash,p_company:c.company}):await rpc('growth_resume_verified_admission',{p_user:proof.id,p_email:c.email,p_session_hash:sessionHash});}catch{unavailable();}
    if(r?.error||!r?.data)unavailable();if(r.data.admitted!==true)fail(409,'admission_unavailable');return {verified:true,sessionToken:token,lang:c.lang,mode:c.mode};
   }
  };

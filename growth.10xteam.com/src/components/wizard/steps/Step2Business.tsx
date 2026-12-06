@@ -161,9 +161,9 @@ const INDUSTRY_EXAMPLES: Record<string, { oneLiner: string[] }> = {
 
 export function Step2Business() {
   const t = useWizardCopy();
-  const { state, updateStep2, goPrev, goNext, setICPType, admissionLab } = useWizard();
+  const { state, updateStep2, goPrev, goNext, setICPType, admissionLab, registrationProfile } = useWizard();
   const prefill = admissionLab?{}:getPrefill();
-  const [businessName, setBusinessName] = useState(state.answers.step2?.businessName ?? prefill.businessName ?? "");
+  const [businessName, setBusinessName] = useState(state.answers.step2?.businessName ?? registrationProfile?.company ?? prefill.businessName ?? "");
   const [oneLiner, setOneLiner] = useState(state.answers.step2?.oneLiner ?? prefill.oneLiner ?? "");
   const [industry, setIndustry] = useState(state.answers.step2?.industry ?? prefill.industry ?? "");
   const [icpType, setIcpTypeState] = useState(state.answers.step2?.icpType ?? state.icpType ?? "b2b");

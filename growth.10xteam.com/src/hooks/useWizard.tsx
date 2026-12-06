@@ -102,6 +102,7 @@ interface WizardContextValue {
   commercialPreview: boolean;
   admissionLab: boolean;
   verifiedEmail: string | null;
+  registrationProfile: {name:string;company:string;phone:string} | null;
   goToStep: (step: WizardStep) => void;
   goNext: () => void;
   goPrev: () => void;
@@ -211,6 +212,7 @@ export function WizardProvider({ children, liveTools = false, websiteAnalysis = 
     commercialPreview,
     admissionLab,
     verifiedEmail:admissionLab?admission.context?.email??null:null,
+    registrationProfile:admissionLab?admission.context?.registration??null:null,
     goToStep,
     goNext,
     goPrev,

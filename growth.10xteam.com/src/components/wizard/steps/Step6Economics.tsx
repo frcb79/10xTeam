@@ -79,7 +79,7 @@ const MARGIN_OPTIONS: Array<{ value: GrossMarginBand; label: string }> = [
 export function Step6Economics() {
   const t = useWizardCopy();
   const router = useRouter();
-  const { state, updateStep6, goPrev, setStatus, completeStep, admissionLab, verifiedEmail } = useWizard();
+  const { state, updateStep6, goPrev, setStatus, completeStep, admissionLab, verifiedEmail, registrationProfile } = useWizard();
   const current = state.answers.step6;
 
   const [ownerRole, setOwnerRole] = useState<OwnerRole>(current?.ownerRole ?? "owner_operator");
@@ -89,12 +89,12 @@ export function Step6Economics() {
   const [leadResponseTime, setLeadResponseTime] = useState<LeadResponseTime>(
     current?.leadResponseTime ?? "30min_2hrs"
   );
-  const [productDescription, setProductDescription] = useState(current?.productDescription ?? "");
+  const [productDescription, setProductDescription] = useState(current?.productDescription ?? (admissionLab?state.answers.step2?.oneLiner:undefined) ?? "");
   const [clientValue, setClientValue] = useState(current?.clientValue ?? "");
-  const [ownerName, setOwnerName] = useState(current?.ownerName ?? "");
+  const [ownerName, setOwnerName] = useState(current?.ownerName ?? registrationProfile?.name ?? "");
   const [editableEmail, setOwnerEmail] = useState(current?.ownerEmail ?? "");
   const ownerEmail=verifiedEmail??editableEmail;
-  const [ownerPhone, setOwnerPhone] = useState(current?.ownerPhone ?? "");
+  const [ownerPhone, setOwnerPhone] = useState(current?.ownerPhone ?? registrationProfile?.phone ?? "");
   const [saleType, setSaleType] = useState<SaleType>(current?.saleType ?? "one_time");
   const [renewalFrequency, setRenewalFrequency] = useState<RenewalFrequency | null>(
     current?.renewalFrequency ?? null
@@ -168,6 +168,7 @@ export function Step6Economics() {
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <Field label={t("F1. Que vendes exactamente")}>
+          {admissionLab?<p className="mb-2 text-xs text-stone-400">{t("Revisa la descripción recuperada del paso 2. Corrígela solo si necesitas precisar tu oferta.")}</p>:null}
           <textarea
             value={productDescription}
             onChange={(event) => setProductDescription(event.target.value)}
@@ -186,6 +187,7 @@ export function Step6Economics() {
         </Field>
 
         <Field label={t("Contacto de la cuenta (obligatorio)")}>
+          {admissionLab&&registrationProfile?<p className="mb-2 text-xs text-stone-400">{t("Recuperado del registro; puedes corregirlo.")}</p>:null}
           <input
             value={ownerName}
             onChange={(event) => setOwnerName(event.target.value)}
@@ -206,6 +208,7 @@ export function Step6Economics() {
         </Field>
 
         <Field label={t("Telefono / WhatsApp (obligatorio)")}>
+          {admissionLab&&registrationProfile?.phone?<p className="mb-2 text-xs text-stone-400">{t("Recuperado del registro; puedes corregirlo.")}</p>:null}
           <input
             value={ownerPhone}
             onChange={(event) => setOwnerPhone(event.target.value)}

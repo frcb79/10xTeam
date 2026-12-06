@@ -70,13 +70,13 @@ assert.equal(count("select count(*) from auth.users where email='growth-qa@examp
 // Replay the actual provider code with the original signed challenge; no second session or binding.
 jar.set(CHALLENGE_COOKIE,challenge);await send('otp',{action:'verify',code},401);jar.delete(CHALLENGE_COOKIE);assert.equal(jar.get(SESSION_COOKIE),old);
 console.log('PASS real OTP delivered locally, incorrect code, tampered challenge, confirmed identity and single-use provider code');
-const empty=await send('progress',{action:'recover'},200);assert.equal(empty.found,false);
+const empty=await send('progress',{action:'recover'},200);assert.equal(empty.found,false);assert.deepEqual(empty.registration,{name:'Fixture User',company:'Fixture Company',phone:'5555555555'});
 const sample=JSON.parse(readFileSync(new URL('../../qa/growth-commercial-20261204/tests/sample.json',import.meta.url),'utf8'));
 const answers=structuredClone(sample.answers);answers.step6.ownerEmail=email;answers.step3_b2c=null;
 const progress={answers,currentStep:6,completedSteps:[1,2,3,4,5,6],websiteUrl:null,plan:'growth',intent:'growth',lang:'en',consent:true};
 assert.deepEqual(await send('progress',{action:'save',version:0,progress},200),{saved:true,version:1});
 await send('progress',{action:'save',version:0,progress},409);
-const recovered=await send('progress',{action:'recover'},200);assert.equal(recovered.version,1);assert.deepEqual(recovered.completedSteps,[1,2,3,4,5,6]);assert.equal(recovered.answers.step6.ownerEmail,email);
+const recovered=await send('progress',{action:'recover'},200);assert.equal(recovered.version,1);assert.deepEqual(recovered.registration,empty.registration);assert.deepEqual(recovered.completedSteps,[1,2,3,4,5,6]);assert.equal(recovered.answers.step6.ownerEmail,email);
 console.log('PASS verified session writes and recovers through actual PostgREST/RPC, stale save rejected');
 // Unknown recovery is uniform and cannot create an account or email.
 const unknown=await send('otp',{action:'request',registration:{mode:'recover',email:missing,lang:'en'}},200);
@@ -104,7 +104,7 @@ await send('otp',{action:'request',registration:{mode:'recover',email,lang:'en'}
 assert.deepEqual(await send('otp',{action:'verify',code:second},200),{verified:true,lang:'en'});
 const renewed=jar.get(SESSION_COOKIE);assert.notEqual(renewed,old);assert.equal(count("select count(*) from growth_admission_private.binding"),1);
 jar.set(SESSION_COOKIE,old);await send('progress',{action:'recover'},401);
-jar.set(SESSION_COOKIE,renewed);assert.equal((await send('progress',{action:'recover'},200)).version,1);
+jar.set(SESSION_COOKIE,renewed);const resumed=await send('progress',{action:'recover'},200);assert.equal(resumed.version,1);assert.deepEqual(resumed.registration,empty.registration);
 await send('progress',{action:'revoke'},200);
 jar.set(SESSION_COOKIE,renewed);await send('progress',{action:'recover'},401);
 assert.equal(count("select count(*) from public.onboarding_sessions where plan is not null or commercial_trial_started_at is not null"),0);
