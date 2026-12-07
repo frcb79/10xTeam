@@ -589,5 +589,7 @@
   "Agregar competidor": "Add competitor",
   "Selecciona al menos un canal, el canal preferido y una etapa de venta.": "Choose at least one channel, the preferred contact channel and one sales stage.",
   "Selecciona los canales y etapas que conozcas, o continúa con los datos pendientes.": "Choose the channels and stages you know, or continue with pending information.",
-  "Continuar con datos pendientes": "Continue with pending information"
+  "Continuar con datos pendientes": "Continue with pending information",
+  "Si aún no conoces el ticket, déjalo vacío. La oportunidad económica quedará pendiente.": "If you do not know your ticket yet, leave it blank. The economic opportunity will remain pending.",
+  "0 clientes al mes": "0 new customers per month"
 }

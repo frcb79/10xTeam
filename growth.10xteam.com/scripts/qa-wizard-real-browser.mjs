@@ -65,7 +65,7 @@ try{
   const description=L('Ayudamos a clientes a mejorar ventas con consultoría especializada.','We help customers improve sales through specialized consulting.');
   await main.locator('textarea').first().fill(description);
   const currency=en&&profile==='b2c'?'USD':'MXN';
-  const options=['consultoria','servicio','venta_unica',currency,'3000_10000','40_60','unica'];
+  const options=['consultoria','servicio',profile==='freelancer'?'unknown':'venta_unica',currency,profile==='freelancer'?'unknown':'3000_10000',profile==='freelancer'?'unknown':'40_60',profile==='freelancer'?'unknown':'unica'];
   assert.equal(await main.locator('select').count(),options.length);
   for(let i=0;i<options.length;i++)await main.locator('select').nth(i).selectOption(options[i]);
   await main.getByRole('button').filter({hasText:t(profile).toUpperCase()}).click();
@@ -111,7 +111,9 @@ try{
   assert.deepEqual(stored.answers.step5.selectedFlows,profile==='b2b'||profile==='b2c'?['cold_prospect']:[]);
   assert.deepEqual(stored.answers.step5.contentFormats,[]);
   for(const channel of stored.answers.step5.activeChannels){assert.equal(channel.activityLevel,'unknown');assert.equal(channel.useForProspecting,null);assert.equal(channel.useForContent,null);}
-  assert.equal(await main.locator('select').filter({has:page.locator('option[value="one_time"]')}).inputValue(),'one_time');
+  const sale=main.locator('select').filter({has:page.locator('option[value="one_time"]')});
+  assert.equal(await sale.inputValue(),profile==='freelancer'?'':'one_time');
+  if(profile==='freelancer')await sale.selectOption('unknown');
   const controls=main.locator('input');
   assert.equal(await main.locator('textarea').first().inputValue(),description);
   assert.equal(await controls.nth(1).inputValue(),registration.name);
@@ -121,7 +123,7 @@ try{
   if(profile!=='freelancer')await controls.first().fill('7500');await next('Calcular oportunidad y crear reporte');
   await page.getByRole('heading',{name:L('Definamos la dirección de tu negocio','Define the direction of your business')}).waitFor();
   stored=snapshot(email);
-  assert.deepEqual(stored.completedSteps,[1,2,3,4,5,6]);assert.equal(stored.answers.step6.productDescription,description);assert.equal(stored.answers.step6.ownerName,registration.name);assert.equal(stored.answers.step6.ownerEmail,email);assert.equal(stored.answers.step6.clientValue,profile==='freelancer'?'':'7500');
+  assert.deepEqual(stored.completedSteps,[1,2,3,4,5,6]);assert.equal(stored.answers.step6.productDescription,description);assert.equal(stored.answers.step6.ownerName,registration.name);assert.equal(stored.answers.step6.ownerEmail,email);assert.equal(stored.answers.step6.clientValue,profile==='freelancer'?'':'7500');assert.equal(stored.answers.step6.saleType,profile==='freelancer'?'unknown':'one_time');
   for(const k of ['ownerRole','manualMarketingHours','leadResponseTime','monthlyNewClients'])assert.equal(stored.answers.step6[k],'unknown');
   assert.equal(await page.evaluate(()=>sessionStorage.getItem('growth.wizardState.v1')),null);
   await page.getByLabel(L('Objetivo principal','Primary goal'),{exact:true}).selectOption('sales');
@@ -133,8 +135,8 @@ try{
   await page.getByLabel(L('Confirmo país, moneda, zona horaria y si compartimos identidad de redes.','I confirm country, currency, time zone and whether we share social identity.')).check();
   await page.getByRole('button',{name:L('Generar recomendaciones','Generate recommendations')}).click();
   const economic=page.getByRole('article',{name:L('Escenario económico','Economic scenario')});await economic.waitFor();
-  assert.match(await economic.innerText(),/10% → 12%/);assert.match(await economic.innerText(),new RegExp(currency));
-  if(profile!=='freelancer')assert.match(await economic.innerText(),/15,000/);
+  if(profile==='freelancer'){assert.match(await economic.innerText(),/Pendiente|Pending/);assert.doesNotMatch(await economic.innerText(),/10% → 12%/);}
+  else{assert.match(await economic.innerText(),/10% → 12%/);assert.match(await economic.innerText(),new RegExp(currency));assert.match(await economic.innerText(),/15,000/);}
   await page.getByLabel(L('¿Qué dirección prefieres?','What direction do you prefer?')).fill(L('Necesito agendar más citas','We need to book more appointments'));
   await page.getByRole('button',{name:L('Interpretar mi objetivo','Interpret my goal')}).click();
   await page.getByText(L('Recomendaciones provisionales:','Provisional recommendations:'),{exact:false}).waitFor();

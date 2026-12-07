@@ -142,7 +142,7 @@ export function buildPlan(
     add(
       "retention",
       "Revisar continuidad de clientes",
-      `Modelo de venta: ${a.step6!.saleType}. Objetivo: ${c.target90Days}.`,
+      `Modelo de venta: ${a.step6!.saleType==="unknown"?"por confirmar":a.step6!.saleType}. Objetivo: ${c.target90Days}.`,
       "Definir fechas de seguimiento y revisar señales autorizadas de renovación; preparar tareas internas antes de automatizar contacto.",
       "Renovaciones / clientes elegibles",
       ["step6.saleType", "context.target90Days"],

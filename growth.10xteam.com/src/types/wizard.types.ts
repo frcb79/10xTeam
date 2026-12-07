@@ -174,6 +174,7 @@ export type LeadResponseTime = "unknown"
   | "more_2hrs";
 
 export type SaleType =
+  | "unknown"
   | "one_time"
   | "monthly_recurring"
   | "annual_recurring"
@@ -181,13 +182,14 @@ export type SaleType =
   | "mixed";
 
 export type RenewalFrequency =
+  | "unknown"
   | "weekly"
   | "monthly"
   | "quarterly"
   | "semiannual"
   | "annual";
 
-export type MonthlyNewClients = "unknown" | "1_3" | "4_10" | "11_20" | "20_plus";
+export type MonthlyNewClients = "unknown" | "0" | "1_3" | "4_10" | "11_20" | "20_plus";
 
 export type AcquisitionCostBand =
   | "under_500"

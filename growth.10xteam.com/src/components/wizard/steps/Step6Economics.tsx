@@ -3,7 +3,7 @@
 import { useWizardCopy } from "@/lib/trial/wizard-copy";
 
 import { useMemo, useState } from "react";
-import {validTicketInput} from "@/lib/utils/ticket-value.mjs";
+import {validTicketInput,validAdmissionTicketInput} from "@/lib/utils/ticket-value.mjs";
 import {saleTypeFromRevenueModel} from "@/lib/trial/economics-prefill";
 import { useRouter } from "next/navigation";
 import { currentCommercialHref } from "@/lib/trial/commercial-context";
@@ -119,14 +119,14 @@ export function Step6Economics() {
     current?.grossMargin ?? "prefer_not_say"
   );
 
-  const renewalRequired = saleType !== "" && saleType !== "one_time";
+  const renewalRequired = saleType !== "" && saleType !== "one_time" && saleType !== "unknown";
   const valid = useMemo(() => {
     const hasValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ownerEmail.trim());
     const phoneDigits = ownerPhone.replace(/\D/g, "");
 
     return (
       productDescription.trim().length >= 8 &&
-      (admissionLab?validTicketInput(clientValue,priceRange):clientValue.trim().length>=1&&validTicketInput(clientValue,priceRange)) &&
+      (admissionLab?validAdmissionTicketInput(clientValue,priceRange):clientValue.trim().length>=1&&validTicketInput(clientValue,priceRange)) &&
       ownerName.trim().length >= 2 &&
       hasValidEmail &&
       phoneDigits.length >= 10 &&
@@ -187,7 +187,7 @@ export function Step6Economics() {
         </Field>
 
         <Field label={admissionLab?t("Ticket promedio exacto (opcional)")+" · "+ticketCurrency:t("F2. Ticket promedio (MXN)")}>
-          {admissionLab?<p className="mb-2 text-xs text-stone-400">{t("Si lo dejas vacío, usaremos únicamente el rango que elegiste en el paso 2. No inventaremos un promedio.")}</p>:null}
+          {admissionLab?<p className="mb-2 text-xs text-stone-400">{t(priceRange==="unknown"?"Si aún no conoces el ticket, déjalo vacío. La oportunidad económica quedará pendiente.":"Si lo dejas vacío, usaremos únicamente el rango que elegiste en el paso 2. No inventaremos un promedio.")}</p>:null}
           <input
             value={clientValue}
             onChange={(event) => setClientValue(event.target.value)}
@@ -276,7 +276,7 @@ export function Step6Economics() {
             onChange={(event) => {setSaleType(event.target.value as SaleType|"");if(admissionLab)setRenewalFrequency(null);}}
             className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
           >
-            {admissionLab?<option value="">{t("Selecciona tipo de venta")}</option>:null}
+            {admissionLab?<><option value="">{t("Selecciona tipo de venta")}</option><option value="unknown">{t("Por confirmar")}</option></>:null}
             {SALE_TYPE_OPTIONS.map((item) => (
               <option key={item.value} value={item.value}>
                 {t(item.label)}
@@ -293,6 +293,7 @@ export function Step6Economics() {
               className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
             >
               <option value="">{t("Selecciona frecuencia")}</option>
+              {admissionLab?<option value="unknown">{t("Por confirmar")}</option>:null}
               {RENEWAL_OPTIONS.map((item) => (
                 <option key={item.value} value={item.value}>
                   {t(item.label)}
@@ -308,6 +309,7 @@ export function Step6Economics() {
             onChange={(event) => setMonthlyNewClients(event.target.value as MonthlyNewClients)}
             className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
           >
+            {admissionLab?<option value="0">{t("0 clientes al mes")}</option>:null}
             {MONTHLY_CLIENT_OPTIONS.map((item) => (
               <option key={item.value} value={item.value}>
                 {t(item.label)}

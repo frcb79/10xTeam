@@ -24,3 +24,9 @@ export function ticketBand(value){
 export function validTicketInput(value,band){
  return typeof value==='string'&&(value.trim()?parseTicketValue(value)!==null:ticketBand(band)!==null);
 }
+
+// Only the explicit pending sentinel permits an empty ticket with no band.
+// Arbitrary band names or malformed explicit values are still rejected.
+export function validAdmissionTicketInput(value,band){
+ return validTicketInput(value,band)||(typeof value==='string'&&!value.trim()&&band==='unknown');
+}

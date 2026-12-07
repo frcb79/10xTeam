@@ -166,7 +166,7 @@ export function Step2Business() {
   const [businessName, setBusinessName] = useState(state.answers.step2?.businessName ?? registrationProfile?.company ?? prefill.businessName ?? "");
   const [oneLiner, setOneLiner] = useState(state.answers.step2?.oneLiner ?? prefill.oneLiner ?? "");
   const [industry, setIndustry] = useState(state.answers.step2?.industry ?? prefill.industry ?? "");
-  const [icpType, setIcpTypeState] = useState(state.answers.step2?.icpType ?? state.icpType ?? "b2b");
+  const [icpType, setIcpTypeState] = useState(state.answers.step2?.icpType ?? state.icpType ?? (admissionLab?"" as const:"b2b"));
   const [productType, setProductType] = useState(state.answers.step2?.productType ?? "");
   const [revenueModel, setRevenueModel] = useState(state.answers.step2?.revenueModel ?? "");
   const [priceRange, setPriceRange] = useState(state.answers.step2?.priceRange ?? "");
@@ -179,17 +179,17 @@ export function Step2Business() {
     return (
       businessName.trim().length >= 2 &&
       oneLiner.trim().length >= 20 &&
-      industry.trim().length > 0 &&
+      industry.trim().length > 0 && icpType!=="" &&
       productType.trim().length > 0 &&
       revenueModel.trim().length > 0 &&
       priceRange.trim().length > 0 && ticketCurrency!=="" &&
       marginBand.trim().length > 0 &&
       purchaseFrequency.trim().length > 0
     );
-  }, [businessName, oneLiner, industry, productType, revenueModel, priceRange, marginBand, purchaseFrequency,ticketCurrency]);
+  }, [businessName, oneLiner, industry, productType, revenueModel, priceRange, marginBand, purchaseFrequency,ticketCurrency,icpType]);
 
   const handleContinue = () => {
-    if (!valid) return;
+    if (!valid || !icpType) return;
     if (!updateStep2({
       businessName: businessName.trim(),
       oneLiner: oneLiner.trim(),
@@ -241,7 +241,7 @@ export function Step2Business() {
               <Field label={t("A quien le vendes principalmente")}>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {ICP_TYPES.map((type) => (
-                    <button key={type} type="button" onClick={() => setIcpTypeState(type)} className={`rounded-2xl border px-4 py-4 text-left transition ${icpType === type ? "border-cyan-300/60 bg-cyan-300/10" : "border-white/10 bg-white/5"}`}>
+                    <button key={type} type="button" aria-pressed={icpType===type} onClick={() => setIcpTypeState(type)} className={`rounded-2xl border px-4 py-4 text-left transition ${icpType === type ? "border-cyan-300/60 bg-cyan-300/10" : "border-white/10 bg-white/5"}`}>
                       <p className="font-medium text-stone-50">{t(type).toUpperCase()}</p>
                       <p className="mt-1 text-xs text-stone-400">{t("La Fase 3 se ajustará a esta ruta.")}</p>
                     </button>
@@ -264,6 +264,7 @@ export function Step2Business() {
               <Field label={t("Modelo de ingresos")}>
                 <select value={revenueModel} onChange={(e) => setRevenueModel(e.target.value)} className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60">
                   <option value="">{t("Selecciona modelo")}</option>
+                  {admissionLab?<option value="unknown">{t("Por confirmar")}</option>:null}
                   {REVENUE_MODELS.map((item) => <option key={item.value} value={item.value}>{t(item.label)}</option>)}
                 </select>
               </Field>
@@ -272,6 +273,7 @@ export function Step2Business() {
               <Field label={t("Ticket promedio al mercado")}>
                 <select value={priceRange} onChange={(e) => setPriceRange(e.target.value)} className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60">
                   <option value="">{t("Selecciona rango de precio")}</option>
+                  {admissionLab?<option value="unknown">{t("Por confirmar")}</option>:null}
                   {PRICE_RANGES.map((item) => <option key={item.value} value={item.value}>{t(item.label).replace("MXN",ticketCurrency||"")}</option>)}
                 </select>
               </Field>
@@ -279,6 +281,7 @@ export function Step2Business() {
               <Field label={t("Margen estimado de ganancia")}>
                 <select value={marginBand} onChange={(e) => setMarginBand(e.target.value)} className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60">
                   <option value="">{t("Selecciona margen")}</option>
+                  {admissionLab?<option value="unknown">{t("Por confirmar")}</option>:null}
                   {MARGIN_BANDS.map((item) => <option key={item.value} value={item.value}>{t(item.label)}</option>)}
                 </select>
               </Field>
@@ -286,6 +289,7 @@ export function Step2Business() {
               <Field label={t("Frecuencia de compra del cliente")}>
                 <select value={purchaseFrequency} onChange={(e) => setPurchaseFrequency(e.target.value)} className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60">
                   <option value="">{t("Selecciona frecuencia")}</option>
+                  {admissionLab?<option value="unknown">{t("Por confirmar")}</option>:null}
                   {PURCHASE_FREQUENCIES.map((item) => <option key={item.value} value={item.value}>{t(item.label)}</option>)}
                 </select>
               </Field>

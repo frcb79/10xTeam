@@ -1,5 +1,5 @@
 // Pure commercial draft contract; no network, database, or provider calls.
-import {validTicketInput} from '../utils/ticket-value.mjs';
+import {validTicketInput,validAdmissionTicketInput} from '../utils/ticket-value.mjs';
 const specs = {
   "step2": {
     "businessName": "s",
@@ -209,6 +209,7 @@ const specs = {
     "ownerEmail": "s",
     "ownerPhone": "s",
     "saleType": [
+      "unknown",
       "one_time",
       "monthly_recurring",
       "annual_recurring",
@@ -217,6 +218,7 @@ const specs = {
     ],
     "renewalFrequency": {
       "nullable": [
+        "unknown",
         "weekly",
         "monthly",
         "quarterly",
@@ -226,6 +228,7 @@ const specs = {
     },
     "monthlyNewClients": [
       "unknown",
+      "0",
       "1_3",
       "4_10",
       "11_20",
@@ -258,7 +261,7 @@ function check(value,spec){
   if(!value||typeof value!=="object"||Array.isArray(value)||Object.keys(value).some(k=>!Object.hasOwn(spec,k)))throw new Error("invalid_draft");
   return Object.fromEntries(Object.entries(spec).map(([k,v])=>[k,check(value[k],v)]).filter(([,v])=>v!==undefined));
 }
-export function validateCommercialDraft(input){
+export function validateCommercialDraft(input,{allowPendingEconomics=false}={}){
   if(!input||typeof input!=="object"||Array.isArray(input)||Object.keys(input).some(k=>!["answers","lang","plan","intent","consent"].includes(k)))throw new Error("invalid_draft");
   if(input.consent!==true||!["en","es"].includes(input.lang)||!["growth","scale",""].includes(input.plan)||!["growth","scale","multi","solo","neutral"].includes(input.intent))throw new Error("invalid_draft");
   if(!input.answers||typeof input.answers!=="object"||Array.isArray(input.answers)||Object.keys(input.answers).some(k=>!Object.hasOwn(specs,k)))throw new Error("invalid_draft");
@@ -267,7 +270,7 @@ export function validateCommercialDraft(input){
   if(!answers.step2||!answers.step4||!answers.step5||!answers.step6||((type==="b2b"||type==="mixed")&&!answers.step3_b2b)||((type==="b2c"||type==="freelancer")&&!answers.step3_b2c))throw new Error("incomplete_draft");
   if(type==="b2b"||type==="mixed")answers.step3_b2c=null;else answers.step3_b2b=null;
   const s=answers.step6;
-  if(answers.step2.businessName.length<2||answers.step2.oneLiner.length<8||s.ownerName.length<2||s.ownerEmail.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.ownerEmail)||s.ownerPhone.replace(/\D/g,"").length<10||s.productDescription.length<8||!validTicketInput(s.clientValue,answers.step2.priceRange)||(s.saleType!=="one_time"&&s.renewalFrequency===null))throw new Error("incomplete_draft");
+  if(answers.step2.businessName.length<2||answers.step2.oneLiner.length<8||s.ownerName.length<2||s.ownerEmail.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.ownerEmail)||s.ownerPhone.replace(/\D/g,"").length<10||s.productDescription.length<8||!(allowPendingEconomics?validAdmissionTicketInput(s.clientValue,answers.step2.priceRange):validTicketInput(s.clientValue,answers.step2.priceRange))||(!allowPendingEconomics&&(s.saleType==="unknown"||s.renewalFrequency==="unknown"))||(s.saleType!=="one_time"&&s.saleType!=="unknown"&&s.renewalFrequency===null))throw new Error("incomplete_draft");
   return {currentStep:6,answers,commercial:{source:"growth_early_access_v1",lang:input.lang,requestedPlan:input.plan,intent:input.intent,consent:true,emailVerified:false}};
 }
 export function canEditCommercialSession(row,guestHash,expectedVersion){
@@ -299,6 +302,6 @@ export function validateCommercialProgress(input){
   const value=key?answers[key]:null;
   if(completed.length===step-1&&value){if(step===2&&(value.businessName.length<2||value.oneLiner.length<8))invalid();completed.push(step);}else if(key)answers[key]=null;
  }
- if(completed.length===6)validateCommercialDraft({answers,lang:input.lang,plan:input.plan,intent:input.intent,consent:true});
+ if(completed.length===6)validateCommercialDraft({answers,lang:input.lang,plan:input.plan,intent:input.intent,consent:true},{allowPendingEconomics:true});
  return {currentStep:Math.min(input.currentStep,Math.min(6,completed.length+1)),completedSteps:completed,websiteUrl,answers,commercial:{source:'growth_early_access_v2',lang:input.lang,requestedPlan:input.plan,intent:input.intent,consent:true,emailVerified:false}};
 }

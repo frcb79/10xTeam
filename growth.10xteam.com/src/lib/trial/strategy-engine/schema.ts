@@ -176,6 +176,7 @@ export const answersSchema = z.object({
       ownerEmail: z.string().email().max(254),
       ownerPhone: short,
       saleType: z.enum([
+        "unknown",
         "one_time",
         "monthly_recurring",
         "annual_recurring",
@@ -183,9 +184,9 @@ export const answersSchema = z.object({
         "mixed",
       ]),
       renewalFrequency: z
-        .enum(["weekly", "monthly", "quarterly", "semiannual", "annual"])
+        .enum(["unknown", "weekly", "monthly", "quarterly", "semiannual", "annual"])
         .nullable(),
-      monthlyNewClients: z.enum(["unknown","1_3", "4_10", "11_20", "20_plus"]),
+      monthlyNewClients: z.enum(["unknown","0","1_3", "4_10", "11_20", "20_plus"]),
       activeClients: short,
       acquisitionCost: z.enum([
         "under_500",

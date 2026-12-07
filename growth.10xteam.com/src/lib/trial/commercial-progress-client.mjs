@@ -27,6 +27,6 @@ export function wizardProgressSnapshot(state,{plan,intent,lang}){return {answers
 export function wizardRecoveryState(r){
  if(r?.emailVerified!==true)throw Error('registration_required');
  const answers=r.found?structuredClone(r.answers):{step2:null,step3_b2b:null,step3_b2c:null,step4:null,step5:null,step6:null};
- return {currentStep:r.found?r.currentStep:1,status:r.found&&r.completedSteps.length===6?'processing':'in_progress',completedSteps:r.found?[...r.completedSteps]:[],icpType:answers.step2?.icpType??null,websiteUrl:r.found?r.websiteUrl:null,scrapedContent:null,prefillConfidence:null,answers,icpScore:null,generatedOutputs:null,error:null};
+ return {currentStep:r.found?r.currentStep:1,status:r.found&&r.currentStep===6&&r.completedSteps.length===6?'processing':'in_progress',completedSteps:r.found?[...r.completedSteps]:[],icpType:answers.step2?.icpType??null,websiteUrl:r.found?r.websiteUrl:null,scrapedContent:null,prefillConfidence:null,answers,icpScore:null,generatedOutputs:null,error:null};
 }
 export function verifiedRecoveryEmail(r){if(r?.emailVerified!==true||typeof r.email!=='string'||r.email.length>200||r.email!==r.email.trim().toLowerCase()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)||/[\x00-\x1f\x7f]/.test(r.email))throw Error('registration_required');return r.email;}

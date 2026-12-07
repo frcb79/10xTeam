@@ -122,3 +122,28 @@ test("pending and partially declared channels round-trip without inventing usage
   assert.deepEqual(draft.answers.step5,sample.answers.step5);assert.deepEqual(requireCompleteAnswers(draft.answers).step5,sample.answers.step5);
  }
 });
+
+
+test("explicitly pending economics permits onboarding but never fabricates revenue",async()=>{
+ const {validAdmissionTicketInput}=await import("../src/lib/utils/ticket-value.mjs");
+ const {requireCompleteAnswers}=await import("../src/lib/trial/strategy-engine/schema");
+ assert.equal(validAdmissionTicketInput("","unknown"),true);
+ assert.equal(validAdmissionTicketInput("bad 500","unknown"),false);
+ assert.equal(validAdmissionTicketInput("","not_known"),false);
+ assert.equal(validTicketInput("","unknown"),false);
+ const sample=JSON.parse(readFileSync(new URL("../../qa/growth-commercial-20261204/tests/sample.json",import.meta.url),"utf8"));
+ sample.answers.step3_b2c=null;Object.assign(sample.answers.step2,{priceRange:"unknown",marginBand:"unknown",purchaseFrequency:"unknown",revenueModel:"unknown"});
+ Object.assign(sample.answers.step6,{clientValue:"",saleType:"unknown",renewalFrequency:null,monthlyNewClients:"0"});
+ const input={...sample,currentStep:6,completedSteps:[1,2,3,4,5,6],websiteUrl:null};
+ const draft=validateCommercialProgress(input);assert.ok(requireCompleteAnswers(draft.answers));
+ const result=calculateOpportunity(draft.answers.step6,"unknown",{monthlyLeads:100,conversionPercent:10});assert.equal(result?.status,"missing_ticket");assert.equal(result?.scenario,null);
+ sample.answers.step6.saleType="monthly_recurring";sample.answers.step6.renewalFrequency="unknown";assert.ok(validateCommercialProgress(input));
+ sample.answers.step6.clientValue="bad 500";assert.throws(()=>validateCommercialProgress(input));
+});
+test("recovery respects the last confirmed step when revisiting completed answers",async()=>{
+ const {wizardRecoveryState}=await import("../src/lib/trial/commercial-progress-client.mjs");
+ const sample=JSON.parse(readFileSync(new URL("../../qa/growth-commercial-20261204/tests/sample.json",import.meta.url),"utf8"));
+ const base={found:true,emailVerified:true,completedSteps:[1,2,3,4,5,6],websiteUrl:null,answers:sample.answers};
+ assert.equal(wizardRecoveryState({...base,currentStep:4}).status,"in_progress");assert.equal(wizardRecoveryState({...base,currentStep:4}).currentStep,4);
+ assert.equal(wizardRecoveryState({...base,currentStep:6}).status,"processing");
+});
