@@ -115,6 +115,7 @@ export interface Step3B2CAnswers {
 }
 
 export type SalesCycleDuration =
+  | "unknown"
   | "same_day"
   | "1-7_days"
   | "1-4_weeks"

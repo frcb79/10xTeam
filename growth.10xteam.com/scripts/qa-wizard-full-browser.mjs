@@ -82,10 +82,28 @@ try{
    console.log('PASS edit warning cancel, unchanged revisit, confirmed invalidation '+lang);
   }
 
-  const competitorInputs=main.locator('input');assert.equal(await competitorInputs.count(),10);
-  for(let i=0;i<5;i++)await competitorInputs.nth(i).fill('Fixture competitor '+(i+1));
-  for(let i=0;i<await main.locator('textarea').count();i++)await main.locator('textarea').nth(i).fill('Fixture process answer '+i);
-  await next();await sync(5);await next('Continuar a economia');await sync(6);
+  const competitorInputs=main.locator('input');assert.equal(await competitorInputs.count(),1);
+  assert.equal(await main.locator('select').first().inputValue(),'unknown');
+  assert.equal(await main.locator('textarea').first().inputValue(),'');
+  if(profile==='b2b'){
+   await competitorInputs.first().fill('Fixture competitor 1');
+   await page.getByRole('button',{name:t('Agregar competidor'),exact:true}).click();
+   await competitorInputs.nth(1).fill('Fixture competitor 2');
+  }
+  for(let i=1;i<await main.locator('textarea').count();i++)await main.locator('textarea').nth(i).fill('Fixture process answer '+i);
+  await next();await sync(5);
+  assert.equal(stored.answers.step4.mainCompetitors.length,profile==='b2b'?2:0);
+  assert.equal(stored.answers.step4.salesCycleDuration,'unknown');
+  assert.equal(stored.answers.step4.topObjection,'');
+  assert.equal(await page.getByRole('button',{name:t('Continuar a economia'),exact:true}).isDisabled(),true);
+  assert.equal(await main.locator('button[aria-pressed="true"]').count(),0);
+  await main.getByRole('button',{name:new RegExp('^WhatsApp '+t('Cierre y acompañamiento'))}).click();
+  await main.getByRole('button',{name:new RegExp('^WhatsApp '+t('El canal que más facilita la respuesta'))}).click();
+  await main.getByRole('button',{name:new RegExp('^'+t('Prospecto frío'))}).click();
+  await next('Continuar a economia');await sync(6);
+  assert.deepEqual(stored.answers.step5.activeChannels.map(c=>c.channel),['whatsapp']);
+  assert.equal(stored.answers.step5.preferredContactMethod,'whatsapp');
+  assert.deepEqual(stored.answers.step5.selectedFlows,['cold_prospect']);
   assert.equal(await main.locator('select').filter({has:page.locator('option[value="one_time"]')}).inputValue(),'one_time');
   const controls=main.locator('input');
   assert.equal(await main.locator('textarea').first().inputValue(),description);

@@ -50,12 +50,16 @@ try{
   await page.getByLabel(L('Código de 6 dígitos','6-digit code')).fill(code);
   const otpVerified=page.waitForResponse(r=>r.url()===root+'/api/wizard/admission-otp'&&r.request().method()==='POST');
   await page.getByRole('button',{name:L('Verificar y continuar','Verify and continue')}).click();
-  const verifiedResponse=await otpVerified,verifiedResult=await verifiedResponse.json();
-  assert.equal(verifiedResponse.status(),200,'OTP verification rejected: '+(/^[a-z_]{1,60}$/.test(verifiedResult.error??'')?verifiedResult.error:'unexpected response'));
-  assert.equal(verifiedResult.verified,true);
+  // Successful verification navigates immediately; Chromium can discard the old body.
+  // HTTP status plus actual cookie, confirmed Auth user and binding below prove success.
+  const verifiedResponse=await otpVerified;
+  assert.equal(verifiedResponse.status(),200,'OTP verification rejected');
+
   await sync(1);
   const cookie=(await page.context().cookies()).find(x=>x.name==='growth_admission_v2');assert.ok(cookie?.httpOnly&&cookie.secure&&cookie.sameSite==='Lax','browser did not retain secure opaque session');
   assert.equal(sql("select count(*) from auth.users where email='"+email+"' and email_confirmed_at is not null"),'1');
+  assert.equal(sql("select count(*) from growth_admission_private.binding where email='"+email+"'"),'1');
+  console.log('PASS actual OTP verification and secure session '+profile+' '+lang);
   await next('Llenar manualmente');await sync(2);
   assert.equal(await main.locator('input').first().inputValue(),registration.company);
   const description=L('Ayudamos a clientes a mejorar ventas con consultoría especializada.','We help customers improve sales through specialized consulting.');
@@ -74,10 +78,28 @@ try{
   await next();await sync(4);
   const b2b=profile==='b2b'||profile==='mixed';assert.ok(stored.answers[b2b?'step3_b2b':'step3_b2c']);assert.equal(stored.answers[b2b?'step3_b2c':'step3_b2b'],null);
   await page.reload();await sync(4);assert.equal(stored.completedSteps.length,3);
-  const competitorInputs=main.locator('input');assert.equal(await competitorInputs.count(),10);
-  for(let i=0;i<5;i++)await competitorInputs.nth(i).fill('Fixture competitor '+(i+1));
-  for(let i=0;i<await main.locator('textarea').count();i++)await main.locator('textarea').nth(i).fill('Fixture process answer '+i);
-  await next();await sync(5);await next('Continuar a economia');await sync(6);
+  const competitorInputs=main.locator('input');assert.equal(await competitorInputs.count(),1);
+  assert.equal(await main.locator('select').first().inputValue(),'unknown');
+  assert.equal(await main.locator('textarea').first().inputValue(),'');
+  if(profile==='b2b'){
+   await competitorInputs.first().fill('Fixture competitor 1');
+   await page.getByRole('button',{name:t('Agregar competidor'),exact:true}).click();
+   await competitorInputs.nth(1).fill('Fixture competitor 2');
+  }
+  for(let i=1;i<await main.locator('textarea').count();i++)await main.locator('textarea').nth(i).fill('Fixture process answer '+i);
+  await next();await sync(5);
+  assert.equal(stored.answers.step4.mainCompetitors.length,profile==='b2b'?2:0);
+  assert.equal(stored.answers.step4.salesCycleDuration,'unknown');
+  assert.equal(stored.answers.step4.topObjection,'');
+  assert.equal(await page.getByRole('button',{name:t('Continuar a economia'),exact:true}).isDisabled(),true);
+  assert.equal(await main.locator('button[aria-pressed="true"]').count(),0);
+  await main.getByRole('button',{name:new RegExp('^WhatsApp '+t('Cierre y acompañamiento'))}).click();
+  await main.getByRole('button',{name:new RegExp('^WhatsApp '+t('El canal que más facilita la respuesta'))}).click();
+  await main.getByRole('button',{name:new RegExp('^'+t('Prospecto frío'))}).click();
+  await next('Continuar a economia');await sync(6);
+  assert.deepEqual(stored.answers.step5.activeChannels.map(c=>c.channel),['whatsapp']);
+  assert.equal(stored.answers.step5.preferredContactMethod,'whatsapp');
+  assert.deepEqual(stored.answers.step5.selectedFlows,['cold_prospect']);
   assert.equal(await main.locator('select').filter({has:page.locator('option[value="one_time"]')}).inputValue(),'one_time');
   const controls=main.locator('input');
   assert.equal(await main.locator('textarea').first().inputValue(),description);

@@ -126,12 +126,12 @@ const INDUSTRY_EXAMPLES: Record<string, {
 
 export function Step4Process() {
   const t = useWizardCopy();
-  const { state, updateStep4, goNext, goPrev } = useWizard();
+  const { state, updateStep4, goNext, goPrev, admissionLab } = useWizard();
   const current = state.answers.step4;
   const industry = state.answers.step2?.industry ?? "otro";
   const examples = INDUSTRY_EXAMPLES[industry] ?? INDUSTRY_EXAMPLES.otro;
-  const [salesCycleDuration, setSalesCycleDuration] = useState(current?.salesCycleDuration ?? "1-4_weeks");
-  const [topObjection, setTopObjection] = useState(current?.topObjection ?? "Precio");
+  const [salesCycleDuration, setSalesCycleDuration] = useState(current?.salesCycleDuration ?? (admissionLab?"unknown":"1-4_weeks"));
+  const [topObjection, setTopObjection] = useState(current?.topObjection ?? (admissionLab?"":"Precio"));
   const [topObjectionResolution, setTopObjectionResolution] = useState(
     current?.topObjectionResolution ?? ""
   );
@@ -139,6 +139,7 @@ export function Step4Process() {
   const [highRiskICP, setHighRiskICP] = useState(current?.highRiskICP ?? "");
   const [mainCompetitors, setMainCompetitors] = useState<string[]>(() => {
     const initial = current?.mainCompetitors;
+    if(admissionLab)return initial?.length?[...initial]:[""];
     if (!initial) return Array.from({ length: 10 }, () => "");
 
     const normalized = Array.isArray(initial) ? initial : [];
@@ -148,7 +149,7 @@ export function Step4Process() {
   });
   const [competitorError, setCompetitorError] = useState<string | null>(null);
   const [whyCompetitorsFail, setWhyCompetitorsFail] = useState(
-    current?.whyCompetitorsFail ?? "Falta de seguimiento consistente"
+    current?.whyCompetitorsFail ?? (admissionLab?"":"Falta de seguimiento consistente")
   );
   const [uniqueDifferentiator, setUniqueDifferentiator] = useState(
     current?.uniqueDifferentiator ?? ""
@@ -159,7 +160,7 @@ export function Step4Process() {
       .map((item) => item.trim())
       .filter(Boolean);
 
-    if (competitorList.length < 5) {
+    if (!admissionLab && competitorList.length < 5) {
       setCompetitorError("Necesitamos al menos 5 competidores para fortalecer el diagnostico.");
       return;
     }
@@ -168,13 +169,13 @@ export function Step4Process() {
 
     if (!updateStep4({
       salesCycleDuration,
-      salesCycleNotes: "Ciclo definido para el MVP",
+      salesCycleNotes: current?.salesCycleNotes ?? (admissionLab?"":"Ciclo definido para el MVP"),
       topObjection,
       topObjectionResolution,
       antiICP,
       highRiskICP,
       mainCompetitors: competitorList,
-      whyChoseUs: "Metodo, seguimiento y ejecucion guiada",
+      whyChoseUs: current?.whyChoseUs ?? (admissionLab?"":"Metodo, seguimiento y ejecucion guiada"),
       whyCompetitorsFail,
       uniqueDifferentiator,
     })) return;
@@ -192,6 +193,7 @@ export function Step4Process() {
         <label className="block text-sm text-stone-300">
           {t("Ciclo de venta")}
           <select value={salesCycleDuration} onChange={(e) => setSalesCycleDuration(e.target.value as typeof salesCycleDuration)} className="wizard-select mt-2 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60">
+            {admissionLab?<option value="unknown">{t("Por confirmar")}</option>:null}
             <option value="same_day">{t("Mismo día")}</option>
             <option value="1-7_days">{t("1-7 días")}</option>
             <option value="1-4_weeks">{t("1-4 semanas")}</option>
@@ -218,9 +220,9 @@ export function Step4Process() {
           <textarea value={highRiskICP} onChange={(e) => setHighRiskICP(e.target.value)} className="mt-2 min-h-24 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder={t("Ej. Negocio con urgencia extrema pero sin capacidad de ejecucion ni responsable interno claro.")} />
         </label>
         <div className="block text-sm text-stone-300">
-          <p>{t("Con quien te comparan hoy (minimo 5)")}</p>
+          <p>{t(admissionLab?"Competidores o alternativas (opcional)":"Con quien te comparan hoy (minimo 5)")}</p>
           <p className="mt-2 text-xs leading-5 text-stone-400">
-            {t("Escribe al menos 5 nombres de competidores o alternativas. Esto alimenta el analisis de fortalezas, debilidades y estrategia.")}
+            {t(admissionLab?"Agrega los nombres que conozcas. Puedes continuar sin ellos.":"Escribe al menos 5 nombres de competidores o alternativas. Esto alimenta el analisis de fortalezas, debilidades y estrategia.")}
           </p>
           <div className="mt-3 grid gap-2 md:grid-cols-2">
             {mainCompetitors.map((competitor, index) => (
@@ -236,10 +238,12 @@ export function Step4Process() {
                   });
                 }}
                 className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
-                placeholder={`${t("Competidor")} ${index + 1}${index < 5 ? t(" (obligatorio)") : t(" (opcional)")}`}
+                aria-label={`${t("Competidor")} ${index+1}`}
+                placeholder={`${t("Competidor")} ${index + 1}${!admissionLab && index < 5 ? t(" (obligatorio)") : t(" (opcional)")}`}
               />
             ))}
           </div>
+          {admissionLab && mainCompetitors.length<30 && <button type="button" className="mt-3 rounded-xl border border-cyan-300/40 px-3 py-2 text-cyan-100" onClick={()=>setMainCompetitors(prev=>[...prev,""])}>{t("Agregar competidor")}</button>}
           {competitorError && (
             <p className="mt-2 text-xs text-rose-300">{t(competitorError)}</p>
           )}

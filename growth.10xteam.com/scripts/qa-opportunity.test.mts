@@ -87,3 +87,11 @@ test("reuse only unambiguous revenue models, never assume renewal or mixed sale"
  assert.equal(saleTypeFromRevenueModel("recurrente_anual"),"annual_recurring");
  for(const v of [undefined,"","hibrido","consumo","constructor"])assert.equal(saleTypeFromRevenueModel(v),"");
 });
+
+
+test("unknown cycle and empty competitor list remain honest in a complete draft",()=>{
+ const sample=JSON.parse(readFileSync(new URL("../../qa/growth-commercial-20261204/tests/sample.json",import.meta.url),"utf8"));
+ sample.answers.step3_b2c=null;sample.answers.step4.salesCycleDuration="unknown";sample.answers.step4.mainCompetitors=[];sample.answers.step4.topObjection="";
+ const draft=validateCommercialProgress({...sample,currentStep:6,completedSteps:[1,2,3,4,5,6],websiteUrl:null});
+ assert.equal(draft.answers.step4.salesCycleDuration,"unknown");assert.deepEqual(draft.answers.step4.mainCompetitors,[]);assert.equal(draft.answers.step4.topObjection,"");
+});

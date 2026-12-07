@@ -48,7 +48,7 @@ const FLOW_OPTIONS: Array<{ value: FunnelFlow; label: string; description: strin
 
 export function Step5Channels() {
   const t = useWizardCopy();
-  const { state, updateStep5, goPrev, goNext } = useWizard();
+  const { state, updateStep5, goPrev, goNext, admissionLab } = useWizard();
   const current = state.answers.step5;
   const initialCustomChannels = (current?.activeChannels ?? [])
     .filter((channel) => channel.channel === "custom" && channel.customName)
@@ -56,14 +56,14 @@ export function Step5Channels() {
   const [selectedChannels, setSelectedChannels] = useState<string[]>(
     current?.activeChannels
       ?.filter((channel) => channel.channel !== "custom")
-      .map((channel) => channel.channel) ?? ["linkedin", "whatsapp"]
+      .map((channel) => channel.channel) ?? (admissionLab?[]:["linkedin", "whatsapp"])
   );
   const [customChannels, setCustomChannels] = useState<string[]>(initialCustomChannels);
   const [customChannelInput, setCustomChannelInput] = useState("");
-  const [preferredContactMethod, setPreferredContactMethod] = useState<ChannelConfig["channel"]>(
-    current?.preferredContactMethod ?? "whatsapp"
+  const [preferredContactMethod, setPreferredContactMethod] = useState<ChannelConfig["channel"]|"">(
+    current?.preferredContactMethod ?? (admissionLab?"":"whatsapp")
   );
-  const [selectedFlows, setSelectedFlows] = useState<FunnelFlow[]>(current?.selectedFlows ?? ["cold_prospect"]);
+  const [selectedFlows, setSelectedFlows] = useState<FunnelFlow[]>(current?.selectedFlows ?? (admissionLab?[]:["cold_prospect"]));
   const [customFlows, setCustomFlows] = useState<CustomFlow[]>(current?.customFlows ?? []);
   const [customFlowName, setCustomFlowName] = useState("");
   const [customFlowDescription, setCustomFlowDescription] = useState("");
@@ -71,8 +71,8 @@ export function Step5Channels() {
   const [customFlowGoal, setCustomFlowGoal] = useState("");
 
   const valid = useMemo(
-    () => selectedChannels.length + customChannels.length > 0 && selectedFlows.length > 0,
-    [selectedChannels, customChannels, selectedFlows]
+    () => selectedChannels.length + customChannels.length > 0 && selectedFlows.length > 0 && (!admissionLab || !!preferredContactMethod),
+    [selectedChannels, customChannels, selectedFlows, admissionLab, preferredContactMethod]
   );
 
   const toggleChannel = (channel: string) => {
@@ -122,7 +122,7 @@ export function Step5Channels() {
   };
 
   const handleContinue = () => {
-    if (!valid) return;
+    if (!valid || !preferredContactMethod) return;
 
     if (!updateStep5({
       activeChannels: [
@@ -166,6 +166,7 @@ export function Step5Channels() {
                 <button
                   key={channel.value}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => toggleChannel(channel.value)}
                   className={`rounded-2xl border px-4 py-3 text-left transition ${active ? "border-cyan-300/60 bg-cyan-300/10 text-cyan-100" : "border-white/10 bg-white/5 text-stone-300"}`}
                 >
@@ -220,6 +221,7 @@ export function Step5Channels() {
                 <button
                   key={method.value}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setPreferredContactMethod(method.value)}
                   className={`rounded-2xl border px-4 py-3 text-left transition ${active ? "border-teal-300/70 bg-teal-300/10 text-teal-100" : "border-white/10 bg-white/5 text-stone-300"}`}
                 >
@@ -243,6 +245,7 @@ export function Step5Channels() {
                 <button
                   key={flow.value}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => toggleFlow(flow.value)}
                   className={`rounded-2xl border px-4 py-3 text-left transition ${active ? "border-emerald-300/60 bg-emerald-300/10 text-emerald-100" : "border-white/10 bg-white/5 text-stone-300"}`}
                 >
@@ -281,6 +284,7 @@ export function Step5Channels() {
         </section>
       </div>
 
+      {admissionLab&&!valid?<p className="mt-4 text-sm text-stone-300">{t("Selecciona al menos un canal, el canal preferido y una etapa de venta.")}</p>:null}
       <div className="mt-6 flex flex-wrap gap-3">
         <button type="button" onClick={goPrev} className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200">{t("Atrás")}</button>
         <button type="button" onClick={handleContinue} disabled={!valid} className="rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-stone-950 disabled:cursor-not-allowed disabled:opacity-50">{t("Continuar a economia")}</button>
