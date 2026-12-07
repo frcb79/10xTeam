@@ -1,7 +1,6 @@
 import { generateWithAI } from "@/lib/ai/client";
 import { calculateLocalICPScore } from "@/lib/utils/icp-score";
 import type {
-  ChannelType,
   ICPCard,
   Step3B2BAnswers,
   Step3B2CAnswers,
@@ -18,7 +17,6 @@ interface AIICPFields {
   uniqueMechanism: string;
 }
 
-const DEFAULT_CHANNELS: ChannelType[] = ["linkedin", "whatsapp", "email"];
 
 export async function generateICPCard(answers: WizardAnswers, businessId?: string): Promise<{
   icpCard: ICPCard;
@@ -67,7 +65,7 @@ export async function generateICPCard(answers: WizardAnswers, businessId?: strin
       topFear: parsedAIFields?.topFear || "Seguir invirtiendo sin lograr pipeline predecible.",
       previousSolutionsTried: parsedAIFields?.previousSolutionsTried || "Acciones tacticas aisladas sin sistema de seguimiento.",
       uniqueMechanism: parsedAIFields?.uniqueMechanism || step4.uniqueDifferentiator,
-      channels: step5?.activeChannels?.length ? step5.activeChannels.map((channel) => channel.channel) : DEFAULT_CHANNELS,
+      channels: step5 ? step5.activeChannels.map((channel) => channel.channel) : [],
       promise: parsedAIFields?.promise || step3.mainOutcome,
       antiICP: step4.antiICP,
       highRiskICP: step4.highRiskICP,

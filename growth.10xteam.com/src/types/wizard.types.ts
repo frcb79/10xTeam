@@ -139,9 +139,9 @@ export interface Step4Answers {
 export interface ChannelConfig {
   channel: ChannelType;
   customName?: string;
-  activityLevel: "high" | "medium" | "low";
-  useForProspecting: boolean;
-  useForContent: boolean;
+  activityLevel: "high" | "medium" | "low" | "unknown";
+  useForProspecting: boolean | null;
+  useForContent: boolean | null;
 }
 
 export interface CustomFlow {
@@ -153,7 +153,7 @@ export interface CustomFlow {
 
 export interface Step5Answers {
   activeChannels: ChannelConfig[];
-  preferredContactMethod: ChannelType;
+  preferredContactMethod: ChannelType | null;
   contentFormats: ContentFormat[];
   selectedFlows: FunnelFlow[];
   customFlows: CustomFlow[];

@@ -102,13 +102,19 @@ try{
   assert.equal(stored.answers.step4.topObjection,'');
   assert.equal(await page.getByRole('button',{name:t('Continuar a economia'),exact:true}).isDisabled(),true);
   assert.equal(await main.locator('button[aria-pressed="true"]').count(),0);
-  await main.getByRole('button',{name:new RegExp('^WhatsApp '+t('Cierre y acompañamiento'))}).click();
-  await main.getByRole('button',{name:new RegExp('^WhatsApp '+t('El canal que más facilita la respuesta'))}).click();
-  await main.getByRole('button',{name:new RegExp('^'+t('Prospecto frío'))}).click();
-  await next('Continuar a economia');await sync(6);
-  assert.deepEqual(stored.answers.step5.activeChannels.map(c=>c.channel),['whatsapp']);
-  assert.equal(stored.answers.step5.preferredContactMethod,'whatsapp');
-  assert.deepEqual(stored.answers.step5.selectedFlows,['cold_prospect']);
+  // Freelancer has no defined channels; mixed has a partial selection; the other paths confirm all choices.
+  if(profile!=='freelancer')await main.getByRole('button',{name:new RegExp('^WhatsApp '+t('Cierre y acompañamiento'))}).click();
+  if(profile==='b2b'||profile==='b2c'){
+   await main.getByRole('button',{name:new RegExp('^WhatsApp '+t('El canal que más facilita la respuesta'))}).click();
+   await main.getByRole('button',{name:new RegExp('^'+t('Prospecto frío'))}).click();
+   await next('Continuar a economia');
+  }else await next('Continuar con datos pendientes');
+  await sync(6);
+  assert.deepEqual(stored.answers.step5.activeChannels.map(c=>c.channel),profile==='freelancer'?[]:['whatsapp']);
+  assert.equal(stored.answers.step5.preferredContactMethod,profile==='b2b'||profile==='b2c'?'whatsapp':null);
+  assert.deepEqual(stored.answers.step5.selectedFlows,profile==='b2b'||profile==='b2c'?['cold_prospect']:[]);
+  assert.deepEqual(stored.answers.step5.contentFormats,[]);
+  for(const channel of stored.answers.step5.activeChannels){assert.equal(channel.activityLevel,'unknown');assert.equal(channel.useForProspecting,null);assert.equal(channel.useForContent,null);}
   assert.equal(await main.locator('select').filter({has:page.locator('option[value="one_time"]')}).inputValue(),'one_time');
   const controls=main.locator('input');
   assert.equal(await main.locator('textarea').first().inputValue(),description);

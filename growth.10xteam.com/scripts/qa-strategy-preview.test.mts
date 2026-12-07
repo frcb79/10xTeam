@@ -47,3 +47,10 @@ test("economic scenario is included in deterministic digest, with declared curre
  assert.equal(missing.opportunity?.scenario,null);assert.notEqual(r.digest,missing.digest);
  const mismatch=createStrategyPreview({...base,answers},{...context,currency:"MXN",monthlyLeads:100,conversionPercent:10});assert.ok(!("error" in mismatch)&&mismatch.opportunity?.status==="currency_mismatch");
 });
+
+
+test("pending channels and stages are explicit without blocking strategy review",()=>{
+ const answers=structuredClone(sample.answers);answers.step3_b2c=null;
+ answers.step5={activeChannels:[],preferredContactMethod:null,contentFormats:[],selectedFlows:[],customFlows:[]};
+ for(const lang of ["es","en"]){const result=createStrategyPreview({...base,answers,lang},{...context,goal:"leads"});if("error" in result)throw Error("pending channels rejected");assert.equal(result.unknowns.channels,true);assert.equal(result.unknowns.preferredContact,true);assert.equal(result.unknowns.flows,true);assert.ok(Object.values(result.execution).every(v=>v===false));}
+});

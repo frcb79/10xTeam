@@ -120,16 +120,17 @@ const specs = {
           "optional": "s"
         },
         "activityLevel": [
+          "unknown",
           "high",
           "medium",
           "low"
         ],
-        "useForProspecting": "b",
-        "useForContent": "b"
+        "useForProspecting": {"nullable":"b"},
+        "useForContent": {"nullable":"b"}
       },
       "max": 15
     },
-    "preferredContactMethod": [
+    "preferredContactMethod": {"nullable":[
       "whatsapp",
       "linkedin",
       "instagram",
@@ -139,7 +140,7 @@ const specs = {
       "tiktok",
       "twitter",
       "custom"
-    ],
+    ]},
     "contentFormats": {
       "array": [
         "text",

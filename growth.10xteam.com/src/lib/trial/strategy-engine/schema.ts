@@ -103,13 +103,13 @@ export const answersSchema = z.object({
           z.object({
             channel,
             customName: short.optional(),
-            activityLevel: z.enum(["high", "medium", "low"]),
-            useForProspecting: z.boolean(),
-            useForContent: z.boolean(),
+            activityLevel: z.enum(["high", "medium", "low", "unknown"]),
+            useForProspecting: z.boolean().nullable(),
+            useForContent: z.boolean().nullable(),
           }),
         )
         .max(15),
-      preferredContactMethod: channel,
+      preferredContactMethod: channel.nullable(),
       contentFormats: z
         .array(
           z.enum([

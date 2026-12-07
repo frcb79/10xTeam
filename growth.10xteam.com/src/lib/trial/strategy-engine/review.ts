@@ -64,7 +64,7 @@ export function createStrategyPreview(recovery:Recovery,raw:unknown){
  const opportunity=calculateOpportunity(a.step6,a.step2?.priceRange,{ticketCurrency:a.step2?.ticketCurrency??"MXN",currency:c.currency,monthlyLeads:c.monthlyLeads,conversionPercent:c.conversionPercent});
  const digest=createHash("sha256").update(JSON.stringify({version:recovery.version,id,answers:a,context:validated.data,recommendations,opportunity})).digest("hex");
  return {sourceVersion:recovery.version,digest,goal:c.goal,target90Days:c.target90Days,recommendations,opportunity,modules:result.modules.map(m=>({id:m.id,required:m.required,proposal:m.mode,technicalStatus:"not_certified"})),
- unknowns:{monthlyLeads:c.monthlyLeads===null,conversionPercent:c.conversionPercent===null,channelResults:!c.channelResults},
+ unknowns:{monthlyLeads:c.monthlyLeads===null,conversionPercent:c.conversionPercent===null,channelResults:!c.channelResults,channels:a.step5!.activeChannels.length===0,preferredContact:a.step5!.preferredContactMethod===null,flows:a.step5!.selectedFlows.length===0},
  saved:false,confirmed:false,execution:{providerEnabled:false,checkoutEnabled:false,paidAiEnabled:false,trialStarted:false}};
 }
 

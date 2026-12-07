@@ -121,27 +121,21 @@ export function Step5Channels() {
     setCustomChannels((prev) => prev.filter((item) => item !== channelName));
   };
 
-  const handleContinue = () => {
-    if (!valid || !preferredContactMethod) return;
+  const handleContinue = (allowPending=false) => {
+    if ((!valid || !preferredContactMethod) && !(admissionLab&&allowPending)) return;
+    // Preserve known historical attributes; a new priority selection does not prove actual usage.
+    const config=(channel:ChannelConfig["channel"],customName?:string):ChannelConfig=>{
+      const previous=current?.activeChannels.find(c=>c.channel===channel&&(channel!=="custom"||c.customName===customName));
+      return previous??{channel,...(customName?{customName}:{}),activityLevel:admissionLab?"unknown":"medium",useForProspecting:admissionLab?null:true,useForContent:admissionLab?null:true};
+    };
 
     if (!updateStep5({
       activeChannels: [
-        ...selectedChannels.map((channel) => ({
-          channel: channel as ChannelConfig["channel"],
-          activityLevel: "medium" as const,
-          useForProspecting: true,
-          useForContent: true,
-        })),
-        ...customChannels.map((channel) => ({
-          channel: "custom" as const,
-          customName: channel,
-          activityLevel: "medium" as const,
-          useForProspecting: true,
-          useForContent: true,
-        })),
+        ...selectedChannels.map(channel=>config(channel as ChannelConfig["channel"])),
+        ...customChannels.map(channel=>config("custom",channel)),
       ],
-      preferredContactMethod,
-      contentFormats: ["text" as ContentFormat],
+      preferredContactMethod: preferredContactMethod || null,
+      contentFormats: admissionLab?(current?.contentFormats??[]):["text" as ContentFormat],
       selectedFlows,
       customFlows,
     })) return;
@@ -284,10 +278,11 @@ export function Step5Channels() {
         </section>
       </div>
 
-      {admissionLab&&!valid?<p className="mt-4 text-sm text-stone-300">{t("Selecciona al menos un canal, el canal preferido y una etapa de venta.")}</p>:null}
+      {admissionLab&&!valid?<p className="mt-4 text-sm text-stone-300">{t("Selecciona los canales y etapas que conozcas, o continúa con los datos pendientes.")}</p>:null}
       <div className="mt-6 flex flex-wrap gap-3">
         <button type="button" onClick={goPrev} className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200">{t("Atrás")}</button>
-        <button type="button" onClick={handleContinue} disabled={!valid} className="rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-stone-950 disabled:cursor-not-allowed disabled:opacity-50">{t("Continuar a economia")}</button>
+        <button type="button" onClick={()=>handleContinue()} disabled={!valid} className="rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-stone-950 disabled:cursor-not-allowed disabled:opacity-50">{t("Continuar a economia")}</button>
+        {admissionLab&&!valid?<button type="button" onClick={()=>handleContinue(true)} className="rounded-full border border-cyan-300/50 px-5 py-2.5 text-sm font-semibold text-cyan-100">{t("Continuar con datos pendientes")}</button>:null}
       </div>
     </div>
   );

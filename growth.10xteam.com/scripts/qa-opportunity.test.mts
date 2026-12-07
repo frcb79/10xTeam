@@ -110,3 +110,15 @@ test("unconfirmed buyer geography, size, authority and payer survive validation"
   assert.deepEqual(draft.answers[profile==="b2b"?"step3_b2b":"step3_b2c"],answers[profile==="b2b"?"step3_b2b":"step3_b2c"]);
  }
 });
+
+
+test("pending and partially declared channels round-trip without inventing usage",async()=>{
+ const {requireCompleteAnswers}=await import("../src/lib/trial/strategy-engine/schema");
+ const sample=JSON.parse(readFileSync(new URL("../../qa/growth-commercial-20261204/tests/sample.json",import.meta.url),"utf8"));
+ sample.answers.step3_b2c=null;sample.answers.step2.priceRange="3000_10000";sample.answers.step6.clientValue="5000";
+ for(const activeChannels of [[],[{channel:"email",activityLevel:"unknown",useForProspecting:null,useForContent:null}]]){
+  sample.answers.step5={activeChannels,preferredContactMethod:null,contentFormats:[],selectedFlows:[],customFlows:[]};
+  const draft=validateCommercialProgress({...sample,currentStep:6,completedSteps:[1,2,3,4,5,6],websiteUrl:null});
+  assert.deepEqual(draft.answers.step5,sample.answers.step5);assert.deepEqual(requireCompleteAnswers(draft.answers).step5,sample.answers.step5);
+ }
+});

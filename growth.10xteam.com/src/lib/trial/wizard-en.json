@@ -587,5 +587,7 @@
   "Competidores o alternativas (opcional)": "Competitors or alternatives (optional)",
   "Agrega los nombres que conozcas. Puedes continuar sin ellos.": "Add the names you know. You can continue without them.",
   "Agregar competidor": "Add competitor",
-  "Selecciona al menos un canal, el canal preferido y una etapa de venta.": "Choose at least one channel, the preferred contact channel and one sales stage."
+  "Selecciona al menos un canal, el canal preferido y una etapa de venta.": "Choose at least one channel, the preferred contact channel and one sales stage.",
+  "Selecciona los canales y etapas que conozcas, o continúa con los datos pendientes.": "Choose the channels and stages you know, or continue with pending information.",
+  "Continuar con datos pendientes": "Continue with pending information"
 }

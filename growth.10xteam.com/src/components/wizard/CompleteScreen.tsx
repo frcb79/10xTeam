@@ -227,8 +227,8 @@ export function CompleteScreen() {
               <SectionCard
                 title={t("Operación y economía")}
                 items={[
-                  [t("Canales"), step5?.activeChannels?.map((channel) => channel.channel === "custom" && channel.customName ? channel.customName : systemLabel("channel", channel.channel, t("__language"))).join(", ") ?? t("Pendiente")],
-                  [t("Etapas"), step5?.selectedFlows?.map((flow) => systemLabel("flow", flow, t("__language"))).join(", ") ?? t("Pendiente")],
+                  [t("Canales"), step5?.activeChannels?.map((channel) => channel.channel === "custom" && channel.customName ? channel.customName : systemLabel("channel", channel.channel, t("__language"))).join(", ") || t("Pendiente")],
+                  [t("Etapas"), step5?.selectedFlows?.map((flow) => systemLabel("flow", flow, t("__language"))).join(", ") || t("Pendiente")],
                   [t("Ticket declarado"), step6?.clientValue ?? t("Pendiente")],
                   [t("Respuesta a leads"), systemLabel("response", step6?.leadResponseTime, t("__language"))],
                 ]}
