@@ -175,7 +175,7 @@ export function Step6Economics() {
         {t("Cerramos con la oportunidad real de tu negocio.")}
       </p>
 
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
+      <div className="mt-6 grid gap-4 md:grid-cols-2 growth-economics-fields">
         <Field label={t("F1. Que vendes exactamente")}>
           {admissionLab?<p className="mb-2 text-xs text-stone-400">{t("Revisa la descripción recuperada del paso 2. Corrígela solo si necesitas precisar tu oferta.")}</p>:null}
           <textarea

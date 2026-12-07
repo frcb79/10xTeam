@@ -12,8 +12,8 @@ export function AdmissionForm({lang,plan,intent}:{lang:"es"|"en";plan:string;int
  async function requestCode(){const registration=mode==="recover"?{mode,email,lang}:{mode,email,lang,name,company,phone,plan,intent,consent};const result=await post({action:"request",registration});if(result?.accepted)setIssued(true);}
  async function verify(){const result=await post({action:"verify",code});if(result?.verified)window.location.assign("/wizard/step/1?early_access=1&lang="+lang);}
  const field="mt-1 w-full rounded-xl border border-white/20 bg-slate-900 px-4 py-3 text-stone-100";
- return <main lang={lang} className="min-h-screen bg-slate-950 p-6 text-stone-100"><section className="mx-auto max-w-lg rounded-3xl border border-white/10 bg-slate-900/70 p-7">
-  <p className="text-xs font-semibold uppercase tracking-widest text-cyan-300">10xteam · LAB</p>
+ return <main lang={lang} className="min-h-screen bg-slate-950 p-6 text-stone-100 growth-wizard-light growth-admission"><section className="mx-auto max-w-lg rounded-3xl border border-white/10 bg-slate-900/70 p-7 growth-admission-card">
+  <div className="growth-admission-brand"><span className="growth-brand"><span>10X</span>team <small>Growth OS</small></span><p className="text-xs font-semibold uppercase tracking-widest text-cyan-300">10xteam · LAB</p></div>
   <h1 className="mt-4 text-2xl font-semibold">{t("Verifica tu correo","Verify your email")}</h1>
   <p className="mt-3 text-sm text-stone-300">{t("Utiliza una cuenta de pruebas autorizada. No se inicia la prueba comercial ni se activa ninguna herramienta.","Use an authorized test account. No commercial trial or tool is activated.")}</p>
   {!issued?<><div className="mt-5 flex gap-3"><button type="button" aria-pressed={mode==="register"} disabled={busy} className="rounded-lg border p-2" onClick={()=>{setMode("register");setError("");}}>{t("Registrarme","Register")}</button><button type="button" aria-pressed={mode==="recover"} disabled={busy} className="rounded-lg border p-2" onClick={()=>{setMode("recover");setError("");}}>{t("Recuperar mi registro","Resume registration")}</button></div>

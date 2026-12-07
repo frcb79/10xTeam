@@ -150,10 +150,10 @@ export function Step5Channels() {
         {t("Aquí elegimos los canales prioritarios, el canal principal de contacto y las etapas reales de tu proceso comercial.")}
       </p>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-2">
+      <div className="mt-6 grid gap-6 xl:grid-cols-2 growth-channel-sections">
         <section className="rounded-3xl border border-white/10 bg-slate-950/60 p-5">
           <p className="mb-3 text-sm font-medium text-stone-100">{t("Canales prioritarios")}</p>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-2 sm:grid-cols-2 growth-choice-grid">
             {CHANNELS.map((channel) => {
               const active = selectedChannels.includes(channel.value);
               return (
@@ -177,7 +177,7 @@ export function Step5Channels() {
               <input
                 value={customChannelInput}
                 onChange={(event) => setCustomChannelInput(event.target.value)}
-                placeholder={t("Ej. Telegram o Llamada telefónica")}
+                aria-label={t("Ej. Telegram o Llamada telefónica")} placeholder={t("Ej. Telegram o Llamada telefónica")}
                 className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2 text-sm text-stone-100 outline-none focus:border-cyan-300/60"
               />
               <button
@@ -208,7 +208,7 @@ export function Step5Channels() {
 
         <section className="rounded-3xl border border-white/10 bg-slate-950/60 p-5">
           <p className="mb-3 text-sm font-medium text-stone-100">{t("Canal preferido de contacto")}</p>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-2 sm:grid-cols-2 growth-choice-grid">
             {CONTACT_METHODS.map((method) => {
               const active = preferredContactMethod === method.value;
               return (
@@ -232,7 +232,7 @@ export function Step5Channels() {
           <p className="mb-4 text-xs text-stone-400">
             {t("Selecciona las etapas que ya existen en tu negocio. También puedes agregar una etapa personalizada propia.")}
           </p>
-          <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3 growth-flow-grid">
             {FLOW_OPTIONS.map((flow) => {
               const active = selectedFlows.includes(flow.value);
               return (
@@ -253,10 +253,10 @@ export function Step5Channels() {
           <div className="mt-6 rounded-3xl border border-white/10 bg-white/5 p-4">
             <p className="text-sm font-medium text-stone-100">{t("Agregar etapa personalizada")}</p>
             <div className="mt-4 grid gap-3 md:grid-cols-2">
-              <input value={customFlowName} onChange={(event) => setCustomFlowName(event.target.value)} placeholder={t("Nombre de la etapa")} className="rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" />
-              <input value={customFlowStage} onChange={(event) => setCustomFlowStage(event.target.value)} placeholder={t("Ej. después de demo")} className="rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" />
-              <textarea value={customFlowDescription} onChange={(event) => setCustomFlowDescription(event.target.value)} placeholder={t("Describe qué pasa en esta etapa")} className="min-h-24 rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60 md:col-span-1" />
-              <textarea value={customFlowGoal} onChange={(event) => setCustomFlowGoal(event.target.value)} placeholder={t("Qué debe hacer el documento o material aquí")} className="min-h-24 rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60 md:col-span-1" />
+              <input value={customFlowName} onChange={(event) => setCustomFlowName(event.target.value)} aria-label={t("Nombre de la etapa")} placeholder={t("Nombre de la etapa")} className="rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" />
+              <input value={customFlowStage} onChange={(event) => setCustomFlowStage(event.target.value)} aria-label={t("Ej. después de demo")} placeholder={t("Ej. después de demo")} className="rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" />
+              <textarea value={customFlowDescription} onChange={(event) => setCustomFlowDescription(event.target.value)} aria-label={t("Describe qué pasa en esta etapa")} placeholder={t("Describe qué pasa en esta etapa")} className="min-h-24 rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60 md:col-span-1" />
+              <textarea value={customFlowGoal} onChange={(event) => setCustomFlowGoal(event.target.value)} aria-label={t("Qué debe hacer el documento o material aquí")} placeholder={t("Qué debe hacer el documento o material aquí")} className="min-h-24 rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60 md:col-span-1" />
             </div>
             <button type="button" onClick={addCustomFlow} className="mt-4 rounded-full border border-cyan-300/40 bg-cyan-300/10 px-4 py-2 text-sm font-medium text-cyan-100">
               {t("Agregar etapa")}

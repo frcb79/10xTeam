@@ -1,4 +1,5 @@
 import {notFound} from "next/navigation";
+import "../wizard/wizard-light.css";
 import {progressLabEnabled} from "@/lib/trial/commercial-progress-http.mjs";
 import {AdmissionForm} from "./AdmissionForm";
 export const dynamic="force-dynamic";

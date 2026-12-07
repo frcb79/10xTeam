@@ -208,7 +208,7 @@ export function Step2Business() {
   };
 
   return (
-    <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr]">
+    <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr] growth-business-grid">
       <section className="rounded-[2rem] border border-white/10 bg-white/5 p-6 md:p-8">
         <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">{t("Paso 2 · Negocio")}</p>
         <h2 className="mt-3 text-3xl font-semibold text-stone-50">{t("Define la base de tu negocio y de tu oferta")}</h2>
@@ -216,10 +216,10 @@ export function Step2Business() {
           {t("Aquí definimos dos bloques: identidad del negocio y economía de la oferta. Esta estructura evita respuestas genéricas y mejora tu diagnóstico final.")}
         </p>
 
-        <div className="mt-6 grid gap-5 xl:grid-cols-2">
+        <div className="mt-6 grid gap-5 xl:grid-cols-2 growth-business-blocks">
           <div className="rounded-3xl border border-white/10 bg-slate-950/60 p-5">
             <p className="text-xs uppercase tracking-[0.18em] text-cyan-200">{t("Bloque A · Identidad")}</p>
-            <div className="mt-4 grid gap-4">
+            <div className="mt-4 grid gap-4 growth-business-fields">
               <Field label={t("Nombre del negocio")}>
                 <input value={businessName} onChange={(e) => setBusinessName(e.target.value)} className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60" placeholder={t("Ej. Credito Negocios")} />
               </Field>
@@ -239,7 +239,7 @@ export function Step2Business() {
               </Field>
 
               <Field label={t("A quien le vendes principalmente")}>
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid gap-3 sm:grid-cols-2 growth-choice-grid">
                   {ICP_TYPES.map((type) => (
                     <button key={type} type="button" aria-pressed={icpType===type} onClick={() => setIcpTypeState(type)} className={`rounded-2xl border px-4 py-4 text-left transition ${icpType === type ? "border-cyan-300/60 bg-cyan-300/10" : "border-white/10 bg-white/5"}`}>
                       <p className="font-medium text-stone-50">{t(type).toUpperCase()}</p>
@@ -253,7 +253,7 @@ export function Step2Business() {
 
           <div className="rounded-3xl border border-white/10 bg-slate-950/60 p-5">
             <p className="text-xs uppercase tracking-[0.18em] text-teal-300">{t("Bloque B · Economía de la oferta")}</p>
-            <div className="mt-4 grid gap-4">
+            <div className="mt-4 grid gap-4 growth-business-fields">
               <Field label={t("Que vendes principalmente")}>
                 <select value={productType} onChange={(e) => setProductType(e.target.value)} className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60">
                   <option value="">{t("Selecciona tipo de oferta")}</option>
