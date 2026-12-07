@@ -4,6 +4,7 @@ import { useWizardCopy } from "@/lib/trial/wizard-copy";
 
 import { useMemo, useState } from "react";
 import {validTicketInput} from "@/lib/utils/ticket-value.mjs";
+import {saleTypeFromRevenueModel} from "@/lib/trial/economics-prefill";
 import { useRouter } from "next/navigation";
 import { currentCommercialHref } from "@/lib/trial/commercial-context";
 import { useWizard } from "@/hooks/useWizard";
@@ -102,7 +103,8 @@ export function Step6Economics() {
   const [editableEmail, setOwnerEmail] = useState(current?.ownerEmail ?? "");
   const ownerEmail=verifiedEmail??editableEmail;
   const [ownerPhone, setOwnerPhone] = useState(current?.ownerPhone ?? registrationProfile?.phone ?? "");
-  const [saleType, setSaleType] = useState<SaleType>(current?.saleType ?? "one_time");
+  const suggestedSaleType=admissionLab?saleTypeFromRevenueModel(state.answers.step2?.revenueModel):"";
+  const [saleType, setSaleType] = useState<SaleType|"">(current?.saleType ?? (admissionLab?suggestedSaleType:"one_time"));
   const [renewalFrequency, setRenewalFrequency] = useState<RenewalFrequency | null>(
     current?.renewalFrequency ?? null
   );
@@ -117,7 +119,7 @@ export function Step6Economics() {
     current?.grossMargin ?? "prefer_not_say"
   );
 
-  const renewalRequired = saleType !== "one_time";
+  const renewalRequired = saleType !== "" && saleType !== "one_time";
   const valid = useMemo(() => {
     const hasValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ownerEmail.trim());
     const phoneDigits = ownerPhone.replace(/\D/g, "");
@@ -128,7 +130,7 @@ export function Step6Economics() {
       ownerName.trim().length >= 2 &&
       hasValidEmail &&
       phoneDigits.length >= 10 &&
-      (!renewalRequired || renewalFrequency !== null)
+      saleType !== "" && (!renewalRequired || renewalFrequency !== null)
     );
   }, [
     clientValue, admissionLab, priceRange,
@@ -137,11 +139,11 @@ export function Step6Economics() {
     ownerPhone,
     productDescription,
     renewalFrequency,
-    renewalRequired,
+    renewalRequired, saleType,
   ]);
 
   const handleContinue = () => {
-    if (!valid) return;
+    if (!valid || !saleType) return;
 
     if (!updateStep6({
       ownerRole,
@@ -268,11 +270,13 @@ export function Step6Economics() {
         </Field>
 
         <Field label={t("F3. Tipo de venta")}>
+          {admissionLab?<p className="mb-2 text-xs text-stone-400">{t(suggestedSaleType?"Reutilizamos el modelo de ingresos del paso 2. Confirma o corrige el tipo de venta.":"El modelo anterior no define el tipo de venta. Selecciona el que corresponda.")}</p>:null}
           <select
             value={saleType}
-            onChange={(event) => setSaleType(event.target.value as SaleType)}
+            onChange={(event) => {setSaleType(event.target.value as SaleType|"");if(admissionLab)setRenewalFrequency(null);}}
             className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
           >
+            {admissionLab?<option value="">{t("Selecciona tipo de venta")}</option>:null}
             {SALE_TYPE_OPTIONS.map((item) => (
               <option key={item.value} value={item.value}>
                 {t(item.label)}
@@ -285,7 +289,7 @@ export function Step6Economics() {
           <Field label={t("F4. Frecuencia de renovacion")}>
             <select
               value={renewalFrequency ?? ""}
-              onChange={(event) => setRenewalFrequency(event.target.value as RenewalFrequency)}
+              onChange={(event) => setRenewalFrequency((event.target.value || null) as RenewalFrequency|null)}
               className="wizard-select w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60"
             >
               <option value="">{t("Selecciona frecuencia")}</option>

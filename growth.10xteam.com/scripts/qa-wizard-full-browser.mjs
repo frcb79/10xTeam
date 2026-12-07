@@ -86,6 +86,7 @@ try{
   for(let i=0;i<5;i++)await competitorInputs.nth(i).fill('Fixture competitor '+(i+1));
   for(let i=0;i<await main.locator('textarea').count();i++)await main.locator('textarea').nth(i).fill('Fixture process answer '+i);
   await next();await sync(5);await next('Continuar a economia');await sync(6);
+  assert.equal(await main.locator('select').filter({has:page.locator('option[value="one_time"]')}).inputValue(),'one_time');
   const controls=main.locator('input');
   assert.equal(await main.locator('textarea').first().inputValue(),description);
   assert.equal(await controls.nth(1).inputValue(),registration.name);

@@ -52,14 +52,26 @@ for secret in "$QA_SERVICE_ROLE_KEY" "$GROWTH_ADMISSION_CHALLENGE_KEY" "$GROWTH_
  test -n "$secret"
  if grep -rFq -- "$secret" .next/static; then echo 'Unexpected server secret in browser build'; exit 1; fi
 done
-npm run start -- --hostname 127.0.0.1 --port 3102 > "$work/browser-server.log" 2>&1 &
+npm run start -- --hostname localhost --port 3102 > "$work/browser-server.log" 2>&1 &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT
 for i in $(seq 1 40); do
- if curl --fail --silent http://127.0.0.1:3102/admission -o /dev/null; then break; fi
+ if curl --fail --silent http://localhost:3102/admission -o /dev/null; then break; fi
  sleep 1
 done
-curl --fail --silent http://127.0.0.1:3102/admission -o /dev/null
+curl --fail --silent http://localhost:3102/admission -o /dev/null
+# Probe the real HTTP boundary before creating accounts. An invalid JSON object
+# on the correct origin must reach validation; a foreign origin must be denied.
+node --input-type=module <<'JS'
+import assert from 'node:assert/strict';
+const root='http://localhost:3102';
+for(const [origin,status,code] of [[root,400,'invalid_body'],['https://foreign.example.invalid',403,'origin_denied']]){
+ const r=await fetch(root+'/api/wizard/admission-otp',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}'});
+ const b=await r.json();
+ assert.deepEqual({status:r.status,error:b.error},{status,error:code});
+}
+console.log('PASS actual HTTP origin guard on loopback; foreign origin denied');
+JS
 if ! node scripts/qa-wizard-real-browser.mjs; then
  # Safe local diagnostics: only route/status/duration and known non-secret error categories.
  grep -E '^( (GET|POST) /|Error: (admission_disabled|admission_unavailable))' "$work/browser-server.log" | tail -60 | sed -E 's/\?[^ ]*//g' || true

@@ -78,3 +78,12 @@ test("semantic edits preserve reordered persisted answers and identify later com
  assert.deepEqual(editImpact(state,{type:"UPDATE_STEP2",payload:{...saved,items:["b","a"]}}),{changed:true,discard:[3,4,5,6]});
  assert.deepEqual(editImpact({answers:{step2:saved},completedSteps:[1,2]},{type:"UPDATE_STEP2",payload:{...saved,businessName:"New"}}),{changed:true,discard:[]});
 });
+
+
+test("reuse only unambiguous revenue models, never assume renewal or mixed sale",async()=>{
+ const {saleTypeFromRevenueModel}=await import("../src/lib/trial/economics-prefill");
+ assert.equal(saleTypeFromRevenueModel("venta_unica"),"one_time");
+ assert.equal(saleTypeFromRevenueModel("recurrente_mensual"),"monthly_recurring");
+ assert.equal(saleTypeFromRevenueModel("recurrente_anual"),"annual_recurring");
+ for(const v of [undefined,"","hibrido","consumo","constructor"])assert.equal(saleTypeFromRevenueModel(v),"");
+});

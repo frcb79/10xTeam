@@ -580,5 +580,8 @@
   "Selecciona una moneda": "Choose a currency",
   "Ticket promedio exacto (opcional)": "Exact average sale value (optional)",
   "Si lo dejas vacío, usaremos únicamente el rango que elegiste en el paso 2. No inventaremos un promedio.": "Leave blank to use only the range selected in step 2. We will not invent an average.",
-  "Por confirmar": "Pending confirmation"
+  "Por confirmar": "Pending confirmation",
+  "Reutilizamos el modelo de ingresos del paso 2. Confirma o corrige el tipo de venta.": "We reused your revenue model from step 2. Confirm or correct the sale type.",
+  "El modelo anterior no define el tipo de venta. Selecciona el que corresponda.": "Your previous revenue model does not determine the sale type. Choose the appropriate one.",
+  "Selecciona tipo de venta": "Select sale type"
 }

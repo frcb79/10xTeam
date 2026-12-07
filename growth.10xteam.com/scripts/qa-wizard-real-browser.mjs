@@ -16,7 +16,7 @@ assert.equal('Growth QA code: 123456'.match(/Growth QA code:\s*(\d{6})\b/)?.[1],
 const require=createRequire(process.env.QA_BROWSER_PACKAGE);
 const {chromium}=require('playwright');
 const dictionary=JSON.parse(readFileSync(new URL('../src/lib/trial/wizard-en.json',import.meta.url),'utf8'));
-const browser=await chromium.launch({headless:true}),root='http://127.0.0.1:3102';
+const browser=await chromium.launch({headless:true}),root='http://localhost:3102';
 try{
  for(const profile of ['b2b','b2c','mixed','freelancer'])for(const lang of ['es','en']){
   const en=lang==='en',t=s=>en?dictionary[s]??s:s,L=(es,english)=>en?english:es;
@@ -28,7 +28,7 @@ try{
   console.log('START real browser '+profile+' '+lang);
   try{
   page.on('pageerror',e=>errors.push(e.message));
-  page.on('response',r=>{if(r.url().startsWith(root+'/api/wizard/')&&r.status()>=400)bad.push({route:new URL(r.url()).pathname,status:r.status()});});
+  page.on('response',async r=>{if(r.url().startsWith(root+'/api/wizard/')&&r.status()>=400){const failure={route:new URL(r.url()).pathname,status:r.status()};bad.push(failure);try{const body=await r.json();if(typeof body.error==='string'&&/^[a-z_]{1,60}$/.test(body.error))failure.code=body.error;}catch{}}});
   // Block all browser egress except the local app; allow actual app responses, never fulfill API requests.
   await page.route(u=>!u.href.startsWith(root+'/'),route=>route.abort());
   const sync=async n=>{await page.waitForURL('**/wizard/step/'+n+'?early_access=1&lang='+lang+'&plan=growth&intent=growth');await page.getByRole('status').filter({hasText:L('Sesión y progreso sincronizados','Session and progress synchronized')}).waitFor();stored=snapshot(email);};
@@ -39,10 +39,20 @@ try{
   await page.getByLabel(L('Nombre','Name'),{exact:true}).fill(registration.name);
   await page.getByLabel(L('Empresa','Company'),{exact:true}).fill(registration.company);
   await page.getByLabel(L('Teléfono (opcional)','Phone (optional)'),{exact:true}).fill(registration.phone);
-  await page.getByRole('checkbox').check();await page.getByRole('button',{name:L('Solicitar código','Request code')}).click();
+  await page.getByRole('checkbox').check();
+  const otpRequested=page.waitForResponse(r=>r.url()===root+'/api/wizard/admission-otp'&&r.request().method()==='POST');
+  await page.getByRole('button',{name:L('Solicitar código','Request code')}).click();
+  const otpResponse=await otpRequested,otpResult=await otpResponse.json();
+  assert.equal(otpResponse.status(),200,'OTP request rejected: '+(/^[a-z_]{1,60}$/.test(otpResult.error??'')?otpResult.error:'unexpected response'));
+  assert.equal(otpResult.accepted,true);
   const code=await capture(email);
   assert.equal(sql("select count(*) from growth_admission_private.binding where email='"+email+"'"),'0');
-  await page.getByLabel(L('Código de 6 dígitos','6-digit code')).fill(code);await page.getByRole('button',{name:L('Verificar y continuar','Verify and continue')}).click();
+  await page.getByLabel(L('Código de 6 dígitos','6-digit code')).fill(code);
+  const otpVerified=page.waitForResponse(r=>r.url()===root+'/api/wizard/admission-otp'&&r.request().method()==='POST');
+  await page.getByRole('button',{name:L('Verificar y continuar','Verify and continue')}).click();
+  const verifiedResponse=await otpVerified,verifiedResult=await verifiedResponse.json();
+  assert.equal(verifiedResponse.status(),200,'OTP verification rejected: '+(/^[a-z_]{1,60}$/.test(verifiedResult.error??'')?verifiedResult.error:'unexpected response'));
+  assert.equal(verifiedResult.verified,true);
   await sync(1);
   const cookie=(await page.context().cookies()).find(x=>x.name==='growth_admission_v2');assert.ok(cookie?.httpOnly&&cookie.secure&&cookie.sameSite==='Lax','browser did not retain secure opaque session');
   assert.equal(sql("select count(*) from auth.users where email='"+email+"' and email_confirmed_at is not null"),'1');
@@ -68,6 +78,7 @@ try{
   for(let i=0;i<5;i++)await competitorInputs.nth(i).fill('Fixture competitor '+(i+1));
   for(let i=0;i<await main.locator('textarea').count();i++)await main.locator('textarea').nth(i).fill('Fixture process answer '+i);
   await next();await sync(5);await next('Continuar a economia');await sync(6);
+  assert.equal(await main.locator('select').filter({has:page.locator('option[value="one_time"]')}).inputValue(),'one_time');
   const controls=main.locator('input');
   assert.equal(await main.locator('textarea').first().inputValue(),description);
   assert.equal(await controls.nth(1).inputValue(),registration.name);
