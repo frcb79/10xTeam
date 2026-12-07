@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {setTimeout as delay} from 'node:timers/promises';
+import {evidence,commercialEvidence,finishEvidence} from './qa-ux-evidence.mjs';
 assert.equal(process.env.GITHUB_ACTIONS,'true');assert.equal(process.env.RUNNER_ENVIRONMENT,'github-hosted');
 assert.equal(process.env.QA_API_URL,'http://127.0.0.1:54321');assert.equal(process.env.QA_MAIL_URL,'http://127.0.0.1:54324');
 const dbUrl=process.env.QA_DB_URL,dbAddress=new URL(dbUrl);assert.equal(dbAddress.hostname,'127.0.0.1');assert.equal(dbAddress.port,'54322');assert.equal(dbAddress.pathname,'/postgres');
@@ -18,6 +19,7 @@ const {chromium}=require('playwright');
 const dictionary=JSON.parse(readFileSync(new URL('../src/lib/trial/wizard-en.json',import.meta.url),'utf8'));
 const browser=await chromium.launch({headless:true}),root='http://localhost:3102';
 try{
+ await commercialEvidence(browser);
  for(const profile of ['b2b','b2c','mixed','freelancer'])for(const lang of ['es','en']){
   const en=lang==='en',t=s=>en?dictionary[s]??s:s,L=(es,english)=>en?english:es;
   const email='browser-'+profile+'-'+lang+'@example.invalid';
@@ -35,6 +37,12 @@ try{
   const next=async (s='Continuar')=>page.getByRole('button',{name:t(s),exact:true}).click();
   const main=page.locator('main');
   await page.goto(root+'/admission?lang='+lang+'&plan=growth&intent=growth');
+  await evidence(page,profile,lang,'register');
+  if(process.env.QA_UX_DIR){
+   await page.getByRole('button',{name:L('Recuperar mi registro','Resume registration'),exact:true}).click();
+   await evidence(page,profile,lang,'recovery');
+   await page.getByRole('button',{name:L('Registrarme','Register'),exact:true}).click();
+  }
   await page.getByLabel(L('Correo','Email'),{exact:true}).fill(email);
   await page.getByLabel(L('Nombre','Name'),{exact:true}).fill(registration.name);
   await page.getByLabel(L('Empresa','Company'),{exact:true}).fill(registration.company);
@@ -45,6 +53,7 @@ try{
   const otpResponse=await otpRequested,otpResult=await otpResponse.json();
   assert.equal(otpResponse.status(),200,'OTP request rejected: '+(/^[a-z_]{1,60}$/.test(otpResult.error??'')?otpResult.error:'unexpected response'));
   assert.equal(otpResult.accepted,true);
+  await evidence(page,profile,lang,'otp');
   const code=await capture(email);
   assert.equal(sql("select count(*) from growth_admission_private.binding where email='"+email+"'"),'0');
   await page.getByLabel(L('Código de 6 dígitos','6-digit code')).fill(code);
@@ -60,7 +69,9 @@ try{
   assert.equal(sql("select count(*) from auth.users where email='"+email+"' and email_confirmed_at is not null"),'1');
   assert.equal(sql("select count(*) from growth_admission_private.binding where email='"+email+"'"),'1');
   console.log('PASS actual OTP verification and secure session '+profile+' '+lang);
+  await evidence(page,profile,lang,'step-1');
   await next('Llenar manualmente');await sync(2);
+  await evidence(page,profile,lang,'step-2');
   assert.equal(await main.locator('input').first().inputValue(),registration.company);
   const description=L('Ayudamos a clientes a mejorar ventas con consultoría especializada.','We help customers improve sales through specialized consulting.');
   await main.locator('textarea').first().fill(description);
@@ -70,6 +81,7 @@ try{
   for(let i=0;i<options.length;i++)await main.locator('select').nth(i).selectOption(options[i]);
   await main.getByRole('button').filter({hasText:t(profile).toUpperCase()}).click();
   await next();await sync(3);assert.equal(stored.answers.step2.icpType,profile);assert.equal(stored.answers.step2.ticketCurrency,currency);
+  await evidence(page,profile,lang,'step-3');
   const persona=profile==='freelancer'?main.locator('textarea').first():main.locator('input').first();
   await persona.fill('Fixture target buyer');
   const offset=profile==='freelancer'?1:0;
@@ -83,6 +95,7 @@ try{
   if(b2b){assert.equal(buyer.companySizeRange,'unknown');assert.equal(buyer.budgetType,'unknown');assert.equal(buyer.decisionAuthority,'unknown');}
   else assert.equal(buyer.paysFromOwnPocket,null);
   await page.reload();await sync(4);assert.equal(stored.completedSteps.length,3);
+  await evidence(page,profile,lang,'step-4');
   const competitorInputs=main.locator('input');assert.equal(await competitorInputs.count(),1);
   assert.equal(await main.locator('select').first().inputValue(),'unknown');
   assert.equal(await main.locator('textarea').first().inputValue(),'');
@@ -96,6 +109,7 @@ try{
   assert.equal(stored.answers.step4.mainCompetitors.length,profile==='b2b'?2:0);
   assert.equal(stored.answers.step4.salesCycleDuration,'unknown');
   assert.equal(stored.answers.step4.topObjection,'');
+  await evidence(page,profile,lang,'step-5');
   assert.equal(await page.getByRole('button',{name:t('Continuar a economia'),exact:true}).isDisabled(),true);
   assert.equal(await main.locator('button[aria-pressed="true"]').count(),0);
   // Freelancer has no defined channels; mixed has a partial selection; the other paths confirm all choices.
@@ -111,6 +125,7 @@ try{
   assert.deepEqual(stored.answers.step5.selectedFlows,profile==='b2b'||profile==='b2c'?['cold_prospect']:[]);
   assert.deepEqual(stored.answers.step5.contentFormats,[]);
   for(const channel of stored.answers.step5.activeChannels){assert.equal(channel.activityLevel,'unknown');assert.equal(channel.useForProspecting,null);assert.equal(channel.useForContent,null);}
+  await evidence(page,profile,lang,'step-6');
   const sale=main.locator('select').filter({has:page.locator('option[value="one_time"]')});
   assert.equal(await sale.inputValue(),profile==='freelancer'?'':'one_time');
   if(profile==='freelancer')await sale.selectOption('unknown');
@@ -126,6 +141,7 @@ try{
   assert.deepEqual(stored.completedSteps,[1,2,3,4,5,6]);assert.equal(stored.answers.step6.productDescription,description);assert.equal(stored.answers.step6.ownerName,registration.name);assert.equal(stored.answers.step6.ownerEmail,email);assert.equal(stored.answers.step6.clientValue,profile==='freelancer'?'':'7500');assert.equal(stored.answers.step6.saleType,profile==='freelancer'?'unknown':'one_time');
   for(const k of ['ownerRole','manualMarketingHours','leadResponseTime','monthlyNewClients'])assert.equal(stored.answers.step6[k],'unknown');
   assert.equal(await page.evaluate(()=>sessionStorage.getItem('growth.wizardState.v1')),null);
+  await evidence(page,profile,lang,'strategy-form');
   await page.getByLabel(L('Objetivo principal','Primary goal'),{exact:true}).selectOption('sales');
   await page.getByLabel(L('Meta concreta a 90 días','Specific 90-day target'),{exact:true}).fill('20 sales in 90 days');
   await page.getByLabel(L('¿Qué debemos conservar?','What should we preserve?'),{exact:true}).fill('Existing website');
@@ -137,10 +153,12 @@ try{
   const economic=page.getByRole('article',{name:L('Escenario económico','Economic scenario')});await economic.waitFor();
   if(profile==='freelancer'){assert.match(await economic.innerText(),/Pendiente|Pending/);assert.doesNotMatch(await economic.innerText(),/10% → 12%/);}
   else{assert.match(await economic.innerText(),/10% → 12%/);assert.match(await economic.innerText(),new RegExp(currency));assert.match(await economic.innerText(),/15,000/);}
+  await evidence(page,profile,lang,'strategy-generated');
   await page.getByLabel(L('¿Qué dirección prefieres?','What direction do you prefer?')).fill(L('Necesito agendar más citas','We need to book more appointments'));
   await page.getByRole('button',{name:L('Interpretar mi objetivo','Interpret my goal')}).click();
   await page.getByText(L('Recomendaciones provisionales:','Provisional recommendations:'),{exact:false}).waitFor();
   assert.ok(await page.getByRole('button',{name:L('Sí, confirmar esta dirección','Yes, confirm this direction')}).isDisabled());
+  await evidence(page,profile,lang,'strategy-provisional');
   await page.getByLabel(L('Meta concreta a 90 días','Specific 90-day target'),{exact:true}).fill('30 bookings in 90 days');
   await page.getByLabel(L('Quién atiende las citas y en qué horarios','Who handles appointments and when'),{exact:true}).fill('QA team Mondays');
   await page.getByRole('button',{name:L('Generar recomendaciones','Generate recommendations')}).click();
@@ -150,6 +168,7 @@ try{
   assert.equal(sql("select count(*) from public.onboarding_events e join growth_admission_private.binding b on b.draft_id=e.session_id where b.email='"+email+"' and e.event_type='commercial_strategy_reviewed'"),'1');
   await page.reload();await page.getByText(L('Dirección revisada y guardada.','Direction reviewed and saved.'),{exact:false}).waitFor();
   assert.equal(await page.getByLabel(L('Meta concreta a 90 días','Specific 90-day target'),{exact:true}).inputValue(),'30 bookings in 90 days');
+  await evidence(page,profile,lang,'strategy-confirmed-reload');
   assert.deepEqual(review(email),saved);assert.deepEqual(bad,[]);assert.deepEqual(errors,[]);
   console.log('PASS real browser + OTP + six stages + strategy review + reload '+profile+' '+lang);
   }catch(e){console.error('FAIL real browser '+profile+' '+lang+'; path='+new URL(page.url()).pathname+'; failed API statuses='+JSON.stringify(bad)+'; page errors='+errors.length);throw e;}finally{await page.close();}
@@ -157,6 +176,8 @@ try{
   assert.equal(sql("select count(*) from growth_admission_private.strategy_review s join growth_admission_private.binding b on b.draft_id=s.draft_id where b.email like 'browser-%@example.invalid'"),'8');
   assert.equal(sql("select count(*) from public.onboarding_sessions where plan is not null or diagnostic is not null or commercial_trial_started_at is not null or functional_ready_at is not null"),'0');
   assert.equal(sql('select count(*) from public.onboarding_form_outbox'),'0');
-  const denied=await browser.newPage();await denied.route(u=>!u.href.startsWith(root+'/'),route=>route.abort());await denied.goto(root+'/wizard/step/6?early_access=1&lang=en&plan=growth&intent=growth');await denied.getByRole('heading',{name:'Verify your email to continue'}).waitFor();await denied.close();
+  const denied=await browser.newPage();await denied.route(u=>!u.href.startsWith(root+'/'),route=>route.abort());await denied.goto(root+'/wizard/step/6?early_access=1&lang=en&plan=growth&intent=growth');await denied.getByRole('heading',{name:'Verify your email to continue'}).waitFor();await evidence(denied,'anonymous','en','direct-access-denied');await denied.close();
+  const deniedEs=await browser.newPage();await deniedEs.route(u=>!u.href.startsWith(root+'/'),route=>route.abort());await deniedEs.goto(root+'/wizard/step/6?early_access=1&lang=es&plan=growth&intent=growth');await deniedEs.getByRole('heading',{name:'Verifica tu correo para continuar'}).waitFor();await evidence(deniedEs,'anonymous','es','direct-access-denied');await deniedEs.close();
   console.log('PASS no unverified access, no provision, no commercial trial, no outbound jobs');
+  finishEvidence();
 }finally{await browser.close();}

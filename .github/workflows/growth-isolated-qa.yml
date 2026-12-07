@@ -170,4 +170,15 @@ jobs:
         working-directory: growth.10xteam.com
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Real disposable Supabase Auth, mail capture and admission RPC
+        env:
+          QA_UX_DIR: ${{ runner.temp }}/growth-ux-evidence
         run: bash qa/growth-admission-ci/run-local-auth.sh
+      - name: Upload sanitized UX evidence (synthetic data only)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: growth-ux-evidence
+          path: ${{ runner.temp }}/growth-ux-evidence/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: warn
