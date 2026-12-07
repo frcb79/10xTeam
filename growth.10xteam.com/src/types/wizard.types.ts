@@ -62,6 +62,7 @@ export interface InfluencerProfile {
 }
 
 export type CompanySizeRange =
+  | "unknown"
   | "1-5"
   | "6-20"
   | "21-50"
@@ -96,8 +97,8 @@ export interface Step3B2BAnswers {
   mainOutcome: string;
   outcomeTimeline: string;
   typicalInvestmentRange: string;
-  budgetType: "personal" | "business" | "both";
-  decisionAuthority: "alone" | "needs_approval" | "committee";
+  budgetType: "personal" | "business" | "both" | "unknown";
+  decisionAuthority: "alone" | "needs_approval" | "committee" | "unknown";
 }
 
 export interface Step3B2CAnswers {
@@ -111,7 +112,7 @@ export interface Step3B2CAnswers {
   mainOutcome: string;
   outcomeTimeline: string;
   typicalInvestmentRange: string;
-  paysFromOwnPocket: boolean;
+  paysFromOwnPocket: boolean | null;
 }
 
 export type SalesCycleDuration =

@@ -11,3 +11,11 @@ for(const [route,count] of [['/',2],['/precios',1],['/comparador',1]]){
   console.log('PASS rendered route '+route+' '+lang);
  }
 }
+
+// Legacy example is a server-only template, not a public promise or customer report.
+for(const route of ['/diagnostico-estrategico-10x-template.html','/src/lib/diagnostics/templates/diagnostico-estrategico-10x-template.html']){
+ const response=await fetch('http://127.0.0.1:3100'+route,{redirect:'manual',signal:AbortSignal.timeout(15000)});
+ assert.equal(response.status,404,route);
+ assert.ok(!(await response.text()).includes('Clínica Dental Sonrisa Plus'));
+ console.log('PASS private template not publicly served '+route);
+}

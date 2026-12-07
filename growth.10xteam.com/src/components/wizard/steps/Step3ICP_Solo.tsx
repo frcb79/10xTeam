@@ -100,12 +100,12 @@ const SOLO_EXAMPLES: Record<string, { profile: string[]; pain: string[]; outcome
 
 export function Step3ICP_Solo() {
   const t = useWizardCopy();
-  const { state, updateStep3B2C, goNext, goPrev } = useWizard();
+  const { state, updateStep3B2C, goNext, goPrev, admissionLab } = useWizard();
   const current = state.answers.step3_b2c;
   const industry = state.answers.step2?.industry ?? "otro";
   const examples = SOLO_EXAMPLES[industry] ?? SOLO_EXAMPLES.otro;
 
-  const [businessStage, setBusinessStage] = useState(current?.lifeStage?.[0] ?? "estable");
+  const [businessStage, setBusinessStage] = useState(current?.lifeStage?.[0] ?? (admissionLab?"":"estable"));
   const [clientProfile, setClientProfile] = useState(current?.ageRange ?? "");
   const [mainPain, setMainPain] = useState(current?.mainPain ?? "");
   const [mainOutcome, setMainOutcome] = useState(current?.mainOutcome ?? "");
@@ -113,16 +113,16 @@ export function Step3ICP_Solo() {
   const handleContinue = () => {
     if (!updateStep3B2C({
       ageRange: clientProfile,
-      lifeStage: [businessStage],
+      lifeStage: businessStage?[businessStage]:[],
       incomeLevel: current?.incomeLevel ?? "pendiente",
-      geography: current?.geography ?? "México",
+      geography: current?.geography ?? (admissionLab?"":"México"),
       mainPain,
       mainDesire: mainOutcome,
-      costOfInaction: `Seguir con ${mainPain.toLowerCase()}`,
+      costOfInaction: admissionLab?(current?.costOfInaction??""):`Seguir con ${mainPain.toLowerCase()}`,
       mainOutcome,
-      outcomeTimeline: "90 días",
+      outcomeTimeline: admissionLab?(current?.outcomeTimeline??""):"90 días",
       typicalInvestmentRange: current?.typicalInvestmentRange ?? "Pendiente",
-      paysFromOwnPocket: true,
+      paysFromOwnPocket: admissionLab?(current?.paysFromOwnPocket??null):true,
     })) return;
     goNext();
   };

@@ -42,8 +42,8 @@ const b2b = z.object({
   mainOutcome: text,
   outcomeTimeline: short,
   typicalInvestmentRange: short,
-  budgetType: z.enum(["personal", "business", "both"]),
-  decisionAuthority: z.enum(["alone", "needs_approval", "committee"]),
+  budgetType: z.enum(["personal", "business", "both", "unknown"]),
+  decisionAuthority: z.enum(["alone", "needs_approval", "committee", "unknown"]),
 });
 const b2c = z.object({
   ageRange: short,
@@ -56,7 +56,7 @@ const b2c = z.object({
   mainOutcome: text,
   outcomeTimeline: short,
   typicalInvestmentRange: short,
-  paysFromOwnPocket: z.boolean(),
+  paysFromOwnPocket: z.boolean().nullable(),
 });
 export const answersSchema = z.object({
   step2: z

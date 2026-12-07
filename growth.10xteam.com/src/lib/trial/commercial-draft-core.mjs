@@ -34,6 +34,7 @@ const specs = {
       "max": 10
     },
     "companySizeRange": [
+      "unknown",
       "1-5",
       "6-20",
       "21-50",
@@ -51,11 +52,13 @@ const specs = {
     "outcomeTimeline": "s",
     "typicalInvestmentRange": "s",
     "budgetType": [
+      "unknown",
       "personal",
       "business",
       "both"
     ],
     "decisionAuthority": [
+      "unknown",
       "alone",
       "needs_approval",
       "committee"
@@ -75,7 +78,7 @@ const specs = {
     "mainOutcome": "s",
     "outcomeTimeline": "s",
     "typicalInvestmentRange": "s",
-    "paysFromOwnPocket": "b"
+    "paysFromOwnPocket": {"nullable":"b"}
   },
   "step4": {
     "salesCycleDuration": [

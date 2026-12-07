@@ -91,7 +91,22 @@ test("reuse only unambiguous revenue models, never assume renewal or mixed sale"
 
 test("unknown cycle and empty competitor list remain honest in a complete draft",()=>{
  const sample=JSON.parse(readFileSync(new URL("../../qa/growth-commercial-20261204/tests/sample.json",import.meta.url),"utf8"));
- sample.answers.step3_b2c=null;sample.answers.step4.salesCycleDuration="unknown";sample.answers.step4.mainCompetitors=[];sample.answers.step4.topObjection="";
+ sample.answers.step3_b2c=null;sample.answers.step2.priceRange="3000_10000";sample.answers.step6.clientValue="5000";sample.answers.step4.salesCycleDuration="unknown";sample.answers.step4.mainCompetitors=[];sample.answers.step4.topObjection="";
  const draft=validateCommercialProgress({...sample,currentStep:6,completedSteps:[1,2,3,4,5,6],websiteUrl:null});
  assert.equal(draft.answers.step4.salesCycleDuration,"unknown");assert.deepEqual(draft.answers.step4.mainCompetitors,[]);assert.equal(draft.answers.step4.topObjection,"");
+});
+
+
+test("unconfirmed buyer geography, size, authority and payer survive validation",async()=>{
+ const {requireCompleteAnswers}=await import("../src/lib/trial/strategy-engine/schema");
+ const sample=JSON.parse(readFileSync(new URL("../../qa/growth-commercial-20261204/tests/sample.json",import.meta.url),"utf8"));
+ sample.answers.step2.priceRange="3000_10000";sample.answers.step6.clientValue="5000";
+ for(const profile of ["b2b","b2c"]){
+  const answers=structuredClone(sample.answers);answers.step2.icpType=profile;
+  if(profile==="b2b"){answers.step3_b2c=null;Object.assign(answers.step3_b2b,{companySizeRange:"unknown",geographyPriority:"",budgetType:"unknown",decisionAuthority:"unknown",outcomeTimeline:""});}
+  else{answers.step3_b2b=null;Object.assign(answers.step3_b2c,{geography:"",paysFromOwnPocket:null,outcomeTimeline:""});}
+  const draft=validateCommercialProgress({...sample,answers,currentStep:6,completedSteps:[1,2,3,4,5,6],websiteUrl:null});
+  assert.ok(requireCompleteAnswers(draft.answers));
+  assert.deepEqual(draft.answers[profile==="b2b"?"step3_b2b":"step3_b2c"],answers[profile==="b2b"?"step3_b2b":"step3_b2c"]);
+ }
 });

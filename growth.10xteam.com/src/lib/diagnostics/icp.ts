@@ -73,8 +73,8 @@ export async function generateICPCard(answers: WizardAnswers, businessId?: strin
       highRiskICP: step4.highRiskICP,
       economicProfile: {
         investmentRange: step3.typicalInvestmentRange,
-        budgetType: isStep3B2B(step3) ? step3.budgetType : step3.paysFromOwnPocket ? "personal" : "business",
-        decisionAuthority: isStep3B2B(step3) ? step3.decisionAuthority : "alone",
+        budgetType: isStep3B2B(step3) ? step3.budgetType : step3.paysFromOwnPocket===null?"unknown":step3.paysFromOwnPocket ? "personal" : "business",
+        decisionAuthority: isStep3B2B(step3) ? step3.decisionAuthority : step3.paysFromOwnPocket===null?"unknown":"alone",
       },
       icpScore: calculateLocalICPScore(answers),
       createdAt: now,

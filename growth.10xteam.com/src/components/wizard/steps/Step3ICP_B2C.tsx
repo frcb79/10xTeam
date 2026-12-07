@@ -80,7 +80,7 @@ const INDUSTRY_EXAMPLES: Record<string, { profile: string[]; pain: string[]; out
 
 export function Step3ICP_B2C() {
   const t = useWizardCopy();
-  const { state, updateStep3B2C, goNext, goPrev } = useWizard();
+  const { state, updateStep3B2C, goNext, goPrev, admissionLab } = useWizard();
   const current = state.answers.step3_b2c;
   const industry = state.answers.step2?.industry ?? "otro";
   const examples = INDUSTRY_EXAMPLES[industry] ?? INDUSTRY_EXAMPLES.otro;
@@ -91,16 +91,16 @@ export function Step3ICP_B2C() {
   const handleContinue = () => {
     if (!updateStep3B2C({
       ageRange,
-      lifeStage: [],
-      incomeLevel: "",
-      geography: "México",
+      lifeStage: admissionLab?(current?.lifeStage??[]):[],
+      incomeLevel: admissionLab?(current?.incomeLevel??""):"",
+      geography: current?.geography ?? (admissionLab?"":"México"),
       mainPain,
       mainDesire: mainOutcome,
-      costOfInaction: `Seguir con ${mainPain.toLowerCase()}`,
+      costOfInaction: admissionLab?(current?.costOfInaction??""):`Seguir con ${mainPain.toLowerCase()}`,
       mainOutcome,
-      outcomeTimeline: "90 días",
-      typicalInvestmentRange: "Pendiente",
-      paysFromOwnPocket: false,
+      outcomeTimeline: admissionLab?(current?.outcomeTimeline??""):"90 días",
+      typicalInvestmentRange: admissionLab?(current?.typicalInvestmentRange??"Pendiente"):"Pendiente",
+      paysFromOwnPocket: admissionLab?(current?.paysFromOwnPocket??null):false,
     })) return;
     goNext();
   };

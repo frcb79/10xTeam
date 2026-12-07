@@ -154,31 +154,31 @@ const INDUSTRY_EXAMPLES: Record<string, {
 
 export function Step3ICP_B2B() {
   const t = useWizardCopy();
-  const { state, updateStep3B2B, goNext, goPrev } = useWizard();
+  const { state, updateStep3B2B, goNext, goPrev, admissionLab } = useWizard();
   const current = state.answers.step3_b2b;
   const industry = state.answers.step2?.industry ?? "otro";
   const examples = INDUSTRY_EXAMPLES[industry] ?? INDUSTRY_EXAMPLES.otro;
   const [primaryDecisionMaker, setPrimaryDecisionMaker] = useState(current?.primaryDecisionMaker ?? "");
   const [mainPain, setMainPain] = useState(current?.mainPain ?? "");
   const [mainOutcome, setMainOutcome] = useState(current?.mainOutcome ?? "");
-  const [companySizeRange, setCompanySizeRange] = useState(current?.companySizeRange ?? "21-50");
+  const [companySizeRange, setCompanySizeRange] = useState(current?.companySizeRange ?? (admissionLab?"unknown":"21-50"));
 
   const handleContinue = () => {
     if (!updateStep3B2B({
       primaryDecisionMaker,
-      secondaryInfluencers: [],
+      secondaryInfluencers: admissionLab?(current?.secondaryInfluencers??[]):[],
       companySizeRange,
-      targetIndustry: state.answers.step2?.industry ?? "",
-      geographyPriority: "México",
+      targetIndustry: admissionLab?(current?.targetIndustry??""):(state.answers.step2?.industry??""),
+      geographyPriority: admissionLab?(current?.geographyPriority??""):"México",
       mainPain,
-      mainPainConsequences: mainPain,
-      costOfInaction: `Seguir con ${mainPain.toLowerCase()}`,
+      mainPainConsequences: admissionLab?(current?.mainPainConsequences??""):mainPain,
+      costOfInaction: admissionLab?(current?.costOfInaction??""):`Seguir con ${mainPain.toLowerCase()}`,
       costOfInactionAmount: "Pendiente",
       mainOutcome,
-      outcomeTimeline: "90 días",
-      typicalInvestmentRange: "Pendiente",
-      budgetType: "business",
-      decisionAuthority: "needs_approval",
+      outcomeTimeline: admissionLab?(current?.outcomeTimeline??""):"90 días",
+      typicalInvestmentRange: admissionLab?(current?.typicalInvestmentRange??"Pendiente"):"Pendiente",
+      budgetType: admissionLab?(current?.budgetType??"unknown"):"business",
+      decisionAuthority: admissionLab?(current?.decisionAuthority??"unknown"):"needs_approval",
     })) return;
     goNext();
   };
@@ -199,6 +199,7 @@ export function Step3ICP_B2B() {
         <label className="block text-sm text-stone-300">
           {t("Tamaño de empresa cliente (si aplica)")}
           <select value={companySizeRange} onChange={(e) => setCompanySizeRange(e.target.value as typeof companySizeRange)} className="wizard-select mt-2 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-stone-100 outline-none focus:border-cyan-300/60">
+            {admissionLab?<option value="unknown">{t("Por confirmar")}</option>:null}
             <option value="1-5">1–5</option>
             <option value="6-20">6–20</option>
             <option value="21-50">21–50</option>

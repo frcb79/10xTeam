@@ -24,7 +24,8 @@ const MIXED_EXAMPLES: Record<string, { persona: string[]; pain: string[]; outcom
 
 export function Step3ICP_Mixed() {
   const t = useWizardCopy();
-  const { state, updateStep3B2B, goNext, goPrev } = useWizard();
+  const { state, updateStep3B2B, goNext, goPrev, admissionLab } = useWizard();
+  const current = state.answers.step3_b2b;
   const examples = MIXED_EXAMPLES.otro;
   const [primaryDecisionMaker, setPrimaryDecisionMaker] = useState(state.answers.step3_b2b?.primaryDecisionMaker ?? "");
   const [mainPain, setMainPain] = useState(state.answers.step3_b2b?.mainPain ?? state.answers.step3_b2c?.mainPain ?? "");
@@ -33,19 +34,19 @@ export function Step3ICP_Mixed() {
   const handleContinue = () => {
     if (!updateStep3B2B({
       primaryDecisionMaker,
-      secondaryInfluencers: [],
-      companySizeRange: "21-50",
-      targetIndustry: state.answers.step2?.industry ?? "",
-      geographyPriority: "México",
+      secondaryInfluencers: admissionLab?(current?.secondaryInfluencers??[]):[],
+      companySizeRange: admissionLab?(current?.companySizeRange??"unknown"):"21-50",
+      targetIndustry: admissionLab?(current?.targetIndustry??""):(state.answers.step2?.industry??""),
+      geographyPriority: admissionLab?(current?.geographyPriority??""):"México",
       mainPain,
-      mainPainConsequences: mainPain,
-      costOfInaction: `Seguir con ${mainPain.toLowerCase()}`,
+      mainPainConsequences: admissionLab?(current?.mainPainConsequences??""):mainPain,
+      costOfInaction: admissionLab?(current?.costOfInaction??""):`Seguir con ${mainPain.toLowerCase()}`,
       costOfInactionAmount: "Pendiente",
       mainOutcome,
-      outcomeTimeline: "90 días",
-      typicalInvestmentRange: "Pendiente",
-      budgetType: "both",
-      decisionAuthority: "needs_approval",
+      outcomeTimeline: admissionLab?(current?.outcomeTimeline??""):"90 días",
+      typicalInvestmentRange: admissionLab?(current?.typicalInvestmentRange??"Pendiente"):"Pendiente",
+      budgetType: admissionLab?(current?.budgetType??"unknown"):"both",
+      decisionAuthority: admissionLab?(current?.decisionAuthority??"unknown"):"needs_approval",
     })) return;
     goNext();
   };

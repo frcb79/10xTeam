@@ -77,6 +77,11 @@ try{
   await main.locator('textarea').nth(offset+1).fill('Increase qualified sales and customer retention');
   await next();await sync(4);
   const b2b=profile==='b2b'||profile==='mixed';assert.ok(stored.answers[b2b?'step3_b2b':'step3_b2c']);assert.equal(stored.answers[b2b?'step3_b2c':'step3_b2b'],null);
+  const buyer=stored.answers[b2b?'step3_b2b':'step3_b2c'];
+  assert.equal(buyer[b2b?'geographyPriority':'geography'],'');
+  assert.equal(buyer.outcomeTimeline,'');
+  if(b2b){assert.equal(buyer.companySizeRange,'unknown');assert.equal(buyer.budgetType,'unknown');assert.equal(buyer.decisionAuthority,'unknown');}
+  else assert.equal(buyer.paysFromOwnPocket,null);
   await page.reload();await sync(4);assert.equal(stored.completedSteps.length,3);
   const competitorInputs=main.locator('input');assert.equal(await competitorInputs.count(),1);
   assert.equal(await main.locator('select').first().inputValue(),'unknown');
