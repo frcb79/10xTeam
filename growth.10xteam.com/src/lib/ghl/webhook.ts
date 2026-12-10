@@ -52,6 +52,7 @@ type Context = {
   company?: string;
   locations?: string;
   app?: string;
+  mode?: "full" | "location_update_only" | string;
 };
 
 function validId(value: unknown): value is string {
@@ -120,12 +121,15 @@ export async function receiveMarketplaceWebhook(
   if (!supported.has(event.type)) return reply(403);
 
   const { company, app } = context;
+  const mode = (context.mode ?? "full").trim().toLowerCase();
+  if (mode !== "full" && mode !== "location_update_only") return reply(503);
   const locations = context.locations?.split(",").map((id) => id.trim());
   if (!validId(company) || !locations?.length || !locations.every(validId))
     return reply(503);
 
   const lifecycle = event.type === "INSTALL" || event.type === "UNINSTALL";
   const locationUpdate = event.type === "LocationUpdate";
+  if (mode === "location_update_only" && !locationUpdate) return reply(503);
   if ((lifecycle || event.appId !== undefined) && !validId(app))
     return reply(503);
   if (locationUpdate && !validId(event.companyId)) return reply(400);
