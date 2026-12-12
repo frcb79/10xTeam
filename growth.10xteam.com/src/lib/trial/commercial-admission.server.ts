@@ -20,5 +20,6 @@ export function admissionService(){
   reserve,rpc,now:Date.now,
   auth:createAdmissionAuth({client})
  });
- return {otp,draft:createAdmissionDraft({rpc,reserve})};
+ const hybridContextKey=process.env.GROWTH_HYBRID_OFFLINE_LAB_ENABLED==="true"?process.env.GROWTH_HYBRID_CONTEXT_KEY:undefined;
+ return {otp,draft:createAdmissionDraft({rpc,reserve,hybridContextKey})};
 }

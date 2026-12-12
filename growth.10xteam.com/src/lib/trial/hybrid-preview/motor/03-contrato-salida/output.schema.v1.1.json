@@ -1,0 +1,712 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://10xteam.com/schemas/dv-output-1.1.json",
+  "title": "Diagnóstico Vivo 10x — Structured Output Contract v1.1 (Incremental P1.1 over dv-output/1.0 · V0.4.1 compatible · 6-step gate separated)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "diagnosticId",
+    "revision",
+    "inputVersion",
+    "locale",
+    "status",
+    "intelligenceLevel",
+    "certaintyLevel",
+    "generationMode",
+    "engineMaturityNotice",
+    "generatedAt",
+    "versions",
+    "gateSeparation",
+    "levelProgression",
+    "diagnosticSufficiency",
+    "businessContext",
+    "facts",
+    "evidence",
+    "claims",
+    "priorities",
+    "focusState",
+    "sections",
+    "economicScenario",
+    "snapshotReferenceMapping",
+    "enrichment",
+    "preparation",
+    "futureAdvisoryOpportunities",
+    "internalTrace"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "dv-output/1.1" },
+    "diagnosticId": { "type": "string", "pattern": "^dv_[a-z0-9]{12,32}$" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "inputVersion": { "type": "integer", "minimum": 1 },
+    "locale": { "enum": ["es", "en"] },
+    "status": { "enum": ["preliminary", "enriched", "orientation_needed"] },
+    "intelligenceLevel": {
+      "enum": [
+        "level_1_sector_intelligence",
+        "level_2_personalized_declared",
+        "insufficient_offer_orientation"
+      ]
+    },
+    "certaintyLevel": {
+      "enum": [
+        "exploratory_sector_hypothesis",
+        "declared_tailored_hypothesis",
+        "orientation_pending_offer_clarity"
+      ]
+    },
+    "generationMode": {
+      "enum": [
+        "local_deterministic_compositional",
+        "rules_plus_curated_catalog",
+        "batched_ai_assisted",
+        "rules_fallback"
+      ]
+    },
+    "engineMaturityNotice": { "type": "string", "minLength": 10, "maxLength": 340 },
+    "generatedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T" },
+    "versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rulesCatalogVersion", "sectorCatalogVersion", "snapshotRefVersion", "copyTemplateVersion", "formulaVersion", "modelVersion"],
+      "properties": {
+        "rulesCatalogVersion": { "type": "string", "minLength": 3 },
+        "sectorCatalogVersion": { "type": "string", "minLength": 3 },
+        "snapshotRefVersion": { "type": "string", "minLength": 3 },
+        "copyTemplateVersion": { "type": "string", "minLength": 3 },
+        "formulaVersion": { "const": "scenario-v2-editable" },
+        "modelVersion": { "type": ["string", "null"] }
+      }
+    },
+    "gateSeparation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wizardSixStepGateSatisfied",
+        "operationalPreparationStarted",
+        "functionalReady",
+        "trialStarted",
+        "automationsActive",
+        "mandatoryPreTrialGatesCount"
+      ],
+      "properties": {
+        "wizardSixStepGateSatisfied": { "const": false },
+        "operationalPreparationStarted": { "const": false },
+        "functionalReady": { "const": false },
+        "trialStarted": { "const": false },
+        "automationsActive": { "const": false },
+        "mandatoryPreTrialGatesCount": { "const": 5 }
+      }
+    },
+    "levelProgression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currentLevel", "nextUnlockSummary", "level3FutureStatus"],
+      "properties": {
+        "currentLevel": { "enum": ["level_1", "level_2", "orientation"] },
+        "nextUnlockSummary": { "type": "string", "minLength": 15 },
+        "level3FutureStatus": { "const": "future_post_launch_out_of_critical_path" }
+      }
+    },
+    "diagnosticSufficiency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome",
+        "hybridDiagnostic",
+        "sectionOutcomeCounts",
+        "withheldSectionsCount",
+        "credibilityPrincipleNote",
+        "decisionBasis",
+        "initialPriorityQuestions",
+        "questionGovernance",
+        "commercialAlternatives"
+      ],
+      "properties": {
+        "outcome": {
+          "enum": [
+            "supported_personalized_recommendation",
+            "sector_hypothesis_recommendation",
+            "strategic_questions_with_purpose",
+            "clarification_requested_contradiction",
+            "human_consultative_escalation"
+          ]
+        },
+        "hybridDiagnostic": { "type": "boolean" },
+        "sectionOutcomeCounts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "supported_personalized_recommendation",
+            "sector_hypothesis_recommendation",
+            "strategic_questions_with_purpose",
+            "clarification_requested_contradiction",
+            "human_consultative_escalation"
+          ],
+          "properties": {
+            "supported_personalized_recommendation": { "type": "integer", "minimum": 0, "maximum": 14 },
+            "sector_hypothesis_recommendation": { "type": "integer", "minimum": 0, "maximum": 14 },
+            "strategic_questions_with_purpose": { "type": "integer", "minimum": 0, "maximum": 14 },
+            "clarification_requested_contradiction": { "type": "integer", "minimum": 0, "maximum": 14 },
+            "human_consultative_escalation": { "type": "integer", "minimum": 0, "maximum": 14 }
+          }
+        },
+        "withheldSectionsCount": { "type": "integer", "minimum": 0, "maximum": 14 },
+        "credibilityPrincipleNote": { "type": "string", "minLength": 20 },
+        "decisionBasis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["evidenceStatus", "sufficiencyStatus", "coherenceStatus", "relevanceStatus", "inventedConfidencePctUsed"],
+          "properties": {
+            "evidenceStatus": { "type": "string", "minLength": 4 },
+            "sufficiencyStatus": { "type": "string", "minLength": 4 },
+            "coherenceStatus": { "type": "string", "minLength": 4 },
+            "relevanceStatus": { "type": "string", "minLength": 4 },
+            "inventedConfidencePctUsed": { "const": false }
+          }
+        },
+        "initialPriorityQuestions": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["priorityRank", "questionId", "primarySectionId", "dimension", "question", "whatItUnlocks", "unlocksSections", "priorityReason", "avoidsAnsweredField"],
+            "properties": {
+              "priorityRank": { "type": "integer", "minimum": 1, "maximum": 5 },
+              "questionId": { "type": "string", "minLength": 3 },
+              "primarySectionId": { "type": "string", "pattern": "^s(0[1-9]|1[0-4])$" },
+              "dimension": { "enum": ["cause", "consequence", "opportunity", "priority", "profitability", "capacity", "contradiction_resolution"] },
+              "question": { "type": "string", "minLength": 12 },
+              "whatItUnlocks": { "type": "string", "minLength": 15 },
+              "unlocksSections": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^s(0[1-9]|1[0-4])$" } },
+              "priorityReason": { "type": "string", "minLength": 5 },
+              "avoidsAnsweredField": { "type": "string", "minLength": 3 }
+            }
+          }
+        },
+        "questionGovernance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["maxInitialVisibleQuestions", "initialVisibleQuestionsCount", "totalLibraryQuestionsCount", "deferredLibraryCount", "progressiveUnlockEnabled", "questionsAreMandatory", "demonstrationPurposeNote", "prioritizationCriteria", "internalQuestionLibrary"],
+          "properties": {
+            "maxInitialVisibleQuestions": { "const": 5 },
+            "initialVisibleQuestionsCount": { "type": "integer", "minimum": 0, "maximum": 5 },
+            "totalLibraryQuestionsCount": { "type": "integer", "minimum": 0 },
+            "deferredLibraryCount": { "type": "integer", "minimum": 0 },
+            "progressiveUnlockEnabled": { "const": true },
+            "questionsAreMandatory": { "const": false },
+            "demonstrationPurposeNote": { "type": "string", "minLength": 20 },
+            "prioritizationCriteria": { "type": "array", "minItems": 4, "items": { "type": "string" } },
+            "internalQuestionLibrary": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["clientVisible", "deferredQuestions"],
+              "properties": {
+                "clientVisible": { "const": false },
+                "deferredQuestions": { "type": "array" }
+              }
+            }
+          }
+        },
+        "commercialAlternatives": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["alternativeId", "label", "description", "requiresCompletingQuestions", "activatesTrialOrAutomation"],
+            "properties": {
+              "alternativeId": { "enum": ["explore_consultative_capability", "complete_wizard_personalized", "assisted_discovery_meeting"] },
+              "label": { "type": "string", "minLength": 5 },
+              "description": { "type": "string", "minLength": 15 },
+              "requiresCompletingQuestions": { "const": false },
+              "activatesTrialOrAutomation": { "const": false }
+            }
+          }
+        }
+      }
+    },
+    "businessContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "businessName",
+        "buyerProfile",
+        "commercialModelKey",
+        "industryDisplay",
+        "sectorId",
+        "classificationProvenance",
+        "offerSufficiency",
+        "researchStatus",
+        "publicCompanyInfoStatus",
+        "websiteProvided",
+        "segments",
+        "contradictionsDetected"
+      ],
+      "properties": {
+        "businessName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "buyerProfile": { "enum": ["B2B", "B2C", "Mixed", "Freelancer", "unknown"] },
+        "commercialModelKey": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "industryDisplay": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "sectorId": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "classificationProvenance": {
+          "enum": [
+            "declared_catalog_match",
+            "inferred_from_offer_hypothesis",
+            "uncataloged_archetype_hypothesis",
+            "ambiguous_industry_clarification",
+            "insufficient_offer"
+          ]
+        },
+        "offerSufficiency": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sufficient", "reasonCode", "matchedSignals"],
+          "properties": {
+            "sufficient": { "type": "boolean" },
+            "reasonCode": { "type": "string", "minLength": 3 },
+            "matchedSignals": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "researchStatus": {
+          "enum": [
+            "curated_verified_sources",
+            "not_cataloged_archetype_hypothesis",
+            "ambiguous_offer_pending_clarification",
+            "insufficient_offer_no_sector_research"
+          ]
+        },
+        "publicCompanyInfoStatus": { "enum": ["not_queried", "verified_public_confirmed", "unavailable_fallback"] },
+        "websiteProvided": { "type": "boolean" },
+        "segments": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "description", "cohortId"],
+            "properties": {
+              "kind": { "enum": ["B2B", "B2C"] },
+              "description": { "type": ["string", "null"] },
+              "cohortId": { "type": "string", "pattern": "^seg_(b2b|b2c)$" }
+            }
+          }
+        },
+        "contradictionsDetected": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "fields", "note", "clarificationQuestion"],
+            "properties": {
+              "code": { "type": "string", "minLength": 3 },
+              "fields": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+              "note": { "type": "string", "minLength": 10 },
+              "clarificationQuestion": { "type": "string", "minLength": 10 }
+            }
+          }
+        }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "key", "label", "value", "status", "evidenceIds", "recordedAt"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^fact_[a-z0-9_]+$" },
+          "key": { "type": "string", "minLength": 2 },
+          "label": { "type": "string", "minLength": 2 },
+          "value": { "type": ["string", "number", "boolean", "array", "null"] },
+          "status": { "enum": ["declared", "confirmed", "public", "observed", "unknown"] },
+          "evidenceIds": { "type": "array", "items": { "type": "string" } },
+          "recordedAt": { "type": "string" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "sourceRef", "retrievedAt", "region", "summary", "url"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^ev_[a-z0-9_]+$" },
+          "kind": { "enum": ["input", "public_business", "sector", "authorized_metric"] },
+          "sourceRef": { "type": "string", "minLength": 2 },
+          "retrievedAt": { "type": "string" },
+          "region": { "type": "string", "minLength": 2 },
+          "summary": { "type": "string", "minLength": 5 },
+          "url": {
+            "anyOf": [
+              { "type": "string", "pattern": "^https://" },
+              { "type": "null" }
+            ]
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 14,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "sectionId", "text", "category", "evidenceIds", "premise", "scope", "date", "internalRuleIds"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^clm_[a-z0-9_]+$" },
+          "sectionId": { "type": "string", "pattern": "^s(0[1-9]|1[0-4])$" },
+          "text": { "type": "string", "minLength": 8 },
+          "category": { "enum": ["fact", "sector_context", "hypothesis", "recommendation", "scenario"] },
+          "evidenceIds": { "type": "array", "items": { "type": "string" } },
+          "premise": { "type": ["string", "null"] },
+          "scope": { "type": "string", "minLength": 2 },
+          "date": { "type": "string" },
+          "internalRuleIds": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^R-[A-Z0-9-]+$" } }
+        }
+      }
+    },
+    "priorities": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "rationale", "action", "deliverable", "indicator", "basisIds", "internalRuleIds"],
+        "properties": {
+          "id": { "enum": ["prio-01", "prio-02", "prio-03"] },
+          "title": { "type": "string", "minLength": 6, "maxLength": 150 },
+          "rationale": { "type": "string", "minLength": 15 },
+          "action": { "type": "string", "minLength": 15 },
+          "deliverable": { "type": "string", "minLength": 5 },
+          "indicator": { "type": "string", "minLength": 5 },
+          "basisIds": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "internalRuleIds": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        }
+      }
+    },
+    "focusState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "activePriorityId",
+        "focusIdx",
+        "userPicked",
+        "focusToWeek",
+        "focusToKit",
+        "kitOptToFocus",
+        "syncedWeekIdx",
+        "syncedKitIdx",
+        "orderedPriorityIds"
+      ],
+      "properties": {
+        "activePriorityId": { "enum": ["prio-01", "prio-02", "prio-03"] },
+        "focusIdx": { "type": "integer", "minimum": 0, "maximum": 2 },
+        "userPicked": { "type": "boolean" },
+        "focusToWeek": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer", "minimum": 0, "maximum": 3 } },
+        "focusToKit": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer", "minimum": 0, "maximum": 4 } },
+        "kitOptToFocus": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer", "minimum": 0, "maximum": 2 } },
+        "syncedWeekIdx": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "syncedKitIdx": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "orderedPriorityIds": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": { "enum": ["prio-01", "prio-02", "prio-03"] }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 14,
+      "maxItems": 14,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "order",
+          "title",
+          "summary",
+          "provenanceLabel",
+          "evidenceSufficiency",
+          "whyRecommendedBusiness",
+          "optionalQuestionId",
+          "invalidatesOnChange",
+          "claimIds",
+          "internalTrace",
+          "payload"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^s(0[1-9]|1[0-4])$" },
+          "order": { "type": "integer", "minimum": 1, "maximum": 14 },
+          "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+          "summary": { "type": "string", "minLength": 15 },
+          "provenanceLabel": { "type": "string", "minLength": 5 },
+          "evidenceSufficiency": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["outcome", "recommendationWithheld", "rationale", "basis", "strategicQuestions", "deferredByPriorityQuestions"],
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "supported_personalized_recommendation",
+                  "sector_hypothesis_recommendation",
+                  "strategic_questions_with_purpose",
+                  "clarification_requested_contradiction",
+                  "human_consultative_escalation"
+                ]
+              },
+              "recommendationWithheld": { "type": "boolean" },
+              "rationale": { "type": "string", "minLength": 12 },
+              "basis": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["evidence", "sufficiency", "coherence", "relevance"],
+                "properties": {
+                  "evidence": { "type": "string", "minLength": 3 },
+                  "sufficiency": { "type": "string", "minLength": 3 },
+                  "coherence": { "type": "string", "minLength": 3 },
+                  "relevance": { "type": "string", "minLength": 3 }
+                }
+              },
+              "strategicQuestions": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["questionId", "dimension", "question", "whatItUnlocks", "avoidsAnsweredField"],
+                  "properties": {
+                    "questionId": { "type": "string", "minLength": 3 },
+                    "dimension": { "enum": ["cause", "consequence", "opportunity", "priority", "profitability", "capacity", "contradiction_resolution"] },
+                    "question": { "type": "string", "minLength": 12 },
+                    "whatItUnlocks": { "type": "string", "minLength": 15 },
+                    "avoidsAnsweredField": { "type": "string", "minLength": 3 }
+                  }
+                }
+              },
+              "deferredByPriorityQuestions": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 3 }
+              }
+            }
+          },
+          "whyRecommendedBusiness": { "type": "string", "minLength": 20 },
+          "optionalQuestionId": { "type": ["string", "null"] },
+          "invalidatesOnChange": { "type": "array", "items": { "type": "string", "pattern": "^s(0[1-9]|1[0-4])$" } },
+          "claimIds": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "internalTrace": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["clientVisible", "ruleIds", "sourceIds", "ruleVersion"],
+            "properties": {
+              "clientVisible": { "const": false },
+              "ruleIds": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "sourceIds": { "type": "array", "minItems": 1, "items": { "enum": ["K01", "K02", "K03", "K04", "K05", "K06", "K07", "K08", "AITOS"] } },
+              "ruleVersion": { "type": "string", "minLength": 3 }
+            }
+          },
+          "payload": { "type": "object" }
+        }
+      }
+    },
+    "economicScenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "formulaVersion",
+        "computedBy",
+        "currency",
+        "ticketCurrency",
+        "period",
+        "cohortScope",
+        "segmentIsolationRequired",
+        "activeSegment",
+        "inputs",
+        "computed",
+        "disclaimer",
+        "invalidPrintNotice"
+      ],
+      "properties": {
+        "status": { "enum": ["illustrative", "declared", "insufficient", "invalid", "currency_mismatch"] },
+        "formulaVersion": { "const": "scenario-v2-editable" },
+        "computedBy": { "const": "deterministic_code" },
+        "currency": { "enum": ["MXN", "USD"] },
+        "ticketCurrency": { "enum": ["MXN", "USD"] },
+        "period": { "const": "monthly" },
+        "cohortScope": { "type": "string", "minLength": 5 },
+        "segmentIsolationRequired": { "type": "boolean" },
+        "activeSegment": { "enum": ["single", "B2C", "B2B"] },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["monthlyLeads", "ticket", "conversionPct", "upliftPp", "grossMarginBand"],
+          "properties": {
+            "monthlyLeads": { "type": ["number", "null"] },
+            "ticket": { "type": ["number", "null"] },
+            "conversionPct": { "type": ["number", "null"] },
+            "upliftPp": { "type": ["number", "null"] },
+            "grossMarginBand": { "enum": ["under_20", "20_40", "40_60", "over_60", "prefer_not_say", null] }
+          }
+        },
+        "computed": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "effectiveUpliftPp",
+                "simulatedConversionPct",
+                "clampedAtCeiling",
+                "baseSalesMonthly",
+                "additionalSalesMonthly",
+                "baseRevenueMonthly",
+                "incrementalRevenueMonthly",
+                "incrementalRevenueAnnualized",
+                "grossContributionMonthly"
+              ],
+              "properties": {
+                "effectiveUpliftPp": { "type": "number", "minimum": 0, "maximum": 100 },
+                "simulatedConversionPct": { "type": "number", "minimum": 0, "maximum": 100 },
+                "clampedAtCeiling": { "type": "boolean" },
+                "baseSalesMonthly": { "type": "number", "minimum": 0 },
+                "additionalSalesMonthly": { "type": "number", "minimum": 0 },
+                "baseRevenueMonthly": { "type": "number", "minimum": 0 },
+                "incrementalRevenueMonthly": { "type": "number", "minimum": 0 },
+                "incrementalRevenueAnnualized": { "type": "number", "minimum": 0 },
+                "grossContributionMonthly": {
+                  "anyOf": [
+                    { "type": "null" },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["low", "high"],
+                      "properties": {
+                        "low": { "type": "number", "minimum": 0 },
+                        "high": { "type": "number", "minimum": 0 }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "disclaimer": { "type": "string", "minLength": 20 },
+        "invalidPrintNotice": { "type": "string", "minLength": 20 }
+      }
+    },
+    "snapshotReferenceMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clientVisible",
+        "snapshotRefId",
+        "availabilityAssumed",
+        "installed",
+        "certified",
+        "p0CapabilityStatus",
+        "matriz220FamilyRefs",
+        "proposedPipelinesCount",
+        "proposedCustomFields",
+        "proposedHumanHandoffTriggers"
+      ],
+      "properties": {
+        "clientVisible": { "const": false },
+        "snapshotRefId": { "type": "string", "minLength": 5 },
+        "availabilityAssumed": { "const": false },
+        "installed": { "const": false },
+        "certified": { "const": false },
+        "p0CapabilityStatus": { "const": "not_run_in_commercial_subaccount" },
+        "matriz220FamilyRefs": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "proposedPipelinesCount": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "proposedCustomFields": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "proposedHumanHandoffTriggers": { "type": "array", "minItems": 2, "items": { "type": "string" } }
+      }
+    },
+    "enrichment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["appliedAnswers", "availableQuestions"],
+      "properties": {
+        "appliedAnswers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["questionId", "optionIdx", "optionLabel", "effectSummary", "updatedAt", "invalidatedSections"],
+            "properties": {
+              "questionId": { "type": "string", "pattern": "^q([1-7]|9|1[0-3])$" },
+              "optionIdx": { "type": "integer", "minimum": 0, "maximum": 5 },
+              "optionLabel": { "type": "string", "minLength": 1 },
+              "effectSummary": { "type": "string", "minLength": 5 },
+              "updatedAt": { "type": "string" },
+              "invalidatedSections": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "availableQuestions": { "type": "object" }
+      }
+    },
+    "preparation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowedWithoutEnrichment", "status", "ctaLabel", "pendingOperationalFields", "gates"],
+      "properties": {
+        "allowedWithoutEnrichment": { "const": true },
+        "status": { "const": "not_started" },
+        "ctaLabel": { "type": "string", "minLength": 3 },
+        "pendingOperationalFields": { "type": "array", "minItems": 4, "items": { "type": "string" } },
+        "gates": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "type": "string", "minLength": 10 } }
+      }
+    },
+    "futureAdvisoryOpportunities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "blocksLaunch", "autoSellEnabled", "items"],
+      "properties": {
+        "status": { "const": "conceptual_post_launch_only" },
+        "blocksLaunch": { "const": false },
+        "autoSellEnabled": { "const": false },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["opportunityId", "serviceCategory", "needSignal", "requiresOwnerConsent", "pricingApproved"],
+            "properties": {
+              "opportunityId": { "type": "string" },
+              "serviceCategory": { "enum": ["strategic_review", "commercial_consulting", "process_optimization", "campaign_design", "implementation_coaching"] },
+              "needSignal": { "type": "string", "minLength": 10 },
+              "requiresOwnerConsent": { "const": true },
+              "pricingApproved": { "const": false }
+            }
+          }
+        }
+      }
+    },
+    "internalTrace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clientVisible", "rulesApplied", "sourcesReferenced", "nonIndependentSourcesNote", "sanitizationApplied", "securityFlags"],
+      "properties": {
+        "clientVisible": { "const": false },
+        "rulesApplied": { "type": "array", "minItems": 10, "items": { "type": "string" } },
+        "sourcesReferenced": { "type": "array", "minItems": 1, "items": { "enum": ["K01", "K02", "K03", "K04", "K05", "K06", "K07", "K08", "AITOS"] } },
+        "nonIndependentSourcesNote": { "type": "string", "minLength": 10 },
+        "sanitizationApplied": { "type": "boolean" },
+        "securityFlags": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "dv-sources-provenance/1.1",
+  "catalogVersion": "1.1.0",
+  "updatedAt": "2026-12-09",
+  "separationRule": "Methodology sources (K01-K08, AITOS) inform internal consulting judgment ONLY and NEVER constitute evidence about a specific client business. Public sector references are dated, directional, scoped, and NEVER emitted for uncataloged sectors.",
+  "methodologySources": [
+    {
+      "sourceId": "K01",
+      "title": "Principios de comunicacion, claridad y persuasion verificable (archivo interno Ogilvy/Sutherland/Serhant/McNeill/Gordon)",
+      "driveFileId": "1si7-tEi_99uAAjcgh0h14FqQPzULlp5VvBElk3F9NWQ",
+      "internalOnly": true,
+      "clientFacingNamingForbidden": true,
+      "notes": "Operationalized internally without author names or marketing-course jargon."
+    },
+    {
+      "sourceId": "K02",
+      "title": "Metodologia de perfil de comprador ideal 5 capas, Anti-ICP y mecanismo diferenciador",
+      "driveFileId": "1Kb_Sisb__-QZgoVnwH4h3aplKAgaRJKuzdzNnyZ5NYA",
+      "internalOnly": true,
+      "clientFacingNamingForbidden": true,
+      "notes": "Requires per-layer provenance and forbids discriminatory filtering."
+    },
+    {
+      "sourceId": "K03",
+      "title": "Sintesis transversal de crecimiento comercial",
+      "driveFileId": "1GUwtA108s1XXdc96q0XdvvYwbk9_UF34Ec-jhzyMDGQ",
+      "internalOnly": true,
+      "clientFacingNamingForbidden": true,
+      "nonIndependentOf": ["K04", "K05"],
+      "notes": "Derivative synthesis of K04+K05; NEVER counted as independent empirical proof."
+    },
+    {
+      "sourceId": "K04",
+      "title": "Guia B2B de seguimiento, convicciones y traspaso comercial",
+      "driveFileId": "1FZ5R7_ChAl7Vaw80FBKdWicugfALqmR2lYQnPYM2_a4",
+      "internalOnly": true,
+      "clientFacingNamingForbidden": true
+    },
+    {
+      "sourceId": "K05",
+      "title": "Madurez de compra, oferta de entrada y enfoque de canal",
+      "driveFileId": "1Vsw748Xe0dadao8ojJmM5yaAmU4JA0mSZd661UmRpx8",
+      "internalOnly": true,
+      "clientFacingNamingForbidden": true
+    },
+    {
+      "sourceId": "K06",
+      "title": "Frameworks de consultoria, investigacion de mercados y trabajo de campo",
+      "driveFileId": "1UYx1wWhGcxwkkxRLAeoGb4mm2aaymZwU-QXcGMa--p4",
+      "internalOnly": true,
+      "clientFacingNamingForbidden": true,
+      "addedInVersion": "1.1.0",
+      "notes": "Select the framework that answers the specific problem; distinguish statements from facts; register date/scope/link on public sources."
+    },
+    {
+      "sourceId": "K07",
+      "title": "Psicologia del precio y percepcion de valor (hipotesis preliminar)",
+      "driveFileId": "162XQM5VVWGFqWVCiihvb8S6mutYuvb9aLLnuScGjZCo",
+      "internalOnly": true,
+      "clientFacingNamingForbidden": true,
+      "addedInVersion": "1.1.0",
+      "notes": "Preliminary hypothesis only. Emphasizes transparent pricing/conditions, value framing, and discount discipline; strictly rejects nationality stereotypes and deceptive tactics."
+    },
+    {
+      "sourceId": "K08",
+      "title": "Evaluacion de oportunidades y decisiones con evidencia",
+      "driveFileId": "1smysX555pvErxVgjkxjsNVv9XdDoGp_Fmw55qIv5Rc8",
+      "internalOnly": true,
+      "clientFacingNamingForbidden": true,
+      "addedInVersion": "1.1.0",
+      "notes": "Stage-gate Idea -> Hypothesis -> Minimal Test -> Evidence -> Decision; separate proposal from agreement and result; prefer scenarios over point forecasts."
+    },
+    {
+      "sourceId": "AITOS",
+      "title": "AI Team OS — Gates de evidencia, CFO/COO/Growth/Legal/Market Intelligence y Matriz 220 Capacidades",
+      "driveFileId": "1A1Ef-VCVd2wiaDYTVhZar3KaSQJ6GlEMbbRjgZMpI0Q",
+      "internalOnly": true,
+      "clientFacingNamingForbidden": true,
+      "notes": "Governs evidence honesty, unit-economics isolation, non-discrimination, capacity realism, and P0/P1 separation."
+    }
+  ],
+  "publicSectorSourcesRegistry": [
+    { "sectorId": "dentistry_implants_rehab", "publisher": "American Dental Association (ADA)", "url": "https://www.ada.org/about/press-releases/statement-on-dental-implant-practices-in-the-news", "retrievedAt": "2026-12-07", "scope": "Individualized clinical evaluation standard prior to implant treatment." },
+    { "sectorId": "industrial_corrugated_packaging", "publisher": "FEFCO", "url": "https://www.fefco.org/technical-information/fefco-code", "retrievedAt": "2026-12-07", "scope": "International corrugated structural coding enabling comparable B2B RFQ specs." },
+    { "sectorId": "language_education_hybrid", "publisher": "Council of Europe (CEFR)", "url": "https://www.coe.int/en/web/common-european-framework-reference-languages", "retrievedAt": "2026-12-07", "scope": "International proficiency reference (A1-C2) for transparent level placement." },
+    { "sectorId": "independent_commercial_consulting", "publisher": "U.S. Small Business Administration (SBA)", "url": "https://www.sba.gov/business-guide/plan-your-business", "retrievedAt": "2026-12-07", "scope": "Small business advisory scoping and operational capacity discipline." },
+    { "sectorId": "commercial_coffee_equipment_service", "publisher": "Specialty Coffee Association (SCA) — Water & Equipment Standards", "url": "https://sca.coffee/research/coffee-standards", "retrievedAt": "2026-12-09", "scope": "Directional technical reference on water quality, scale prevention, and espresso extraction consistency requiring periodic calibration and maintenance." },
+    { "sectorId": "automotive_dealership", "publisher": "PROFECO / NOM-160-SCFI (MX) & FTC Buyer's Guide (US)", "url": "https://www.ftc.gov/business-guidance/resources/dealers-guide-used-car-rule", "retrievedAt": "2026-12-09", "scope": "Directional reference on transparent vehicle condition, warranty, and written contract disclosure requirements in automotive retail." },
+    { "sectorId": "b2b_credit_brokerage", "publisher": "CONDUSEF (MX) & OECD SME Financing Scoreboard", "url": "https://www.oecd.org/en/publications/financing-smes-and-entrepreneurs_23065265.html", "retrievedAt": "2026-12-09", "scope": "Directional reference on SME financing friction, documentation readiness, and transparent financial intermediation disclosures." },
+    { "sectorId": "b2b_advisory_consulting_firm", "publisher": "OECD — SME Productivity & Business Advisory", "url": "https://www.oecd.org/en/topics/sub-issues/small-and-medium-sized-enterprises.html", "retrievedAt": "2026-12-09", "scope": "Directional context on B2B executive buying friction, structured diagnostic scoping, and implementation alignment." },
+    { "sectorId": "preventive_and_occupational_clinic", "publisher": "WHO — Primary Health Care & ILO Occupational Health Guidance", "url": "https://www.who.int/health-topics/primary-health-care", "retrievedAt": "2026-12-09", "scope": "Directional reference on preventive health continuity and workplace occupational health frameworks; does NOT replace local COFEPRIS/STPS or national health permits." },
+    { "sectorId": "ecommerce_consumable_repeat", "publisher": "FTC — E-Commerce & Subscription Negative Option Guidance", "url": "https://www.ftc.gov/business-guidance/industry/online-retail", "retrievedAt": "2026-12-09", "scope": "Directional reference on transparent recurring/replenishment disclosures, shipping terms, and cancellation clarity in online retail." },
+    { "sectorId": "ecommerce_high_ticket_durable", "publisher": "OECD — Consumer Protection in E-Commerce", "url": "https://www.oecd.org/en/topics/sub-issues/consumer-policy.html", "retrievedAt": "2026-12-09", "scope": "Directional reference on pre-purchase specification transparency, returns, warranty clarity, and delivery trust for durable goods online." }
+  ]
+}

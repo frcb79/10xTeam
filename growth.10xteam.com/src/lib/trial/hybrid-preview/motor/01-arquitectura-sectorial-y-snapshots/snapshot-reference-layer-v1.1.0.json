@@ -1,0 +1,230 @@
+{
+  "schemaVersion": "dv-snapshot-reference/1.1",
+  "catalogVersion": "1.1.0",
+  "updatedAt": "2026-12-09",
+  "governanceNotice": "Conceptual reference mapping connecting sector strategy to potential HighLevel Snapshot building blocks. Does NOT assume any Snapshot exists, is installed, is available in a specific plan, or is technically certified. Live capability certification belongs exclusively to AG tecnico / P0 (Matriz-220-Capacidades currently has 220/220 capabilities in not_run status).",
+  "sixLayerSeparation": [
+    {
+      "layer": 1,
+      "key": "sector_commercial_knowledge",
+      "description": "Curated domain buying dynamics, objections, retention/recurrence levers, and dated public references.",
+      "ownedBy": "P1_Knowledge_Library",
+      "certifiedTechnicalAssumption": false
+    },
+    {
+      "layer": 2,
+      "key": "business_specific_traits",
+      "description": "Declared offer, buyer profile/segments, channels, handling, capacity limits, and optional enrichment.",
+      "ownedBy": "User_Intake_dv_0_1",
+      "certifiedTechnicalAssumption": false
+    },
+    {
+      "layer": 3,
+      "key": "strategies_processes_recommendations",
+      "description": "Priorities, 7-stage operating journey, proof assets, messaging drafts, and KPIs.",
+      "ownedBy": "P1_Rules_And_Synthesizer",
+      "certifiedTechnicalAssumption": false
+    },
+    {
+      "layer": 4,
+      "key": "proposed_assets_and_snapshot_reference",
+      "description": "Proposed pipelines, custom fields, forms, calendars, tags, and handoff rules as blueprint references only.",
+      "ownedBy": "P1_Snapshot_Reference_Layer",
+      "certifiedTechnicalAssumption": false
+    },
+    {
+      "layer": 5,
+      "key": "certified_technical_capabilities",
+      "description": "Verified end-to-end GHL subaccount capabilities audited with evidence in Matriz-220-Capacidades.",
+      "ownedBy": "AG_Tecnico_P0_Only",
+      "certifiedTechnicalAssumption": false
+    },
+    {
+      "layer": 6,
+      "key": "verifiable_real_experiences_and_results",
+      "description": "Observed client baselines, measured conversion deltas, and consented real outcomes (future Level 3).",
+      "ownedBy": "Post_Sale_Authorized_Metrics_Future",
+      "certifiedTechnicalAssumption": false
+    }
+  ],
+  "archetypes": [
+    {
+      "snapshotRefId": "snapref-field-preventive-service-b2b",
+      "applicableSectors": ["commercial_coffee_equipment_service"],
+      "availabilityAssumed": false,
+      "installed": false,
+      "certified": false,
+      "p0CapabilityStatus": "not_run_in_commercial_subaccount",
+      "matriz220FamilyRefs": ["Fam2_CRM_Pipelines", "Fam2_CRM_CustomFields", "Fam1_Captacion_Forms", "Fam3_Marketing_Reminders", "Fam5_Clientes_Retention"],
+      "proposedPipelines": [
+        {
+          "name": "Servicio correctivo y diagnostico en sitio",
+          "stages": ["Solicitud urgente", "Equipo identificado", "Visita programada", "Diagnostico/Cotizacion", "Servicio ejecutado", "Propuesta de poliza preventiva"]
+        },
+        {
+          "name": "Polizas preventivas y renovaciones",
+          "stages": ["Cuenta activa sin poliza", "Propuesta trimestral/semestral", "Poliza activa", "Recordatorio mantenimiento 15d antes", "Renovacion"]
+        }
+      ],
+      "proposedCustomFields": ["tipo_equipo_espresso", "cantidad_grupos", "usa_filtracion_agua", "sucursales_activas", "fecha_ultimo_mantenimiento", "frecuencia_preventiva_dias"],
+      "proposedTags": ["urgencia_barra_detenida", "cliente_correctivo_unico", "prospecto_poliza_preventiva", "cuenta_multisucursal"],
+      "proposedHumanHandoffTriggers": ["Falla critica con barra detenida", "Cotizacion de refacciones mayores o equipo nuevo", "Negociacion de contrato multi-sucursal"]
+    },
+    {
+      "snapshotRefId": "snapref-automotive-retail-and-fleet",
+      "applicableSectors": ["automotive_dealership"],
+      "availabilityAssumed": false,
+      "installed": false,
+      "certified": false,
+      "p0CapabilityStatus": "not_run_in_commercial_subaccount",
+      "matriz220FamilyRefs": ["Fam1_Captacion_Forms", "Fam2_CRM_Pipelines", "Fam2_CRM_Calendars", "Fam3_Marketing_FollowUp", "Fam5_Clientes_PostSale"],
+      "proposedPipelines": [
+        {
+          "name": "Venta particular B2C (prueba de manejo y toma a cuenta)",
+          "stages": ["Consulta modelo", "Interes y forma de pago", "Prueba de manejo agendada", "Avaluo/Cotizacion", "Aprobacion/Reserva", "Entrega y primer servicio"]
+        },
+        {
+          "name": "Flotillas corporativas B2B (solo si perfil Mixed)",
+          "stages": ["Solicitud corporativa", "Requerimiento de unidades y uso", "Propuesta formal/arrendamiento", "Validacion finanzas/compras", "Contrato y entrega", "Mantenimiento de flotilla"]
+        }
+      ],
+      "proposedCustomFields": ["segmento_particular_o_flotilla", "modelo_interes", "requiere_financiamiento", "auto_a_cuenta", "unidades_flotilla", "fecha_proximo_servicio"],
+      "proposedTags": ["track_b2c_particular", "track_b2b_flotilla", "prueba_manejo_confirmada", "recordatorio_servicio_taller"],
+      "proposedHumanHandoffTriggers": ["Negociacion de toma a cuenta o avaluo fisico", "Solicitud de condiciones de credito/arrendamiento", "Licitacion o flotilla de 3+ unidades"]
+    },
+    {
+      "snapshotRefId": "snapref-credit-brokerage-b2b",
+      "applicableSectors": ["b2b_credit_brokerage"],
+      "availabilityAssumed": false,
+      "installed": false,
+      "certified": false,
+      "p0CapabilityStatus": "not_run_in_commercial_subaccount",
+      "matriz220FamilyRefs": ["Fam1_Captacion_QualificationForm", "Fam2_CRM_Pipelines", "Fam2_CRM_CustomFields", "Fam7_Operacion_Tasks"],
+      "proposedPipelines": [
+        {
+          "name": "Originacion y expediente de credito PyME",
+          "stages": ["Consulta inicial", "Pre-calificacion basica", "Expediente en integracion", "Expediente completo", "Analisis por entidad financiera", "Autorizacion/Disposicion", "Seguimiento renovacion"]
+        }
+      ],
+      "proposedCustomFields": ["tipo_financiamiento_requerido", "antiguedad_empresa_banda", "monto_solicitado_banda", "estado_expediente_checklist", "garantia_disponible_si_no"],
+      "proposedTags": ["precalificado_documental", "expediente_incompleto", "sensibilidad_confidencialidad", "elegible_refinanciamiento_futuro"],
+      "proposedHumanHandoffTriggers": ["Evaluacion de estados financieros o buro con consentimiento", "Comparacion vinculante de tasas, CAT o comisiones", "Negociacion de garantias o restructura"]
+    },
+    {
+      "snapshotRefId": "snapref-b2b-consulting-firm",
+      "applicableSectors": ["b2b_advisory_consulting_firm", "independent_commercial_consulting"],
+      "availabilityAssumed": false,
+      "installed": false,
+      "certified": false,
+      "p0CapabilityStatus": "not_run_in_commercial_subaccount",
+      "matriz220FamilyRefs": ["Fam1_Captacion_Forms", "Fam2_CRM_Pipelines", "Fam2_CRM_Calendars", "Fam3_Marketing_Nurture"],
+      "proposedPipelines": [
+        {
+          "name": "Diagnostico y proyectos consultivos B2B",
+          "stages": ["Contacto/Referido", "Filtro de encaje y rol", "Sesion diagnostica", "Propuesta fase 1 acotada", "Revision con socios/comite", "Proyecto activo", "Revision trimestral/expansion"]
+        }
+      ],
+      "proposedCustomFields": ["rol_decisor", "sponsor_ejecutivo", "dolor_operativo_declarado", "alcance_fase_1", "capacidad_equipo_requerida"],
+      "proposedTags": ["encaje_confirmado", "requiere_comite", "propuesta_enviada", "cliente_expansion_fase2"],
+      "proposedHumanHandoffTriggers": ["Definicion de alcance y entregables", "Negociacion de honorarios o confidencialidad (NDA)", "Evaluacion de capacidad real de entrega"]
+    },
+    {
+      "snapshotRefId": "snapref-clinic-healthcare-dual",
+      "applicableSectors": ["preventive_and_occupational_clinic", "dentistry_implants_rehab"],
+      "availabilityAssumed": false,
+      "installed": false,
+      "certified": false,
+      "p0CapabilityStatus": "not_run_in_commercial_subaccount",
+      "matriz220FamilyRefs": ["Fam1_Captacion_Routing", "Fam2_CRM_Pipelines", "Fam2_CRM_Calendars", "Fam3_Marketing_Reminders"],
+      "proposedPipelines": [
+        {
+          "name": "Pacientes particulares (B2C)",
+          "stages": ["Consulta inicial", "Orientacion de primera cita", "Valoracion agendada", "Asistio a valoracion", "Plan entregado", "Control preventivo periodico"]
+        },
+        {
+          "name": "Salud ocupacional y convenios empresa (B2B, solo si Mixed)",
+          "stages": ["Solicitud RH/EHS", "Numero de colaboradores y estudios", "Propuesta convenio", "Aprobacion empresa", "Jornada programada", "Renovacion anual"]
+        }
+      ],
+      "proposedCustomFields": ["ruta_paciente_o_empresa", "motivo_general_no_clinico", "sede_preferida", "colaboradores_estimados_b2b", "fecha_recordatorio_chequeo"],
+      "proposedTags": ["track_b2c_paciente", "track_b2b_convenio", "recordatorio_cita_consentido", "escalar_a_profesional_salud"],
+      "proposedHumanHandoffTriggers": ["Cualquier sintoma agudo, estudio clinico o pregunta medica", "Entrega de resultados o interpretacion clinica", "Cotizacion de convenio corporativo a medida"]
+    },
+    {
+      "snapshotRefId": "snapref-ecommerce-lifecycle",
+      "applicableSectors": ["ecommerce_consumable_repeat", "ecommerce_high_ticket_durable"],
+      "availabilityAssumed": false,
+      "installed": false,
+      "certified": false,
+      "p0CapabilityStatus": "not_run_in_commercial_subaccount",
+      "matriz220FamilyRefs": ["Fam1_Captacion_Forms", "Fam2_CRM_Tags", "Fam3_Marketing_Lifecycle", "Fam6_Comercio_CheckoutSync"],
+      "proposedPipelines": [
+        {
+          "name": "Recuperacion consultiva y ciclo poscompra",
+          "stages": ["Duda pre-compra / carrito pausado", "Aclaracion producto/envio", "Primera compra", "Confirmacion satisfaccion posentrega", "Ventana reposicion o accesorio complementario"]
+        }
+      ],
+      "proposedCustomFields": ["categoria_sku_interes", "modelo_recompra_o_unico", "ciclo_reposicion_dias", "duda_principal_precompra", "requiere_factura_o_volumen"],
+      "proposedTags": ["duda_envio_garantia", "carrito_recuperacion_consentida", "ventana_reposicion_activa", "cliente_recurrente"],
+      "proposedHumanHandoffTriggers": ["Reclamo de dano en envio o garantia", "Pedido por volumen/mayoreo", "Asesoria tecnica de compatibilidad o medidas"]
+    },
+    {
+      "snapshotRefId": "snapref-b2b-industrial-rfq",
+      "applicableSectors": ["industrial_corrugated_packaging"],
+      "availabilityAssumed": false,
+      "installed": false,
+      "certified": false,
+      "p0CapabilityStatus": "not_run_in_commercial_subaccount",
+      "matriz220FamilyRefs": ["Fam1_Captacion_Forms", "Fam2_CRM_Pipelines", "Fam2_CRM_CustomFields", "Fam5_Clientes_Reorder"],
+      "proposedPipelines": [
+        {
+          "name": "Cotizaciones RFQ y reposicion industrial",
+          "stages": ["RFQ recibida", "Ficha 4 parametros completa", "Muestra en validacion", "Cotizacion enviada", "Seguimiento tecnico", "Orden de compra", "Ciclo de reposicion"]
+        }
+      ],
+      "proposedCustomFields": ["medidas_internas", "carga_estiba", "volumen_lote", "requiere_entregas_parciales", "ciclo_reposicion_semanas"],
+      "proposedTags": ["rfq_incompleta", "muestra_solicitada", "cuenta_reposicion_activa"],
+      "proposedHumanHandoffTriggers": ["Ajuste de resistencia/calibre o calidad", "Negociacion de credito o entregas parciales"]
+    },
+    {
+      "snapshotRefId": "snapref-education-dual-track",
+      "applicableSectors": ["language_education_hybrid"],
+      "availabilityAssumed": false,
+      "installed": false,
+      "certified": false,
+      "p0CapabilityStatus": "not_run_in_commercial_subaccount",
+      "matriz220FamilyRefs": ["Fam1_Captacion_Routing", "Fam2_CRM_Pipelines", "Fam2_CRM_Calendars", "Fam3_Marketing_Reminders"],
+      "proposedPipelines": [
+        {
+          "name": "Alumnos particulares B2C",
+          "stages": ["Consulta redes/WA", "Ubicacion nivel", "Horario propuesto", "Inscripcion confirmada", "Seguimiento continuidad"]
+        },
+        {
+          "name": "Capacitacion corporativa B2B",
+          "stages": ["Solicitud empresa", "Alcance y participantes", "Propuesta con reportes", "Aprobacion interna", "Grupo activo", "Renovacion"]
+        }
+      ],
+      "proposedCustomFields": ["track_alumno_o_empresa", "nivel_estimado_mcer", "horario_disponible", "participantes_empresa"],
+      "proposedTags": ["track_b2c_alumno", "track_b2b_empresa", "prueba_nivel_pendiente"],
+      "proposedHumanHandoffTriggers": ["Entrevista oral de nivel", "Diseno de programa corporativo", "Menores de edad (consentimiento de tutor)"]
+    },
+    {
+      "snapshotRefId": "snapref-uncataloged-lean-core",
+      "applicableSectors": ["uncataloged_archetype"],
+      "availabilityAssumed": false,
+      "installed": false,
+      "certified": false,
+      "p0CapabilityStatus": "not_run_in_commercial_subaccount",
+      "matriz220FamilyRefs": ["Fam2_CRM_Pipelines", "Fam1_Captacion_Forms", "Fam7_Operacion_Tasks"],
+      "proposedPipelines": [
+        {
+          "name": "Control base de consultas y validacion de oferta",
+          "stages": ["Consulta recibida", "Alcance y encaje verificado", "Propuesta/Cita enviada", "Seguimiento fechado", "Cerrado / Aprendizaje"]
+        }
+      ],
+      "proposedCustomFields": ["origen_consulta", "tipo_solicitud_declarada", "alcance_confirmado", "fecha_proxima_accion"],
+      "proposedTags": ["subsector_por_confirmar", "seguimiento_con_permiso"],
+      "proposedHumanHandoffTriggers": ["Cotizacion a medida", "Excepciones tecnicas o normativas", "Confirmacion de subsector y terminos"]
+    }
+  ]
+}

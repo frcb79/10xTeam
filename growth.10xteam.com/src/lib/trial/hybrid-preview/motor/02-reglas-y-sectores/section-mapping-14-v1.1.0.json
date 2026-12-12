@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "dv-section-mapping/1.1",
+  "catalogVersion": "1.1.0",
+  "updatedAt": "2026-12-09",
+  "antiRepetitionPolicy": "Each of the 14 sections owns a distinct consulting lens and concrete artifact. No strategy sentence or action item may be duplicated across sections.",
+  "sections": [
+    {
+      "id": "s01",
+      "order": 1,
+      "uniqueEditorialLens": "Executive thesis, 2-3 non-obvious sector discoveries, declared-vs-inferred provenance, and top 3 economically ordered priorities.",
+      "title": { "es": "Resumen ejecutivo y prioridades", "en": "Executive summary and priorities" },
+      "clientValueAtBase": {
+        "es": "Lectura consultiva directa de tu sector, hallazgos poco evidentes, procedencia clara y tres prioridades ordenadas por impacto y viabilidad.",
+        "en": "Senior consultant read of your sector, non-obvious opportunities, clear provenance, and three priorities ranked by impact and feasibility."
+      },
+      "optionalEnrichment": { "questionId": "q1", "invalidatesSections": ["s01", "s05", "s11", "s13"] }
+    },
+    {
+      "id": "s02",
+      "order": 2,
+      "uniqueEditorialLens": "5-layer buyer decision architecture, objective scope/capacity filter (Anti-ICP), and strict B2C/B2B isolation when Mixed.",
+      "title": { "es": "Mapa del comprador ideal en 5 capas", "en": "5-layer ideal buyer map" },
+      "clientValueAtBase": {
+        "es": "Qué detona la compra, quién autoriza, qué frena la decisión, cómo compara y cómo evalúa valor en tu rubro.",
+        "en": "What triggers buying, who approves, what creates hesitation, how buyers compare, and how they weigh value in your sector."
+      },
+      "optionalEnrichment": { "questionId": "q2", "invalidatesSections": ["s02", "s03", "s04", "s12"] }
+    },
+    {
+      "id": "s03",
+      "order": 3,
+      "uniqueEditorialLens": "Concrete buyer decision tension portrait(s): internal thought, core fear, postponement pattern, and practical way to help first.",
+      "title": { "es": "Retrato de tu comprador real", "en": "Buyer decision dossier" },
+      "clientValueAtBase": {
+        "es": "La tensión concreta que vive quien decide contratarte (o dos retratos aislados si atiendes empresas y particulares).",
+        "en": "The concrete decision tension facing your buyer (or two isolated portraits when serving both consumers and businesses)."
+      },
+      "optionalEnrichment": { "questionId": "q3", "invalidatesSections": ["s03", "s04", "s12"] }
+    },
+    {
+      "id": "s04",
+      "order": 4,
+      "uniqueEditorialLens": "4 verifiable proof milestones bridging buyer skepticism to commitment, paired with concrete proof assets (not generic claims).",
+      "title": { "es": "Convicciones y pruebas que destraban el cierre", "en": "Proof milestones that unlock decisions" },
+      "clientValueAtBase": {
+        "es": "Las cuatro comprobaciones concretas que tu comprador necesita verificar antes de comprometerse y qué activo resuelve cada duda.",
+        "en": "The four concrete checks your buyer needs to verify before committing and which practical asset resolves each doubt."
+      },
+      "optionalEnrichment": { "questionId": "q4", "invalidatesSections": ["s04", "s07", "s10", "s12"] }
+    },
+    {
+      "id": "s05",
+      "order": 5,
+      "uniqueEditorialLens": "Weekly operating cadence contrast (Today vs Proposed inactive) plus explicit human-only boundaries respecting team capacity.",
+      "title": { "es": "Tu semana operativa: hoy vs propuesta", "en": "Your operating week: today vs proposed" },
+      "clientValueAtBase": {
+        "es": "Dónde se fuga tiempo comercial cada semana, qué parte mecánica conviene ordenar y qué decisiones deben seguir siendo humanas.",
+        "en": "Where commercial time leaks each week, what mechanical tracking should be simplified, and what must remain human."
+      },
+      "optionalEnrichment": { "questionId": "q5", "invalidatesSections": ["s05", "s06", "s11"] }
+    },
+    {
+      "id": "s06",
+      "order": 6,
+      "uniqueEditorialLens": "End-to-end 7-stage customer journey including sector-specific recurrence/preventive retention loop and contextual human handoff.",
+      "title": { "es": "Recorrido comercial y retención en 7 etapas", "en": "7-stage commercial and retention journey" },
+      "clientValueAtBase": {
+        "es": "Paso a paso desde el primer contacto hasta el cierre, seguimiento posventa o recurrencia y traspaso humano con contexto completo.",
+        "en": "Step-by-step path from first contact to close, post-sale retention or recurrence loop, and contextual human handoff."
+      },
+      "optionalEnrichment": { "questionId": "q6", "invalidatesSections": ["s06", "s09", "s11", "s13"] }
+    },
+    {
+      "id": "s07",
+      "order": 7,
+      "uniqueEditorialLens": "Verifiable operational differentiator, pricing/value transparency framing (K07), and bounded low-risk entry step.",
+      "title": { "es": "Diferenciador demostrable y primer paso seguro", "en": "Verifiable differentiator and low-risk first step" },
+      "clientValueAtBase": {
+        "es": "Cómo destacar por hechos verificables de tu entrega —sin adjetivos vacíos— y qué oferta de entrada reduce fricción al decidir.",
+        "en": "How to stand out through verifiable delivery facts—without empty superlatives—and which bounded first step lowers risk."
+      },
+      "optionalEnrichment": { "questionId": "q7", "invalidatesSections": ["s07", "s12"] }
+    },
+    {
+      "id": "s08",
+      "order": 8,
+      "uniqueEditorialLens": "Deterministic code-calculated editable economic scenario with strict currency/cohort/margin discipline.",
+      "title": { "es": "Escenario económico editable", "en": "Editable economic scenario" },
+      "clientValueAtBase": {
+        "es": "Calculadora determinista editable para explorar sensibilidad por cohorte aislada y moneda real, sin cifras inventadas ni promesas.",
+        "en": "Deterministic editable calculator to test isolated-cohort sensitivity in real currency, with zero invented figures or guarantees."
+      },
+      "optionalEnrichment": { "questionId": null, "invalidatesSections": ["s08"] }
+    },
+    {
+      "id": "s09",
+      "order": 9,
+      "uniqueEditorialLens": "Functional operating modules + Snapshot reference blueprint boundaries (explicitly uncertified, zero invented tool savings).",
+      "title": { "es": "Arquitectura funcional y módulos propuestos", "en": "Proposed functional architecture and modules" },
+      "clientValueAtBase": {
+        "es": "Qué piezas operativas necesita tu modelo (pipeline, campos sectoriales, recordatorios, control de base) sin asumir herramientas ni ahorros.",
+        "en": "Which operating modules fit your model (pipeline, sector fields, reminders, baseline tracking) without guessing current spend or savings."
+      },
+      "optionalEnrichment": { "questionId": "q9", "invalidatesSections": ["s09", "s11"] }
+    },
+    {
+      "id": "s10",
+      "order": 10,
+      "uniqueEditorialLens": "Demand generation & buyer-readiness content/outreach map across 4 stages, anchored to sector demand sources and recurrence.",
+      "title": { "es": "Fuentes de demanda y contenido por madurez", "en": "Demand sources and readiness content map" },
+      "clientValueAtBase": {
+        "es": "Cómo atraer y educar tanto a quien busca hoy como a cuentas futuras o dormidas en tu sector, sin dispersar canales.",
+        "en": "How to attract and educate both ready-now buyers and future or dormant accounts in your sector without spreading thin."
+      },
+      "optionalEnrichment": { "questionId": "q10", "invalidatesSections": ["s10", "s11", "s12"] }
+    },
+    {
+      "id": "s11",
+      "order": 11,
+      "uniqueEditorialLens": "5 concrete, sector-named commercial deliverables mapped directly to priorities (all inactive drafts until approved).",
+      "title": { "es": "Activos comerciales propuestos", "en": "Proposed commercial assets" },
+      "clientValueAtBase": {
+        "es": "Cinco piezas concretas de tu industria listas para priorizar —del diagnóstico de entrada al sistema de reactivación o recurrencia.",
+        "en": "Five concrete industry-specific pieces ready to prioritize—from entry checklist to reactivation or recurring plan."
+      },
+      "optionalEnrichment": { "questionId": "q11", "invalidatesSections": ["s01", "s05", "s11", "s13"] }
+    },
+    {
+      "id": "s12",
+      "order": 12,
+      "uniqueEditorialLens": "5 ready-to-review communication drafts (WhatsApp, email, social post, objection answer, 30s script) in 4 tones, using real sector scenes.",
+      "title": { "es": "Borradores reales de comunicación", "en": "Tailored communication drafts" },
+      "clientValueAtBase": {
+        "es": "Ejemplos concretos de mensajes, correo, publicación, manejo de objeción y guion adaptados a tu sector; borradores revisables, no enviados.",
+        "en": "Concrete message, email, post, objection-handling, and short-script drafts tailored to your sector; reviewable drafts only, never sent."
+      },
+      "optionalEnrichment": { "questionId": "q12", "invalidatesSections": ["s12"] }
+    },
+    {
+      "id": "s13",
+      "order": 13,
+      "uniqueEditorialLens": "Phased 12-month execution & compounding roadmap synchronized with active priority, including 30-day minimal validation test (K08).",
+      "title": { "es": "Hoja de ruta y prueba mínima de 12 meses", "en": "12-month roadmap and minimal validation test" },
+      "clientValueAtBase": {
+        "es": "Secuencia por etapas con prueba mínima de 30 días, criterio de validación con evidencia y evolución futura hacia Nivel 3.",
+        "en": "Staged milestones with a 30-day minimal validation test, evidence criteria, and future Level 3 progression."
+      },
+      "optionalEnrichment": { "questionId": "q13", "invalidatesSections": ["s13"] }
+    },
+    {
+      "id": "s14",
+      "order": 14,
+      "uniqueEditorialLens": "Transparent next-step conditions separating free diagnostic from 5 mandatory pre-trial operational gates (Growth base & Scale proposal).",
+      "title": { "es": "Condiciones reales de preparación y planes", "en": "Real setup conditions and plans" },
+      "clientValueAtBase": {
+        "es": "Transparencia total sobre qué requiere activar tu cuenta real antes del trial de 14 días, sin compromisos ocultos ni automatizaciones encendidas.",
+        "en": "Full transparency on what real account setup requires before your 14-day trial starts, with zero hidden commitments or active automations."
+      },
+      "optionalEnrichment": { "questionId": null, "invalidatesSections": ["s14"] }
+    }
+  ]
+}

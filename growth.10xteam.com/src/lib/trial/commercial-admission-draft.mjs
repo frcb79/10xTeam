@@ -1,11 +1,13 @@
 import {createHash,randomBytes} from 'node:crypto';
-import {fail,unavailable,normalize,uuid} from './commercial-admission-budget.mjs';
+import {fail,unavailable,normalize,uuid,hex} from './commercial-admission-budget.mjs';
 import {verifiedRegistration} from './registration-profile.mjs';
 import {validateCommercialProgress} from './commercial-draft-core.mjs';
+import {buildHybridScopeId,buildScopedFieldDigests,reconcileHybridContext} from './hybrid-preview/hybrid-context.mjs';
 const pattern=/^[A-Za-z0-9_-]{43}$/;
 const digest=(kind,token)=>createHash('sha256').update('10xteam/admission/v2/'+kind+'\0'+token).digest('hex');
 export function newAdmissionSecrets(){const token=randomBytes(32).toString('base64url');return {token,sessionHash:digest('session',token),draftHash:digest('draft',randomBytes(32).toString('base64url'))};}
-export function createAdmissionDraft({rpc,reserve}){
+export function createAdmissionDraft({rpc,reserve,hybridContextKey=''}){
+ const hasHybridKey=typeof hybridContextKey==='string'&&hex.test(hybridContextKey);
  async function call(name,args){let r;try{r=await rpc(name,args);}catch{unavailable();}if(!r||r.error||!Object.hasOwn(r,'data'))unavailable();return r.data;}
  function hash(token){if(typeof token!=='string'||!pattern.test(token))fail(401,'registration_required');return digest('session',token);}
  async function scope(token,op){const h=hash(token),a=await call('growth_resolve_admission',{p_session_hash:h});if(a===null)fail(401,'registration_required');if(!a||!uuid.test(a.leadId??'')||!normalize(a.email)||!['growth','scale',''].includes(a.plan)||!['growth','scale','multi','solo','neutral'].includes(a.intent))unavailable();await reserve(op,{leadId:a.leadId,sessionHash:h});return {a,h};}
@@ -16,7 +18,33 @@ export function createAdmissionDraft({rpc,reserve}){
   if(d.answers.step6){if(normalize(d.answers.step6.ownerEmail)!==a.email)fail(status===400?403:409,'email_mismatch');d.answers.step6.ownerEmail=a.email;}
   return d;
  }
+ function parseRecoveredProgress(r,a){
+  if(r.emailVerified!==true||r.plan!==a.plan||r.intent!==a.intent)unavailable();
+  let registration;try{registration=verifiedRegistration(r);}catch{unavailable();}
+  const context={plan:a.plan,intent:a.intent,email:a.email,emailVerified:true,registration};
+  if(r.found===false&&r.version===0)return {found:false,version:0,...context};
+  if(r.found!==true||!Number.isSafeInteger(r.version)||r.version<1)unavailable();
+  const d=checked({answers:r.answers,lang:r.lang,plan:r.plan,intent:r.intent,consent:true,currentStep:r.currentStep,completedSteps:r.completedSteps,websiteUrl:r.websiteUrl},a,409);
+  if(d.currentStep!==r.currentStep||JSON.stringify(d.completedSteps)!==JSON.stringify(r.completedSteps))fail(409,'invalid_progress');
+  return {found:true,version:r.version,...context,currentStep:d.currentStep,completedSteps:d.completedSteps,websiteUrl:d.websiteUrl,answers:d.answers,lang:d.commercial.lang};
+ }
+ async function recoverHybridStored(h,version){
+  const r=accepted(await call('growth_admission_hybrid_context',{p_session_hash:h,p_action:'recover',p_source_version:version,p_expected_revision:null,p_payload:null}));
+  if(r.found===false&&r.revision===0)return {found:false,revision:0};
+  if(r.found!==true||!Number.isSafeInteger(r.revision)||r.revision<1||!r.confirmedHashes||typeof r.confirmedHashes!=='object'||Array.isArray(r.confirmedHashes)||!r.optionalAnswers||typeof r.optionalAnswers!=='object'||Array.isArray(r.optionalAnswers))unavailable();
+  return {found:true,sourceVersion:r.sourceVersion,revision:r.revision,confirmedHashes:r.confirmedHashes,optionalAnswers:r.optionalAnswers};
+ }
+ function buildHybridHandle(a,version,stored){
+  if(!hasHybridKey)return {enabled:false};
+  const scopeId=buildHybridScopeId(a);
+  return {
+   enabled:true,
+   stored,
+   reconcile:(fields)=>stored?.found===true?reconcileHybridContext(stored,fields,version,{key:hybridContextKey,scopeId}):null
+  };
+ }
  return {
+  hybridPersistenceEnabled:hasHybridKey,
   async saveProgress(token,version,input){
    if(!Number.isSafeInteger(version)||version<0||version>=2147483647)fail(400,'invalid_version');
    const {a,h}=await scope(token,'save'),d=checked(input,a,400);
@@ -24,16 +52,53 @@ export function createAdmissionDraft({rpc,reserve}){
    if(d.currentStep!==input.currentStep||JSON.stringify(d.completedSteps)!==JSON.stringify(input.completedSteps))fail(400,'invalid_progress');
    const r=accepted(await action(h,'save_progress',version,d));if(r.saved!==true||r.version!==version+1)unavailable();return {saved:true,version:r.version};
   },
+  async saveProgressWithHybrid(token,version,input){
+   if(!Number.isSafeInteger(version)||version<0||version>=2147483647)fail(400,'invalid_version');
+   const {a,h}=await scope(token,'save'),d=checked(input,a,400);
+   if(d.currentStep!==input.currentStep||JSON.stringify(d.completedSteps)!==JSON.stringify(input.completedSteps))fail(400,'invalid_progress');
+   const r=accepted(await action(h,'save_progress',version,d));if(r.saved!==true||r.version!==version+1)unavailable();
+   const saved={saved:true,version:r.version};
+   const progress={found:true,version:r.version,plan:a.plan,intent:a.intent,email:a.email,emailVerified:true,currentStep:d.currentStep,completedSteps:d.completedSteps,websiteUrl:d.websiteUrl,answers:d.answers,lang:d.commercial.lang};
+   if(!hasHybridKey)return {saved,progress,hybrid:{enabled:false}};
+   try{
+    const stored=await recoverHybridStored(h,r.version);
+    return {saved,progress,hybrid:buildHybridHandle(a,r.version,stored)};
+   }catch{
+    // Draft write already committed at r.version: never report rollback or force blind retry.
+    return {saved,progress,hybrid:{enabled:true,recoveryDegraded:true}};
+   }
+  },
   async recoverProgress(token){
    const {a,h}=await scope(token,'recover'),r=accepted(await action(h,'recover_progress'));
-   if(r.emailVerified!==true||r.plan!==a.plan||r.intent!==a.intent)unavailable();
-   let registration;try{registration=verifiedRegistration(r);}catch{unavailable();}
-   const context={plan:a.plan,intent:a.intent,email:a.email,emailVerified:true,registration};
-   if(r.found===false&&r.version===0)return {found:false,version:0,...context};
-   if(r.found!==true||!Number.isSafeInteger(r.version)||r.version<1)unavailable();
-   const d=checked({answers:r.answers,lang:r.lang,plan:r.plan,intent:r.intent,consent:true,currentStep:r.currentStep,completedSteps:r.completedSteps,websiteUrl:r.websiteUrl},a,409);
-   if(d.currentStep!==r.currentStep||JSON.stringify(d.completedSteps)!==JSON.stringify(r.completedSteps))fail(409,'invalid_progress');
-   return {found:true,version:r.version,...context,currentStep:d.currentStep,completedSteps:d.completedSteps,websiteUrl:d.websiteUrl,answers:d.answers,lang:d.commercial.lang};
+   return parseRecoveredProgress(r,a);
+  },
+  async recoverProgressWithHybrid(token){
+   const {a,h}=await scope(token,'recover'),r=accepted(await action(h,'recover_progress'));
+   const progress=parseRecoveredProgress(r,a);
+   if(!hasHybridKey)return {progress,hybrid:{enabled:false}};
+   try{
+    const stored=await recoverHybridStored(h,progress.version);
+    return {progress,hybrid:buildHybridHandle(a,progress.version,stored)};
+   }catch{
+    return {progress,hybrid:{enabled:true,recoveryDegraded:true}};
+   }
+  },
+  async saveHybridContext(token,sourceVersion,revision,{confirmed,optionalAnswers,extractFields}){
+   if(!hasHybridKey)fail(501,'persistence_not_enabled');
+   if(!Number.isSafeInteger(sourceVersion)||sourceVersion<0||sourceVersion>=2147483647||!Number.isSafeInteger(revision)||revision<0||revision>=2147483646)fail(400,'invalid_answers');
+   if(!Array.isArray(confirmed)||typeof extractFields!=='function')fail(400,'invalid_confirmation');
+   const {a,h}=await scope(token,'save');
+   const rDraft=accepted(await action(h,'recover_progress'));
+   const progress=parseRecoveredProgress(rDraft,a);
+   if(progress.version!==sourceVersion)fail(409,'session_conflict');
+   const fields=extractFields(progress);
+   if(confirmed.length>fields.length||new Set(confirmed).size!==confirmed.length||confirmed.some(id=>!fields.some(f=>f.id===id)))fail(400,'invalid_confirmation');
+   const scopeId=buildHybridScopeId(a);
+   const allDigests=buildScopedFieldDigests(fields,{key:hybridContextKey,scopeId});
+   const confirmedHashes=Object.fromEntries(confirmed.map(id=>[id,allDigests[id]]));
+   const r=accepted(await call('growth_admission_hybrid_context',{p_session_hash:h,p_action:'save',p_source_version:progress.version,p_expected_revision:revision,p_payload:{confirmedHashes,optionalAnswers}}));
+   if(r.saved!==true||!Number.isSafeInteger(r.revision)||r.revision<1||r.revision<revision||r.revision>revision+1)unavailable();
+   return {saved:true,sourceVersion:progress.version,revision:r.revision,progress};
   },
   async recoverStrategyReview(token,sourceVersion){
    const {h}=await scope(token,'recover');

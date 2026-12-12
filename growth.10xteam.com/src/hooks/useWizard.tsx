@@ -143,7 +143,7 @@ function sanitizePersistedState(parsed: WizardState): WizardState {
   };
 }
 
-export function WizardProvider({ children, liveTools = false, websiteAnalysis = false, commercialPreview = false, admissionLab = false }: { children: React.ReactNode; liveTools?: boolean; websiteAnalysis?: boolean; commercialPreview?: boolean; admissionLab?: boolean }) {
+export function WizardProvider({ children, liveTools = false, websiteAnalysis = false, commercialPreview = false, admissionLab = false, hybridPreviewLab = false }: { children: React.ReactNode; liveTools?: boolean; websiteAnalysis?: boolean; commercialPreview?: boolean; admissionLab?: boolean; hybridPreviewLab?: boolean }) {
   const [state, dispatch] = useReducer((current:WizardState, action:WizardAction) => {
     const next=wizardReducer(current,action);
     if(!admissionLab)return next;
@@ -268,7 +268,7 @@ export function WizardProvider({ children, liveTools = false, websiteAnalysis = 
     },
   };
 
-  return <WizardContext.Provider value={value}>{admissionLab?<AdmissionProgressBoundary admission={admission} state={state} reopen={()=>dispatch({type:"SET_STATUS",payload:"in_progress"})}>{children}</AdmissionProgressBoundary>:children}</WizardContext.Provider>;
+  return <WizardContext.Provider value={value}>{admissionLab?<AdmissionProgressBoundary admission={admission} state={state} hybridPreviewLab={hybridPreviewLab} reopen={()=>dispatch({type:"SET_STATUS",payload:"in_progress"})}>{children}</AdmissionProgressBoundary>:children}</WizardContext.Provider>;
 }
 
 export function useWizard(): WizardContextValue {

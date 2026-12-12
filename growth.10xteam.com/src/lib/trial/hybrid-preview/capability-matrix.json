@@ -1,0 +1,526 @@
+[
+  {
+    "case": "Bruma",
+    "opportunity": "Recurrencia preventiva",
+    "capabilities": [
+      {
+        "id_capacidad": "V11-F022",
+        "capacidad": "Perfiles de contacto, etiquetas y listas inteligentes",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Registro por equipo validado; intervalo técnico y canal autorizado; no asumir objeto personalizado",
+        "indicador_propuesto": "Visitas con próxima revisión acordada / visitas ejecutadas"
+      },
+      {
+        "id_capacidad": "V11-F030",
+        "capacidad": "Embudos comerciales con etapas y valor monetario",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Registro por equipo validado; intervalo técnico y canal autorizado; no asumir objeto personalizado",
+        "indicador_propuesto": "Visitas con próxima revisión acordada / visitas ejecutadas"
+      },
+      {
+        "id_capacidad": "V11-F033",
+        "capacidad": "Disponibilidad, reservas online y agenda de equipo",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Registro por equipo validado; intervalo técnico y canal autorizado; no asumir objeto personalizado",
+        "indicador_propuesto": "Visitas con próxima revisión acordada / visitas ejecutadas"
+      },
+      {
+        "id_capacidad": "V11-F098",
+        "capacidad": "Disparadores por eventos, condiciones y esperas",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Registro por equipo validado; intervalo técnico y canal autorizado; no asumir objeto personalizado",
+        "indicador_propuesto": "Visitas con próxima revisión acordada / visitas ejecutadas"
+      },
+      {
+        "id_capacidad": "V11-F099",
+        "capacidad": "Seguimientos, notificaciones y actualización CRM",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Registro por equipo validado; intervalo técnico y canal autorizado; no asumir objeto personalizado",
+        "indicador_propuesto": "Visitas con próxima revisión acordada / visitas ejecutadas"
+      },
+      {
+        "id_capacidad": "V11-F100",
+        "capacidad": "Disparadores por fechas clave (cumpleaños, renovaciones, vencimientos)",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Registro por equipo validado; intervalo técnico y canal autorizado; no asumir objeto personalizado",
+        "indicador_propuesto": "Visitas con próxima revisión acordada / visitas ejecutadas"
+      }
+    ]
+  },
+  {
+    "case": "Bruma",
+    "opportunity": "Adquisición B2B",
+    "capabilities": [
+      {
+        "id_capacidad": "V11-F010",
+        "capacidad": "Constructor visual y páginas de captación",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Capacidad disponible; fuente lícita de contactos; F197 opcional",
+        "indicador_propuesto": "Oportunidades calificadas / solicitudes"
+      },
+      {
+        "id_capacidad": "V11-F015",
+        "capacidad": "Formularios multipaso y encuestas de calificación",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Capacidad disponible; fuente lícita de contactos; F197 opcional",
+        "indicador_propuesto": "Oportunidades calificadas / solicitudes"
+      },
+      {
+        "id_capacidad": "V11-F016",
+        "capacidad": "Campos personalizados, lógica condicional y envío al CRM",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Capacidad disponible; fuente lícita de contactos; F197 opcional",
+        "indicador_propuesto": "Oportunidades calificadas / solicitudes"
+      },
+      {
+        "id_capacidad": "V11-F024",
+        "capacidad": "Empresas y cuentas B2B vinculadas a contactos",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Capacidad disponible; fuente lícita de contactos; F197 opcional",
+        "indicador_propuesto": "Oportunidades calificadas / solicitudes"
+      },
+      {
+        "id_capacidad": "V11-F030",
+        "capacidad": "Embudos comerciales con etapas y valor monetario",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Capacidad disponible; fuente lícita de contactos; F197 opcional",
+        "indicador_propuesto": "Oportunidades calificadas / solicitudes"
+      },
+      {
+        "id_capacidad": "V11-F064",
+        "capacidad": "Editor visual de email con bloques y edición de texto en línea",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Capacidad disponible; fuente lícita de contactos; F197 opcional",
+        "indicador_propuesto": "Oportunidades calificadas / solicitudes"
+      },
+      {
+        "id_capacidad": "V11-F070",
+        "capacidad": "Programación de campañas*",
+        "oferta_growth_historica": "✓ *",
+        "oferta_scale_historica": "✓ *",
+        "dependencias": "Capacidad disponible; fuente lícita de contactos; F197 opcional",
+        "indicador_propuesto": "Oportunidades calificadas / solicitudes"
+      },
+      {
+        "id_capacidad": "V11-F197",
+        "capacidad": "Prospección premium (auditorías y enriquecimiento externo)*",
+        "oferta_growth_historica": "Opcional*",
+        "oferta_scale_historica": "Opcional*",
+        "dependencias": "Capacidad disponible; fuente lícita de contactos; F197 opcional",
+        "indicador_propuesto": "Oportunidades calificadas / solicitudes"
+      }
+    ]
+  },
+  {
+    "case": "Bruma",
+    "opportunity": "Productividad atención",
+    "capabilities": [
+      {
+        "id_capacidad": "V11-F057",
+        "capacidad": "Tareas CRM con responsables y fechas límite",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Base de conocimiento verificada; escalamiento urgente humano; IA y canal con condiciones",
+        "indicador_propuesto": "Minutos manuales por solicitud"
+      },
+      {
+        "id_capacidad": "V11-F060",
+        "capacidad": "Web chat, correo electrónico y SMS en bandeja*",
+        "oferta_growth_historica": "✓ *",
+        "oferta_scale_historica": "✓ *",
+        "dependencias": "Base de conocimiento verificada; escalamiento urgente humano; IA y canal con condiciones",
+        "indicador_propuesto": "Minutos manuales por solicitud"
+      },
+      {
+        "id_capacidad": "V11-F062",
+        "capacidad": "Historial unificado y asignación de conversaciones",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Base de conocimiento verificada; escalamiento urgente humano; IA y canal con condiciones",
+        "indicador_propuesto": "Minutos manuales por solicitud"
+      },
+      {
+        "id_capacidad": "V11-F105",
+        "capacidad": "Respuestas automáticas con base de conocimiento*",
+        "oferta_growth_historica": "✓ *",
+        "oferta_scale_historica": "✓ *",
+        "dependencias": "Base de conocimiento verificada; escalamiento urgente humano; IA y canal con condiciones",
+        "indicador_propuesto": "Minutos manuales por solicitud"
+      },
+      {
+        "id_capacidad": "V11-F106",
+        "capacidad": "Calificación, agendamiento y escalamiento a humano*",
+        "oferta_growth_historica": "✓ *",
+        "oferta_scale_historica": "✓ *",
+        "dependencias": "Base de conocimiento verificada; escalamiento urgente humano; IA y canal con condiciones",
+        "indicador_propuesto": "Minutos manuales por solicitud"
+      },
+      {
+        "id_capacidad": "V11-F107",
+        "capacidad": "Enrutamiento inteligente por intención y contexto*",
+        "oferta_growth_historica": "✓ *",
+        "oferta_scale_historica": "✓ *",
+        "dependencias": "Base de conocimiento verificada; escalamiento urgente humano; IA y canal con condiciones",
+        "indicador_propuesto": "Minutos manuales por solicitud"
+      },
+      {
+        "id_capacidad": "V11-F099",
+        "capacidad": "Seguimientos, notificaciones y actualización CRM",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Base de conocimiento verificada; escalamiento urgente humano; IA y canal con condiciones",
+        "indicador_propuesto": "Minutos manuales por solicitud"
+      }
+    ]
+  },
+  {
+    "case": "Bruma",
+    "opportunity": "Órdenes de servicio (futuro opcional)",
+    "capabilities": [
+      {
+        "id_capacidad": "V11-F182",
+        "capacidad": "Órdenes de trabajo, presupuestos y asignación técnica*",
+        "oferta_growth_historica": "Opcional*",
+        "oferta_scale_historica": "Elegible*",
+        "dependencias": "Elegibilidad Field Services, derechos del plan y costo pendientes",
+        "indicador_propuesto": "Tiempo administrativo por visita"
+      },
+      {
+        "id_capacidad": "V11-F183",
+        "capacidad": "Visitas, rutas compatibles, checklists y tiempos*",
+        "oferta_growth_historica": "Opcional*",
+        "oferta_scale_historica": "Elegible*",
+        "dependencias": "Elegibilidad Field Services, derechos del plan y costo pendientes",
+        "indicador_propuesto": "Tiempo administrativo por visita"
+      },
+      {
+        "id_capacidad": "V11-F184",
+        "capacidad": "Facturación interna y cobro al terminar servicio*",
+        "oferta_growth_historica": "Opcional*",
+        "oferta_scale_historica": "Elegible*",
+        "dependencias": "Elegibilidad Field Services, derechos del plan y costo pendientes",
+        "indicador_propuesto": "Tiempo administrativo por visita"
+      }
+    ]
+  },
+  {
+    "case": "Cumbre",
+    "opportunity": "Particulares",
+    "capabilities": [
+      {
+        "id_capacidad": "V11-F010",
+        "capacidad": "Constructor visual y páginas de captación",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Inventario, agenda y condiciones de cotización verificadas; escalamiento a asesor",
+        "indicador_propuesto": "Pruebas de manejo asistidas / agendadas"
+      },
+      {
+        "id_capacidad": "V11-F015",
+        "capacidad": "Formularios multipaso y encuestas de calificación",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Inventario, agenda y condiciones de cotización verificadas; escalamiento a asesor",
+        "indicador_propuesto": "Pruebas de manejo asistidas / agendadas"
+      },
+      {
+        "id_capacidad": "V11-F030",
+        "capacidad": "Embudos comerciales con etapas y valor monetario",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Inventario, agenda y condiciones de cotización verificadas; escalamiento a asesor",
+        "indicador_propuesto": "Pruebas de manejo asistidas / agendadas"
+      },
+      {
+        "id_capacidad": "V11-F033",
+        "capacidad": "Disponibilidad, reservas online y agenda de equipo",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Inventario, agenda y condiciones de cotización verificadas; escalamiento a asesor",
+        "indicador_propuesto": "Pruebas de manejo asistidas / agendadas"
+      },
+      {
+        "id_capacidad": "V11-F034",
+        "capacidad": "Confirmaciones, reprogramación y cobros compatibles",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Inventario, agenda y condiciones de cotización verificadas; escalamiento a asesor",
+        "indicador_propuesto": "Pruebas de manejo asistidas / agendadas"
+      },
+      {
+        "id_capacidad": "V11-F099",
+        "capacidad": "Seguimientos, notificaciones y actualización CRM",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Inventario, agenda y condiciones de cotización verificadas; escalamiento a asesor",
+        "indicador_propuesto": "Pruebas de manejo asistidas / agendadas"
+      },
+      {
+        "id_capacidad": "V11-F106",
+        "capacidad": "Calificación, agendamiento y escalamiento a humano*",
+        "oferta_growth_historica": "✓ *",
+        "oferta_scale_historica": "✓ *",
+        "dependencias": "Inventario, agenda y condiciones de cotización verificadas; escalamiento a asesor",
+        "indicador_propuesto": "Pruebas de manejo asistidas / agendadas"
+      }
+    ]
+  },
+  {
+    "case": "Cumbre",
+    "opportunity": "Flotillas",
+    "capabilities": [
+      {
+        "id_capacidad": "V11-F024",
+        "capacidad": "Empresas y cuentas B2B vinculadas a contactos",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Separar segmentos; decisores y requisitos; prospección premium opcional",
+        "indicador_propuesto": "Propuestas empresariales con próxima acción / propuestas"
+      },
+      {
+        "id_capacidad": "V11-F032",
+        "capacidad": "Múltiples pipelines por línea de negocio o sucursal",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Separar segmentos; decisores y requisitos; prospección premium opcional",
+        "indicador_propuesto": "Propuestas empresariales con próxima acción / propuestas"
+      },
+      {
+        "id_capacidad": "V11-F046",
+        "capacidad": "Plantillas, cotizaciones PDF y datos desde el CRM",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Separar segmentos; decisores y requisitos; prospección premium opcional",
+        "indicador_propuesto": "Propuestas empresariales con próxima acción / propuestas"
+      },
+      {
+        "id_capacidad": "V11-F057",
+        "capacidad": "Tareas CRM con responsables y fechas límite",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Separar segmentos; decisores y requisitos; prospección premium opcional",
+        "indicador_propuesto": "Propuestas empresariales con próxima acción / propuestas"
+      },
+      {
+        "id_capacidad": "V11-F064",
+        "capacidad": "Editor visual de email con bloques y edición de texto en línea",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Separar segmentos; decisores y requisitos; prospección premium opcional",
+        "indicador_propuesto": "Propuestas empresariales con próxima acción / propuestas"
+      },
+      {
+        "id_capacidad": "V11-F197",
+        "capacidad": "Prospección premium (auditorías y enriquecimiento externo)*",
+        "oferta_growth_historica": "Opcional*",
+        "oferta_scale_historica": "Opcional*",
+        "dependencias": "Separar segmentos; decisores y requisitos; prospección premium opcional",
+        "indicador_propuesto": "Propuestas empresariales con próxima acción / propuestas"
+      }
+    ]
+  },
+  {
+    "case": "Cumbre",
+    "opportunity": "Posventa",
+    "capabilities": [
+      {
+        "id_capacidad": "V11-F022",
+        "capacidad": "Perfiles de contacto, etiquetas y listas inteligentes",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Fecha y consentimiento verificables; no prometer renovación",
+        "indicador_propuesto": "Servicios agendados desde cartera elegible / contactos elegibles"
+      },
+      {
+        "id_capacidad": "V11-F088",
+        "capacidad": "Solicitudes de reseña y monitoreo de opiniones",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Fecha y consentimiento verificables; no prometer renovación",
+        "indicador_propuesto": "Servicios agendados desde cartera elegible / contactos elegibles"
+      },
+      {
+        "id_capacidad": "V11-F100",
+        "capacidad": "Disparadores por fechas clave (cumpleaños, renovaciones, vencimientos)",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Fecha y consentimiento verificables; no prometer renovación",
+        "indicador_propuesto": "Servicios agendados desde cartera elegible / contactos elegibles"
+      },
+      {
+        "id_capacidad": "V11-F099",
+        "capacidad": "Seguimientos, notificaciones y actualización CRM",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Fecha y consentimiento verificables; no prometer renovación",
+        "indicador_propuesto": "Servicios agendados desde cartera elegible / contactos elegibles"
+      },
+      {
+        "id_capacidad": "V11-F150",
+        "capacidad": "Tableros nativos de ventas, embudos y actividad",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Fecha y consentimiento verificables; no prometer renovación",
+        "indicador_propuesto": "Servicios agendados desde cartera elegible / contactos elegibles"
+      }
+    ]
+  },
+  {
+    "case": "Senda",
+    "opportunity": "Captación por segmento",
+    "capabilities": [
+      {
+        "id_capacidad": "V11-F010",
+        "capacidad": "Constructor visual y páginas de captación",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Materiales, alcance técnico y prueba de desempeño confirmados por humano",
+        "indicador_propuesto": "Solicitudes con alcance suficiente / solicitudes"
+      },
+      {
+        "id_capacidad": "V11-F015",
+        "capacidad": "Formularios multipaso y encuestas de calificación",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Materiales, alcance técnico y prueba de desempeño confirmados por humano",
+        "indicador_propuesto": "Solicitudes con alcance suficiente / solicitudes"
+      },
+      {
+        "id_capacidad": "V11-F016",
+        "capacidad": "Campos personalizados, lógica condicional y envío al CRM",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Materiales, alcance técnico y prueba de desempeño confirmados por humano",
+        "indicador_propuesto": "Solicitudes con alcance suficiente / solicitudes"
+      },
+      {
+        "id_capacidad": "V11-F030",
+        "capacidad": "Embudos comerciales con etapas y valor monetario",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Materiales, alcance técnico y prueba de desempeño confirmados por humano",
+        "indicador_propuesto": "Solicitudes con alcance suficiente / solicitudes"
+      },
+      {
+        "id_capacidad": "V11-F106",
+        "capacidad": "Calificación, agendamiento y escalamiento a humano*",
+        "oferta_growth_historica": "✓ *",
+        "oferta_scale_historica": "✓ *",
+        "dependencias": "Materiales, alcance técnico y prueba de desempeño confirmados por humano",
+        "indicador_propuesto": "Solicitudes con alcance suficiente / solicitudes"
+      }
+    ]
+  },
+  {
+    "case": "Senda",
+    "opportunity": "Prescriptores",
+    "capabilities": [
+      {
+        "id_capacidad": "V11-F024",
+        "capacidad": "Empresas y cuentas B2B vinculadas a contactos",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Hipótesis de canal; consentimiento y reglas de contacto; F197 opcional",
+        "indicador_propuesto": "Proyectos calificados por prescriptor activo"
+      },
+      {
+        "id_capacidad": "V11-F030",
+        "capacidad": "Embudos comerciales con etapas y valor monetario",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Hipótesis de canal; consentimiento y reglas de contacto; F197 opcional",
+        "indicador_propuesto": "Proyectos calificados por prescriptor activo"
+      },
+      {
+        "id_capacidad": "V11-F057",
+        "capacidad": "Tareas CRM con responsables y fechas límite",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Hipótesis de canal; consentimiento y reglas de contacto; F197 opcional",
+        "indicador_propuesto": "Proyectos calificados por prescriptor activo"
+      },
+      {
+        "id_capacidad": "V11-F064",
+        "capacidad": "Editor visual de email con bloques y edición de texto en línea",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Hipótesis de canal; consentimiento y reglas de contacto; F197 opcional",
+        "indicador_propuesto": "Proyectos calificados por prescriptor activo"
+      },
+      {
+        "id_capacidad": "V11-F070",
+        "capacidad": "Programación de campañas*",
+        "oferta_growth_historica": "✓ *",
+        "oferta_scale_historica": "✓ *",
+        "dependencias": "Hipótesis de canal; consentimiento y reglas de contacto; F197 opcional",
+        "indicador_propuesto": "Proyectos calificados por prescriptor activo"
+      },
+      {
+        "id_capacidad": "V11-F197",
+        "capacidad": "Prospección premium (auditorías y enriquecimiento externo)*",
+        "oferta_growth_historica": "Opcional*",
+        "oferta_scale_historica": "Opcional*",
+        "dependencias": "Hipótesis de canal; consentimiento y reglas de contacto; F197 opcional",
+        "indicador_propuesto": "Proyectos calificados por prescriptor activo"
+      }
+    ]
+  },
+  {
+    "case": "Senda",
+    "opportunity": "Cotizaciones y seguimiento",
+    "capabilities": [
+      {
+        "id_capacidad": "V11-F046",
+        "capacidad": "Plantillas, cotizaciones PDF y datos desde el CRM",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Capacidad de instalación y precios aprobados; humano valida cotización",
+        "indicador_propuesto": "Propuestas con próxima acción / propuestas"
+      },
+      {
+        "id_capacidad": "V11-F057",
+        "capacidad": "Tareas CRM con responsables y fechas límite",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Capacidad de instalación y precios aprobados; humano valida cotización",
+        "indicador_propuesto": "Propuestas con próxima acción / propuestas"
+      },
+      {
+        "id_capacidad": "V11-F098",
+        "capacidad": "Disparadores por eventos, condiciones y esperas",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Capacidad de instalación y precios aprobados; humano valida cotización",
+        "indicador_propuesto": "Propuestas con próxima acción / propuestas"
+      },
+      {
+        "id_capacidad": "V11-F099",
+        "capacidad": "Seguimientos, notificaciones y actualización CRM",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Capacidad de instalación y precios aprobados; humano valida cotización",
+        "indicador_propuesto": "Propuestas con próxima acción / propuestas"
+      },
+      {
+        "id_capacidad": "V11-F150",
+        "capacidad": "Tableros nativos de ventas, embudos y actividad",
+        "oferta_growth_historica": "✓",
+        "oferta_scale_historica": "✓",
+        "dependencias": "Capacidad de instalación y precios aprobados; humano valida cotización",
+        "indicador_propuesto": "Propuestas con próxima acción / propuestas"
+      }
+    ]
+  }
+]
