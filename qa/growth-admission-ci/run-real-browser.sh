@@ -54,15 +54,84 @@ for secret in "$QA_SERVICE_ROLE_KEY" "$GROWTH_ADMISSION_CHALLENGE_KEY" "$GROWTH_
  if grep -rFq -- "$secret" .next/static; then echo 'Unexpected server secret in browser build'; exit 1; fi
 done
 pid=""
-cleanup_server() { if [ -n "${pid:-}" ]; then kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; pid=""; fi; }
-trap cleanup_server EXIT
-npm run start -- --hostname localhost --port 3102 > "$work/browser-server.log" 2>&1 &
-pid=$!
-for i in $(seq 1 40); do
- if curl --fail --silent http://localhost:3102/admission -o /dev/null; then break; fi
- sleep 1
-done
-curl --fail --silent http://localhost:3102/admission -o /dev/null
+active_port=""
+port_listening() {
+ python3 - "$1" <<'PY'
+import socket, sys
+port = int(sys.argv[1])
+for family, host in ((socket.AF_INET, '127.0.0.1'), (socket.AF_INET6, '::1')):
+ try:
+  with socket.socket(family, socket.SOCK_STREAM) as s:
+   s.settimeout(0.3)
+   if s.connect_ex((host, port)) == 0:
+    sys.exit(0)
+ except OSError:
+  pass
+sys.exit(1)
+PY
+}
+stop_server() {
+ local strict="${1:-true}"
+ if [ -n "${pid:-}" ]; then
+  pkill -TERM -P "$pid" 2>/dev/null || true
+  kill -TERM "$pid" 2>/dev/null || true
+  for _ in $(seq 1 20); do
+   if ! kill -0 "$pid" 2>/dev/null; then break; fi
+   sleep 0.5
+  done
+  if kill -0 "$pid" 2>/dev/null; then
+   pkill -KILL -P "$pid" 2>/dev/null || true
+   kill -KILL "$pid" 2>/dev/null || true
+  fi
+  wait "$pid" 2>/dev/null || true
+  if [ "$strict" = true ] && kill -0 "$pid" 2>/dev/null; then
+   echo "FAIL server pid $pid still alive after stop"
+   exit 1
+  fi
+  pid=""
+ fi
+ if [ -n "${active_port:-}" ]; then
+  for _ in $(seq 1 20); do
+   if ! port_listening "$active_port"; then break; fi
+   sleep 0.5
+  done
+  if [ "$strict" = true ] && port_listening "$active_port"; then
+   echo "FAIL port $active_port still listening after server stop"
+   exit 1
+  fi
+  if [ "$strict" = true ]; then
+   echo "PASS server stopped and port $active_port released"
+  fi
+  active_port=""
+ fi
+}
+start_server() {
+ local port="$1"
+ local log_file="$2"
+ if port_listening "$port"; then
+  echo "FAIL port $port already in use before server start"
+  exit 1
+ fi
+ test -f node_modules/next/dist/bin/next
+ node node_modules/next/dist/bin/next start --hostname localhost --port "$port" > "$log_file" 2>&1 &
+ pid=$!
+ active_port="$port"
+ for _ in $(seq 1 40); do
+  if ! kill -0 "$pid" 2>/dev/null; then
+   echo "FAIL server on port $port exited prematurely"
+   tail -40 "$log_file" | sed -E 's/\?[^ ]*//g' || true
+   exit 1
+  fi
+  if curl --fail --silent "http://localhost:$port/admission" -o /dev/null; then break; fi
+  sleep 1
+ done
+ kill -0 "$pid"
+ curl --fail --silent "http://localhost:$port/admission" -o /dev/null
+ echo "PASS server started directly on localhost:$port (pid=$pid active)"
+}
+trap 'stop_server false' EXIT
+
+start_server 3102 "$work/browser-server.log"
 # Probe the real HTTP boundary before creating accounts. An invalid JSON object
 # on the correct origin must reach validation; a foreign origin must be denied; partial-preview must stay closed (409) when hybrid flag is unset.
 node --input-type=module <<'JS'
@@ -84,41 +153,30 @@ if ! node scripts/qa-wizard-real-browser.mjs; then
  exit 1
 fi
 echo 'PASS existing real browser regression with hybrid OFF'
-cleanup_server
+stop_server true
 
-# S3 certification phase A: hybrid flag ON, GROWTH_HYBRID_CONTEXT_KEY UNSET -> fail-closed 501
+# S3 certification phase A: hybrid flag ON, GROWTH_HYBRID_CONTEXT_KEY UNSET -> fail-closed 501 (independent port 3103)
 export GROWTH_ADMISSION_LAB_EMAILS="s3-nokey@example.invalid,s3-bruma-reopen@example.invalid,s3-bruma-exit@example.invalid,s3-cumbre-exit@example.invalid,s3-senda-exit@example.invalid,s3-iso-a@example.invalid,s3-iso-b@example.invalid,s3-cumbre-profile@example.invalid,s3-vague@example.invalid,s3-mobile-en@example.invalid"
 export GROWTH_HYBRID_OFFLINE_LAB_ENABLED=true
 export QA_HYBRID_ROOT=http://localhost:3103
 unset GROWTH_HYBRID_CONTEXT_KEY
-npm run start -- --hostname localhost --port 3103 > "$work/hybrid-nokey-server.log" 2>&1 &
-pid=$!
-for i in $(seq 1 40); do
- if curl --fail --silent http://localhost:3103/admission -o /dev/null; then break; fi
- sleep 1
-done
-curl --fail --silent http://localhost:3103/admission -o /dev/null
+start_server 3103 "$work/hybrid-nokey-server.log"
 if ! node scripts/qa-hybrid-s3-real-browser.mjs --mode=no-key; then
  grep -E '^( (GET|POST) /|Error: (admission_disabled|admission_unavailable))' "$work/hybrid-nokey-server.log" | tail -40 | sed -E 's/\?[^ ]*//g' || true
  exit 1
 fi
-cleanup_server
+stop_server true
 
-# S3 certification phase B: hybrid flag ON + ephemeral per-run GROWTH_HYBRID_CONTEXT_KEY (separate from challenge & budget keys)
+# S3 certification phase B: hybrid flag ON + ephemeral per-run GROWTH_HYBRID_CONTEXT_KEY (independent port 3104)
 export GROWTH_HYBRID_CONTEXT_KEY="$(openssl rand -hex 32)"
 test "$GROWTH_HYBRID_CONTEXT_KEY" != "$GROWTH_ADMISSION_CHALLENGE_KEY"
 test "$GROWTH_HYBRID_CONTEXT_KEY" != "$GROWTH_ADMISSION_BUDGET_KEY"
 if grep -rFq -- "$GROWTH_HYBRID_CONTEXT_KEY" .next/static; then echo 'Unexpected HMAC key in browser build'; exit 1; fi
-npm run start -- --hostname localhost --port 3103 > "$work/hybrid-full-server.log" 2>&1 &
-pid=$!
-for i in $(seq 1 40); do
- if curl --fail --silent http://localhost:3103/admission -o /dev/null; then break; fi
- sleep 1
-done
-curl --fail --silent http://localhost:3103/admission -o /dev/null
+export QA_HYBRID_ROOT=http://localhost:3104
+start_server 3104 "$work/hybrid-full-server.log"
 if ! node scripts/qa-hybrid-s3-real-browser.mjs --mode=full; then
  grep -E '^( (GET|POST) /|Error: (admission_disabled|admission_unavailable))' "$work/hybrid-full-server.log" | tail -60 | sed -E 's/\?[^ ]*//g' || true
  exit 1
 fi
-cleanup_server
+stop_server true
 echo 'PASS actual Next route integration + S3 hybrid certification in disposable local build'
