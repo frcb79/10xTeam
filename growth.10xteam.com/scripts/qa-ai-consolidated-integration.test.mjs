@@ -1177,7 +1177,19 @@ test('guardrail-rejected AI outputs NEVER reach client even when passing JSON Sc
         fetcher: async (_url, opts) =>
           new Promise((_, reject) => {
             calls += 1;
-            opts.signal.addEventListener('abort', () => reject(new Error('timeout_aborted')));
+            if (opts.signal?.aborted) {
+              reject(new Error('timeout_aborted'));
+              return;
+            }
+            const keepAlive = setTimeout(() => reject(new Error('mock_timeout_fallback')), 5_000);
+            opts.signal.addEventListener(
+              'abort',
+              () => {
+                clearTimeout(keepAlive);
+                reject(new Error('timeout_aborted'));
+              },
+              { once: true }
+            );
           }),
       }
     );
