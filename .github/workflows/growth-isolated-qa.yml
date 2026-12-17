@@ -33,6 +33,9 @@ jobs:
       - name: Hybrid preview S3 unit and contract tests (mocks/local only)
         working-directory: growth.10xteam.com
         run: node --test scripts/qa-hybrid-preview.test.mjs src/lib/trial/hybrid-preview/test-partial-preview.mjs
+      - name: Commercial integration, AI guardrails, non-blocking enrichment, and budget contracts (offline)
+        working-directory: growth.10xteam.com
+        run: node --test scripts/qa-commercial-integration.test.mjs scripts/qa-ai-pilot-lab.test.mjs scripts/qa-ai-consolidated-integration.test.mjs
       - name: Next.js build
         working-directory: growth.10xteam.com
         run: npm run build
@@ -80,6 +83,28 @@ jobs:
           node scripts/qa-wizard-browser.mjs
           node scripts/qa-wizard-full-browser.mjs
           node --import /tmp/growth-browser/growth.10xteam.com/node_modules/tsx/dist/loader.mjs scripts/qa-strategy-browser.mts
+      - name: Browser AI enrichment (35s/65s/120s), reload recovery, cancel & priority persistence (intercepted provider; no credentials)
+        working-directory: growth.10xteam.com
+        env:
+          VERCEL: "1"
+          VERCEL_ENV: preview
+          GROWTH_ADMISSION_LAB_ENABLED: "true"
+          GROWTH_ADMISSION_LAB_INGRESS_CERTIFIED: "true"
+          GROWTH_ADMISSION_LAB_EMAILS: fixture@example.invalid
+          GROWTH_HYBRID_OFFLINE_LAB_ENABLED: "true"
+          NEXT_PUBLIC_SUPABASE_URL: https://aaaaaaaaaaaaaaaaaaaa.supabase.co
+          GROWTH_ADMISSION_LAB_SUPABASE_URL: https://aaaaaaaaaaaaaaaaaaaa.supabase.co
+          QA_BROWSER_PORT: "3102"
+        run: |
+          set -euo pipefail
+          npm run start -- --hostname 127.0.0.1 --port 3102 > /tmp/growth-qa-ai-browser.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:3102/admission -o /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/qa-ai-enrichment-browser.mjs
   historical-strategy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -160,6 +185,14 @@ jobs:
         run: |
           psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/hybrid-context-checks.sql
           bash qa/growth-admission-ci/hybrid-context-concurrency.sh
+      - name: AI budget ledger (06), durable enrichment jobs (07), and preparation priorities (08) real PostgreSQL 16 checks, concurrency, rollback and reapply
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/ai-budget-ledger-checks.sql
+          bash qa/growth-admission-ci/ai-budget-ledger-concurrency.sh
+          psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/ai-enrichment-jobs-checks.sql
+          bash qa/growth-admission-ci/ai-enrichment-jobs-concurrency.sh
+          psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/preparation-priorities-checks.sql
+          bash qa/growth-admission-ci/preparation-priorities-concurrency.sh
   admission-local-auth:
     runs-on: ubuntu-latest
     timeout-minutes: 20

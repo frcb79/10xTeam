@@ -3,12 +3,14 @@ import {useEffect,useRef,useState} from "react";
 import type {ReviewInput,Goal} from "@/lib/trial/strategy-engine/review";
 import {formatMoneyRange,formatHoursRange,type OpportunityResult,type Currency} from "@/lib/utils/opportunity";
 type Proposal={opportunity:OpportunityResult|null;goal:Goal;target90Days:string;sourceVersion:number;digest:string|null;provisional?:boolean;recommendations:{id:string;title:string;rationale:string;action:string;metric:string;basis:string[]}[];modules:{id:string;required:boolean;proposal:string;technicalStatus:string}[];unknowns:{monthlyLeads:boolean;conversionPercent:boolean;channelResults:boolean;channels?:boolean;preferredContact?:boolean;flows?:boolean};saved:false;confirmed:false};
-export function StrategyPreviewPanel({lang,ticketCurrency="MXN",reopen}:{lang:"es"|"en";ticketCurrency?:Currency;reopen:()=>void}){
+export type StrategyReviewBridgeSummary={reviewed:boolean;revision:number;requiredChannels:ReviewInput["requiredChannels"];sharedSocialIdentity:boolean};
+export function StrategyPreviewPanel({lang,ticketCurrency="MXN",reopen,onReviewSummaryChange}:{lang:"es"|"en";ticketCurrency?:Currency;reopen:()=>void;onReviewSummaryChange?:(summary:StrategyReviewBridgeSummary)=>void}){
  const en=lang==="en",t=(es:string,english:string)=>en?english:es;
  const [form,setForm]=useState<ReviewInput>({goal:"leads",target90Days:"",bottleneck:"unknown",preserve:"",country:"MX",currency:ticketCurrency,timezone:"",budget:"unknown",monthlyLeads:null,conversionPercent:null,tools:"",channelResults:"",restrictions:"",calendarHosts:"",sharedSocialIdentity:false,requiredChannels:[]});
  const [explicit,setExplicit]=useState(false),[goalChosen,setGoalChosen]=useState(false),[proposal,setProposal]=useState<Proposal|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[direction,setDirection]=useState(""),[note,setNote]=useState(""),[reviewed,setReviewed]=useState(false);
  const [revision,setRevision]=useState(0),[loaded,setLoaded]=useState(false),[blocked,setBlocked]=useState(false);
  const inFlight=useRef(false);
+ useEffect(()=>{onReviewSummaryChange?.({reviewed,revision,requiredChannels:form.requiredChannels,sharedSocialIdentity:form.sharedSocialIdentity});},[reviewed,revision,form.requiredChannels,form.sharedSocialIdentity,onReviewSummaryChange]);
  useEffect(()=>{
   let alive=true;
   fetch("/api/wizard/strategy-preview",{method:"POST",cache:"no-store",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"recover_review"})}).then(async r=>{if(!r.ok)throw Error("recover");return r.json();}).then(data=>{

@@ -6,6 +6,8 @@ import { createAdmissionDraft } from "./commercial-admission-draft.mjs";
 import { createAdmissionAuth } from "./commercial-admission-auth.mjs";
 import { createCommercialOtp } from "./commercial-admission-otp.mjs";
 import { progressLabEnabled } from "./commercial-progress-http.mjs";
+import { createPostgresBudgetStore } from "./ai-pilot-lab/postgres-budget-store.mjs";
+import { createPostgresEnrichmentJobStore } from "./ai-pilot-lab/enrichment-job-store.mjs";
 
 export function admissionService(){
  if(!progressLabEnabled(process.env))throw new Error("admission_disabled");
@@ -20,6 +22,29 @@ export function admissionService(){
   reserve,rpc,now:Date.now,
   auth:createAdmissionAuth({client})
  });
- const hybridContextKey=process.env.GROWTH_HYBRID_OFFLINE_LAB_ENABLED==="true"?process.env.GROWTH_HYBRID_CONTEXT_KEY:undefined;
- return {otp,draft:createAdmissionDraft({rpc,reserve,hybridContextKey})};
+ const hybridEnabled=process.env.GROWTH_HYBRID_OFFLINE_LAB_ENABLED==="true";
+ const hybridContextKey=hybridEnabled?process.env.GROWTH_HYBRID_CONTEXT_KEY:undefined;
+ // P0-6: Wire real PostgreSQL RPC stores under strict triple-lock (commercial AI OFF by default!).
+ // Even if both server env flags are enabled, SQL 06 (`growth_ai_budget_reserve`) ALSO requires
+ // `commercial_execution_enabled = true` on the PostgreSQL policy row.
+ const commercialAiServerUnlocked=
+  process.env.GROWTH_AI_COMMERCIAL_ENABLED==="true"&&
+  process.env.GROWTH_AI_PG_BUDGET_MIGRATION_CERTIFIED==="true";
+ const aiBudgetStore=createPostgresBudgetStore({
+  rpc,
+  policyKey:process.env.GROWTH_AI_BUDGET_POLICY_KEY||"default_commercial",
+  commercialExecutionAllowed:commercialAiServerUnlocked,
+ });
+ const aiEnrichmentStore=createPostgresEnrichmentJobStore({rpc});
+ return {
+  otp,
+  draft:createAdmissionDraft({
+   rpc,
+   reserve,
+   hybridContextKey,
+   enablePreparationPriorities:hybridEnabled,
+  }),
+  aiBudgetStore,
+  aiEnrichmentStore,
+ };
 }

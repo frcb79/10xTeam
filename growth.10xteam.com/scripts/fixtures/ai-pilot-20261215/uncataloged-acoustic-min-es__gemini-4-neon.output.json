@@ -1,0 +1,2784 @@
+{
+  "schemaVersion": "dv-output/1.1",
+  "diagnosticId": "dv_854c3d5b3ae65c7f",
+  "revision": 1,
+  "inputVersion": 1,
+  "locale": "es",
+  "status": "preliminary",
+  "intelligenceLevel": "level_1_sector_intelligence",
+  "certaintyLevel": "exploratory_sector_hypothesis",
+  "generationMode": "batched_ai_assisted",
+  "engineMaturityNotice": "Generación híbrida de piloto controlado (google:gemini-4-neon) validada contra dv-output/1.1 y D1–D12; pendiente evaluación editorial humana ciega.",
+  "generatedAt": "2026-12-09T13:00:00-06:00",
+  "versions": {
+    "rulesCatalogVersion": "1.1.0",
+    "sectorCatalogVersion": "1.1.0",
+    "snapshotRefVersion": "1.1.0",
+    "copyTemplateVersion": "1.1.0",
+    "formulaVersion": "scenario-v2-editable",
+    "modelVersion": "google:gemini-4-neon"
+  },
+  "gateSeparation": {
+    "wizardSixStepGateSatisfied": false,
+    "operationalPreparationStarted": false,
+    "functionalReady": false,
+    "trialStarted": false,
+    "automationsActive": false,
+    "mandatoryPreTrialGatesCount": 5
+  },
+  "levelProgression": {
+    "currentLevel": "level_1",
+    "nextUnlockSummary": "Confirma el giro inferido y completa comprador, canales o preguntas opcionales para pasar a Nivel 2 personalizado.",
+    "level3FutureStatus": "future_post_launch_out_of_critical_path"
+  },
+  "diagnosticSufficiency": {
+    "outcome": "strategic_questions_with_purpose",
+    "hybridDiagnostic": true,
+    "sectionOutcomeCounts": {
+      "supported_personalized_recommendation": 1,
+      "sector_hypothesis_recommendation": 4,
+      "strategic_questions_with_purpose": 9,
+      "clarification_requested_contradiction": 0,
+      "human_consultative_escalation": 0
+    },
+    "withheldSectionsCount": 9,
+    "credibilityPrincipleNote": "La credibilidad tiene prioridad absoluta sobre la completitud: las recomendaciones se retienen cuando falta evidencia o hay contradicciones, priorizando solo las 3–5 preguntas de mayor impacto al inicio —jamás relleno genérico ni porcentajes de confianza inventados.",
+    "decisionBasis": {
+      "evidenceStatus": "declared_offer_uncataloged",
+      "sufficiencyStatus": "limited_high_withholding",
+      "coherenceStatus": "internally_coherent",
+      "relevanceStatus": "verified_business_model_fit",
+      "inventedConfidencePctUsed": false
+    },
+    "initialPriorityQuestions": [
+      {
+        "priorityRank": 1,
+        "questionId": "sq_s01_line",
+        "primarySectionId": "s01",
+        "dimension": "profitability",
+        "question": "Dentro de «Fabricación e instalación a medida de paneles acústicos…», ¿qué producto o servicio específico deja hoy mayor margen bruto y menor desgaste operativo?",
+        "whatItUnlocks": "Identifica el verdadero núcleo rentable del negocio para priorizar donde realmente hay retorno y no solo volumen.",
+        "unlocksSections": [
+          "s01",
+          "s02",
+          "s04",
+          "s07",
+          "s08",
+          "s10",
+          "s11",
+          "s12"
+        ],
+        "priorityReason": "missing_critical_anchor + profitability_leverage + unlocks_6_pending_sections",
+        "avoidsAnsweredField": "unit_economics_margin"
+      },
+      {
+        "priorityRank": 2,
+        "questionId": "sq_s08_unit",
+        "primarySectionId": "s08",
+        "dimension": "profitability",
+        "question": "Para UN solo segmento aislado, ¿cuántas consultas calificadas, ventas cerradas y ticket promedio tienes en un mes normal?",
+        "whatItUnlocks": "Sustituye el ejemplo ilustrativo por tus números reales en tu moneda de cobro sin mezclar cohortes.",
+        "unlocksSections": [
+          "s08",
+          "s13"
+        ],
+        "priorityReason": "missing_critical_anchor + profitability_leverage",
+        "avoidsAnsweredField": "cohort_baseline_numbers"
+      },
+      {
+        "priorityRank": 3,
+        "questionId": "sq_s02_prof",
+        "primarySectionId": "s02",
+        "dimension": "opportunity",
+        "question": "¿Quién aprueba y paga realmente: personas particulares (B2C), empresas (B2B) o dos segmentos distintos?",
+        "whatItUnlocks": "Separa dinámicas de compra B2C y B2B para no mezclar embudos, guiones ni criterios de calificación.",
+        "unlocksSections": [
+          "s02",
+          "s03",
+          "s06",
+          "s08",
+          "s12"
+        ],
+        "priorityReason": "missing_critical_anchor + unlocks_4_pending_sections",
+        "avoidsAnsweredField": "answers.buyer.profile"
+      },
+      {
+        "priorityRank": 4,
+        "questionId": "sq_s03_trig",
+        "primarySectionId": "s03",
+        "dimension": "cause",
+        "question": "En tus últimas 5 ventas cerradas, ¿qué evento concreto hizo que el comprador dejara de postergar y decidiera contratar?",
+        "whatItUnlocks": "Sustituye supuestos teóricos por el detonador real que convierte interés tibio en urgencia de compra.",
+        "unlocksSections": [
+          "s03",
+          "s04",
+          "s10",
+          "s12"
+        ],
+        "priorityReason": "missing_critical_anchor + unlocks_4_pending_sections",
+        "avoidsAnsweredField": "answers.motivation"
+      }
+    ],
+    "questionGovernance": {
+      "maxInitialVisibleQuestions": 5,
+      "initialVisibleQuestionsCount": 4,
+      "totalLibraryQuestionsCount": 28,
+      "deferredLibraryCount": 24,
+      "progressiveUnlockEnabled": true,
+      "questionsAreMandatory": false,
+      "demonstrationPurposeNote": "Estas 3–5 preguntas estratégicas no son obligatorias: demuestran cómo analizaríamos tu negocio. Nunca añaden una etapa obligatoria; puedes conocer nuestra capacidad consultiva sin completar el Wizard, completar el Wizard para un diagnóstico personalizado o realizar una reunión donde nosotros capturemos la información.",
+      "prioritizationCriteria": [
+        "dependencies",
+        "missing_critical_info",
+        "profitability",
+        "sections_unlocked"
+      ],
+      "internalQuestionLibrary": {
+        "clientVisible": false,
+        "deferredQuestions": [
+          {
+            "libraryRank": 1,
+            "questionId": "sq_s01_ind",
+            "primarySectionId": "s01",
+            "dimension": "priority",
+            "question": "¿Qué giro o problema específico concentra la mayoría de tus ventas repetibles?",
+            "whatItUnlocks": "Elimina la ambigüedad sectorial para ajustar detonadores, objeciones y canales a tu mercado real.",
+            "unlocksSections": [
+              "s01",
+              "s02",
+              "s03",
+              "s04",
+              "s07",
+              "s10",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "answers.offer.industry"
+          },
+          {
+            "libraryRank": 2,
+            "questionId": "sq_s05_hand",
+            "primarySectionId": "s05",
+            "dimension": "capacity",
+            "question": "¿Cómo registras y das seguimiento hoy a cada consulta desde el primer contacto hasta el cierre (chats, hojas o CRM)?",
+            "whatItUnlocks": "Muestra dónde se enfrían oportunidades cada semana y asegura proponer hábitos compatibles con tu operación real.",
+            "unlocksSections": [
+              "s05",
+              "s06",
+              "s09"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "answers.handling"
+          },
+          {
+            "libraryRank": 3,
+            "questionId": "sq_s05_ch",
+            "primarySectionId": "s05",
+            "dimension": "cause",
+            "question": "¿Por cuáles 1 o 2 canales llegan hoy tus solicitudes más rentables?",
+            "whatItUnlocks": "Enfoca el orden semanal en las fuentes que ya generan negocio antes de abrir canales nuevos.",
+            "unlocksSections": [
+              "s05",
+              "s06",
+              "s10"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "answers.channels"
+          },
+          {
+            "libraryRank": 4,
+            "questionId": "sq_s02_badfit",
+            "primarySectionId": "s02",
+            "dimension": "profitability",
+            "question": "¿Qué tipo de solicitud te quita hoy más horas de cotización pero casi nunca cierra o deja muy poco margen?",
+            "whatItUnlocks": "Permite diseñar filtros objetivos de encaje que protegen tu tiempo comercial.",
+            "unlocksSections": [
+              "s02",
+              "s05",
+              "s11"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "anti_icp_reality"
+          },
+          {
+            "libraryRank": 5,
+            "questionId": "sq_s07_step",
+            "primarySectionId": "s07",
+            "dimension": "profitability",
+            "question": "¿Qué primer paso pequeño y acotado (revisión, muestra o diagnóstico) puede probar un cliente cauteloso sin afectar tu margen?",
+            "whatItUnlocks": "Diseña una oferta de entrada segura que acelera confianza y protege la rentabilidad.",
+            "unlocksSections": [
+              "s07",
+              "s11",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "low_risk_entry_step"
+          },
+          {
+            "libraryRank": 6,
+            "questionId": "sq_s08_margin",
+            "primarySectionId": "s08",
+            "dimension": "profitability",
+            "question": "¿En qué banda aproximada de margen bruto (tras costos directos de entrega) opera esa línea?",
+            "whatItUnlocks": "Evita impulsar ventas que deterioren flujo de caja o no paguen su costo comercial.",
+            "unlocksSections": [
+              "s08",
+              "s10"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "gross_margin_band"
+          },
+          {
+            "libraryRank": 7,
+            "questionId": "sq_s06_rep",
+            "primarySectionId": "s06",
+            "dimension": "profitability",
+            "question": "¿Tus clientes actuales vuelven a comprar, renuevan o recomiendan, y cada cuánto tiempo aproximadamente?",
+            "whatItUnlocks": "Define si tu mayor palanca económica está en recurrencia/reposición o en referidos y compras complementarias.",
+            "unlocksSections": [
+              "s06",
+              "s10",
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "repeat_cycle_truth"
+          },
+          {
+            "libraryRank": 8,
+            "questionId": "sq_s01_cap",
+            "primarySectionId": "s01",
+            "dimension": "capacity",
+            "question": "¿Cuántos clientes o proyectos nuevos puede entregar realmente tu operación al mes sin degradar calidad?",
+            "whatItUnlocks": "Evita recomendar campañas o metas de captación que superen tu capacidad real de entrega.",
+            "unlocksSections": [
+              "s05",
+              "s10",
+              "s11",
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "delivery_capacity"
+          },
+          {
+            "libraryRank": 9,
+            "questionId": "sq_s02_role",
+            "primarySectionId": "s02",
+            "dimension": "cause",
+            "question": "Cuando una oportunidad se detiene antes de cerrar, ¿qué persona o área adicional suele frenar la autorización?",
+            "whatItUnlocks": "Revela decisores ocultos o influenciadores clave para preparar pruebas que destraben el cierre.",
+            "unlocksSections": [
+              "s02",
+              "s03",
+              "s04",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "decision_committee"
+          },
+          {
+            "libraryRank": 10,
+            "questionId": "sq_s03_fear",
+            "primarySectionId": "s03",
+            "dimension": "consequence",
+            "question": "¿Qué consecuencia concreta teme sufrir tu cliente si elige al proveedor equivocado?",
+            "whatItUnlocks": "Descubre el riesgo real que tu primer paso y tus mensajes deben neutralizar antes de cotizar.",
+            "unlocksSections": [
+              "s03",
+              "s04",
+              "s07",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "primary_buyer_fear"
+          },
+          {
+            "libraryRank": 11,
+            "questionId": "sq_s05_time",
+            "primarySectionId": "s05",
+            "dimension": "capacity",
+            "question": "¿Qué tarea comercial repetitiva consume hoy más horas cada semana (cotizar, perseguir respuestas o llamadas sin encaje)?",
+            "whatItUnlocks": "Identifica el paso mecánico exacto que conviene simplificar primero sin perder trato humano.",
+            "unlocksSections": [
+              "s05",
+              "s09",
+              "s11"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "weekly_time_leak"
+          },
+          {
+            "libraryRank": 12,
+            "questionId": "sq_s04_obj",
+            "primarySectionId": "s04",
+            "dimension": "cause",
+            "question": "¿Cuál es la duda o reclamo más frecuente que frena a tus prospectos justo antes de aceptar una cotización o cita?",
+            "whatItUnlocks": "Permite crear un activo de prueba puntual que desarme la objeción real en vez de folletos genéricos.",
+            "unlocksSections": [
+              "s04",
+              "s07",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "primary_objection"
+          },
+          {
+            "libraryRank": 13,
+            "questionId": "sq_s09_tools",
+            "primarySectionId": "s09",
+            "dimension": "capacity",
+            "question": "¿Qué herramientas, hojas o software ya paga y usa activamente tu equipo cada semana?",
+            "whatItUnlocks": "Evita recomendar herramientas duplicadas o inventar ahorros antes de auditar lo que ya funciona.",
+            "unlocksSections": [
+              "s09",
+              "s11"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "current_stack_reality"
+          },
+          {
+            "libraryRank": 14,
+            "questionId": "sq_s09_own",
+            "primarySectionId": "s09",
+            "dimension": "capacity",
+            "question": "¿Quién en tu equipo podría actualizar el seguimiento diariamente sin frenar la entrega operativa?",
+            "whatItUnlocks": "Asegura que los módulos propuestos sean sostenibles en la práctica.",
+            "unlocksSections": [
+              "s09",
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "crm_owner_capacity"
+          },
+          {
+            "libraryRank": 15,
+            "questionId": "sq_s04_proof",
+            "primarySectionId": "s04",
+            "dimension": "opportunity",
+            "question": "¿Qué evidencia comprobable de tu trabajo (muestra, reporte técnico, garantía escrita o proceso) genera confianza más rápido hoy?",
+            "whatItUnlocks": "Ancla la persuasión en pruebas reales verificables y elimina adjetivos vacíos.",
+            "unlocksSections": [
+              "s04",
+              "s07",
+              "s11"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "verifiable_proof_asset"
+          },
+          {
+            "libraryRank": 16,
+            "questionId": "sq_s07_diff",
+            "primarySectionId": "s07",
+            "dimension": "opportunity",
+            "question": "¿Qué paso concreto de tu operación cumples mejor que el promedio y el cliente puede comprobar por sí mismo?",
+            "whatItUnlocks": "Construye un diferenciador creíble basado en hechos verificables y no en superlativos vacíos.",
+            "unlocksSections": [
+              "s07",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "operational_differentiator"
+          },
+          {
+            "libraryRank": 17,
+            "questionId": "sq_s11_cap",
+            "primarySectionId": "s11",
+            "dimension": "capacity",
+            "question": "¿Qué pieza comercial concreta podría revisar tu equipo y usar frente a clientes en los próximos 7 días?",
+            "whatItUnlocks": "Alinea los entregables a tu velocidad real de ejecución.",
+            "unlocksSections": [
+              "s11",
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "asset_execution_speed"
+          },
+          {
+            "libraryRank": 18,
+            "questionId": "sq_s12_reg",
+            "primarySectionId": "s12",
+            "dimension": "consequence",
+            "question": "¿Existen normas sectoriales, permisos o límites de garantía que debamos respetar en toda comunicación pública?",
+            "whatItUnlocks": "Evita borradores que incumplan regulación local o comprometan legalmente al negocio.",
+            "unlocksSections": [
+              "s12",
+              "s07"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "regulatory_copy_bounds"
+          },
+          {
+            "libraryRank": 19,
+            "questionId": "sq_s13_cad",
+            "primarySectionId": "s13",
+            "dimension": "capacity",
+            "question": "¿Puede el titular dedicar 15–30 minutos semanales a revisar conteos reales durante el piloto de 30 días?",
+            "whatItUnlocks": "Confirma disciplina mínima de ejecución antes de planear hitos a 60 y 90 días.",
+            "unlocksSections": [
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "review_cadence_capacity"
+          },
+          {
+            "libraryRank": 20,
+            "questionId": "sq_s10_ally",
+            "primarySectionId": "s10",
+            "dimension": "opportunity",
+            "question": "¿Qué negocios o profesionales no competidores atienden a tu mismo comprador justo antes de que te necesite?",
+            "whatItUnlocks": "Descubre alianzas referenciales de alta confianza que suelen superar a la publicidad fría.",
+            "unlocksSections": [
+              "s10",
+              "s11"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "referral_allies"
+          },
+          {
+            "libraryRank": 21,
+            "questionId": "sq_s12_words",
+            "primarySectionId": "s12",
+            "dimension": "cause",
+            "question": "¿Con qué palabras exactas describen tus mejores clientes el problema que les resolviste?",
+            "whatItUnlocks": "Permite redactar mensajes auténticos en el lenguaje real del comprador en lugar de textos genéricos.",
+            "unlocksSections": [
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "verbatim_buyer_language"
+          },
+          {
+            "libraryRank": 22,
+            "questionId": "sq_s06_cycle",
+            "primarySectionId": "s06",
+            "dimension": "consequence",
+            "question": "¿Cuántos días pasan normalmente entre la primera consulta y el cierre, y en qué paso se enfrían más prospectos?",
+            "whatItUnlocks": "Ajusta el ritmo de seguimiento y traspaso humano a tu ciclo comercial real en vez de imponer plazos genéricos.",
+            "unlocksSections": [
+              "s06",
+              "s11",
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "sales_cycle_dropoff"
+          },
+          {
+            "libraryRank": 23,
+            "questionId": "sq_s11_goal",
+            "primarySectionId": "s11",
+            "dimension": "priority",
+            "question": "En los próximos 30 días, ¿qué te genera mayor impacto económico: cerrar consultas abiertas, reactivar clientes previos o atraer nuevos?",
+            "whatItUnlocks": "Define el único activo comercial prioritario a construir primero sin saturar al equipo.",
+            "unlocksSections": [
+              "s11",
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "answers.goal"
+          },
+          {
+            "libraryRank": 24,
+            "questionId": "sq_s13_obs",
+            "primarySectionId": "s13",
+            "dimension": "priority",
+            "question": "Si solo pudieras destrabar UN cuello de botella en 30 días, ¿cuál aliviaría más tu ingreso o tu carga operativa?",
+            "whatItUnlocks": "Fija la prueba mínima de 30 días sobre la restricción con mayor impacto económico.",
+            "unlocksSections": [
+              "s13",
+              "s01"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "answers.obstacle"
+          }
+        ]
+      }
+    },
+    "commercialAlternatives": [
+      {
+        "alternativeId": "explore_consultative_capability",
+        "label": "Conocer nuestra capacidad consultiva sin completar el Wizard",
+        "description": "Conoce cómo analizamos tu sector, compradores y prioridades comerciales sin llenar formularios ni responder preguntas obligatorias (sin activar trial ni automatizaciones).",
+        "requiresCompletingQuestions": false,
+        "activatesTrialOrAutomation": false
+      },
+      {
+        "alternativeId": "complete_wizard_personalized",
+        "label": "Completar el Wizard para obtener tu diagnóstico personalizado",
+        "description": "Completa opcionalmente los 7 grupos base o responde 3–5 datos prioritarios de forma progresiva para personalizar recomendaciones a tu modelo comercial (nunca obligatorio).",
+        "requiresCompletingQuestions": false,
+        "activatesTrialOrAutomation": false
+      },
+      {
+        "alternativeId": "assisted_discovery_meeting",
+        "label": "Realizar una reunión donde un especialista de 10xteam capture la información por ti",
+        "description": "Conversa directamente con un especialista de 10xteam que realiza el levantamiento consultivo, aclara tensiones y captura la información por ti sin llenar formularios (sin activar trial ni automatizaciones).",
+        "requiresCompletingQuestions": false,
+        "activatesTrialOrAutomation": false
+      }
+    ]
+  },
+  "businessContext": {
+    "businessName": "Taller Acústico Senda",
+    "buyerProfile": "unknown",
+    "commercialModelKey": "uncataloged_bespoke_project_fabrication",
+    "industryDisplay": "Fabricación e instalación a medida (subsector no catalogado — hipótesis operativa)",
+    "sectorId": "uncataloged_custom_fabrication",
+    "classificationProvenance": "uncataloged_archetype_hypothesis",
+    "offerSufficiency": {
+      "sufficient": true,
+      "reasonCode": "offer_identifiable",
+      "matchedSignals": [
+        "fabricacion",
+        "instalacion",
+        "medida",
+        "paneles",
+        "acusticos",
+        "artesanales",
+        "madera",
+        "estudios"
+      ]
+    },
+    "researchStatus": "not_cataloged_archetype_hypothesis",
+    "publicCompanyInfoStatus": "not_queried",
+    "websiteProvided": false,
+    "segments": [],
+    "contradictionsDetected": []
+  },
+  "facts": [
+    {
+      "id": "fact_business_name",
+      "key": "businessName",
+      "label": "Nombre del negocio",
+      "value": "Taller Acústico Senda",
+      "status": "declared",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_offer",
+      "key": "answers.offer.description",
+      "label": "Oferta declarada",
+      "value": "Fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes",
+      "status": "declared",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_industry",
+      "key": "answers.offer.industry",
+      "label": "Industria declarada",
+      "value": null,
+      "status": "unknown",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_buyer_profile",
+      "key": "answers.buyer.profile",
+      "label": "Perfil de comprador",
+      "value": "unknown",
+      "status": "unknown",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_goal",
+      "key": "answers.goal",
+      "label": "Objetivo comercial",
+      "value": "unknown",
+      "status": "unknown",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_obstacle",
+      "key": "answers.obstacle",
+      "label": "Principal freno",
+      "value": "unknown",
+      "status": "unknown",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_channels",
+      "key": "answers.channels",
+      "label": "Canales activos",
+      "value": null,
+      "status": "unknown",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_handling",
+      "key": "answers.handling",
+      "label": "Atención actual",
+      "value": "unknown",
+      "status": "unknown",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_website",
+      "key": "websiteUrl",
+      "label": "Sitio web público",
+      "value": null,
+      "status": "unknown",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_input_01",
+      "kind": "input",
+      "sourceRef": "User Intake dv-intake/0.1 (Taller Acústico Senda)",
+      "retrievedAt": "2026-12-09T13:00:00-06:00",
+      "region": "user_declared",
+      "summary": "Respuestas directas declaradas en los 7 grupos base (web opcional, sin preguntas obligatorias nuevas).",
+      "url": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "clm_s01_fact",
+      "sectionId": "s01",
+      "text": "Taller Acústico Senda declaró la oferta: Fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes.",
+      "category": "fact",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": null,
+      "scope": "Taller Acústico Senda",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-GOV-002"
+      ]
+    },
+    {
+      "id": "clm_s01_rec",
+      "sectionId": "s01",
+      "text": "Incluso sin una ficha sectorial preexistente, un negocio de fabricación e instalación a medida por proyecto alrededor de fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes gana ordenando el levantamiento técnico inicial, demostrando acabados/especificaciones verificables antes del anticipo y dando seguimiento ligado al calendario real del proyecto.",
+      "category": "hypothesis",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Hipótesis consultiva de trabajo por validar en conversaciones reales.",
+      "scope": "Taller Acústico Senda",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-P11-001",
+        "R-S01-001"
+      ]
+    },
+    {
+      "id": "clm_s02_hyp",
+      "sectionId": "s02",
+      "text": "Hipótesis operativa (fabricación e instalación a medida por proyecto): una adecuación de espacio, fecha de apertura o problema funcional concreto lleva al cliente a buscar fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes.",
+      "category": "hypothesis",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Las dimensiones del comprador requieren validación en las próximas 5–10 consultas.",
+      "scope": "uncataloged_custom_fabrication",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S02-001",
+        "R-S02-003"
+      ]
+    },
+    {
+      "id": "clm_s03_hyp",
+      "sectionId": "s03",
+      "text": "«Necesito que fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes quede exacto en acabados y desempeño, pero me preocupa dar un anticipo sin certeza de medidas, fijación ni fecha real de entrega.»",
+      "category": "hypothesis",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Hipótesis ilustrativa de tensión de compra — no es entrevista grabada.",
+      "scope": "uncataloged_custom_fabrication",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S03-001"
+      ]
+    },
+    {
+      "id": "clm_s04_rec",
+      "sectionId": "s04",
+      "text": "Hacer las preguntas exactas de dimensiones y montaje demuestra oficio técnico.",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Una señal aislada nunca prueba certeza de compra.",
+      "scope": "Taller Acústico Senda",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S04-001",
+        "R-P11-006"
+      ]
+    },
+    {
+      "id": "clm_s05_rec",
+      "sectionId": "s05",
+      "text": "Formulario de 3 parámetros registrando espacio, objetivo y fecha meta.",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Flujo propuesto inactivo hasta aprobación; respeta capacidad real.",
+      "scope": "Taller Acústico Senda",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S05-001",
+        "R-P11-005"
+      ]
+    },
+    {
+      "id": "clm_s06_rec",
+      "sectionId": "s06",
+      "text": "Registra consulta con tipo de espacio, origen y responsable.",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Recorrido propuesto únicamente — cero automatizaciones activas.",
+      "scope": "Taller Acústico Senda",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S06-001",
+        "R-P11-008"
+      ]
+    },
+    {
+      "id": "clm_s07_hyp",
+      "sectionId": "s07",
+      "text": "Ejecución disciplinada en fabricación e instalación a medida por proyecto para fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes respaldada por levantamiento técnico previo, especificaciones claras de materiales y cumplimiento por hitos escritos —sin promesas exageradas.",
+      "category": "hypothesis",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Candidato a diferenciador basado estrictamente en hechos verificables de ejecución.",
+      "scope": "Taller Acústico Senda",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S07-001",
+        "R-P11-006"
+      ]
+    },
+    {
+      "id": "clm_s08_scn",
+      "sectionId": "s08",
+      "text": "Escenario matemático editable calculado determinísticamente por código para una cohorte aislada.",
+      "category": "scenario",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Matemática ilustrativa únicamente — no pronóstico, utilidad ni ROI.",
+      "scope": "single_isolated_cohort",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S08-001",
+        "R-S08-002"
+      ]
+    },
+    {
+      "id": "clm_s09_rec",
+      "sectionId": "s09",
+      "text": "Trazar consulta, especificaciones, muestra/cotización, fabricación y posinstalación.",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Gasto actual de software desconocido; cero ahorros inventados; referencias de Snapshot no certificadas.",
+      "scope": "Taller Acústico Senda",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S09-001",
+        "R-P11-008"
+      ]
+    },
+    {
+      "id": "clm_s10_rec",
+      "sectionId": "s10",
+      "text": "Guía de 3 parámetros técnicos para cotizar Fabricación e instalación a medida de paneles… con plazos realistas.",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Las proporciones 3 % / 17 % / 20 % / 60 % son solo referencia ilustrativa de planeación.",
+      "scope": "uncataloged_custom_fabrication",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S10-001",
+        "R-P11-004"
+      ]
+    },
+    {
+      "id": "clm_s11_rec",
+      "sectionId": "s11",
+      "text": "Ficha de levantamiento técnico en 3 parámetros para Fabricación e instalación a medida de paneles…",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Activo propuesto — no generado ni activo.",
+      "scope": "Taller Acústico Senda",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S11-001",
+        "R-P11-008"
+      ]
+    },
+    {
+      "id": "clm_s12_rec",
+      "sectionId": "s12",
+      "text": "Cómo cotiza Taller Acústico Senda Fabricación e instalación a medida de paneles… — especificaciones, acabados y tiempos reales",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Borradores editables de muestra — no enviados ni publicados.",
+      "scope": "Taller Acústico Senda",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S12-001",
+        "R-P11-006"
+      ]
+    },
+    {
+      "id": "clm_s13_rec",
+      "sectionId": "s13",
+      "text": "Prueba mínima de 30 días sobre Prioridad #1 antes de ampliar alcance.",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Hitos propuestos sin fechas ni resultados garantizados.",
+      "scope": "Taller Acústico Senda",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S13-001",
+        "R-P11-007"
+      ]
+    },
+    {
+      "id": "clm_s14_fact",
+      "sectionId": "s14",
+      "text": "Cinco compuertas operativas obligatorias preceden cualquier activación del trial de 14 días.",
+      "category": "fact",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": null,
+      "scope": "10xteam_commercial_policy",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S14-001",
+        "R-GOV-005"
+      ]
+    }
+  ],
+  "priorities": [
+    {
+      "id": "prio-01",
+      "title": "Estandarizar levantamiento técnico y muestras antes de cotizar",
+      "rationale": "Hipótesis operativa: en carpintería acústica a medida, cotizar sobre mensajes incompletos genera reprocesos y erosiona el margen; capturar medidas, tipo de espacio y montaje desde el inicio filtra curiosos y eleva tu autoridad técnica.",
+      "action": "Pedir siempre tres datos antes de presupuestar (dimensiones del recinto, objetivo acústico o estético y fecha de apertura u obra) y llevar muestras físicas de madera y acabado en visitas calificadas.",
+      "deliverable": "Ficha de levantamiento técnico en 3 parámetros y protocolo de muestras",
+      "indicator": "Proporción de cotizaciones emitidas con especificaciones técnicas completas",
+      "basisIds": [
+        "fact_offer",
+        "clm_s01_rec"
+      ],
+      "internalRuleIds": [
+        "R-P11-001",
+        "R-S01-001",
+        "R-P11-004"
+      ]
+    },
+    {
+      "id": "prio-02",
+      "title": "Activar alianzas con prescriptores de estudios y restaurantes",
+      "rationale": "Hipótesis comercial: arquitectos, interioristas e ingenieros de sonido deciden múltiples obras al año; acercarles especificaciones claras y muestras reales suele acortar el ciclo de venta más que pauta fría.",
+      "action": "Armar un dossier breve con maderas, sistemas de fijación y plazos reales de taller, y presentarlo de forma directa a 15 despachos locales, estudios de grabación o contratistas de hospitalidad.",
+      "deliverable": "Kit técnico y muestrario de acabados para 15 prescriptores locales",
+      "indicator": "Proyectos calificados referidos por prescriptores cada trimestre",
+      "basisIds": [
+        "fact_obstacle",
+        "clm_s06_rec"
+      ],
+      "internalRuleIds": [
+        "R-S06-002",
+        "R-P11-006"
+      ]
+    },
+    {
+      "id": "prio-03",
+      "title": "Instalar seguimiento fechado ligado al calendario de obra",
+      "rationale": "Hipótesis de conversión: la adecuación de un estudio o restaurante implica coordinar socios, contratistas y permisos; sin seguimiento atado a hitos reales de obra, cotizaciones viables se enfrían en silencio.",
+      "action": "Registrar cada cotización abierta con una fecha de revisión ligada a la junta de obra o apertura del cliente, y documentar las objeciones recurrentes para validar el modelo del taller.",
+      "deliverable": "Cadencia de seguimiento por hitos de obra y bitácora de objeciones",
+      "indicator": "Tasa de cierre de cotizaciones y supuestos validados en 10 conversaciones",
+      "basisIds": [
+        "fact_channels",
+        "clm_s10_rec"
+      ],
+      "internalRuleIds": [
+        "R-S01-005",
+        "R-P11-005"
+      ]
+    }
+  ],
+  "focusState": {
+    "activePriorityId": "prio-01",
+    "focusIdx": 0,
+    "userPicked": false,
+    "focusToWeek": [
+      0,
+      1,
+      2
+    ],
+    "focusToKit": [
+      0,
+      1,
+      2
+    ],
+    "kitOptToFocus": [
+      0,
+      1,
+      2
+    ],
+    "syncedWeekIdx": 0,
+    "syncedKitIdx": 0,
+    "orderedPriorityIds": [
+      "prio-01",
+      "prio-02",
+      "prio-03"
+    ]
+  },
+  "sections": [
+    {
+      "id": "s01",
+      "order": 1,
+      "title": "Resumen ejecutivo y prioridades",
+      "summary": "Lectura consultiva directa de tu sector, hallazgos poco evidentes, procedencia clara y tres prioridades ordenadas por impacto y viabilidad.",
+      "provenanceLabel": "Nivel 1 · Inteligencia sectorial (info mínima) · Cero fuentes sectoriales simuladas",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Subsector aún no catalogado: hipótesis operativas ancladas directamente a tu oferta con cero fuentes sectoriales simuladas.",
+        "basis": {
+          "evidence": "declared_offer_no_sector_card",
+          "sufficiency": "provisional_archetype_hypothesis",
+          "coherence": "coherent",
+          "relevance": "anchored_to_offer"
+        },
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s01_line",
+            "dimension": "profitability",
+            "question": "Dentro de «Fabricación e instalación a medida de paneles acústicos…», ¿qué producto o servicio específico deja hoy mayor margen bruto y menor desgaste operativo?",
+            "whatItUnlocks": "Identifica el verdadero núcleo rentable del negocio para priorizar donde realmente hay retorno y no solo volumen.",
+            "avoidsAnsweredField": "unit_economics_margin"
+          }
+        ],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Aunque compartiste pocos datos iniciales, conocer cómo compran los clientes y dónde se fuga rentabilidad en tu rubro permite mostrarte hipótesis concretas desde el primer minuto, separando siempre lo que declaraste de lo que conviene confirmar contigo.",
+      "optionalQuestionId": "q1",
+      "invalidatesOnChange": [
+        "s01",
+        "s05",
+        "s11",
+        "s13"
+      ],
+      "claimIds": [
+        "clm_s01_fact",
+        "clm_s01_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-P11-001",
+          "R-P11-004",
+          "R-S01-001",
+          "R-S01-002",
+          "R-GOV-001",
+          "R-GOV-002",
+          "R-GOV-003",
+          "R-P11-009",
+          "R-P11-010",
+          "R-P11-011"
+        ],
+        "sourceIds": [
+          "K01",
+          "K04",
+          "K06",
+          "K08",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "heroHeadlines": [
+          [
+            "Convierte el levantamiento técnico de ",
+            "Fabricación e instalación a medida de paneles… en proyectos rentables."
+          ],
+          [
+            "Muestras, especificaciones y prescriptores ",
+            "cierran sin improvisar datos del sector."
+          ],
+          [
+            "Acompaña el calendario de obra ",
+            "para que tus cotizaciones no se enfríen."
+          ]
+        ],
+        "heroFlows": [
+          [
+            "Consulta",
+            "3 parámetros",
+            "Cotización clara"
+          ],
+          [
+            "Duda técnica",
+            "Muestra y alcance",
+            "Proyecto firmado"
+          ],
+          [
+            "Cotizado",
+            "Seguimiento obra",
+            "Instalado"
+          ]
+        ],
+        "lead": "Taller Acústico Senda opera en un oficio especializado sin ficha sectorial preexistente ni sitio web declarado: fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes. Este diagnóstico Nivel 1 plantea hipótesis operativas concretas sobre tu oferta declarada, sin inventar cifras ni fuentes externas, para validarlas contigo en campo.",
+        "thesis": "En proyectos de carpintería acústica a medida, el crecimiento rentable depende menos de volumen de consultas y más de filtrar bien el alcance técnico inicial, demostrar acabado y montaje antes del anticipo y acompañar las decisiones al ritmo real de la obra.",
+        "declaredSummary": [
+          {
+            "label": "Oferta",
+            "value": "Fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes"
+          },
+          {
+            "label": "Clasificación sectorial",
+            "value": "Fabricación e instalación a medida (subsector no catalogado — hipótesis operativa)"
+          },
+          {
+            "label": "Comprador",
+            "value": "No declarado aún (por confirmar)"
+          },
+          {
+            "label": "Motivación",
+            "value": "No declarado aún (por confirmar)"
+          },
+          {
+            "label": "Canales",
+            "value": "No declarado aún (por confirmar)"
+          },
+          {
+            "label": "Atención actual",
+            "value": "No declarado aún (por confirmar)"
+          }
+        ],
+        "sectorBrief": "Subsector genuinamente aún no catalogado: CERO fuentes sectoriales simuladas. Las hipótesis parten estrictamente de tu oferta declarada y arquetipo operativo; confirmar normas locales, ticket y subnicho contigo.",
+        "publicCompanyNote": "Sin sitio web proporcionado; información pública de la empresa no consultada. Cero hechos externos de la empresa inventados.",
+        "novelDiscoveries": [
+          "Hipótesis de margen: presupuestar rápido a partir de fotos o mensajes vagos suele derivar en regateo y ajustes en sitio; exigir medidas, uso del recinto y condiciones de muro desde el primer contacto protege el tiempo de taller.",
+          "Hipótesis de canal: quienes diseñan y equipan espacios (arquitectos, interioristas, integradores de audio y contratistas de restaurantes) concentran demanda recurrente; equipar a 15 prescriptores con muestras físicas puede rendir más que anuncios fríos.",
+          "Hipótesis de diferenciación: estudios y restaurantes compran tanto desempeño acústico como estética de madera artesanal; separar desde el inicio qué pesa más en cada encargo permite defender precio sin competir con paneles genéricos."
+        ],
+        "sectorStrategicBlocks": {
+          "segmentationAxis": "Hipótesis de segmentación: priorizar proyectos con presupuesto y plazo compatibles con capacidad artesanal (estudios en adecuación y restaurantes en apertura o remodelación) frente a encargos mínimos o urgencias inviables.",
+          "recurrenceLevers": [
+            "Revisión posinstalación para detectar ampliaciones a zonas secundarias, nuevos salones o piezas acústicas complementarias.",
+            "Mantenimiento de relación técnica con prescriptores que especifican varios locales o estudios a lo largo del año.",
+            "Seguimiento estructurado de cotizaciones pausadas que se reactivan al liberarse presupuesto o permisos de obra."
+          ]
+        },
+        "clarificationGuide": {
+          "reason": "Subsector aún no catalogado — hipótesis operativas basadas en tu oferta con cero fuentes sectoriales inventadas.",
+          "questionsToConfirm": [
+            "¿Qué subsector o tipo de cliente concentra hoy tus proyectos más rentables?",
+            "¿Tu oficio tiene permisos locales, normas de seguridad o restricciones de comunicación que debamos respetar?",
+            "¿Cuánto dura tu ciclo habitual de cotización a cierre y existe recompra o recomendación frecuente?"
+          ]
+        },
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s01_line",
+            "dimension": "profitability",
+            "question": "Dentro de «Fabricación e instalación a medida de paneles acústicos…», ¿qué producto o servicio específico deja hoy mayor margen bruto y menor desgaste operativo?",
+            "whatItUnlocks": "Identifica el verdadero núcleo rentable del negocio para priorizar donde realmente hay retorno y no solo volumen.",
+            "avoidsAnsweredField": "unit_economics_margin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02",
+      "order": 2,
+      "title": "Mapa del comprador ideal en 5 capas",
+      "summary": "Qué detona la compra, quién autoriza, qué frena la decisión, cómo compara y cómo evalúa valor en tu rubro.",
+      "provenanceLabel": "Nivel 1 · Inteligencia sectorial (info mínima) · Hipótesis por validar",
+      "evidenceSufficiency": {
+        "outcome": "strategic_questions_with_purpose",
+        "recommendationWithheld": true,
+        "rationale": "Candado de credibilidad en subsector no catalogado: en lugar de inventar psicología del comprador o guiones sin ficha sectorial, priorizamos pocas preguntas clave primero.",
+        "basis": {
+          "evidence": "no_curated_sector_card",
+          "sufficiency": "questions_preferred_over_guesswork",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s02_prof",
+            "dimension": "opportunity",
+            "question": "¿Quién aprueba y paga realmente: personas particulares (B2C), empresas (B2B) o dos segmentos distintos?",
+            "whatItUnlocks": "Separa dinámicas de compra B2C y B2B para no mezclar embudos, guiones ni criterios de calificación.",
+            "avoidsAnsweredField": "answers.buyer.profile"
+          }
+        ],
+        "deferredByPriorityQuestions": [
+          "sq_s01_line",
+          "sq_s02_prof"
+        ]
+      },
+      "whyRecommendedBusiness": "La credibilidad de tu diagnóstico vale más que llenar espacio. Donde existe base sólida te damos recomendaciones concretas; donde faltan datos clave o hay contradicciones preferimos detenernos y hacer las preguntas estratégicas exactas.",
+      "optionalQuestionId": "q2",
+      "invalidatesOnChange": [
+        "s02",
+        "s03",
+        "s04",
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s02_hyp"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S02-001",
+          "R-S02-003",
+          "R-P11-004",
+          "R-P11-009",
+          "R-P11-010"
+        ],
+        "sourceIds": [
+          "K02",
+          "K06",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "layers": [
+          {
+            "index": 1,
+            "name": "Situacional",
+            "subtitle": "Qué detona el proyecto",
+            "text": "Hipótesis operativa (fabricación e instalación a medida por proyecto): una adecuación de espacio, fecha de apertura o problema funcional concreto lleva al cliente a buscar fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes.",
+            "chips": [
+              "Detonador de proyecto",
+              "Hipótesis no catalogada"
+            ],
+            "provenanceTag": "hypothesis"
+          },
+          {
+            "index": 2,
+            "name": "Descriptiva",
+            "subtitle": "Quién decide e influye",
+            "text": "Oferta declarada: Fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes. Confirmar si decide el dueño directo o influye un arquitecto, diseñador o responsable de obra.",
+            "chips": [
+              "Oferta declarada",
+              "Rol prescriptor TBD"
+            ],
+            "provenanceTag": "hypothesis"
+          },
+          {
+            "index": 3,
+            "name": "Psicográfica",
+            "subtitle": "Qué busca y qué teme",
+            "text": "Hipótesis operativa: quien encarga fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes busca desempeño y acabado confiables y teme errores de medida, retrasos de obra o sobrecostos al instalar.",
+            "chips": [
+              "Busca precisión y acabado",
+              "Teme retraso en obra"
+            ],
+            "provenanceTag": "hypothesis"
+          },
+          {
+            "index": 4,
+            "name": "Conductual",
+            "subtitle": "Cómo investiga y compara",
+            "text": "Canales declarados: por confirmar. En proyectos a medida el comprador valida muestras, trabajos previos autorizados y claridad de plazos.",
+            "chips": [
+              "Muestras y ficha técnica",
+              "partial_validate"
+            ],
+            "provenanceTag": "partial_validate"
+          },
+          {
+            "index": 5,
+            "name": "Económica",
+            "subtitle": "Cómo evalúa el valor",
+            "text": "Ticket promedio, esquema de anticipos y margen siguen pendientes de confirmar; ligar precio a medidas, materiales y montaje evita discusiones genéricas.",
+            "chips": [
+              "Ticket real TBD",
+              "Precio por especificación"
+            ],
+            "provenanceTag": "hypothesis"
+          }
+        ],
+        "antiIcpPolicy": "Filtrar únicamente por viabilidad técnica, alcance mínimo rentable, zona geográfica y capacidad real de taller para Fabricación e instalación a medida de paneles…; jamás por atributos personales protegidos.",
+        "highRiskSignals": [
+          "Fechas límite de instalación menores al tiempo real de insumos y fabricación",
+          "Espacios con condiciones no verificadas que generan retrabajos no cotizados"
+        ],
+        "segmentBreakdown": null,
+        "withheldNotice": "Candado de credibilidad en subsector no catalogado: en lugar de inventar psicología del comprador o guiones sin ficha sectorial, priorizamos pocas preguntas clave primero.",
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s02_prof",
+            "dimension": "opportunity",
+            "question": "¿Quién aprueba y paga realmente: personas particulares (B2C), empresas (B2B) o dos segmentos distintos?",
+            "whatItUnlocks": "Separa dinámicas de compra B2C y B2B para no mezclar embudos, guiones ni criterios de calificación.",
+            "avoidsAnsweredField": "answers.buyer.profile"
+          }
+        ],
+        "deferredByPriorityQuestions": [
+          "sq_s01_line",
+          "sq_s02_prof"
+        ]
+      }
+    },
+    {
+      "id": "s03",
+      "order": 3,
+      "title": "Retrato de tu comprador real",
+      "summary": "La tensión concreta que vive quien decide contratarte (o dos retratos aislados si atiendes empresas y particulares).",
+      "provenanceLabel": "Tensión de decisión ilustrativa · Hipótesis por validar con clientes reales",
+      "evidenceSufficiency": {
+        "outcome": "strategic_questions_with_purpose",
+        "recommendationWithheld": true,
+        "rationale": "Candado de credibilidad en subsector no catalogado: en lugar de inventar psicología del comprador o guiones sin ficha sectorial, priorizamos pocas preguntas clave primero.",
+        "basis": {
+          "evidence": "no_curated_sector_card",
+          "sufficiency": "questions_preferred_over_guesswork",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s03_trig",
+            "dimension": "cause",
+            "question": "En tus últimas 5 ventas cerradas, ¿qué evento concreto hizo que el comprador dejara de postergar y decidiera contratar?",
+            "whatItUnlocks": "Sustituye supuestos teóricos por el detonador real que convierte interés tibio en urgencia de compra.",
+            "avoidsAnsweredField": "answers.motivation"
+          }
+        ],
+        "deferredByPriorityQuestions": [
+          "sq_s02_prof",
+          "sq_s03_trig"
+        ]
+      },
+      "whyRecommendedBusiness": "La credibilidad de tu diagnóstico vale más que llenar espacio. Donde existe base sólida te damos recomendaciones concretas; donde faltan datos clave o hay contradicciones preferimos detenernos y hacer las preguntas estratégicas exactas.",
+      "optionalQuestionId": "q3",
+      "invalidatesOnChange": [
+        "s03",
+        "s04",
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s03_hyp"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S03-001",
+          "R-S05-003",
+          "R-P11-009",
+          "R-P11-010"
+        ],
+        "sourceIds": [
+          "K01",
+          "K02"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "personas": [
+          {
+            "id": "per-uncat-01",
+            "segmentKind": "single",
+            "name": "Comprador provisional de proyecto — Fabricación e instalación a medida de…",
+            "role": "Dueño de espacio, responsable de obra o prescriptor (por confirmar)",
+            "thought": "«Necesito que fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes quede exacto en acabados y desempeño, pero me preocupa dar un anticipo sin certeza de medidas, fijación ni fecha real de entrega.»",
+            "seek": "Ejecución confiable para fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes con medidas exactas, acabados claros y montaje puntual.",
+            "worry": "Errores de ajuste en sitio, incumplimiento frente a fecha de apertura o cargos extras inesperados.",
+            "postpone": "Detiene la compra cuando las cotizaciones son vagas o no muestran especificaciones claras de materiales.",
+            "trust": "Preguntas técnicas precisas de levantamiento, muestra/ficha de materiales y hitos claros por escrito.",
+            "help": "Solicitar 3 datos claros del espacio y presentar opciones, materiales y tiempos realistas antes de hablar de anticipo.",
+            "isHypothesis": true
+          }
+        ],
+        "withheldNotice": "Candado de credibilidad en subsector no catalogado: en lugar de inventar psicología del comprador o guiones sin ficha sectorial, priorizamos pocas preguntas clave primero.",
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s03_trig",
+            "dimension": "cause",
+            "question": "En tus últimas 5 ventas cerradas, ¿qué evento concreto hizo que el comprador dejara de postergar y decidiera contratar?",
+            "whatItUnlocks": "Sustituye supuestos teóricos por el detonador real que convierte interés tibio en urgencia de compra.",
+            "avoidsAnsweredField": "answers.motivation"
+          }
+        ],
+        "deferredByPriorityQuestions": [
+          "sq_s02_prof",
+          "sq_s03_trig"
+        ]
+      }
+    },
+    {
+      "id": "s04",
+      "order": 4,
+      "title": "Convicciones y pruebas que destraban el cierre",
+      "summary": "Las cuatro comprobaciones concretas que tu comprador necesita verificar antes de comprometerse y qué activo resuelve cada duda.",
+      "provenanceLabel": "Hitos de prueba · Recomendación propuesta",
+      "evidenceSufficiency": {
+        "outcome": "strategic_questions_with_purpose",
+        "recommendationWithheld": true,
+        "rationale": "Recomendación retenida por credibilidad sin agregarte más preguntas ahora: responder las preguntas iniciales prioritarias (#1, #4) desbloqueará esta sección progresivamente.",
+        "basis": {
+          "evidence": "no_curated_sector_card",
+          "sufficiency": "questions_preferred_over_guesswork",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": [
+          "sq_s01_line",
+          "sq_s03_trig"
+        ]
+      },
+      "whyRecommendedBusiness": "La credibilidad de tu diagnóstico vale más que llenar espacio. Donde existe base sólida te damos recomendaciones concretas; donde faltan datos clave o hay contradicciones preferimos detenernos y hacer las preguntas estratégicas exactas.",
+      "optionalQuestionId": "q4",
+      "invalidatesOnChange": [
+        "s04",
+        "s07",
+        "s10",
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s04_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S04-001",
+          "R-P11-006",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K04",
+          "K03",
+          "K07"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "beliefs": [
+          {
+            "id": "bel-01",
+            "belief": "Taller Acústico Senda domina los detalles técnicos reales de Fabricación e instalación a medida de paneles…",
+            "asset": "Checklist de levantamiento de 3 parámetros del espacio",
+            "argument": "Hacer las preguntas exactas de dimensiones y montaje demuestra oficio técnico.",
+            "signal": "Comparte medidas, planos o fotos de su espacio",
+            "isolatedSignalNote": "Una señal aislada no prueba certeza de compra."
+          },
+          {
+            "id": "bel-02",
+            "belief": "Los materiales y acabados cumplirán visual y funcionalmente",
+            "asset": "Ficha de materiales y acabados (y muestra física cuando sea viable)",
+            "argument": "Sustituye promesas vagas por especificaciones verificables.",
+            "signal": "Pide ver muestras o detalles de instalación",
+            "isolatedSignalNote": "Una señal aislada no prueba certeza de compra."
+          },
+          {
+            "id": "bel-03",
+            "belief": "Alcance, anticipos y plazos de instalación son transparentes",
+            "asset": "Propuesta por hitos separando fabricación, traslado y montaje",
+            "argument": "Elimina miedo a sobrecostos de obra o retrasos abiertos.",
+            "signal": "Comparte fecha de obra o solicita cotización formal",
+            "isolatedSignalNote": "Una señal aislada no prueba certeza de compra."
+          },
+          {
+            "id": "bel-04",
+            "belief": "Habrá seguimiento ordenado durante fabricación y entrega",
+            "asset": "Hitos de avance y verificación posinstalación",
+            "argument": "Transmite disciplina profesional hasta el cierre final.",
+            "signal": "Aprueba inicio o presenta al arquitecto/contratista",
+            "isolatedSignalNote": "Una señal aislada no prueba certeza de compra."
+          }
+        ],
+        "withheldNotice": "Recomendación retenida por credibilidad sin agregarte más preguntas ahora: responder las preguntas iniciales prioritarias (#1, #4) desbloqueará esta sección progresivamente.",
+        "deferredByPriorityQuestions": [
+          "sq_s01_line",
+          "sq_s03_trig"
+        ]
+      }
+    },
+    {
+      "id": "s05",
+      "order": 5,
+      "title": "Tu semana operativa: hoy vs propuesta",
+      "summary": "Dónde se fuga tiempo comercial cada semana, qué parte mecánica conviene ordenar y qué decisiones deben seguir siendo humanas.",
+      "provenanceLabel": "Propuesta semanal acotada a capacidad · No activa",
+      "evidenceSufficiency": {
+        "outcome": "strategic_questions_with_purpose",
+        "recommendationWithheld": true,
+        "rationale": "Recomendación retenida por credibilidad sin agregarte más preguntas ahora: responder las preguntas iniciales prioritarias (#1, #2) desbloqueará esta sección progresivamente.",
+        "basis": {
+          "evidence": "no_curated_sector_card",
+          "sufficiency": "questions_preferred_over_guesswork",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": [
+          "sq_s01_line",
+          "sq_s08_unit"
+        ]
+      },
+      "whyRecommendedBusiness": "La credibilidad de tu diagnóstico vale más que llenar espacio. Donde existe base sólida te damos recomendaciones concretas; donde faltan datos clave o hay contradicciones preferimos detenernos y hacer las preguntas estratégicas exactas.",
+      "optionalQuestionId": "q5",
+      "invalidatesOnChange": [
+        "s05",
+        "s06",
+        "s11"
+      ],
+      "claimIds": [
+        "clm_s05_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S05-001",
+          "R-S05-002",
+          "R-P11-005",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K01",
+          "K08",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "weekItems": [
+          {
+            "id": "wk-01",
+            "title": "Levantamiento técnico de entrada",
+            "beforeManual": "Consultas llegan sin medidas ni uso claro generando mensajes interminables.",
+            "afterProposed": "Formulario de 3 parámetros registrando espacio, objetivo y fecha meta.",
+            "status": "proposed_inactive",
+            "keepHumanNote": "Rectificación de medidas en sitio y criterios constructivos siempre son humanos."
+          },
+          {
+            "id": "wk-02",
+            "title": "Seguimiento de cotizaciones en obra",
+            "beforeManual": "Cotizaciones a medida se pierden mientras el cliente coordina remodelación.",
+            "afterProposed": "Tareas fechadas alineadas al calendario real de obra o apertura.",
+            "status": "proposed_inactive",
+            "keepHumanNote": "Seguimiento consultivo y humano, sin presiones artificiales."
+          },
+          {
+            "id": "wk-03",
+            "title": "Acercamiento a prescriptores locales",
+            "beforeManual": "Dependencia total de recomendaciones ocasionales sin visibilidad ante despachos.",
+            "afterProposed": "Bloque ligero semanal presentando ficha técnica/acabados a 2–3 arquitectos o estudios.",
+            "status": "proposed_inactive",
+            "keepHumanNote": "Validar cualquier especificación de seguridad o norma técnica antes de compartirla."
+          },
+          {
+            "id": "wk-04",
+            "title": "Control de carga de taller y validación",
+            "beforeManual": "Objeciones y tiempos reales de proyecto sin registro histórico.",
+            "afterProposed": "Revisión semanal de 15 minutos de cierre, tiempos y capacidad de taller.",
+            "status": "proposed_inactive",
+            "keepHumanNote": "Jamás prometer entregas que rebasen tu capacidad real de producción."
+          }
+        ],
+        "withheldNotice": "Recomendación retenida por credibilidad sin agregarte más preguntas ahora: responder las preguntas iniciales prioritarias (#1, #2) desbloqueará esta sección progresivamente.",
+        "deferredByPriorityQuestions": [
+          "sq_s01_line",
+          "sq_s08_unit"
+        ]
+      }
+    },
+    {
+      "id": "s06",
+      "order": 6,
+      "title": "Recorrido comercial y retención en 7 etapas",
+      "summary": "Paso a paso desde el primer contacto hasta el cierre, seguimiento posventa o recurrencia y traspaso humano con contexto completo.",
+      "provenanceLabel": "Recorrido y retención propuestos · Cero automatizaciones activas",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Subsector aún no catalogado: hipótesis operativas ancladas directamente a tu oferta con cero fuentes sectoriales simuladas.",
+        "basis": {
+          "evidence": "declared_offer_no_sector_card",
+          "sufficiency": "provisional_archetype_hypothesis",
+          "coherence": "coherent",
+          "relevance": "anchored_to_offer"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Un buen seguimiento no persigue con frases vacías ('¿ya decidió?'): acompaña cada etapa aportando algo útil y avisa a tu equipo con el historial completo cuando el comprador muestra interés real.",
+      "optionalQuestionId": "q6",
+      "invalidatesOnChange": [
+        "s06",
+        "s09",
+        "s11",
+        "s13"
+      ],
+      "claimIds": [
+        "clm_s06_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S06-001",
+          "R-S06-002",
+          "R-S05-002",
+          "R-P11-008",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K04",
+          "K01",
+          "K03",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "scenes": [
+          {
+            "stepNum": 1,
+            "shortTitle": "Llega proyecto",
+            "status": "Propuesta · Etapa 1",
+            "buyer": "Un dueño de restaurante o estudio escribe pidiendo cómo cotizar paneles acústicos de madera a medida.",
+            "buyerQuote": "«Hola, estamos adecuando un restaurante y necesitamos paneles acústicos de madera a medida; ¿cómo manejan el presupuesto?»",
+            "systemProposed": "Registra la consulta con tipo de recinto, canal de origen y responsable sin improvisar precios.",
+            "teamVisibility": "Ningún proyecto potencial se pierde entre mensajes dispersos."
+          },
+          {
+            "stepNum": 2,
+            "shortTitle": "3 parámetros",
+            "status": "Propuesta · Etapa 2",
+            "buyer": "Comparte medidas aproximadas, problema acústico o estético y fecha objetivo de apertura.",
+            "buyerQuote": "«El salón mide 45 m², tiene mucho eco en horas pico y planeamos abrir en seis semanas.»",
+            "systemProposed": "Completa la ficha técnica de 3 parámetros y verifica disponibilidad real en la agenda de taller.",
+            "teamVisibility": "Evita cotizar a ciegas o comprometer entregas imposibles."
+          },
+          {
+            "stepNum": 3,
+            "shortTitle": "Ficha y muestra",
+            "status": "Propuesta · Etapa 3",
+            "buyer": "Revisa muestras de madera, detalle de fijación y requisitos previos de muro antes del presupuesto final.",
+            "buyerQuote": "«Ver las maderas reales y las condiciones de montaje por escrito nos da mucha certeza técnica.»",
+            "systemProposed": "Documenta acabados elegidos y emite una propuesta comparable por alcance, hitos y plazos.",
+            "teamVisibility": "Reduce el regateo y refuerza la autoridad artesanal."
+          },
+          {
+            "stepNum": 4,
+            "shortTitle": "Control cotización",
+            "status": "Propuesta · Etapa 4",
+            "buyer": "Pide unos días para revisar la propuesta con su socio, arquitecto o contratista de obra.",
+            "buyerQuote": "«Lo reviso con el contratista el jueves y te confirmo el viernes.»",
+            "systemProposed": "Programa un seguimiento fechado para el viernes ligado directamente a esa junta de obra.",
+            "teamVisibility": "Elimina propuestas buenas que mueren por falta de seguimiento."
+          },
+          {
+            "stepNum": 5,
+            "shortTitle": "Aprobación hitos",
+            "status": "Propuesta · Etapa 5",
+            "buyer": "Aprueba la cotización con anticipo, calendario de fabricación y ventana de instalación.",
+            "buyerQuote": "«Todo claro en alcances y fechas; apartemos producción para arrancar la próxima semana.»",
+            "systemProposed": "Bloquea capacidad de taller, confirma anticipo y traslada especificaciones exactas a producción.",
+            "teamVisibility": "Traspaso ordenado entre cierre comercial y fabricación."
+          },
+          {
+            "stepNum": 6,
+            "shortTitle": "Posinstalación",
+            "status": "Propuesta · Etapa 6",
+            "buyer": "Recibe una verificación breve tras la instalación para confirmar acabado, fijación y confort acústico.",
+            "buyerQuote": "«Quedó impecable, bajó muchísimo el eco y la madera levantó todo el salón.»",
+            "systemProposed": "Solicita permiso para documentar el espacio en portafolio y anota posibles áreas de segunda fase.",
+            "teamVisibility": "Genera prueba visual real y siembra referidos orgánicos."
+          },
+          {
+            "stepNum": 7,
+            "shortTitle": "Traspaso humano",
+            "status": "Propuesta · Etapa 7",
+            "buyer": "Un despacho de arquitectura pide evaluar tus paneles para tres próximos proyectos de hospitalidad.",
+            "buyerQuote": "«Tenemos tres locales programados para el próximo trimestre; ¿podemos revisar especificaciones y tiempos?»",
+            "systemProposed": "Pausa la cadencia estándar y escala el caso al titular con historial técnico completo.",
+            "teamVisibility": "Atención directa y personalizada en alianzas de alto valor."
+          }
+        ],
+        "printSummary": [
+          {
+            "stepNum": 1,
+            "title": "Llega proyecto",
+            "summary": "Registra la consulta con tipo de recinto, canal de origen y responsable sin improvisar precios."
+          },
+          {
+            "stepNum": 2,
+            "title": "3 parámetros",
+            "summary": "Completa la ficha técnica de 3 parámetros y verifica disponibilidad real en la agenda de taller."
+          },
+          {
+            "stepNum": 3,
+            "title": "Ficha y muestra",
+            "summary": "Documenta acabados elegidos y emite una propuesta comparable por alcance, hitos y plazos."
+          },
+          {
+            "stepNum": 4,
+            "title": "Control cotización",
+            "summary": "Programa un seguimiento fechado para el viernes ligado directamente a esa junta de obra."
+          },
+          {
+            "stepNum": 5,
+            "title": "Aprobación hitos",
+            "summary": "Bloquea capacidad de taller, confirma anticipo y traslada especificaciones exactas a producción."
+          },
+          {
+            "stepNum": 6,
+            "title": "Posinstalación",
+            "summary": "Solicita permiso para documentar el espacio en portafolio y anota posibles áreas de segunda fase."
+          },
+          {
+            "stepNum": 7,
+            "title": "Traspaso humano",
+            "summary": "Pausa la cadencia estándar y escala el caso al titular con historial técnico completo."
+          }
+        ],
+        "handoffContrast": {
+          "avoidGeneric": "«Hola, ¿todavía le interesa la cotización de Taller Acústico Senda?»",
+          "proposedContextual": "«Hola [Nombre], doy seguimiento tras tu junta del jueves con el contratista sobre los paneles acústicos de madera para el salón. Si surgió alguna duda sobre fijación en muro, acabados o tiempos de taller para tu apertura, lo revisamos en cinco minutos.»"
+        },
+        "dualTrackNote": null
+      }
+    },
+    {
+      "id": "s07",
+      "order": 7,
+      "title": "Diferenciador demostrable y primer paso seguro",
+      "summary": "Cómo destacar por hechos verificables de tu entrega —sin adjetivos vacíos— y qué oferta de entrada reduce fricción al decidir.",
+      "provenanceLabel": "Diferenciador verificable candidato · Transparencia de valor y condiciones",
+      "evidenceSufficiency": {
+        "outcome": "strategic_questions_with_purpose",
+        "recommendationWithheld": true,
+        "rationale": "Recomendación retenida por credibilidad sin agregarte más preguntas ahora: responder las preguntas iniciales prioritarias (#1) desbloqueará esta sección progresivamente.",
+        "basis": {
+          "evidence": "no_curated_sector_card",
+          "sufficiency": "questions_preferred_over_guesswork",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": [
+          "sq_s01_line"
+        ]
+      },
+      "whyRecommendedBusiness": "La credibilidad de tu diagnóstico vale más que llenar espacio. Donde existe base sólida te damos recomendaciones concretas; donde faltan datos clave o hay contradicciones preferimos detenernos y hacer las preguntas estratégicas exactas.",
+      "optionalQuestionId": "q7",
+      "invalidatesOnChange": [
+        "s07",
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s07_hyp"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S07-001",
+          "R-S07-002",
+          "R-P11-006",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K02",
+          "K01",
+          "K07"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "statement": "Ejecución disciplinada en fabricación e instalación a medida por proyecto para fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes respaldada por levantamiento técnico previo, especificaciones claras de materiales y cumplimiento por hitos escritos —sin promesas exageradas.",
+        "checks": [
+          {
+            "title": "Qué puedes demostrar antes de fabricar",
+            "guidance": "Comparte fichas reales de materiales, requisitos de montaje y tiempos realistas en lugar de adjetivos genéricos."
+          },
+          {
+            "title": "Cómo confirmar tu subsector no catalogado",
+            "guidance": "Registra detonadores reales, decisores y tickets en tus próximas 10 cotizaciones."
+          },
+          {
+            "title": "Normativa y capacidad de taller",
+            "guidance": "Confirma normas locales aplicables (seguridad, retardo al fuego o permisos) y protege la carga real de fabricación."
+          }
+        ],
+        "lowRiskFirstStep": "Levantamiento técnico de 3 parámetros y propuesta escrita de especificaciones y plazos para Fabricación e instalación a medida de paneles… antes de solicitar anticipo.",
+        "withheldNotice": "Recomendación retenida por credibilidad sin agregarte más preguntas ahora: responder las preguntas iniciales prioritarias (#1) desbloqueará esta sección progresivamente.",
+        "deferredByPriorityQuestions": [
+          "sq_s01_line"
+        ]
+      }
+    },
+    {
+      "id": "s08",
+      "order": 8,
+      "title": "Escenario económico editable",
+      "summary": "Calculadora determinista editable para explorar sensibilidad por cohorte aislada y moneda real, sin cifras inventadas ni promesas.",
+      "provenanceLabel": "Escenario económico editable · Calculado por código · Cohorte aislada",
+      "evidenceSufficiency": {
+        "outcome": "strategic_questions_with_purpose",
+        "recommendationWithheld": true,
+        "rationale": "Candado de credibilidad en subsector no catalogado: en lugar de inventar psicología del comprador o guiones sin ficha sectorial, priorizamos pocas preguntas clave primero.",
+        "basis": {
+          "evidence": "no_curated_sector_card",
+          "sufficiency": "questions_preferred_over_guesswork",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s08_unit",
+            "dimension": "profitability",
+            "question": "Para UN solo segmento aislado, ¿cuántas consultas calificadas, ventas cerradas y ticket promedio tienes en un mes normal?",
+            "whatItUnlocks": "Sustituye el ejemplo ilustrativo por tus números reales en tu moneda de cobro sin mezclar cohortes.",
+            "avoidsAnsweredField": "cohort_baseline_numbers"
+          }
+        ],
+        "deferredByPriorityQuestions": [
+          "sq_s01_line",
+          "sq_s08_unit",
+          "sq_s02_prof"
+        ]
+      },
+      "whyRecommendedBusiness": "La credibilidad de tu diagnóstico vale más que llenar espacio. Donde existe base sólida te damos recomendaciones concretas; donde faltan datos clave o hay contradicciones preferimos detenernos y hacer las preguntas estratégicas exactas.",
+      "optionalQuestionId": null,
+      "invalidatesOnChange": [
+        "s08"
+      ],
+      "claimIds": [
+        "clm_s08_scn"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S08-001",
+          "R-S08-002",
+          "R-P11-004",
+          "R-P11-009",
+          "R-P11-010"
+        ],
+        "sourceIds": [
+          "AITOS",
+          "K05",
+          "K08"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "baselineGuide": [
+          "Cuenta consultas calificadas de un mes completo para UN solo segmento o cohorte.",
+          "Cuenta ventas cerradas provenientes exactamente de esa misma cohorte (no solo citas o cotizaciones).",
+          "Ingresa tu ticket promedio real en tu moneda de cobro y banda opcional de margen bruto."
+        ],
+        "mixedSegmentWarning": null,
+        "withheldNotice": "Candado de credibilidad en subsector no catalogado: en lugar de inventar psicología del comprador o guiones sin ficha sectorial, priorizamos pocas preguntas clave primero.",
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s08_unit",
+            "dimension": "profitability",
+            "question": "Para UN solo segmento aislado, ¿cuántas consultas calificadas, ventas cerradas y ticket promedio tienes en un mes normal?",
+            "whatItUnlocks": "Sustituye el ejemplo ilustrativo por tus números reales en tu moneda de cobro sin mezclar cohortes.",
+            "avoidsAnsweredField": "cohort_baseline_numbers"
+          }
+        ],
+        "deferredByPriorityQuestions": [
+          "sq_s01_line",
+          "sq_s08_unit",
+          "sq_s02_prof"
+        ]
+      }
+    },
+    {
+      "id": "s09",
+      "order": 9,
+      "title": "Arquitectura funcional y módulos propuestos",
+      "summary": "Qué piezas operativas necesita tu modelo (pipeline, campos sectoriales, recordatorios, control de base) sin asumir herramientas ni ahorros.",
+      "provenanceLabel": "Módulos funcionales propuestos · Costo actual desconocido · Cero Snapshots certificados asumidos",
+      "evidenceSufficiency": {
+        "outcome": "strategic_questions_with_purpose",
+        "recommendationWithheld": true,
+        "rationale": "Recomendación retenida por credibilidad sin agregarte más preguntas ahora: responder las preguntas iniciales prioritarias (#1, #2) desbloqueará esta sección progresivamente.",
+        "basis": {
+          "evidence": "no_curated_sector_card",
+          "sufficiency": "questions_preferred_over_guesswork",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": [
+          "sq_s01_line",
+          "sq_s08_unit"
+        ]
+      },
+      "whyRecommendedBusiness": "La credibilidad de tu diagnóstico vale más que llenar espacio. Donde existe base sólida te damos recomendaciones concretas; donde faltan datos clave o hay contradicciones preferimos detenernos y hacer las preguntas estratégicas exactas.",
+      "optionalQuestionId": "q9",
+      "invalidatesOnChange": [
+        "s09",
+        "s11"
+      ],
+      "claimIds": [
+        "clm_s09_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S09-001",
+          "R-P11-008",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K01",
+          "K04",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "modules": [
+          {
+            "id": "stk-01",
+            "name": "Pipeline de proyectos y cotizaciones a medida",
+            "role": "Trazar consulta, especificaciones, muestra/cotización, fabricación y posinstalación.",
+            "auditCriterion": "Revisar hojas o notas actuales antes de sumar herramientas."
+          },
+          {
+            "id": "stk-02",
+            "name": "Ficha de levantamiento técnico (3 parámetros)",
+            "role": "Capturar dimensiones, condiciones de sitio y fecha objetivo desde el inicio.",
+            "auditCriterion": "Mantener campos breves que el cliente responda fácil."
+          },
+          {
+            "id": "stk-03",
+            "name": "Seguimiento de obra y verificación posinstalación",
+            "role": "Proteger cotizaciones abiertas y solicitar permiso para portafolio real.",
+            "auditCriterion": "Nunca fotografiar ni publicar proyectos sin permiso escrito del cliente."
+          },
+          {
+            "id": "stk-04",
+            "name": "Registro de validación de subsector y carga de taller",
+            "role": "Medir cierre, tiempos reales y tipos de proyecto más rentables en 30–60 días.",
+            "auditCriterion": "Partir de datos reales; cero benchmarks inventados."
+          }
+        ],
+        "costDisclaimer": "No suponemos qué software pagas hoy ni inventamos ahorros, y ningún Snapshot se asume instalado ni certificado. Conservar, conectar o configurar solo tras auditar costos, permisos y verificación técnica.",
+        "withheldNotice": "Recomendación retenida por credibilidad sin agregarte más preguntas ahora: responder las preguntas iniciales prioritarias (#1, #2) desbloqueará esta sección progresivamente.",
+        "deferredByPriorityQuestions": [
+          "sq_s01_line",
+          "sq_s08_unit"
+        ]
+      }
+    },
+    {
+      "id": "s10",
+      "order": 10,
+      "title": "Fuentes de demanda y contenido por madurez",
+      "summary": "Cómo atraer y educar tanto a quien busca hoy como a cuentas futuras o dormidas en tu sector, sin dispersar canales.",
+      "provenanceLabel": "Mapa ilustrativo de madurez y demanda sectorial · Propuesto",
+      "evidenceSufficiency": {
+        "outcome": "strategic_questions_with_purpose",
+        "recommendationWithheld": true,
+        "rationale": "Recomendación retenida por credibilidad sin agregarte más preguntas ahora: responder las preguntas iniciales prioritarias (#1, #4) desbloqueará esta sección progresivamente.",
+        "basis": {
+          "evidence": "no_curated_sector_card",
+          "sufficiency": "questions_preferred_over_guesswork",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": [
+          "sq_s01_line",
+          "sq_s03_trig"
+        ]
+      },
+      "whyRecommendedBusiness": "La credibilidad de tu diagnóstico vale más que llenar espacio. Donde existe base sólida te damos recomendaciones concretas; donde faltan datos clave o hay contradicciones preferimos detenernos y hacer las preguntas estratégicas exactas.",
+      "optionalQuestionId": "q10",
+      "invalidatesOnChange": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s10_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S10-001",
+          "R-S10-002",
+          "R-P11-004",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K05",
+          "K04",
+          "K06"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "readinessStages": [
+          {
+            "stageKey": "ready_now",
+            "illustrativePct": 3,
+            "label": "Listo para cotizar proyecto",
+            "angle": "Levantamiento 3 datos",
+            "concreteAssetIdea": "Guía de 3 parámetros técnicos para cotizar Fabricación e instalación a medida de paneles… con plazos realistas."
+          },
+          {
+            "stageKey": "comparing",
+            "illustrativePct": 17,
+            "label": "Comparando talleres",
+            "angle": "Criterio técnico",
+            "concreteAssetIdea": "Tres puntos técnicos para comparar propuestas de fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes sin sorpresas en sitio."
+          },
+          {
+            "stageKey": "problem_aware",
+            "illustrativePct": 20,
+            "label": "Con problema en su espacio",
+            "angle": "Errores evitables",
+            "concreteAssetIdea": "Errores frecuentes de planeación al encargar fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes y cómo prevenirlos."
+          },
+          {
+            "stageKey": "early_awareness",
+            "illustrativePct": 60,
+            "label": "Planeando remodelación",
+            "angle": "Guía previa",
+            "concreteAssetIdea": "Checklist previo para dueños y arquitectos que planean integrar fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes en obra futura."
+          }
+        ],
+        "demandChannelsNote": "Arquitectos, despachos de interiorismo, contratistas y dueños de estudios/locales en tu zona.",
+        "illustrativeDisclaimer": "El reparto 3 % / 17 % / 20 % / 60 % es una referencia ilustrativa de planeación, no una medición de tu mercado local.",
+        "withheldNotice": "Recomendación retenida por credibilidad sin agregarte más preguntas ahora: responder las preguntas iniciales prioritarias (#1, #4) desbloqueará esta sección progresivamente.",
+        "deferredByPriorityQuestions": [
+          "sq_s01_line",
+          "sq_s03_trig"
+        ]
+      }
+    },
+    {
+      "id": "s11",
+      "order": 11,
+      "title": "Activos comerciales propuestos",
+      "summary": "Cinco piezas concretas de tu industria listas para priorizar —del diagnóstico de entrada al sistema de reactivación o recurrencia.",
+      "provenanceLabel": "Activos comerciales propuestos · Diseño inactivo",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Subsector aún no catalogado: hipótesis operativas ancladas directamente a tu oferta con cero fuentes sectoriales simuladas.",
+        "basis": {
+          "evidence": "declared_offer_no_sector_card",
+          "sufficiency": "provisional_archetype_hypothesis",
+          "coherence": "coherent",
+          "relevance": "anchored_to_offer"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Construir todo a la vez paraliza al equipo. Elegir primero el activo que destraba tu cuello de botella principal permite validar impacto rápido antes de sumar piezas secundarias.",
+      "optionalQuestionId": "q11",
+      "invalidatesOnChange": [
+        "s01",
+        "s05",
+        "s11",
+        "s13"
+      ],
+      "claimIds": [
+        "clm_s11_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S11-001",
+          "R-P11-005",
+          "R-P11-008",
+          "R-GOV-003",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K04",
+          "K05",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "deliverables": [
+          {
+            "id": "kit-01",
+            "title": "Ficha de levantamiento técnico en 3 parámetros y protocolo de muestras",
+            "bottleneckSolved": "Operativiza la Prioridad #1 en 30 días para dejar de cotizar a ciegas, medida por la proporción de presupuestos emitidos con datos completos.",
+            "alignedPriorityId": "prio-01",
+            "status": "proposed_inactive"
+          },
+          {
+            "id": "kit-02",
+            "title": "Kit técnico y muestrario de acabados para 15 prescriptores locales",
+            "bottleneckSolved": "Sostiene la Prioridad #2 con prueba tangible de oficio para arquitectos e interioristas, medida por proyectos calificados referidos por trimestre.",
+            "alignedPriorityId": "prio-02",
+            "status": "proposed_inactive"
+          },
+          {
+            "id": "kit-03",
+            "title": "Cadencia de seguimiento por hitos de obra y bitácora de objeciones",
+            "bottleneckSolved": "Ejecuta la Prioridad #3 evitando que cotizaciones viables se enfríen durante la obra, medida por tasa de cierre y supuestos validados.",
+            "alignedPriorityId": "prio-03",
+            "status": "proposed_inactive"
+          },
+          {
+            "id": "kit-04",
+            "title": "Propuesta escrita por hitos de fabricación e instalación",
+            "bottleneckSolved": "Elimina ambigüedades de alcance, requisitos de sitio y costos extra antes de cortar madera o agendar montaje.",
+            "alignedPriorityId": null,
+            "status": "proposed_inactive"
+          },
+          {
+            "id": "kit-05",
+            "title": "Bitácora de validación de subsector y rentabilidad real",
+            "bottleneckSolved": "Reemplaza supuestos provisionales por datos propios de ticket, horas de taller y margen real tras los primeros proyectos.",
+            "alignedPriorityId": null,
+            "status": "proposed_inactive"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s12",
+      "order": 12,
+      "title": "Borradores reales de comunicación",
+      "summary": "Ejemplos concretos de mensajes, correo, publicación, manejo de objeción y guion adaptados a tu sector; borradores revisables, no enviados.",
+      "provenanceLabel": "Borradores de muestra editables · No enviados ni publicados",
+      "evidenceSufficiency": {
+        "outcome": "strategic_questions_with_purpose",
+        "recommendationWithheld": true,
+        "rationale": "Recomendación retenida por credibilidad sin agregarte más preguntas ahora: responder las preguntas iniciales prioritarias (#1, #3, #4) desbloqueará esta sección progresivamente.",
+        "basis": {
+          "evidence": "no_curated_sector_card",
+          "sufficiency": "questions_preferred_over_guesswork",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": [
+          "sq_s01_line",
+          "sq_s02_prof",
+          "sq_s03_trig"
+        ]
+      },
+      "whyRecommendedBusiness": "La credibilidad de tu diagnóstico vale más que llenar espacio. Donde existe base sólida te damos recomendaciones concretas; donde faltan datos clave o hay contradicciones preferimos detenernos y hacer las preguntas estratégicas exactas.",
+      "optionalQuestionId": "q12",
+      "invalidatesOnChange": [
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s12_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S12-001",
+          "R-S12-002",
+          "R-S01-002",
+          "R-P11-006",
+          "R-GOV-001",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K01",
+          "K02",
+          "K07"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "incomingWa": "Hola, vimos su trabajo en fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes y queremos saber cómo cotizan y qué tiempos manejan para nuestro espacio.",
+        "emailSubj": "Cómo cotiza Taller Acústico Senda Fabricación e instalación a medida de paneles… — especificaciones, acabados y tiempos reales",
+        "socialHook": "El error más caro al encargar fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes casi nunca ocurre el día de la instalación: ocurre cuando se cotiza sin verificar medidas, fijación y tiempos reales de fabricación.",
+        "objectionQuestion": "«¿Cómo sé que fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes quedará bien en mi espacio y a tiempo antes de dar anticipo?»",
+        "objectionWhy": "Reduce el miedo natural al trabajo a medida mediante verificación previa de especificaciones y hitos escritos.",
+        "waFollow": {
+          "buyer": "Estamos adecuando un local comercial y queremos validar especificaciones, montaje y tiempo aproximado de fabricación antes de decidir.",
+          "default": "Gracias por escribir a Taller Acústico Senda. Como fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes depende directamente de medidas reales, condiciones de montaje y acabado elegido, empezamos revisando tres datos rápidos (dimensiones aproximadas, uso del espacio y fecha objetivo) para darte opciones realistas y no precios al tanteo. ¿Nos compartes medidas aproximadas por aquí?",
+          "formal": "Agradecemos su contacto con Taller Acústico Senda. Dado que fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes requiere precisión en dimensiones, montaje y acabados, compartir tres datos base (medidas aproximadas, objetivo técnico y fecha prevista) nos permite preparar una propuesta escrita realista y tiempos confiables."
+        },
+        "socialArtwork": {
+          "kicker": "FABRICACIÓN A MEDIDA · PRECISIÓN",
+          "headline": "3 puntos antes de encargar Fabricación e instalación a medida de .",
+          "steps": [
+            [
+              "01",
+              "Medidas reales"
+            ],
+            [
+              "02",
+              "Acabados"
+            ],
+            [
+              "03",
+              "Plazos claros"
+            ]
+          ],
+          "footer": "Taller Acústico Senda · Guía técnica",
+          "disclaimer": "Borrador ilustrativo · Subsector no catalogado provisional"
+        },
+        "adScript": {
+          "title": "Guion breve (30 s) · Borrador provisional",
+          "beats": [
+            {
+              "timeLabel": "0–4s",
+              "beatLabel": "Apertura",
+              "text": "«Encargar fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes sin validar medidas ni montaje antes es la causa principal de retrasos y sobrecostos.»"
+            },
+            {
+              "timeLabel": "5–15s",
+              "beatLabel": "Consejo útil",
+              "text": "«Antes de cotizar confirma tres cosas: dimensiones reales, condiciones de instalación y ficha de acabados.»"
+            },
+            {
+              "timeLabel": "16–24s",
+              "beatLabel": "Cómo trabajamos",
+              "text": "«En Taller Acústico Senda verificamos parámetros técnicos desde el inicio y pactamos hitos claros de fabricación y entrega por escrito.»"
+            },
+            {
+              "timeLabel": "25–30s",
+              "beatLabel": "Siguiente paso",
+              "text": "«Envíanos dimensiones aproximadas y fecha objetivo para compartirte nuestra ficha de levantamiento.»"
+            }
+          ]
+        },
+        "tones": {
+          "base": [
+            "Gracias por escribir a Taller Acústico Senda. Como fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes depende directamente de medidas reales, condiciones de montaje y acabado elegido, empezamos revisando tres datos rápidos (dimensiones aproximadas, uso del espacio y fecha objetivo) para darte opciones realistas y no precios al tanteo. ¿Nos compartes medidas aproximadas por aquí?",
+            "Hola,\n\nGracias por consultar sobre fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes con Taller Acústico Senda. Para evitar contratiempos en fabricación o montaje, verificamos primero medidas, condiciones de instalación y acabados antes de emitir una cotización formal.\n\nResponde con tus dimensiones aproximadas y ventana deseada para proponerte el primer paso más práctico.",
+            "Tres comprobaciones útiles antes de encargar fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes:\n1. Validar medidas reales y condiciones de montaje del espacio antes de fabricar.\n2. Revisar ficha de materiales y acabados para alinear expectativa con resultado.\n3. Pactar tiempos realistas de entrega e instalación por escrito.\n\nEscríbenos a Taller Acústico Senda para revisar las especificaciones de tu espacio.",
+            "Es una precaución totalmente lógica en trabajo a medida. Antes de pedir anticipo verificamos contigo dimensiones y condiciones de montaje, mostramos especificaciones claras de materiales/acabados y ponemos plazos y entregables por escrito."
+          ],
+          "direct": [
+            "Gracias por escribir a Taller Acústico Senda. Gracias por escribir a Taller Acústico Senda. Como fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes depende directamente de medidas reales, condiciones de montaje y acabado elegido, empezamos revisando tres datos rápidos (dimensiones aproximadas, uso del espacio y fecha objetivo) para darte opciones realistas y no precios al tanteo. Compártenos ese dato y confirmamos siguiente paso hoy.",
+            "Hola,\n\nResumen directo de Taller Acústico Senda: Gracias por consultar sobre fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes con Taller Acústico Senda. Para evitar contratiempos en fabricación o montaje, verificamos primero medidas, condiciones de instalación y acabados antes de emitir una cotización formal.\n\nRespóndenos con tu prioridad para confirmar alcance.",
+            "Tres comprobaciones útiles antes de encargar fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes:\n1. Validar medidas reales y condiciones de montaje del espacio antes de fabricar.\n2. Revisar ficha de materiales y acabados para alinear expectativa con resultado.\n3. Pactar tiempos realistas de entrega e instalación por escrito.\n\nEscríbenos a Taller Acústico Senda para recibir la guía.",
+            "Es una precaución totalmente lógica en trabajo a medida. Antes de pedir anticipo verificamos contigo dimensiones y condiciones de montaje, mostramos especificaciones claras de materiales/acabados y ponemos plazos y entregables por escrito.."
+          ],
+          "warm": [
+            "¡Hola! Qué gusto saludarte en Taller Acústico Senda. Gracias por escribir a Taller Acústico Senda. Como fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes depende directamente de medidas reales, condiciones de montaje y acabado elegido, empezamos revisando tres datos rápidos (dimensiones aproximadas, uso del espacio y fecha objetivo) para darte opciones realistas y no precios al tanteo. ¿Nos compartes medidas aproximadas por aquí?",
+            "Hola,\n\nQué bueno que nos escribiste a Taller Acústico Senda. Gracias por consultar sobre fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes con Taller Acústico Senda. Para evitar contratiempos en fabricación o montaje, verificamos primero medidas, condiciones de instalación y acabados antes de emitir una cotización formal.\n\nResponde con tus dimensiones aproximadas y ventana deseada para proponerte el primer paso más práctico.",
+            "Un consejo práctico desde Taller Acústico Senda: Tres comprobaciones útiles antes de encargar fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes:\n1. Validar medidas reales y condiciones de montaje del espacio antes de fabricar.\n2. Revisar ficha de materiales y acabados para alinear expectativa con resultado.\n3. Pactar tiempos realistas de entrega e instalación por escrito.\n\nEscríbenos a Taller Acústico Senda para revisar las especificaciones de tu espacio.",
+            "Totalmente comprensible tu duda: es una precaución totalmente lógica en trabajo a medida. Antes de pedir anticipo verificamos contigo dimensiones y condiciones de montaje, mostramos especificaciones claras de materiales/acabados y ponemos plazos y entregables por escrito."
+          ],
+          "formal": [
+            "Agradecemos su contacto con Taller Acústico Senda. Dado que fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes requiere precisión en dimensiones, montaje y acabados, compartir tres datos base (medidas aproximadas, objetivo técnico y fecha prevista) nos permite preparar una propuesta escrita realista y tiempos confiables.",
+            "Estimado(a),\n\nAgradecemos su contacto con Taller Acústico Senda. Gracias por consultar sobre fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes con Taller Acústico Senda. Para evitar contratiempos en fabricación o montaje, verificamos primero medidas, condiciones de instalación y acabados antes de emitir una cotización formal.\n\nResponde con tus dimensiones aproximadas y ventana deseada para proponerte el primer paso más práctico.",
+            "Criterio práctico de Taller Acústico Senda:\nTres comprobaciones útiles antes de encargar fabricación e instalación a medida de paneles acústicos artesanales de madera para estudios y restaurantes:\n1. Validar medidas reales y condiciones de montaje del espacio antes de fabricar.\n2. Revisar ficha de materiales y acabados para alinear expectativa con resultado.\n3. Pactar tiempos realistas de entrega e instalación por escrito.\n\nEscríbenos a Taller Acústico Senda para revisar las especificaciones de tu espacio.",
+            "Su inquietud es completamente válida. Es una precaución totalmente lógica en trabajo a medida. Antes de pedir anticipo verificamos contigo dimensiones y condiciones de montaje, mostramos especificaciones claras de materiales/acabados y ponemos plazos y entregables por escrito."
+          ]
+        },
+        "activeToneKey": "base",
+        "draftStatus": "unsent_drafts_require_review",
+        "withheldNotice": "Recomendación retenida por credibilidad sin agregarte más preguntas ahora: responder las preguntas iniciales prioritarias (#1, #3, #4) desbloqueará esta sección progresivamente.",
+        "deferredByPriorityQuestions": [
+          "sq_s01_line",
+          "sq_s02_prof",
+          "sq_s03_trig"
+        ]
+      }
+    },
+    {
+      "id": "s13",
+      "order": 13,
+      "title": "Hoja de ruta y prueba mínima de 12 meses",
+      "summary": "Secuencia por etapas con prueba mínima de 30 días, criterio de validación con evidencia y evolución futura hacia Nivel 3.",
+      "provenanceLabel": "Hoja de ruta 12 meses y prueba mínima de 30 días · Sin fechas garantizadas",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Subsector aún no catalogado: hipótesis operativas ancladas directamente a tu oferta con cero fuentes sectoriales simuladas.",
+        "basis": {
+          "evidence": "declared_offer_no_sector_card",
+          "sufficiency": "provisional_archetype_hypothesis",
+          "coherence": "coherent",
+          "relevance": "anchored_to_offer"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Antes de invertir fuerte en campañas o cambios amplios, conviene correr una prueba acotada de 30 días sobre la hipótesis más rentable, con una señal clara que indique si se escala, se ajusta o se descarta.",
+      "optionalQuestionId": "q13",
+      "invalidatesOnChange": [
+        "s13"
+      ],
+      "claimIds": [
+        "clm_s13_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S13-001",
+          "R-S13-002",
+          "R-P11-007",
+          "R-GOV-003",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K04",
+          "K08",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "stages": [
+          {
+            "stage": "stage_1",
+            "label": "Prueba mínima de 30 días",
+            "horizon": "Propuesta · Primeros 30 días",
+            "focus": "Estandarizar levantamiento técnico y muestras antes de cotizar",
+            "deliverable": "Ficha de levantamiento técnico en 3 parámetros y protocolo de muestras",
+            "kpi": "Proporción de cotizaciones emitidas con especificaciones técnicas completas",
+            "note": "Validar la Prioridad #1 en conversaciones reales durante 30 días antes de ampliar esfuerzos comerciales; confirmar qué preguntas filtran mejor."
+          },
+          {
+            "stage": "stage_2",
+            "label": "Consolidar y segunda palanca",
+            "horizon": "Propuesta · Días 31–60",
+            "focus": "Activar alianzas con prescriptores de estudios y restaurantes",
+            "deliverable": "Kit técnico y muestrario de acabados para 15 prescriptores locales",
+            "kpi": "Proyectos calificados referidos por prescriptores cada trimestre",
+            "note": "Conservar únicamente lo que genere señal verificable en campo y activar la Prioridad #2 con los primeros 15 prescriptores locales."
+          },
+          {
+            "stage": "stage_3",
+            "label": "Ampliar y tercera palanca",
+            "horizon": "Propuesta · Días 61–90",
+            "focus": "Instalar seguimiento fechado ligado al calendario de obra",
+            "deliverable": "Cadencia de seguimiento por hitos de obra y bitácora de objeciones",
+            "kpi": "Tasa de cierre de cotizaciones y supuestos validados en 10 conversaciones",
+            "note": "Incorporar la Prioridad #3 midiendo conversión real de cotizaciones y cuidando no saturar la capacidad artesanal de fabricación e instalación."
+          },
+          {
+            "stage": "stage_4",
+            "label": "Ritmo operativo a 6 meses",
+            "horizon": "Propuesta · Meses 4–6",
+            "focus": "Fortalecer recurrencia/retención y retirar piezas sin señal",
+            "deliverable": "Auditoría trimestral de activos con efecto compuesto",
+            "kpi": "Estabilidad de margen por proyecto y proyectos originados por referidos o ampliaciones",
+            "note": "Reforzar los canales, muestras y alianzas que traen proyectos rentables; descartar acciones que solo generan consultas fuera de alcance."
+          },
+          {
+            "stage": "stage_5",
+            "label": "Evolución 12 meses (Nivel 3 futuro)",
+            "horizon": "Propuesta · Meses 7–12 (no bloqueante)",
+            "focus": "Inteligencia operativa autorizada y expansión selectiva",
+            "deliverable": "Revisión estratégica periódica sobre métricas reales del CRM",
+            "kpi": "Subsector validado con evidencia propia, cierre consistente y cartera activa de prescriptores",
+            "note": "Documentar aprendizajes propios del taller para evolucionar hacia una operación más predecible una vez validada la ruta crítica inicial."
+          }
+        ],
+        "selectedCadence": null,
+        "compoundingAuditNote": "Al cierre de los primeros 30 días, revisar la evidencia real para escalar, ajustar o descartar cada hipótesis y auditar trimestralmente los activos que generan proyectos."
+      }
+    },
+    {
+      "id": "s14",
+      "order": 14,
+      "title": "Condiciones reales de preparación y planes",
+      "summary": "Transparencia total sobre qué requiere activar tu cuenta real antes del trial de 14 días, sin compromisos ocultos ni automatizaciones encendidas.",
+      "provenanceLabel": "Condiciones reales de preparación · Base Growth y propuesta futura Scale",
+      "evidenceSufficiency": {
+        "outcome": "supported_personalized_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Sustentado en condiciones reales de preparación y las 5 compuertas previas al trial.",
+        "basis": {
+          "evidence": "policy_facts",
+          "sufficiency": "sufficient",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Ya tienes el mapa completo para decidir con calma. Si quieres avanzar, no necesitas llenar más formularios estratégicos: pasamos a preparar tu cuenta real con permisos claros y llamada de arranque antes de que corra tu prueba de 14 días.",
+      "optionalQuestionId": null,
+      "invalidatesOnChange": [
+        "s14"
+      ],
+      "claimIds": [
+        "clm_s14_fact"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S14-001",
+          "R-P11-008",
+          "R-GOV-005",
+          "R-P11-009",
+          "R-P11-011"
+        ],
+        "sourceIds": [
+          "K01",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "growthFeatures": [
+          "Diagnóstico Vivo completo de 14 secciones (Nivel 1 inteligencia sectorial → Nivel 2 personalizado)",
+          "Personalización opcional antes de contratar (sin preguntas obligatorias nuevas)",
+          "Consulta privada de tu diagnóstico en plataforma",
+          "Configuración operativa guiada únicamente para módulos verificados"
+        ],
+        "scaleFeatures": [
+          "Todo lo incluido en Growth",
+          "Nivel 3: inteligencia operativa con métricas autorizadas del negocio (propuesta futura poslanzamiento)",
+          "Memoria viva privada y revisiones estratégicas periódicas (propuesta)"
+        ],
+        "scaleProposalNote": "La inteligencia operativa Nivel 3 en Scale es una evolución futura poslanzamiento fuera de la ruta crítica, sujeta a validación técnica y comercial.",
+        "closingTitle": "Tu diagnóstico ya te muestra el siguiente paso más claro.",
+        "closingBody": "No necesitas llenar otro cuestionario estratégico para avanzar. La preparación real verifica identidad, permisos, módulos confirmados y la llamada obligatoria de arranque antes de iniciar tu prueba de 14 días.",
+        "primaryCta": "Preparar mi cuenta",
+        "secondaryCta": "Descargar PDF editorial",
+        "preTrialGates": [
+          "Identidad y propietario verificados; país, moneda y zona horaria confirmados.",
+          "Plan confirmado, consentimiento explícito y módulos operativos seleccionados.",
+          "Permisos y conexiones por canal; reglas de calendario si aplica.",
+          "Estado técnico Functional Ready comprobado con evidencia.",
+          "Llamada obligatoria de arranque satisfactoria, autorización comercial y mecanismo de suscripción certificado."
+        ]
+      }
+    }
+  ],
+  "economicScenario": {
+    "formulaVersion": "scenario-v2-editable",
+    "computedBy": "deterministic_code",
+    "currency": "MXN",
+    "ticketCurrency": "MXN",
+    "period": "monthly",
+    "cohortScope": "Misma cohorte mensual (consultas a ventas cerradas) y misma moneda",
+    "segmentIsolationRequired": false,
+    "activeSegment": "single",
+    "inputs": {
+      "monthlyLeads": 100,
+      "ticket": 10000,
+      "conversionPct": 10,
+      "upliftPp": 2,
+      "grossMarginBand": null
+    },
+    "computed": {
+      "effectiveUpliftPp": 2,
+      "simulatedConversionPct": 12,
+      "clampedAtCeiling": false,
+      "baseSalesMonthly": 10,
+      "additionalSalesMonthly": 2,
+      "baseRevenueMonthly": 100000,
+      "incrementalRevenueMonthly": 20000,
+      "incrementalRevenueAnnualized": 240000,
+      "grossContributionMonthly": null
+    },
+    "disclaimer": "Escenario matemático editable calculado por código —no es dato medido de tu empresa, utilidad neta, ahorro de costos, garantía ni ROI. Supone volumen, capacidad y ticket constantes.",
+    "invalidPrintNotice": "Escenario económico no calculado: existen valores fuera de rango. Corrige los campos o restablece el ejemplo antes de exportar.",
+    "status": "illustrative"
+  },
+  "snapshotReferenceMapping": {
+    "clientVisible": false,
+    "snapshotRefId": "snapref-uncataloged-lean-core",
+    "availabilityAssumed": false,
+    "installed": false,
+    "certified": false,
+    "p0CapabilityStatus": "not_run_in_commercial_subaccount",
+    "matriz220FamilyRefs": [
+      "Fam2_CRM_Pipelines",
+      "Fam1_Captacion_Forms",
+      "Fam7_Operacion_Tasks"
+    ],
+    "proposedPipelinesCount": 1,
+    "proposedCustomFields": [
+      "origen_consulta",
+      "tipo_solicitud_declarada",
+      "alcance_confirmado",
+      "fecha_proxima_accion"
+    ],
+    "proposedHumanHandoffTriggers": [
+      "Cotizacion a medida",
+      "Excepciones tecnicas o normativas",
+      "Confirmacion de subsector y terminos"
+    ]
+  },
+  "enrichment": {
+    "appliedAnswers": [],
+    "availableQuestions": {
+      "q1": {
+        "sectionId": "s01",
+        "prompt": "¿Qué palanca provisional conviene probar primero en tu subsector?",
+        "options": [
+          "Levantamiento en 3 parámetros",
+          "Kit técnico para prescriptores",
+          "Seguimiento fechado de obra",
+          "Validar las tres en 14 días"
+        ],
+        "effects": [
+          "Enfoca los primeros 30 días en levantamiento técnico y cotización precisa.",
+          "Prioriza alianzas con prescriptores y demostración de acabados.",
+          "Prioriza seguimiento de cotizaciones durante calendarios de obra.",
+          "Inicia prueba mínima de 30 días sobre el levantamiento técnico."
+        ],
+        "invalidatesSections": [
+          "s01",
+          "s05",
+          "s11",
+          "s13"
+        ]
+      },
+      "q2": {
+        "sectionId": "s02",
+        "prompt": "¿Qué tan precisa te parece esta lectura de sector y comprador?",
+        "options": [
+          "Muy acertada — describe bien a nuestros compradores",
+          "Casi exacta — afinar subsegmento",
+          "Atendemos otro perfil de comprador"
+        ],
+        "effects": [
+          "Confirma hipótesis sectoriales y de comprador como línea base.",
+          "Anota ajuste fino de subsegmento para Nivel 2.",
+          "Señala cambio de perfil de comprador antes de activar."
+        ],
+        "invalidatesSections": [
+          "s02",
+          "s03",
+          "s04",
+          "s12"
+        ]
+      },
+      "q3": {
+        "sectionId": "s03",
+        "prompt": "¿Esta tensión de decisión coincide con tus últimas 5 conversaciones de venta?",
+        "options": [
+          "Sí — es justo lo que escuchamos",
+          "Pesa más la duda de precio/condiciones",
+          "Pesa más el retraso de decisión/confianza"
+        ],
+        "effects": [
+          "Valida el retrato actual frente a conversaciones reales.",
+          "Refuerza activos de transparencia de precio y valor.",
+          "Refuerza primer paso seguro y seguimiento con pruebas."
+        ],
+        "invalidatesSections": [
+          "s03",
+          "s04",
+          "s12"
+        ]
+      },
+      "q4": {
+        "sectionId": "s04",
+        "prompt": "¿Cuál de estas comprobaciones frena más tus cierres hoy?",
+        "options": [
+          "Checklist de levantamiento de 3 parámetros del espacio",
+          "Ficha de materiales y acabados (y muestra física cuand",
+          "Propuesta por hitos separando fabricación, traslado y ",
+          "Hitos de avance y verificación posinstalación"
+        ],
+        "effects": [
+          "Prioriza construir primero este activo de prueba: Checklist de levantamiento de 3 parámetros del espacio",
+          "Prioriza construir primero este activo de prueba: Ficha de materiales y acabados (y muestra física cuando sea viable)",
+          "Prioriza construir primero este activo de prueba: Propuesta por hitos separando fabricación, traslado y montaje",
+          "Prioriza construir primero este activo de prueba: Hitos de avance y verificación posinstalación"
+        ],
+        "invalidatesSections": [
+          "s04",
+          "s07",
+          "s10",
+          "s12"
+        ]
+      },
+      "q5": {
+        "sectionId": "s05",
+        "prompt": "¿En cuál momento semanal pierdes hoy más tiempo comercial?",
+        "options": [
+          "Levantamiento técnico de entrada",
+          "Seguimiento de cotizaciones en obra",
+          "Acercamiento a prescriptores locales",
+          "Control de carga de taller y validación"
+        ],
+        "effects": [
+          "Prioriza simplificar primero: Levantamiento técnico de entrada",
+          "Prioriza simplificar primero: Seguimiento de cotizaciones en obra",
+          "Prioriza simplificar primero: Acercamiento a prescriptores locales",
+          "Prioriza simplificar primero: Control de carga de taller y validación"
+        ],
+        "invalidatesSections": [
+          "s05",
+          "s06",
+          "s11"
+        ]
+      },
+      "q6": {
+        "sectionId": "s06",
+        "prompt": "¿Qué límite de seguimiento encaja mejor con tu operación?",
+        "options": [
+          "Aprobación humana estricta antes de enviar nada",
+          "Solo recordatorios con permiso + cotización humana",
+          "Solo tareas internas primero sin envíos externos"
+        ],
+        "effects": [
+          "Mantiene todo contacto externo disparado por humanos.",
+          "Mantiene diseño de recordatorios con permiso y traspaso humano.",
+          "Acota la propuesta inicial a tareas internas de seguimiento."
+        ],
+        "invalidatesSections": [
+          "s06",
+          "s09",
+          "s11",
+          "s13"
+        ]
+      },
+      "q7": {
+        "sectionId": "s07",
+        "prompt": "¿Tu operación actual puede sostener de forma constante este primer paso seguro?",
+        "options": [
+          "Sí — viable tal como está",
+          "Sí — con cupo semanal acotado",
+          "Prefiero ajustar alcance antes"
+        ],
+        "effects": [
+          "Confirma el primer paso para borradores de comunicación.",
+          "Agrega tope semanal explícito de capacidad a la oferta.",
+          "Marca el primer paso para ajuste fino con el titular."
+        ],
+        "invalidatesSections": [
+          "s07",
+          "s12"
+        ]
+      },
+      "q9": {
+        "sectionId": "s09",
+        "prompt": "¿Cómo registras hoy tus consultas y seguimientos?",
+        "options": [
+          "Solo chats y memoria",
+          "Hojas de cálculo / libreta",
+          "CRM actual que queremos auditar primero"
+        ],
+        "effects": [
+          "Arrancar con pipeline central ligero antes de automatizar.",
+          "Migrar oportunidades abiertas ordenadamente sin perder historial.",
+          "Auditar costos, permisos y brechas del CRM actual antes de sustituir nada."
+        ],
+        "invalidatesSections": [
+          "s09",
+          "s11"
+        ]
+      },
+      "q10": {
+        "sectionId": "s10",
+        "prompt": "¿Qué fuente de demanda es más realista sostener los próximos 30 días?",
+        "options": [
+          "Exprimir consultas actuales y base previa primero",
+          "Prospección acotada / alianzas referenciales",
+          "Un solo canal enfocado de contenido o búsqueda"
+        ],
+        "effects": [
+          "Enfoca S10/S11 en conversión y recuperación antes de pauta.",
+          "Enfoca S10/S11 en kit de prospección/alianzas dentro de capacidad.",
+          "Enfoca S10/S11 en 1 pieza sostenible semanal en un solo canal."
+        ],
+        "invalidatesSections": [
+          "s10",
+          "s11",
+          "s12"
+        ]
+      },
+      "q11": {
+        "sectionId": "s11",
+        "prompt": "¿Qué activo comercial quieres priorizar primero?",
+        "options": [
+          "Ficha de levantamiento técnico en 3 parámetros para Fabr",
+          "Kit técnico y de acabados para 15 prescriptores locales",
+          "Cadencia de seguimiento de proyectos y bitácora de valid",
+          "Seguir el orden sugerido"
+        ],
+        "effects": [
+          "Sincroniza el foco activo con: Ficha de levantamiento técnico en 3 parámetros para Fabricación e instalación a medida de paneles…",
+          "Sincroniza el foco activo con: Kit técnico y de acabados para 15 prescriptores locales",
+          "Sincroniza el foco activo con: Cadencia de seguimiento de proyectos y bitácora de validación de subsector",
+          "Conserva la secuencia recomendada de activos."
+        ],
+        "invalidatesSections": [
+          "s01",
+          "s05",
+          "s11",
+          "s13"
+        ]
+      },
+      "q12": {
+        "sectionId": "s12",
+        "prompt": "¿Qué tono de comunicación representa mejor a tu negocio?",
+        "options": [
+          "Directo y breve",
+          "Cercano y cálido",
+          "Formal y ejecutivo",
+          "Base equilibrado"
+        ],
+        "effects": [
+          "Cambia los borradores al tono Directo.",
+          "Cambia los borradores al tono Cercano.",
+          "Cambia los borradores al tono Formal.",
+          "Mantiene el tono Base equilibrado."
+        ],
+        "invalidatesSections": [
+          "s12"
+        ]
+      },
+      "q13": {
+        "sectionId": "s13",
+        "prompt": "¿Qué ritmo de revisión puede sostener realmente tu equipo?",
+        "options": [
+          "Semanal de 15 minutos",
+          "Quincenal de 30 minutos",
+          "Mensual de 45 minutos"
+        ],
+        "effects": [
+          "Fija revisión ligera semanal de ejecución.",
+          "Fija revisión quincenal de hitos.",
+          "Fija revisión estratégica mensual."
+        ],
+        "invalidatesSections": [
+          "s13"
+        ]
+      }
+    }
+  },
+  "preparation": {
+    "allowedWithoutEnrichment": true,
+    "status": "not_started",
+    "ctaLabel": "Preparar mi cuenta",
+    "pendingOperationalFields": [
+      "owner_identity_verified",
+      "country_currency_timezone_confirmed",
+      "plan_and_explicit_consent",
+      "channel_permissions_and_connections",
+      "functional_ready_and_kickoff_call"
+    ],
+    "gates": [
+      "Identidad y propietario verificados; país, moneda y zona horaria confirmados.",
+      "Plan confirmado, consentimiento explícito y módulos operativos seleccionados.",
+      "Permisos y conexiones por canal; reglas de calendario si aplica.",
+      "Estado técnico Functional Ready comprobado con evidencia.",
+      "Llamada obligatoria de arranque satisfactoria, autorización comercial y mecanismo de suscripción certificado."
+    ]
+  },
+  "futureAdvisoryOpportunities": {
+    "status": "conceptual_post_launch_only",
+    "blocksLaunch": false,
+    "autoSellEnabled": false,
+    "items": [
+      {
+        "opportunityId": "adv-30d-evidence-review",
+        "serviceCategory": "strategic_review",
+        "needSignal": "Revisión estratégica opcional posactivación cuando la prueba mínima de 30 días arroje cifras base reales.",
+        "requiresOwnerConsent": true,
+        "pricingApproved": false
+      }
+    ]
+  },
+  "internalTrace": {
+    "clientVisible": false,
+    "rulesApplied": [
+      "R-P11-001",
+      "R-P11-004",
+      "R-S01-001",
+      "R-S01-002",
+      "R-GOV-001",
+      "R-GOV-002",
+      "R-GOV-003",
+      "R-P11-009",
+      "R-P11-010",
+      "R-P11-011",
+      "R-S02-001",
+      "R-S02-003",
+      "R-S03-001",
+      "R-S05-003",
+      "R-S04-001",
+      "R-P11-006",
+      "R-S05-001",
+      "R-S05-002",
+      "R-P11-005",
+      "R-S06-001",
+      "R-S06-002",
+      "R-P11-008",
+      "R-S07-001",
+      "R-S07-002",
+      "R-S08-001",
+      "R-S08-002",
+      "R-S09-001",
+      "R-S10-001",
+      "R-S10-002",
+      "R-S11-001",
+      "R-S12-001",
+      "R-S12-002",
+      "R-S13-001",
+      "R-S13-002",
+      "R-P11-007",
+      "R-S14-001",
+      "R-GOV-005",
+      "R-GOV-004"
+    ],
+    "sourcesReferenced": [
+      "K01",
+      "K04",
+      "K06",
+      "K08",
+      "AITOS",
+      "K02",
+      "K03",
+      "K07",
+      "K05"
+    ],
+    "nonIndependentSourcesNote": "K03 synthesizes K04 + K05 and is never counted as independent empirical evidence. K07 is treated strictly as preliminary hypothesis.",
+    "sanitizationApplied": false,
+    "securityFlags": []
+  }
+}

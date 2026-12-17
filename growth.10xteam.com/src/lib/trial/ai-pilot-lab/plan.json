@@ -1,0 +1,95 @@
+{
+  "status": "NO-GO-LIVE",
+  "currency": "USD",
+  "proposedAdditionalCapMicroUSD": 1500000,
+  "authorizedAdditionalCapMicroUSD": 0,
+  "models": {
+    "gpt-6-luna": {
+      "standard": [
+        0.1,
+        0.5
+      ],
+      "reserve": [
+        0.15,
+        0.75
+      ]
+    },
+    "gpt-6.1-terra": {
+      "standard": [
+        1,
+        5
+      ],
+      "reserve": [
+        1,
+        5
+      ]
+    },
+    "gpt-6.2-sol": {
+      "standard": [
+        2,
+        10
+      ],
+      "reserve": [
+        2,
+        10
+      ]
+    },
+    "gemini-3.8-flash": {
+      "standard": [
+        0.75,
+        3.75
+      ],
+      "reserve": [
+        1.5,
+        7.5
+      ]
+    },
+    "gemini-4-hydrogen": {
+      "standard": [
+        1.5,
+        7.5
+      ],
+      "reserve": [
+        1.5,
+        7.5
+      ]
+    },
+    "gemini-4-neon": {
+      "standard": [
+        3,
+        15
+      ],
+      "reserve": [
+        3,
+        15
+      ],
+      "thinkingLevel": "medium"
+    }
+  },
+  "canary": {
+    "input": 2000,
+    "billableOutput": 512
+  },
+  "diagnostic": {
+    "input": 32000,
+    "billableOutput": 13000
+  },
+  "round1": "coffee-maint-min-es",
+  "round2": [
+    "auto-mixed-enr-es"
+  ],
+  "maxFinalists": 2,
+  "requires": [
+    "explicit_owner_spend_approval",
+    "reconcile_previous_ledger",
+    "verify_isolated_lab_access",
+    "verify_account_billing_and_exact_model_ids",
+    "verify_total_billable_token_bounds_including_schema_and_thinking",
+    "verify_paid_ledger_adapter_and_crash_safe_reservation",
+    "validate_canary_and_stop_on_failure",
+    "blind_editorial_review",
+    "record_blind_review_and_explicit_finalist_pair",
+    "reserve_both_finalists_before_each_comparison_case"
+  ],
+  "round3Optional": "uncataloged-acoustic-min-es"
+}

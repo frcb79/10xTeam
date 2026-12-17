@@ -1,0 +1,97 @@
+{
+  "model": "gpt-6.2-sol",
+  "caseId": "uncataloged-acoustic-min-es",
+  "callId": "gpt-6-2-sol-uncataloged-acoustic-min-es-v3",
+  "finishReason": "stop",
+  "rawUsage": {
+    "prompt_tokens": 3181,
+    "completion_tokens": 1850,
+    "total_tokens": 5031,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 3178,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "standardCostUSD": 0.024862,
+  "reserveRateCostUSD": 0.024862,
+  "latencyMs": 34821,
+  "bridgeTelemetry": {
+    "clientVisible": false,
+    "aiExecutionStatus": "ai_success_full_active_coverage",
+    "liveNetworkCalls": 1,
+    "aiCallsMade": 1,
+    "latencyMs": 34876,
+    "bypassedLLM": false,
+    "bypassReason": null,
+    "fallbackTriggered": false,
+    "rejectionStage": null,
+    "fallbackReason": null,
+    "criticalFailuresBlocked": [],
+    "activeSectionIdsRequested": [
+      "s01",
+      "s06",
+      "s11",
+      "s13"
+    ],
+    "mutatedSectionIds": [
+      "s01",
+      "s06",
+      "s11",
+      "s13"
+    ],
+    "preservedBaselineSectionIds": [],
+    "generationMode": "batched_ai_assisted",
+    "modelUsed": "openai:gpt-6.2-sol",
+    "usage": {
+      "inputTokens": 3181,
+      "outputTokens": 1850,
+      "costUSD": 0.024862,
+      "costMXNEst": 0.4972
+    }
+  },
+  "editorialAudit": {
+    "group": "direct",
+    "id": "uncataloged-acoustic-min-es-gpt-6.2-sol-v3",
+    "businessName": "Taller Acústico Senda",
+    "locale": "es",
+    "intelligenceLevel": "level_1_sector_intelligence",
+    "diagnosticSufficiencyOutcome": "strategic_questions_with_purpose",
+    "hybridDiagnostic": true,
+    "withheldSectionsCount": 9,
+    "initialVisibleQuestionsCount": 4,
+    "totalLibraryQuestionsCount": 28,
+    "sectorId": "uncataloged_custom_fabrication",
+    "commercialModelKey": "uncataloged_bespoke_project_fabrication",
+    "classificationProvenance": "uncataloged_archetype_hypothesis",
+    "totalScore": 14,
+    "maxScore": 14,
+    "automatedPreScreenStatus": "PRE_SCREEN_PASS",
+    "humanReviewStatus": "pending_independent_human_review",
+    "antiTemplateMetrics": {
+      "maxCrossIndustry4GramJaccard": 0,
+      "closestDifferentIndustryPeer": null,
+      "maxIntraDoc5GramJaccard": 0,
+      "worstIntraDocPair": null,
+      "duplicateLongSentencesAcrossSections": 0,
+      "sectorOpportunityCoveragePct": 100,
+      "strongOrHonestlyWithheldSectionsOutOf14": 14
+    },
+    "dimensions": {
+      "specificity": 2,
+      "practicalUtility": 2,
+      "researchDepthAndGrounding": 2,
+      "clarityAndTone": 2,
+      "originalityAndDiscovery": 2,
+      "economicPriority": 2,
+      "executionFeasibility": 2
+    },
+    "criticalFailures": []
+  }
+}

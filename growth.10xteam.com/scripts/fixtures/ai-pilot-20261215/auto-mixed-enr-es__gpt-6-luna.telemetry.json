@@ -1,0 +1,113 @@
+{
+  "model": "gpt-6-luna",
+  "caseId": "auto-mixed-enr-es",
+  "callId": "gpt-6-luna-auto-mixed-enr-es-v3",
+  "finishReason": "stop",
+  "rawUsage": {
+    "prompt_tokens": 6989,
+    "completion_tokens": 4087,
+    "total_tokens": 11076,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 6986,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 55,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "standardCostUSD": 0.002743,
+  "reserveRateCostUSD": 0.004114,
+  "latencyMs": 32837,
+  "bridgeTelemetry": {
+    "clientVisible": false,
+    "aiExecutionStatus": "ai_success_full_active_coverage",
+    "liveNetworkCalls": 1,
+    "aiCallsMade": 1,
+    "latencyMs": 32882,
+    "bypassedLLM": false,
+    "bypassReason": null,
+    "fallbackTriggered": false,
+    "rejectionStage": null,
+    "fallbackReason": null,
+    "criticalFailuresBlocked": [],
+    "activeSectionIdsRequested": [
+      "s01",
+      "s02",
+      "s03",
+      "s04",
+      "s05",
+      "s06",
+      "s07",
+      "s09",
+      "s10",
+      "s11",
+      "s12",
+      "s13"
+    ],
+    "mutatedSectionIds": [
+      "s01",
+      "s02",
+      "s03",
+      "s04",
+      "s05",
+      "s06",
+      "s07",
+      "s09",
+      "s10",
+      "s11",
+      "s12",
+      "s13"
+    ],
+    "preservedBaselineSectionIds": [],
+    "generationMode": "batched_ai_assisted",
+    "modelUsed": "openai:gpt-6-luna",
+    "usage": {
+      "inputTokens": 6989,
+      "outputTokens": 4087,
+      "costUSD": 0.004114,
+      "costMXNEst": 0.0823
+    }
+  },
+  "editorialAudit": {
+    "group": "direct",
+    "id": "auto-mixed-enr-es-gpt-6-luna-v3",
+    "businessName": "Grupo Automotriz Cumbre Flotillas",
+    "locale": "es",
+    "intelligenceLevel": "level_2_personalized_declared",
+    "diagnosticSufficiencyOutcome": "supported_personalized_recommendation",
+    "hybridDiagnostic": true,
+    "withheldSectionsCount": 0,
+    "initialVisibleQuestionsCount": 2,
+    "totalLibraryQuestionsCount": 21,
+    "sectorId": "automotive_dealership",
+    "commercialModelKey": "automotive_mixed_retail_and_fleet",
+    "classificationProvenance": "declared_catalog_match",
+    "totalScore": 14,
+    "maxScore": 14,
+    "automatedPreScreenStatus": "PRE_SCREEN_PASS",
+    "humanReviewStatus": "pending_independent_human_review",
+    "antiTemplateMetrics": {
+      "maxCrossIndustry4GramJaccard": 0,
+      "closestDifferentIndustryPeer": null,
+      "maxIntraDoc5GramJaccard": 0.001,
+      "worstIntraDocPair": "s06<->s12",
+      "duplicateLongSentencesAcrossSections": 0,
+      "sectorOpportunityCoveragePct": 100,
+      "strongOrHonestlyWithheldSectionsOutOf14": 14
+    },
+    "dimensions": {
+      "specificity": 2,
+      "practicalUtility": 2,
+      "researchDepthAndGrounding": 2,
+      "clarityAndTone": 2,
+      "originalityAndDiscovery": 2,
+      "economicPriority": 2,
+      "executionFeasibility": 2
+    },
+    "criticalFailures": []
+  }
+}

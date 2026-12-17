@@ -1,0 +1,2648 @@
+{
+  "schemaVersion": "dv-output/1.1",
+  "diagnosticId": "dv_76f037abe9647cca",
+  "revision": 1,
+  "inputVersion": 1,
+  "locale": "es",
+  "status": "preliminary",
+  "intelligenceLevel": "level_2_personalized_declared",
+  "certaintyLevel": "declared_tailored_hypothesis",
+  "generationMode": "batched_ai_assisted",
+  "engineMaturityNotice": "Generación híbrida de piloto controlado (openai:gpt-6.2-sol) validada contra dv-output/1.1 y D1–D12; pendiente evaluación editorial humana ciega.",
+  "generatedAt": "2026-12-09T13:00:00-06:00",
+  "versions": {
+    "rulesCatalogVersion": "1.1.0",
+    "sectorCatalogVersion": "1.1.0",
+    "snapshotRefVersion": "1.1.0",
+    "copyTemplateVersion": "1.1.0",
+    "formulaVersion": "scenario-v2-editable",
+    "modelVersion": "openai:gpt-6.2-sol"
+  },
+  "gateSeparation": {
+    "wizardSixStepGateSatisfied": false,
+    "operationalPreparationStarted": false,
+    "functionalReady": false,
+    "trialStarted": false,
+    "automationsActive": false,
+    "mandatoryPreTrialGatesCount": 5
+  },
+  "levelProgression": {
+    "currentLevel": "level_2",
+    "nextUnlockSummary": "Personalizado en Nivel 2 con tus datos declarados; Nivel 3 con métricas operativas autorizadas es evolución futura poslanzamiento.",
+    "level3FutureStatus": "future_post_launch_out_of_critical_path"
+  },
+  "diagnosticSufficiency": {
+    "outcome": "supported_personalized_recommendation",
+    "hybridDiagnostic": true,
+    "sectionOutcomeCounts": {
+      "supported_personalized_recommendation": 8,
+      "sector_hypothesis_recommendation": 5,
+      "strategic_questions_with_purpose": 1,
+      "clarification_requested_contradiction": 0,
+      "human_consultative_escalation": 0
+    },
+    "withheldSectionsCount": 0,
+    "credibilityPrincipleNote": "La credibilidad tiene prioridad absoluta sobre la completitud: las recomendaciones se retienen cuando falta evidencia o hay contradicciones, priorizando solo las 3–5 preguntas de mayor impacto al inicio —jamás relleno genérico ni porcentajes de confianza inventados.",
+    "decisionBasis": {
+      "evidenceStatus": "declared_and_curated_sector",
+      "sufficiencyStatus": "sufficient_across_sections",
+      "coherenceStatus": "internally_coherent",
+      "relevanceStatus": "verified_business_model_fit",
+      "inventedConfidencePctUsed": false
+    },
+    "initialPriorityQuestions": [
+      {
+        "priorityRank": 1,
+        "questionId": "sq_s01_line",
+        "primarySectionId": "s01",
+        "dimension": "profitability",
+        "question": "Dentro de «Agencia automotriz con venta de vehículos particulares,…», ¿qué producto o servicio específico deja hoy mayor margen bruto y menor desgaste operativo?",
+        "whatItUnlocks": "Identifica el verdadero núcleo rentable del negocio para priorizar donde realmente hay retorno y no solo volumen.",
+        "unlocksSections": [
+          "s01",
+          "s02",
+          "s04",
+          "s07",
+          "s08",
+          "s10",
+          "s11",
+          "s12"
+        ],
+        "priorityReason": "missing_critical_anchor + profitability_leverage",
+        "avoidsAnsweredField": "unit_economics_margin"
+      },
+      {
+        "priorityRank": 2,
+        "questionId": "sq_s08_unit",
+        "primarySectionId": "s08",
+        "dimension": "profitability",
+        "question": "Para UN solo segmento aislado, ¿cuántas consultas calificadas, ventas cerradas y ticket promedio tienes en un mes normal?",
+        "whatItUnlocks": "Sustituye el ejemplo ilustrativo por tus números reales en tu moneda de cobro sin mezclar cohortes.",
+        "unlocksSections": [
+          "s08",
+          "s13"
+        ],
+        "priorityReason": "missing_critical_anchor + profitability_leverage",
+        "avoidsAnsweredField": "cohort_baseline_numbers"
+      }
+    ],
+    "questionGovernance": {
+      "maxInitialVisibleQuestions": 5,
+      "initialVisibleQuestionsCount": 2,
+      "totalLibraryQuestionsCount": 21,
+      "deferredLibraryCount": 19,
+      "progressiveUnlockEnabled": true,
+      "questionsAreMandatory": false,
+      "demonstrationPurposeNote": "Estas 3–5 preguntas estratégicas no son obligatorias: demuestran cómo analizaríamos tu negocio. Nunca añaden una etapa obligatoria; puedes conocer nuestra capacidad consultiva sin completar el Wizard, completar el Wizard para un diagnóstico personalizado o realizar una reunión donde nosotros capturemos la información.",
+      "prioritizationCriteria": [
+        "dependencies",
+        "missing_critical_info",
+        "profitability",
+        "sections_unlocked"
+      ],
+      "internalQuestionLibrary": {
+        "clientVisible": false,
+        "deferredQuestions": [
+          {
+            "libraryRank": 1,
+            "questionId": "sq_s08_margin",
+            "primarySectionId": "s08",
+            "dimension": "profitability",
+            "question": "¿En qué banda aproximada de margen bruto (tras costos directos de entrega) opera esa línea?",
+            "whatItUnlocks": "Evita impulsar ventas que deterioren flujo de caja o no paguen su costo comercial.",
+            "unlocksSections": [
+              "s08",
+              "s10"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "gross_margin_band"
+          },
+          {
+            "libraryRank": 2,
+            "questionId": "sq_s02_badfit",
+            "primarySectionId": "s02",
+            "dimension": "profitability",
+            "question": "¿Qué tipo de solicitud te quita hoy más horas de cotización pero casi nunca cierra o deja muy poco margen?",
+            "whatItUnlocks": "Permite diseñar filtros objetivos de encaje que protegen tu tiempo comercial.",
+            "unlocksSections": [
+              "s02",
+              "s05",
+              "s11"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "anti_icp_reality"
+          },
+          {
+            "libraryRank": 3,
+            "questionId": "sq_s06_rep",
+            "primarySectionId": "s06",
+            "dimension": "profitability",
+            "question": "¿Tus clientes actuales vuelven a comprar, renuevan o recomiendan, y cada cuánto tiempo aproximadamente?",
+            "whatItUnlocks": "Define si tu mayor palanca económica está en recurrencia/reposición o en referidos y compras complementarias.",
+            "unlocksSections": [
+              "s06",
+              "s10",
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "repeat_cycle_truth"
+          },
+          {
+            "libraryRank": 4,
+            "questionId": "sq_s07_step",
+            "primarySectionId": "s07",
+            "dimension": "profitability",
+            "question": "¿Qué primer paso pequeño y acotado (revisión, muestra o diagnóstico) puede probar un cliente cauteloso sin afectar tu margen?",
+            "whatItUnlocks": "Diseña una oferta de entrada segura que acelera confianza y protege la rentabilidad.",
+            "unlocksSections": [
+              "s07",
+              "s11",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "low_risk_entry_step"
+          },
+          {
+            "libraryRank": 5,
+            "questionId": "sq_s01_cap",
+            "primarySectionId": "s01",
+            "dimension": "capacity",
+            "question": "¿Cuántos clientes o proyectos nuevos puede entregar realmente tu operación al mes sin degradar calidad?",
+            "whatItUnlocks": "Evita recomendar campañas o metas de captación que superen tu capacidad real de entrega.",
+            "unlocksSections": [
+              "s05",
+              "s10",
+              "s11",
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "delivery_capacity"
+          },
+          {
+            "libraryRank": 6,
+            "questionId": "sq_s05_time",
+            "primarySectionId": "s05",
+            "dimension": "capacity",
+            "question": "¿Qué tarea comercial repetitiva consume hoy más horas cada semana (cotizar, perseguir respuestas o llamadas sin encaje)?",
+            "whatItUnlocks": "Identifica el paso mecánico exacto que conviene simplificar primero sin perder trato humano.",
+            "unlocksSections": [
+              "s05",
+              "s09",
+              "s11"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "weekly_time_leak"
+          },
+          {
+            "libraryRank": 7,
+            "questionId": "sq_s09_tools",
+            "primarySectionId": "s09",
+            "dimension": "capacity",
+            "question": "¿Qué herramientas, hojas o software ya paga y usa activamente tu equipo cada semana?",
+            "whatItUnlocks": "Evita recomendar herramientas duplicadas o inventar ahorros antes de auditar lo que ya funciona.",
+            "unlocksSections": [
+              "s09",
+              "s11"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "current_stack_reality"
+          },
+          {
+            "libraryRank": 8,
+            "questionId": "sq_s09_own",
+            "primarySectionId": "s09",
+            "dimension": "capacity",
+            "question": "¿Quién en tu equipo podría actualizar el seguimiento diariamente sin frenar la entrega operativa?",
+            "whatItUnlocks": "Asegura que los módulos propuestos sean sostenibles en la práctica.",
+            "unlocksSections": [
+              "s09",
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "crm_owner_capacity"
+          },
+          {
+            "libraryRank": 9,
+            "questionId": "sq_s11_cap",
+            "primarySectionId": "s11",
+            "dimension": "capacity",
+            "question": "¿Qué pieza comercial concreta podría revisar tu equipo y usar frente a clientes en los próximos 7 días?",
+            "whatItUnlocks": "Alinea los entregables a tu velocidad real de ejecución.",
+            "unlocksSections": [
+              "s11",
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "asset_execution_speed"
+          },
+          {
+            "libraryRank": 10,
+            "questionId": "sq_s13_cad",
+            "primarySectionId": "s13",
+            "dimension": "capacity",
+            "question": "¿Puede el titular dedicar 15–30 minutos semanales a revisar conteos reales durante el piloto de 30 días?",
+            "whatItUnlocks": "Confirma disciplina mínima de ejecución antes de planear hitos a 60 y 90 días.",
+            "unlocksSections": [
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "review_cadence_capacity"
+          },
+          {
+            "libraryRank": 11,
+            "questionId": "sq_s02_role",
+            "primarySectionId": "s02",
+            "dimension": "cause",
+            "question": "Cuando una oportunidad se detiene antes de cerrar, ¿qué persona o área adicional suele frenar la autorización?",
+            "whatItUnlocks": "Revela decisores ocultos o influenciadores clave para preparar pruebas que destraben el cierre.",
+            "unlocksSections": [
+              "s02",
+              "s03",
+              "s04",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "decision_committee"
+          },
+          {
+            "libraryRank": 12,
+            "questionId": "sq_s03_fear",
+            "primarySectionId": "s03",
+            "dimension": "consequence",
+            "question": "¿Qué consecuencia concreta teme sufrir tu cliente si elige al proveedor equivocado?",
+            "whatItUnlocks": "Descubre el riesgo real que tu primer paso y tus mensajes deben neutralizar antes de cotizar.",
+            "unlocksSections": [
+              "s03",
+              "s04",
+              "s07",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "primary_buyer_fear"
+          },
+          {
+            "libraryRank": 13,
+            "questionId": "sq_s04_obj",
+            "primarySectionId": "s04",
+            "dimension": "cause",
+            "question": "¿Cuál es la duda o reclamo más frecuente que frena a tus prospectos justo antes de aceptar una cotización o cita?",
+            "whatItUnlocks": "Permite crear un activo de prueba puntual que desarme la objeción real en vez de folletos genéricos.",
+            "unlocksSections": [
+              "s04",
+              "s07",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "primary_objection"
+          },
+          {
+            "libraryRank": 14,
+            "questionId": "sq_s04_proof",
+            "primarySectionId": "s04",
+            "dimension": "opportunity",
+            "question": "¿Qué evidencia comprobable de tu trabajo (muestra, reporte técnico, garantía escrita o proceso) genera confianza más rápido hoy?",
+            "whatItUnlocks": "Ancla la persuasión en pruebas reales verificables y elimina adjetivos vacíos.",
+            "unlocksSections": [
+              "s04",
+              "s07",
+              "s11"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "verifiable_proof_asset"
+          },
+          {
+            "libraryRank": 15,
+            "questionId": "sq_s06_cycle",
+            "primarySectionId": "s06",
+            "dimension": "consequence",
+            "question": "¿Cuántos días pasan normalmente entre la primera consulta y el cierre, y en qué paso se enfrían más prospectos?",
+            "whatItUnlocks": "Ajusta el ritmo de seguimiento y traspaso humano a tu ciclo comercial real en vez de imponer plazos genéricos.",
+            "unlocksSections": [
+              "s06",
+              "s11",
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "sales_cycle_dropoff"
+          },
+          {
+            "libraryRank": 16,
+            "questionId": "sq_s07_diff",
+            "primarySectionId": "s07",
+            "dimension": "opportunity",
+            "question": "¿Qué paso concreto de tu operación cumples mejor que el promedio y el cliente puede comprobar por sí mismo?",
+            "whatItUnlocks": "Construye un diferenciador creíble basado en hechos verificables y no en superlativos vacíos.",
+            "unlocksSections": [
+              "s07",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "operational_differentiator"
+          },
+          {
+            "libraryRank": 17,
+            "questionId": "sq_s10_ally",
+            "primarySectionId": "s10",
+            "dimension": "opportunity",
+            "question": "¿Qué negocios o profesionales no competidores atienden a tu mismo comprador justo antes de que te necesite?",
+            "whatItUnlocks": "Descubre alianzas referenciales de alta confianza que suelen superar a la publicidad fría.",
+            "unlocksSections": [
+              "s10",
+              "s11"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "referral_allies"
+          },
+          {
+            "libraryRank": 18,
+            "questionId": "sq_s12_words",
+            "primarySectionId": "s12",
+            "dimension": "cause",
+            "question": "¿Con qué palabras exactas describen tus mejores clientes el problema que les resolviste?",
+            "whatItUnlocks": "Permite redactar mensajes auténticos en el lenguaje real del comprador en lugar de textos genéricos.",
+            "unlocksSections": [
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "verbatim_buyer_language"
+          },
+          {
+            "libraryRank": 19,
+            "questionId": "sq_s12_reg",
+            "primarySectionId": "s12",
+            "dimension": "consequence",
+            "question": "¿Existen normas sectoriales, permisos o límites de garantía que debamos respetar en toda comunicación pública?",
+            "whatItUnlocks": "Evita borradores que incumplan regulación local o comprometan legalmente al negocio.",
+            "unlocksSections": [
+              "s12",
+              "s07"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "regulatory_copy_bounds"
+          }
+        ]
+      }
+    },
+    "commercialAlternatives": [
+      {
+        "alternativeId": "explore_consultative_capability",
+        "label": "Conocer nuestra capacidad consultiva sin completar el Wizard",
+        "description": "Conoce cómo analizamos tu sector, compradores y prioridades comerciales sin llenar formularios ni responder preguntas obligatorias (sin activar trial ni automatizaciones).",
+        "requiresCompletingQuestions": false,
+        "activatesTrialOrAutomation": false
+      },
+      {
+        "alternativeId": "complete_wizard_personalized",
+        "label": "Completar el Wizard para obtener tu diagnóstico personalizado",
+        "description": "Completa opcionalmente los 7 grupos base o responde 3–5 datos prioritarios de forma progresiva para personalizar recomendaciones a tu modelo comercial (nunca obligatorio).",
+        "requiresCompletingQuestions": false,
+        "activatesTrialOrAutomation": false
+      },
+      {
+        "alternativeId": "assisted_discovery_meeting",
+        "label": "Realizar una reunión donde un especialista de 10xteam capture la información por ti",
+        "description": "Conversa directamente con un especialista de 10xteam que realiza el levantamiento consultivo, aclara tensiones y captura la información por ti sin llenar formularios (sin activar trial ni automatizaciones).",
+        "requiresCompletingQuestions": false,
+        "activatesTrialOrAutomation": false
+      }
+    ]
+  },
+  "businessContext": {
+    "businessName": "Grupo Automotriz Cumbre Flotillas",
+    "buyerProfile": "Mixed",
+    "commercialModelKey": "automotive_mixed_retail_and_fleet",
+    "industryDisplay": "Agencia automotriz",
+    "sectorId": "automotive_dealership",
+    "classificationProvenance": "declared_catalog_match",
+    "offerSufficiency": {
+      "sufficient": true,
+      "reasonCode": "offer_identifiable",
+      "matchedSignals": [
+        "agencia",
+        "automotriz",
+        "vehiculos",
+        "particulares",
+        "flotillas",
+        "corporativas",
+        "reparto",
+        "posventa"
+      ]
+    },
+    "researchStatus": "curated_verified_sources",
+    "publicCompanyInfoStatus": "not_queried",
+    "websiteProvided": true,
+    "segments": [
+      {
+        "kind": "B2C",
+        "description": "Familias comprando autos nuevos o seminuevos con toma a cuenta",
+        "cohortId": "seg_b2c"
+      },
+      {
+        "kind": "B2B",
+        "description": "Gerentes de logística y compras renovando flotillas de 3 a 20 unidades",
+        "cohortId": "seg_b2b"
+      }
+    ],
+    "contradictionsDetected": []
+  },
+  "facts": [
+    {
+      "id": "fact_business_name",
+      "key": "businessName",
+      "label": "Nombre del negocio",
+      "value": "Grupo Automotriz Cumbre Flotillas",
+      "status": "declared",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_offer",
+      "key": "answers.offer.description",
+      "label": "Oferta declarada",
+      "value": "Agencia automotriz con venta de vehículos particulares, flotillas corporativas de reparto y servicio posventa",
+      "status": "declared",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_industry",
+      "key": "answers.offer.industry",
+      "label": "Industria declarada",
+      "value": "Agencia automotriz",
+      "status": "declared",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_buyer_profile",
+      "key": "answers.buyer.profile",
+      "label": "Perfil de comprador",
+      "value": "Mixed",
+      "status": "declared",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_goal",
+      "key": "answers.goal",
+      "label": "Objetivo comercial",
+      "value": "mixed",
+      "status": "declared",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_obstacle",
+      "key": "answers.obstacle",
+      "label": "Principal freno",
+      "value": "mixed_journey",
+      "status": "declared",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_channels",
+      "key": "answers.channels",
+      "label": "Canales activos",
+      "value": [
+        "website",
+        "whatsapp",
+        "referrals",
+        "email"
+      ],
+      "status": "declared",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_handling",
+      "key": "answers.handling",
+      "label": "Atención actual",
+      "value": "hybrid",
+      "status": "declared",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_website",
+      "key": "websiteUrl",
+      "label": "Sitio web público",
+      "value": "https://cumbreflotillas.example.com",
+      "status": "declared",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_input_01",
+      "kind": "input",
+      "sourceRef": "User Intake dv-intake/0.1 (Grupo Automotriz Cumbre Flotillas)",
+      "retrievedAt": "2026-12-09T13:00:00-06:00",
+      "region": "user_declared",
+      "summary": "Respuestas directas declaradas en los 7 grupos base (web opcional, sin preguntas obligatorias nuevas).",
+      "url": null
+    },
+    {
+      "id": "ev_sector_01",
+      "kind": "sector",
+      "sourceRef": "FTC · Dealer’s Guide to the Used Car Rule & Transparent Disclosure Standards",
+      "retrievedAt": "2026-12-09",
+      "region": "MX / LATAM / US (directional PROFECO NOM-160-SCFI / FTC Buyer Guide transparency principles; confirm local financing disclosures)",
+      "summary": "Directional automotive retail reference emphasizing clear written warranty, vehicle condition, and transaction disclosures.",
+      "url": "https://www.ftc.gov/business-guidance/resources/dealers-guide-used-car-rule"
+    }
+  ],
+  "claims": [
+    {
+      "id": "clm_s01_fact",
+      "sectionId": "s01",
+      "text": "Grupo Automotriz Cumbre Flotillas declaró la oferta: Agencia automotriz con venta de vehículos particulares, flotillas corporativas de reparto y servicio posventa.",
+      "category": "fact",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": null,
+      "scope": "Grupo Automotriz Cumbre Flotillas",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-GOV-002"
+      ]
+    },
+    {
+      "id": "clm_s01_sector",
+      "sectionId": "s01",
+      "text": "Referencia orientativa internacional sobre transparencia en condiciones de compra y garantía automotriz (FTC; en México verificar también lineamientos aplicables de PROFECO/NOM-160). No verifica inventario real, tasas financieras ni promociones de tu agencia.",
+      "category": "sector_context",
+      "evidenceIds": [
+        "ev_sector_01"
+      ],
+      "premise": null,
+      "scope": "MX / LATAM / US (directional PROFECO NOM-160-SCFI / FTC Buyer Guide transparency principles; confirm local financing disclosures)",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-P11-001"
+      ]
+    },
+    {
+      "id": "clm_s01_rec",
+      "sectionId": "s01",
+      "text": "Con tu atención actual (hybrid) y foco declarado en mixed, Grupo Automotriz Cumbre Flotillas puede elevar el rendimiento por unidad entregada + ciclo de servicio de taller y renovación resolviendo primero «Separar desde el primer contacto compradores particulares (B2C) de flotillas corporativas (B2B)» antes de abrir más frentes.",
+      "category": "hypothesis",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Hipótesis consultiva de trabajo por validar en conversaciones reales.",
+      "scope": "Grupo Automotriz Cumbre Flotillas",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-P11-001",
+        "R-S01-001"
+      ]
+    },
+    {
+      "id": "clm_s02_hyp",
+      "sectionId": "s02",
+      "text": "Lead proveniente de portales automotrices o redes preguntando disponibilidad y enganche de un modelo específico. Propietario actual con auto de 3–5 años evaluando tomar su unidad a cuenta para renovar antes de reparaciones mayores.",
+      "category": "hypothesis",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Las dimensiones del comprador requieren validación en las próximas 5–10 consultas.",
+      "scope": "automotive_dealership",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S02-001",
+        "R-S02-003"
+      ]
+    },
+    {
+      "id": "clm_s03_hyp",
+      "sectionId": "s03",
+      "text": "“En los anuncios ponen un precio y en piso aparecen comisiones y seguros obligatorios.”",
+      "category": "hypothesis",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Hipótesis ilustrativa de tensión de compra — no es entrevista grabada.",
+      "scope": "automotive_dealership",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S03-001"
+      ]
+    },
+    {
+      "id": "clm_s04_rec",
+      "sectionId": "s04",
+      "text": "Ahorrarle una vuelta inútil al comprador construye credibilidad inmediata.",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Una señal aislada nunca prueba certeza de compra.",
+      "scope": "Grupo Automotriz Cumbre Flotillas",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S04-001",
+        "R-P11-006"
+      ]
+    },
+    {
+      "id": "clm_s05_rec",
+      "sectionId": "s05",
+      "text": "Separación inmediata: prueba de manejo de 30 min para B2C; levantamiento de uso, equipamiento y mantenimiento para B2B.",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Flujo propuesto inactivo hasta aprobación; respeta capacidad real.",
+      "scope": "Grupo Automotriz Cumbre Flotillas",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S05-001",
+        "R-P11-005"
+      ]
+    },
+    {
+      "id": "clm_s06_rec",
+      "sectionId": "s06",
+      "text": "Registra lead con modelo de interés, origen y carril (particular vs flotilla).",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Recorrido propuesto únicamente — cero automatizaciones activas.",
+      "scope": "Grupo Automotriz Cumbre Flotillas",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S06-001",
+        "R-P11-008"
+      ]
+    },
+    {
+      "id": "clm_s07_hyp",
+      "sectionId": "s07",
+      "text": "Atención automotriz transparente de principio a fin: disponibilidad confirmada antes de tu visita, prueba de manejo puntual con desglose claro de condiciones y seguimiento real en posventa.",
+      "category": "hypothesis",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Candidato a diferenciador basado estrictamente en hechos verificables de ejecución.",
+      "scope": "Grupo Automotriz Cumbre Flotillas",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S07-001",
+        "R-P11-006"
+      ]
+    },
+    {
+      "id": "clm_s08_scn",
+      "sectionId": "s08",
+      "text": "Escenario matemático editable calculado determinísticamente por código para una cohorte aislada.",
+      "category": "scenario",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Matemática ilustrativa únicamente — no pronóstico, utilidad ni ROI.",
+      "scope": "single_isolated_cohort",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S08-001",
+        "R-S08-002"
+      ]
+    },
+    {
+      "id": "clm_s09_rec",
+      "sectionId": "s09",
+      "text": "Trazar cada lead desde consulta digital hasta prueba asistida, cotización y cierre.",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Gasto actual de software desconocido; cero ahorros inventados; referencias de Snapshot no certificadas.",
+      "scope": "Grupo Automotriz Cumbre Flotillas",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S09-001",
+        "R-P11-008"
+      ]
+    },
+    {
+      "id": "clm_s10_rec",
+      "sectionId": "s10",
+      "text": "Confirmación ágil de versión disponible + agenda puntual de prueba de manejo de 30 minutos y avalúo.",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Las proporciones 3 % / 17 % / 20 % / 60 % son solo referencia ilustrativa de planeación.",
+      "scope": "automotive_dealership",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S10-001",
+        "R-P11-004"
+      ]
+    },
+    {
+      "id": "clm_s11_rec",
+      "sectionId": "s11",
+      "text": "Enrutador Retail/Flotillas + propuesta comparativa de costo total para flotilla B2B",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Activo propuesto — no generado ni activo.",
+      "scope": "Grupo Automotriz Cumbre Flotillas",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S11-001",
+        "R-P11-008"
+      ]
+    },
+    {
+      "id": "clm_s12_rec",
+      "sectionId": "s12",
+      "text": "Resumen claro de tu prueba de manejo, garantía y opciones de toma a cuenta",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Borradores editables de muestra — no enviados ni publicados.",
+      "scope": "Grupo Automotriz Cumbre Flotillas",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S12-001",
+        "R-P11-006"
+      ]
+    },
+    {
+      "id": "clm_s13_rec",
+      "sectionId": "s13",
+      "text": "Prueba mínima de 30 días sobre Prioridad #1 antes de ampliar alcance.",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Hitos propuestos sin fechas ni resultados garantizados.",
+      "scope": "Grupo Automotriz Cumbre Flotillas",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S13-001",
+        "R-P11-007"
+      ]
+    },
+    {
+      "id": "clm_s14_fact",
+      "sectionId": "s14",
+      "text": "Cinco compuertas operativas obligatorias preceden cualquier activación del trial de 14 días.",
+      "category": "fact",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": null,
+      "scope": "10xteam_commercial_policy",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S14-001",
+        "R-GOV-005"
+      ]
+    }
+  ],
+  "priorities": [
+    {
+      "id": "prio-01",
+      "title": "Identificar particular o flotilla desde el primer contacto",
+      "rationale": "La hipótesis es que clasificar antes de cotizar reduce reasignaciones y evita que Compras reciba un proceso diseñado para una visita a piso.",
+      "action": "Probar «¿Buscas un vehículo particular o una flotilla empresarial?» y asignar responsable y siguiente paso en el registro actual. Revisar manualmente los casos ambiguos.",
+      "deliverable": "Pregunta de entrada, reglas de asignación y registro separado por carril.",
+      "indicator": "Clasificación correcta al primer contacto sobre solicitudes verificadas, reportada por cohorte.",
+      "basisIds": [
+        "fact_offer",
+        "clm_s01_rec"
+      ],
+      "internalRuleIds": [
+        "R-P11-001",
+        "R-S01-001",
+        "R-P11-004"
+      ]
+    },
+    {
+      "id": "prio-02",
+      "title": "Dar seguimiento B2C a lo que quedó sin resolver",
+      "rationale": "La hipótesis es que resolver una duda concreta sobre precio, garantía o avalúo ayuda más que preguntar de nuevo si sigue interesado.",
+      "action": "Al terminar la prueba, registrar la duda y acordar fecha. Enviar solo información validada y cerrar el seguimiento si la familia no desea otro contacto.",
+      "deliverable": "Ficha de condiciones y plantilla de seguimiento posprueba con responsable y fecha.",
+      "indicator": "Ventas B2C dentro de 30 días sobre pruebas con ventana completa de observación.",
+      "basisIds": [
+        "fact_obstacle",
+        "clm_s06_rec"
+      ],
+      "internalRuleIds": [
+        "R-S06-002",
+        "R-P11-006"
+      ]
+    },
+    {
+      "id": "prio-03",
+      "title": "Pilotear continuidad de taller y renovación en una flotilla",
+      "rationale": "La hipótesis es que coordinar paradas por unidad aporta valor a Logística y genera información útil para planear el reemplazo sin licitar a ciegas.",
+      "action": "Elegir una cuenta, identificar unidades y próximos servicios, validar cupos con taller y acordar con Logística cuándo revisar el reemplazo.",
+      "deliverable": "Calendario B2B por unidad con citas confirmadas y fecha de revisión de renovación.",
+      "indicator": "Unidades atendidas sobre las programadas; cuentas renovadas sobre las elegibles, cuando venza su ventana.",
+      "basisIds": [
+        "fact_channels",
+        "clm_s10_rec"
+      ],
+      "internalRuleIds": [
+        "R-S01-005",
+        "R-P11-005"
+      ]
+    }
+  ],
+  "focusState": {
+    "activePriorityId": "prio-01",
+    "focusIdx": 0,
+    "userPicked": false,
+    "focusToWeek": [
+      0,
+      1,
+      2
+    ],
+    "focusToKit": [
+      0,
+      1,
+      2
+    ],
+    "kitOptToFocus": [
+      0,
+      1,
+      2
+    ],
+    "syncedWeekIdx": 0,
+    "syncedKitIdx": 0,
+    "orderedPriorityIds": [
+      "prio-01",
+      "prio-02",
+      "prio-03"
+    ]
+  },
+  "sections": [
+    {
+      "id": "s01",
+      "order": 1,
+      "title": "Resumen ejecutivo y prioridades",
+      "summary": "Lectura consultiva directa de tu sector, hallazgos poco evidentes, procedencia clara y tres prioridades ordenadas por impacto y viabilidad.",
+      "provenanceLabel": "Nivel 2 · Diagnóstico personalizado declarado · Referencia sectorial curada",
+      "evidenceSufficiency": {
+        "outcome": "supported_personalized_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Sustentado en tu perfil comercial declarado, canales activos, freno operativo y ficha sectorial verificada.",
+        "basis": {
+          "evidence": "declared_business_plus_curated_sector",
+          "sufficiency": "sufficient",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s01_line",
+            "dimension": "profitability",
+            "question": "Dentro de «Agencia automotriz con venta de vehículos particulares,…», ¿qué producto o servicio específico deja hoy mayor margen bruto y menor desgaste operativo?",
+            "whatItUnlocks": "Identifica el verdadero núcleo rentable del negocio para priorizar donde realmente hay retorno y no solo volumen.",
+            "avoidsAnsweredField": "unit_economics_margin"
+          }
+        ],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Un comprador particular y una empresa deciden con tiempos, dudas y tickets distintos. Atender ambos en la misma fila o mezclar sus números distorsiona el seguimiento y las cuentas.",
+      "optionalQuestionId": "q1",
+      "invalidatesOnChange": [
+        "s01",
+        "s05",
+        "s11",
+        "s13"
+      ],
+      "claimIds": [
+        "clm_s01_fact",
+        "clm_s01_rec",
+        "clm_s01_sector"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-P11-001",
+          "R-P11-004",
+          "R-S01-001",
+          "R-S01-002",
+          "R-S01-003",
+          "R-GOV-001",
+          "R-GOV-002",
+          "R-GOV-003",
+          "R-P11-009",
+          "R-P11-010",
+          "R-P11-011"
+        ],
+        "sourceIds": [
+          "K01",
+          "K04",
+          "K06",
+          "K08",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "heroHeadlines": [
+          [
+            "Separar desde el primer contacto compradores ",
+            "particulares (B2C) de flotillas corporativas (B2B)"
+          ],
+          [
+            "Ordenar seguimiento de pruebas de manejo ",
+            "y cotizaciones abiertas sin persecución"
+          ],
+          [
+            "Amarrar retención de flotillas con taller prioritario ",
+            "y calendario de renovación por unidades"
+          ]
+        ],
+        "heroFlows": [
+          [
+            "Consulta modelo",
+            "Cita confirmada",
+            "Seguimiento útil"
+          ],
+          [
+            "Disponibilidad",
+            "Prueba y avalúo",
+            "Entrega y taller"
+          ],
+          [
+            "Cita confirmada",
+            "Entrega y taller",
+            "Traspaso humano"
+          ]
+        ],
+        "lead": "Grupo Automotriz Cumbre Flotillas atiende dos compras distintas: familias que quieren probar un auto y evaluar su toma a cuenta, y empresas que necesitan renovar de 3 a 20 unidades sin interrumpir el reparto.",
+        "thesis": "La primera prueba es separar ambas rutas en el primer contacto. Si baja la reasignación y cada comprador llega al siguiente paso con la información correcta, conviene ordenar el seguimiento antes de ampliar la captación.",
+        "declaredSummary": [
+          {
+            "label": "Oferta",
+            "value": "Agencia automotriz con venta de vehículos particulares, flotillas corporativas de reparto y servicio posventa"
+          },
+          {
+            "label": "Clasificación sectorial",
+            "value": "Agencia automotriz"
+          },
+          {
+            "label": "Comprador",
+            "value": "Mixed"
+          },
+          {
+            "label": "Motivación",
+            "value": "Transparencia en disponibilidad/condiciones en retail y cero unidades paradas en flotillas"
+          },
+          {
+            "label": "Canales",
+            "value": "website, whatsapp, referrals, email"
+          },
+          {
+            "label": "Atención actual",
+            "value": "hybrid"
+          }
+        ],
+        "sectorBrief": "Referencia orientativa internacional sobre transparencia en condiciones de compra y garantía automotriz (FTC; en México verificar también lineamientos aplicables de PROFECO/NOM-160). No verifica inventario real, tasas financieras ni promociones de tu agencia.",
+        "publicCompanyNote": "URL pública registrada como candidata; NO consultada automáticamente en este prototipo local (cero scraping).",
+        "novelDiscoveries": [
+          "B2C: la visita podría perderse por falta de certeza sobre la versión y el avalúo, no por falta de interés. Revisar qué dudas quedaron abiertas en las citas no realizadas.",
+          "B2B: una propuesta podría atascarse aunque el precio sea competitivo si Compras no puede defender los supuestos de costo o Logística no puede validar las fechas de entrega.",
+          "B2B: el historial de mantenimiento por unidad podría ayudar a justificar una renovación escalonada. Validarlo con una cuenta entregada antes de crear un programa general."
+        ],
+        "sectorStrategicBlocks": {
+          "segmentationAxis": "B2C: versión, etapa de decisión y modalidad de pago o toma a cuenta. B2B: número de unidades, uso de reparto y ventana de renovación.",
+          "recurrenceLevers": [
+            "B2C: acordar al entregar el auto un recordatorio consentido según su pauta de servicio; ofrecer avalúo solo si el cliente expresa intención de renovar.",
+            "B2B: revisar mantenimientos y reemplazos por unidad con Logística; ofrecer ventanas de taller únicamente cuando recepción confirme capacidad."
+          ]
+        },
+        "clarificationGuide": null,
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s01_line",
+            "dimension": "profitability",
+            "question": "Dentro de «Agencia automotriz con venta de vehículos particulares,…», ¿qué producto o servicio específico deja hoy mayor margen bruto y menor desgaste operativo?",
+            "whatItUnlocks": "Identifica el verdadero núcleo rentable del negocio para priorizar donde realmente hay retorno y no solo volumen.",
+            "avoidsAnsweredField": "unit_economics_margin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02",
+      "order": 2,
+      "title": "Mapa del comprador ideal en 5 capas",
+      "summary": "Qué detona la compra, quién autoriza, qué frena la decisión, cómo compara y cómo evalúa valor en tu rubro.",
+      "provenanceLabel": "Nivel 2 · Diagnóstico personalizado declarado · Hipótesis por validar",
+      "evidenceSufficiency": {
+        "outcome": "supported_personalized_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Sustentado en tu perfil comercial declarado, canales activos, freno operativo y ficha sectorial verificada.",
+        "basis": {
+          "evidence": "declared_business_plus_curated_sector",
+          "sufficiency": "sufficient",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Un comprador particular y una empresa deciden con tiempos, dudas y tickets distintos. Atender ambos en la misma fila o mezclar sus números distorsiona el seguimiento y las cuentas.",
+      "optionalQuestionId": "q2",
+      "invalidatesOnChange": [
+        "s02",
+        "s03",
+        "s04",
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s02_hyp"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S02-001",
+          "R-S02-003",
+          "R-P11-004",
+          "R-S02-002",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K02",
+          "K06",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "layers": [
+          {
+            "index": 1,
+            "name": "Situacional",
+            "subtitle": "Qué detona la búsqueda",
+            "text": "Entrada: preguntar si busca un vehículo particular o una flotilla empresarial antes de solicitar datos de cotización. Si no queda claro, resolverlo manualmente.",
+            "chips": [
+              "Lead proveniente de portales autom",
+              "Detonador ajustado"
+            ],
+            "provenanceTag": "hypothesis"
+          },
+          {
+            "index": 2,
+            "name": "Descriptiva",
+            "subtitle": "Autoridad de decisión e influenciadores",
+            "text": "Decisión: en B2C, confirmar quién más necesita revisar la prueba o el presupuesto. En B2B, identificar por separado quién valida el uso y quién aprueba la compra.",
+            "chips": [
+              "Mixed",
+              "Mapa de autoridad"
+            ],
+            "provenanceTag": "hypothesis"
+          },
+          {
+            "index": 3,
+            "name": "Psicográfica",
+            "subtitle": "Criterio de valor y percepción de riesgo",
+            "text": "Prueba: en B2C, confirmar versión y condiciones de avalúo. En B2B, distinguir los datos verificados de los supuestos en costo, entrega y mantenimiento.",
+            "chips": [
+              "Percepción de riesgo",
+              "Hipótesis a validar"
+            ],
+            "provenanceTag": "hypothesis"
+          },
+          {
+            "index": 4,
+            "name": "Conductual",
+            "subtitle": "Cómo investiga y compara",
+            "text": "Canales: mantener el carril al pasar de sitio o referido a WhatsApp o correo. Probar si conservar el contexto reduce las preguntas repetidas.",
+            "chips": [
+              "Canales y evaluación",
+              "partial_validate"
+            ],
+            "provenanceTag": "partial_validate"
+          },
+          {
+            "index": 5,
+            "name": "Económica",
+            "subtitle": "Unidad económica y criterio de pago",
+            "text": "Economía: revisar por separado venta y servicio B2C, y ventas, taller y renovación B2B. No proyectar rentabilidad sin validar costos y márgenes reales.",
+            "chips": [
+              "Hipótesis económica",
+              "Ticket real TBD"
+            ],
+            "provenanceTag": "hypothesis"
+          }
+        ],
+        "antiIcpPolicy": "Limitar o derivar por cobertura, disponibilidad, alcance y capacidad real. Si una solicitud corporativa queda fuera del foco de 3 a 20 unidades, revisarla como excepción sin enviarla a retail.",
+        "highRiskSignals": [
+          "No prometer tasas de interés, mensualidades finales ni aprobación garantizada de crédito antes de evaluación formal.",
+          "Cumplir normas locales de contratos de adhesión, garantías por escrito y transparencia de precios (p. ej. PROFECO/NOM-160 o equivalente local)."
+        ],
+        "segmentBreakdown": {
+          "B2C": {
+            "buyer": "Particular o familia evaluando vehículo nuevo/seminuevo con financiamiento o toma de auto a cuenta.",
+            "trigger": "Cambio de vehículo por desgaste, crecimiento familiar o búsqueda de mensualidad y garantía transparentes.",
+            "salesProcess": "Consulta en portal/WhatsApp → validación de inventario y forma de pago → cita de prueba de manejo y avalúo de toma a cuenta → corrida financiera transparente → entrega y recordatorio de primer servicio.",
+            "keyObjections": [
+              "«En los anuncios ponen un precio y en piso aparecen comisiones y seguros obligatorios.»",
+              "«No quiero ir a perder dos horas si ni siquiera tienen la versión disponible.»"
+            ],
+            "metricsIsolated": {
+              "cohortUnit": "Venta particular B2C (unidad individual)",
+              "primaryKpi": "Pruebas de manejo asistidas y cierres sobre citas confirmadas (cohorte B2C)"
+            }
+          },
+          "B2B": {
+            "buyer": "Gerente de Compras, Operaciones o Administración evaluando flotilla de 3+ unidades (compra directa o arrendamiento).",
+            "trigger": "Expansión de rutas comerciales/logísticas, renovación de flotilla con alto costo de taller o cierre de ejercicio fiscal.",
+            "salesProcess": "Solicitud corporativa → levantamiento de uso, kilometraje, equipamiento y póliza de mantenimiento → cotización comparativa de flotilla/arrendamiento → aprobación Finanzas/Dirección → entrega escalonada y programa de taller prioritario.",
+            "keyObjections": [
+              "«Si una camioneta de reparto se queda días en taller, nos frena toda la operación.»",
+              "«Necesitamos comparar costo total por unidad con mantenimiento, no solo precio de lista.»"
+            ],
+            "metricsIsolated": {
+              "cohortUnit": "Cuenta corporativa de flotilla B2B (nunca mezclar con retail B2C)",
+              "primaryKpi": "Propuestas de flotilla cerradas, unidades por contrato y retención en taller de flotilla (cohorte B2B)"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "s03",
+      "order": 3,
+      "title": "Retrato de tu comprador real",
+      "summary": "La tensión concreta que vive quien decide contratarte (o dos retratos aislados si atiendes empresas y particulares).",
+      "provenanceLabel": "Tensión de decisión ilustrativa · Hipótesis por validar con clientes reales",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Basado en inteligencia sectorial verificada; confirmar estas hipótesis del giro frente a tus conversaciones reales.",
+        "basis": {
+          "evidence": "declared_plus_sector_hypothesis",
+          "sufficiency": "sector_hypothesis_ready",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Las ventas se destraban cuando respondes a la duda real que hace que tu comprador postergue, no cuando repites características generales de tu producto.",
+      "optionalQuestionId": "q3",
+      "invalidatesOnChange": [
+        "s03",
+        "s04",
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s03_hyp"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S03-001",
+          "R-S05-003",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K01",
+          "K02"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "personas": [
+          {
+            "id": "per-automoti-b2c",
+            "segmentKind": "B2C",
+            "name": "Comprador particular (B2C) — Agencia automotriz",
+            "role": "Particular o familia decidiendo para uso personal",
+            "thought": "Hipótesis B2C: «Quiero saber cuánto tendría que pagar después del avalúo, antes de decidir con mi familia».",
+            "seek": "Confirmar qué versión puede probar y qué parte del importe seguirá pendiente hasta revisar su auto.",
+            "worry": "Que el avalúo, los trámites o el seguro cambien el desembolso que esperaba.",
+            "postpone": "Puede esperar si no tiene un desglose que comparar o revisar en casa.",
+            "trust": "Una ficha fechada que distinga cargos confirmados, conceptos variables y condiciones de garantía.",
+            "help": "Confirmar unidad y horario; explicar qué documentos agilizan el avalúo y qué solo se define al inspeccionar.",
+            "isHypothesis": true
+          },
+          {
+            "id": "per-automoti-b2b",
+            "segmentKind": "B2B",
+            "name": "Decisor corporativo (B2B) — Agencia automotriz",
+            "role": "Responsable empresarial que rinde cuentas a Dirección y Finanzas",
+            "thought": "Hipótesis B2B: «Necesito justificar el reemplazo sin dejar rutas de reparto sin cobertura».",
+            "seek": "Comparar opciones para 3 a 20 unidades con fechas por lote y supuestos operativos explícitos.",
+            "worry": "Aprobar una compra que luego no encaje con las rutas, el equipamiento o las ventanas de taller.",
+            "postpone": "Puede frenar si Logística y Compras no tienen una propuesta que ambos puedan validar.",
+            "trust": "Un ejecutivo identificado y una propuesta fechada con condiciones, dependencias y pendientes.",
+            "help": "Levantar uso, kilometraje y calendario, y acordar quién valida cada supuesto antes de cotizar.",
+            "isHypothesis": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04",
+      "order": 4,
+      "title": "Convicciones y pruebas que destraban el cierre",
+      "summary": "Las cuatro comprobaciones concretas que tu comprador necesita verificar antes de comprometerse y qué activo resuelve cada duda.",
+      "provenanceLabel": "Hitos de prueba · Recomendación propuesta",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Basado en inteligencia sectorial verificada; confirmar estas hipótesis del giro frente a tus conversaciones reales.",
+        "basis": {
+          "evidence": "declared_plus_sector_hypothesis",
+          "sufficiency": "sector_hypothesis_ready",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Antes de decidir, tu comprador necesita comprobar tres o cuatro cosas concretas sobre el problema, tu proceso y las condiciones. Darle material útil que aclare cada duda acorta la fricción.",
+      "optionalQuestionId": "q4",
+      "invalidatesOnChange": [
+        "s04",
+        "s07",
+        "s10",
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s04_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S04-001",
+          "R-P11-006",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K04",
+          "K03",
+          "K07"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "beliefs": [
+          {
+            "id": "bel-01",
+            "belief": "B2C: vale la pena ir porque podré probar la versión que estoy considerando.",
+            "asset": "Confirmación fechada de versión, unidad de prueba y horario.",
+            "argument": "Probar si confirmar la unidad antes del traslado reduce cancelaciones por expectativas de inventario.",
+            "signal": "Confirma el horario y queda registrada la asistencia.",
+            "isolatedSignalNote": "Una señal aislada no prueba certeza de compra."
+          },
+          {
+            "id": "bel-02",
+            "belief": "B2C: puedo comparar el desembolso sin confundir un estimado con un precio final.",
+            "asset": "Desglose de precio, cargos aplicables y conceptos sujetos a validación.",
+            "argument": "Separar precio, avalúo y condiciones financieras permite revisar la operación sin dar por aprobado lo que sigue abierto.",
+            "signal": "El comprador identifica el concepto que necesita aclarar para decidir.",
+            "isolatedSignalNote": "Una señal aislada no prueba certeza de compra."
+          },
+          {
+            "id": "bel-03",
+            "belief": "B2B: puedo defender esta propuesta ante Compras y Logística.",
+            "asset": "Comparativo por unidad y lote con supuestos de uso y alcance.",
+            "argument": "Contrastar alternativas bajo el mismo kilometraje y plazo permite ver qué explica la diferencia de costo.",
+            "signal": "Compras o Logística confirma o corrige los supuestos.",
+            "isolatedSignalNote": "Una señal aislada no prueba certeza de compra."
+          },
+          {
+            "id": "bel-04",
+            "belief": "B2B: la entrega y el mantenimiento son compatibles con nuestras rutas.",
+            "asset": "Calendario preliminar por lote con ventanas de taller por validar.",
+            "argument": "Distinguir fechas confirmadas de estimadas permite detectar huecos de cobertura antes de comprometer la compra.",
+            "signal": "Logística valida la secuencia o propone cambios concretos.",
+            "isolatedSignalNote": "Una señal aislada no prueba certeza de compra."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05",
+      "order": 5,
+      "title": "Tu semana operativa: hoy vs propuesta",
+      "summary": "Dónde se fuga tiempo comercial cada semana, qué parte mecánica conviene ordenar y qué decisiones deben seguir siendo humanas.",
+      "provenanceLabel": "Propuesta semanal acotada a capacidad · No activa",
+      "evidenceSufficiency": {
+        "outcome": "supported_personalized_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Sustentado en tu perfil comercial declarado, canales activos, freno operativo y ficha sectorial verificada.",
+        "basis": {
+          "evidence": "declared_business_plus_curated_sector",
+          "sufficiency": "sufficient",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Una estrategia brillante en papel fracasa si exige horas o equipo que hoy no existen. Priorizamos pocas acciones de alto apalancamiento que tu operación actual pueda sostener cada semana sin descuidar la entrega.",
+      "optionalQuestionId": "q5",
+      "invalidatesOnChange": [
+        "s05",
+        "s06",
+        "s11"
+      ],
+      "claimIds": [
+        "clm_s05_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S05-001",
+          "R-S05-002",
+          "R-P11-005",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K01",
+          "K08",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "weekItems": [
+          {
+            "id": "wk-01",
+            "title": "Separar la entrada comercial",
+            "beforeManual": "Verificar si las consultas se clasifican desde el origen o si el primer asesor debe transferirlas después de responder.",
+            "afterProposed": "Añadir carril, responsable y siguiente paso al registro existente antes de automatizar la asignación.",
+            "status": "proposed_inactive",
+            "keepHumanNote": "Un responsable revisa solicitudes ambiguas y confirma quién acepta el traspaso."
+          },
+          {
+            "id": "wk-02",
+            "title": "Cerrar el seguimiento de cada prueba",
+            "beforeManual": "Revisar si las pruebas B2C sin cierre dejan una duda concreta y una fecha acordada, o solo una nota de visita.",
+            "afterProposed": "Registrar la objeción y el próximo contacto; probar 48 horas como referencia solo cuando no se haya pactado otra fecha.",
+            "status": "proposed_inactive",
+            "keepHumanNote": "El asesor valida disponibilidad, avalúo y cambios comerciales antes de enviar el resumen."
+          },
+          {
+            "id": "wk-03",
+            "title": "Vincular flotilla entregada y taller",
+            "beforeManual": "Comprobar si taller y flotillas pueden reconstruir qué unidades se entregaron, cuándo deben entrar y quién autoriza la cita.",
+            "afterProposed": "Pilotear con una cuenta: anotar unidades, pauta de mantenimiento y ventanas compatibles con reparto.",
+            "status": "proposed_inactive",
+            "keepHumanNote": "Recepción valida cupos; el ejecutivo acuerda las fechas con Logística sin prometer prioridad no autorizada."
+          },
+          {
+            "id": "wk-04",
+            "title": "Revisar capacidad antes de ampliar",
+            "beforeManual": "Verificar si se distinguen demoras por falta de respuesta de aquellas causadas por agenda, unidad demo o taller.",
+            "afterProposed": "Revisar semanalmente pendientes y motivos de atraso por carril en el registro actual; corregir un bloqueo antes de sumar tareas.",
+            "status": "proposed_inactive",
+            "keepHumanNote": "Cada responsable confirma qué compromisos puede asumir la semana siguiente."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06",
+      "order": 6,
+      "title": "Recorrido comercial y retención en 7 etapas",
+      "summary": "Paso a paso desde el primer contacto hasta el cierre, seguimiento posventa o recurrencia y traspaso humano con contexto completo.",
+      "provenanceLabel": "Recorrido y retención propuestos · Cero automatizaciones activas",
+      "evidenceSufficiency": {
+        "outcome": "supported_personalized_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Sustentado en tu perfil comercial declarado, canales activos, freno operativo y ficha sectorial verificada.",
+        "basis": {
+          "evidence": "declared_business_plus_curated_sector",
+          "sufficiency": "sufficient",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Un buen seguimiento no persigue con frases vacías ('¿ya decidió?'): acompaña cada etapa aportando algo útil y avisa a tu equipo con el historial completo cuando el comprador muestra interés real.",
+      "optionalQuestionId": "q6",
+      "invalidatesOnChange": [
+        "s06",
+        "s09",
+        "s11",
+        "s13"
+      ],
+      "claimIds": [
+        "clm_s06_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S06-001",
+          "R-S06-002",
+          "R-S05-002",
+          "R-P11-008",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K04",
+          "K01",
+          "K03",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "scenes": [
+          {
+            "stepNum": 1,
+            "shortTitle": "Consulta modelo",
+            "status": "Propuesta · Etapa 1",
+            "buyer": "B2C: una familia consulta por un seminuevo anunciado.",
+            "buyerQuote": "«¿Sigue disponible para verlo este sábado?»",
+            "systemProposed": "Registrar modelo y origen; pedir a piso confirmación de versión y unidad antes de ofrecer hora.",
+            "teamVisibility": "Unidad pendiente o confirmada, con responsable."
+          },
+          {
+            "stepNum": 2,
+            "shortTitle": "Disponibilidad",
+            "status": "Propuesta · Etapa 2",
+            "buyer": "B2C: la familia quiere entregar su sedán a cuenta.",
+            "buyerQuote": "«¿Pueden revisar mi auto durante la visita?»",
+            "systemProposed": "Explicar requisitos y coordinar avalúo solo si hay capacidad; no anticipar un valor definitivo.",
+            "teamVisibility": "Prueba y avalúo registrados como citas distintas aunque coincidan."
+          },
+          {
+            "stepNum": 3,
+            "shortTitle": "Cita confirmada",
+            "status": "Propuesta · Etapa 3",
+            "buyer": "B2C: después de probar la unidad, quiere revisar el presupuesto en casa.",
+            "buyerQuote": "«¿Me mandas el desglose para revisarlo en familia?»",
+            "systemProposed": "Preparar el resumen validado y acordar cuándo retomar la duda de desembolso.",
+            "teamVisibility": "Objeción, documento enviado y próxima fecha acordada."
+          },
+          {
+            "stepNum": 4,
+            "shortTitle": "Prueba y avalúo",
+            "status": "Propuesta · Etapa 4",
+            "buyer": "B2C: al recibir el auto, pregunta por el primer servicio.",
+            "buyerQuote": "«¿Cuándo toca traerlo al taller?»",
+            "systemProposed": "Entregar la pauta aplicable y registrar permiso si solicita un recordatorio.",
+            "teamVisibility": "Pauta de servicio, consentimiento y canal elegido."
+          },
+          {
+            "stepNum": 5,
+            "shortTitle": "Seguimiento útil",
+            "status": "Propuesta · Etapa 5",
+            "buyer": "B2B: Compras solicita renovar cuatro camionetas de reparto.",
+            "buyerQuote": "«Necesito cotizar cuatro unidades para el próximo trimestre».",
+            "systemProposed": "Asignar a flotillas con cantidad, uso y plazo; pedir solo los datos que falten para dimensionar la propuesta.",
+            "teamVisibility": "Cuenta corporativa, ejecutivo asignado y requisitos pendientes."
+          },
+          {
+            "stepNum": 6,
+            "shortTitle": "Entrega y taller",
+            "status": "Propuesta · Etapa 6",
+            "buyer": "B2B: Logística necesita mantener cobertura durante el cambio.",
+            "buyerQuote": "«¿Podemos recibirlas por lotes sin dejar rutas descubiertas?»",
+            "systemProposed": "Preparar una entrega escalonada y validar disponibilidad antes de comprometer fechas.",
+            "teamVisibility": "Fechas confirmadas, estimadas y dependencias por lote."
+          },
+          {
+            "stepNum": 7,
+            "shortTitle": "Traspaso humano",
+            "status": "Propuesta · Etapa 7",
+            "buyer": "B2B: la cuenta entregada quiere coordinar el mantenimiento.",
+            "buyerQuote": "«No podemos sacar dos unidades de la misma ruta a la vez».",
+            "systemProposed": "Proponer ventanas por unidad y pedir confirmación a taller y Logística antes de agendar.",
+            "teamVisibility": "Unidades pendientes, ventanas aceptadas y responsable de confirmación."
+          }
+        ],
+        "printSummary": [
+          {
+            "stepNum": 1,
+            "title": "Consulta modelo",
+            "summary": "Registrar modelo y origen; pedir a piso confirmación de versión y unidad antes de ofrecer hora."
+          },
+          {
+            "stepNum": 2,
+            "title": "Disponibilidad",
+            "summary": "Explicar requisitos y coordinar avalúo solo si hay capacidad; no anticipar un valor definitivo."
+          },
+          {
+            "stepNum": 3,
+            "title": "Cita confirmada",
+            "summary": "Preparar el resumen validado y acordar cuándo retomar la duda de desembolso."
+          },
+          {
+            "stepNum": 4,
+            "title": "Prueba y avalúo",
+            "summary": "Entregar la pauta aplicable y registrar permiso si solicita un recordatorio."
+          },
+          {
+            "stepNum": 5,
+            "title": "Seguimiento útil",
+            "summary": "Asignar a flotillas con cantidad, uso y plazo; pedir solo los datos que falten para dimensionar la propuesta."
+          },
+          {
+            "stepNum": 6,
+            "title": "Entrega y taller",
+            "summary": "Preparar una entrega escalonada y validar disponibilidad antes de comprometer fechas."
+          },
+          {
+            "stepNum": 7,
+            "title": "Traspaso humano",
+            "summary": "Proponer ventanas por unidad y pedir confirmación a taller y Logística antes de agendar."
+          }
+        ],
+        "handoffContrast": {
+          "avoidGeneric": "«Te paso con flotillas; cuéntales qué necesitas y ellos te cotizan».",
+          "proposedContextual": "«Paso tu solicitud al ejecutivo de flotillas con lo ya acordado: cuatro unidades de reparto para el próximo trimestre y preferencia por entregas por lote. Falta validar kilometraje y fechas». "
+        },
+        "dualTrackNote": "Dos carriles aislados (B2C y B2B) operan aparte con etiquetas, guiones y métricas de cohorte independientes."
+      }
+    },
+    {
+      "id": "s07",
+      "order": 7,
+      "title": "Diferenciador demostrable y primer paso seguro",
+      "summary": "Cómo destacar por hechos verificables de tu entrega —sin adjetivos vacíos— y qué oferta de entrada reduce fricción al decidir.",
+      "provenanceLabel": "Diferenciador verificable candidato · Transparencia de valor y condiciones",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Basado en inteligencia sectorial verificada; confirmar estas hipótesis del giro frente a tus conversaciones reales.",
+        "basis": {
+          "evidence": "declared_plus_sector_hypothesis",
+          "sufficiency": "sector_hypothesis_ready",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Cuando un cliente pide descuento inmediato, muchas veces no cuestiona el valor real sino la incertidumbre de qué está incluido o qué costos sorpresa podrían aparecer. Aclarar alcance, condiciones y valor total protege tu margen mejor que bajar precios a ciegas.",
+      "optionalQuestionId": "q7",
+      "invalidatesOnChange": [
+        "s07",
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s07_hyp"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S07-001",
+          "R-S07-002",
+          "R-P11-006",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K02",
+          "K01",
+          "K07"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "statement": "Propuesta a probar: B2C, confirmar qué unidad puede probar la familia y qué falta para cerrar el presupuesto. B2B, cotizar por lote con supuestos de uso y fechas verificables.",
+        "checks": [
+          {
+            "title": "Validar la visita particular",
+            "guidance": "Comprobar versión, unidad demo y asesor disponible antes de confirmar; aclarar si el avalúo requiere una cita aparte."
+          },
+          {
+            "title": "Separar estimación de condición final",
+            "guidance": "Identificar por escrito qué depende de inspección, trámites o evaluación de la financiera; no anticipar aprobación ni tasa."
+          },
+          {
+            "title": "Validar entregas y taller corporativo",
+            "guidance": "Distinguir ventanas tentativas y confirmadas. No ofrecer prioridad de taller sin respaldo de recepción."
+          }
+        ],
+        "lowRiskFirstStep": "B2C: ofrecer una prueba de la versión confirmada. B2B: acordar una llamada para levantar uso, unidades y calendario antes de preparar el comparativo."
+      }
+    },
+    {
+      "id": "s08",
+      "order": 8,
+      "title": "Escenario económico editable",
+      "summary": "Calculadora determinista editable para explorar sensibilidad por cohorte aislada y moneda real, sin cifras inventadas ni promesas.",
+      "provenanceLabel": "Escenario económico editable · Calculado por código · Cohorte aislada",
+      "evidenceSufficiency": {
+        "outcome": "strategic_questions_with_purpose",
+        "recommendationWithheld": false,
+        "rationale": "Calculadora determinista editable sobre datos ilustrativos hasta ingresar una cohorte mensual real aislada y tu moneda.",
+        "basis": {
+          "evidence": "illustrative_math_inputs",
+          "sufficiency": "editable_pending_real_cohort",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s08_unit",
+            "dimension": "profitability",
+            "question": "Para UN solo segmento aislado, ¿cuántas consultas calificadas, ventas cerradas y ticket promedio tienes en un mes normal?",
+            "whatItUnlocks": "Sustituye el ejemplo ilustrativo por tus números reales en tu moneda de cobro sin mezclar cohortes.",
+            "avoidsAnsweredField": "cohort_baseline_numbers"
+          }
+        ],
+        "deferredByPriorityQuestions": [
+          "sq_s01_line",
+          "sq_s08_unit"
+        ]
+      },
+      "whyRecommendedBusiness": "En lugar de promesas infladas, un simulador transparente sobre una misma cohorte te permite ingresar tus números reales y ver cuánto vale mejorar algunos puntos la conversión antes de invertir.",
+      "optionalQuestionId": null,
+      "invalidatesOnChange": [
+        "s08"
+      ],
+      "claimIds": [
+        "clm_s08_scn"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S08-001",
+          "R-S08-002",
+          "R-P11-004",
+          "R-P11-009",
+          "R-P11-010"
+        ],
+        "sourceIds": [
+          "AITOS",
+          "K05",
+          "K08"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "baselineGuide": [
+          "Cuenta consultas calificadas de un mes completo para UN solo segmento o cohorte.",
+          "Cuenta ventas cerradas provenientes exactamente de esa misma cohorte (no solo citas o cotizaciones).",
+          "Ingresa tu ticket promedio real en tu moneda de cobro y banda opcional de margen bruto."
+        ],
+        "mixedSegmentWarning": "Negocio mixto: simula un segmento por vez (B2C O B2B); nunca mezcles cohortes ni tickets distintos.",
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s08_unit",
+            "dimension": "profitability",
+            "question": "Para UN solo segmento aislado, ¿cuántas consultas calificadas, ventas cerradas y ticket promedio tienes en un mes normal?",
+            "whatItUnlocks": "Sustituye el ejemplo ilustrativo por tus números reales en tu moneda de cobro sin mezclar cohortes.",
+            "avoidsAnsweredField": "cohort_baseline_numbers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s09",
+      "order": 9,
+      "title": "Arquitectura funcional y módulos propuestos",
+      "summary": "Qué piezas operativas necesita tu modelo (pipeline, campos sectoriales, recordatorios, control de base) sin asumir herramientas ni ahorros.",
+      "provenanceLabel": "Módulos funcionales propuestos · Costo actual desconocido · Cero Snapshots certificados asumidos",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Basado en inteligencia sectorial verificada; confirmar estas hipótesis del giro frente a tus conversaciones reales.",
+        "basis": {
+          "evidence": "declared_plus_sector_hypothesis",
+          "sufficiency": "sector_hypothesis_ready",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Las etapas, campos y recordatorios mostrados en este diagnóstico son un diseño propuesto a la medida de tu operación; nada está instalado ni activo todavía hasta revisar alcances, permisos y pruebas reales contigo.",
+      "optionalQuestionId": "q9",
+      "invalidatesOnChange": [
+        "s09",
+        "s11"
+      ],
+      "claimIds": [
+        "clm_s09_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S09-001",
+          "R-P11-008",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K01",
+          "K04",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "modules": [
+          {
+            "id": "stk-01",
+            "name": "Registro con rutas independientes",
+            "role": "Conservar una sola captura de origen y dos recorridos comerciales en la herramienta disponible.",
+            "auditCriterion": "Cada oportunidad tiene carril, responsable y siguiente paso sin duplicar la captura."
+          },
+          {
+            "id": "stk-02",
+            "name": "Agenda y seguimiento particular",
+            "role": "Vincular disponibilidad, prueba y avalúo con una tarea fechada si queda una decisión pendiente.",
+            "auditCriterion": "La cita distingue prueba de avalúo y el seguimiento responde a una duda registrada."
+          },
+          {
+            "id": "stk-03",
+            "name": "Expediente comercial de flotilla",
+            "role": "Mantener requisitos por unidad, supuestos de costo y entregas por lote en un documento vigente.",
+            "auditCriterion": "La última versión distingue datos confirmados de estimaciones y señala quién valida cada pendiente."
+          },
+          {
+            "id": "stk-04",
+            "name": "Continuidad de taller por cohorte",
+            "role": "B2C: recordatorio consentido por vehículo. B2B: agenda por unidad y revisión de reemplazo con la cuenta.",
+            "auditCriterion": "Los avisos respetan permisos y las citas corporativas solo se confirman con cupo validado."
+          }
+        ],
+        "costDisclaimer": "No suponemos qué software pagas hoy ni inventamos ahorros, y ningún Snapshot se asume instalado ni certificado. Conservar, conectar o configurar solo tras auditar costos, permisos y verificación técnica."
+      }
+    },
+    {
+      "id": "s10",
+      "order": 10,
+      "title": "Fuentes de demanda y contenido por madurez",
+      "summary": "Cómo atraer y educar tanto a quien busca hoy como a cuentas futuras o dormidas en tu sector, sin dispersar canales.",
+      "provenanceLabel": "Mapa ilustrativo de madurez y demanda sectorial · Propuesto",
+      "evidenceSufficiency": {
+        "outcome": "supported_personalized_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Sustentado en tu perfil comercial declarado, canales activos, freno operativo y ficha sectorial verificada.",
+        "basis": {
+          "evidence": "declared_business_plus_curated_sector",
+          "sufficiency": "sufficient",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Solo una parte pequeña de tus posibles compradores está lista para cotizar hoy; la mayoría está comparando opciones o apenas reconociendo el problema. Preparar una pieza útil para cada momento evita depender solo de quien busca de urgencia.",
+      "optionalQuestionId": "q10",
+      "invalidatesOnChange": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s10_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S10-001",
+          "R-S10-002",
+          "R-P11-004",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K05",
+          "K04",
+          "K06"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "readinessStages": [
+          {
+            "stageKey": "ready_now",
+            "illustrativePct": 3,
+            "label": "B2C · Quiere probar una unidad",
+            "angle": "Confirmar antes de salir",
+            "concreteAssetIdea": "Respuesta de WhatsApp con versión verificada, horarios disponibles y requisitos si también solicita avalúo."
+          },
+          {
+            "stageKey": "comparing",
+            "illustrativePct": 17,
+            "label": "B2C · Compara con toma a cuenta",
+            "angle": "Entender el desembolso",
+            "concreteAssetIdea": "Ficha que separa precio del auto, cargos aplicables y estimación de toma a cuenta sujeta a inspección."
+          },
+          {
+            "stageKey": "problem_aware",
+            "illustrativePct": 20,
+            "label": "B2B · Define el reemplazo",
+            "angle": "Detectar qué unidades renovar primero",
+            "concreteAssetIdea": "Hoja para ordenar unidades por ruta, kilometraje y ventana de reemplazo antes de pedir cotizaciones."
+          },
+          {
+            "stageKey": "early_awareness",
+            "illustrativePct": 60,
+            "label": "B2B · Prepara la aprobación",
+            "angle": "Defender costo y continuidad",
+            "concreteAssetIdea": "Comparativo por lote con supuestos comunes, equipamiento, mantenimiento previsto y fechas por confirmar."
+          }
+        ],
+        "demandChannelsNote": "En sitio y WhatsApp, identificar el carril antes de desplegar mensajes. En referidos, confirmar el tipo de compra; por correo, enviar solo la ficha B2C o la propuesta B2B que corresponda.",
+        "illustrativeDisclaimer": "El reparto 3 % / 17 % / 20 % / 60 % es una referencia ilustrativa de planeación, no una medición de tu mercado local."
+      }
+    },
+    {
+      "id": "s11",
+      "order": 11,
+      "title": "Activos comerciales propuestos",
+      "summary": "Cinco piezas concretas de tu industria listas para priorizar —del diagnóstico de entrada al sistema de reactivación o recurrencia.",
+      "provenanceLabel": "Activos comerciales propuestos · Diseño inactivo",
+      "evidenceSufficiency": {
+        "outcome": "supported_personalized_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Sustentado en tu perfil comercial declarado, canales activos, freno operativo y ficha sectorial verificada.",
+        "basis": {
+          "evidence": "declared_business_plus_curated_sector",
+          "sufficiency": "sufficient",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Construir todo a la vez paraliza al equipo. Elegir primero el activo que destraba tu cuello de botella principal permite validar impacto rápido antes de sumar piezas secundarias.",
+      "optionalQuestionId": "q11",
+      "invalidatesOnChange": [
+        "s01",
+        "s05",
+        "s11",
+        "s13"
+      ],
+      "claimIds": [
+        "clm_s11_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S11-001",
+          "R-P11-005",
+          "R-P11-008",
+          "R-GOV-003",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K04",
+          "K05",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "deliverables": [
+          {
+            "id": "kit-01",
+            "title": "Pregunta de entrada y registro por carril",
+            "bottleneckSolved": "Permite detectar reasignaciones entre retail y flotillas sin implantar otra herramienta.",
+            "alignedPriorityId": "prio-01",
+            "status": "proposed_inactive"
+          },
+          {
+            "id": "kit-02",
+            "title": "Ficha B2C de unidad, cita y toma a cuenta",
+            "bottleneckSolved": "Evita agendar con una versión sin confirmar o presentar un estimado de avalúo como definitivo.",
+            "alignedPriorityId": "prio-02",
+            "status": "proposed_inactive"
+          },
+          {
+            "id": "kit-03",
+            "title": "Plantilla B2C de seguimiento posprueba",
+            "bottleneckSolved": "Deja una duda concreta, un responsable y una fecha acordada en lugar de un contacto genérico.",
+            "alignedPriorityId": "prio-03",
+            "status": "proposed_inactive"
+          },
+          {
+            "id": "kit-04",
+            "title": "Comparativo B2B de costo por unidad y lote",
+            "bottleneckSolved": "Da a Compras y Logística una base común para validar uso, costos y secuencia de entrega.",
+            "alignedPriorityId": null,
+            "status": "proposed_inactive"
+          },
+          {
+            "id": "kit-05",
+            "title": "Agenda piloto B2B de taller y reemplazo",
+            "bottleneckSolved": "Vincula cada unidad entregada con su ventana de mantenimiento y con la revisión de renovación, sin comprometer cupos no validados.",
+            "alignedPriorityId": null,
+            "status": "proposed_inactive"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s12",
+      "order": 12,
+      "title": "Borradores reales de comunicación",
+      "summary": "Ejemplos concretos de mensajes, correo, publicación, manejo de objeción y guion adaptados a tu sector; borradores revisables, no enviados.",
+      "provenanceLabel": "Borradores de muestra editables · No enviados ni publicados",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Basado en inteligencia sectorial verificada; confirmar estas hipótesis del giro frente a tus conversaciones reales.",
+        "basis": {
+          "evidence": "declared_plus_sector_hypothesis",
+          "sufficiency": "sector_hypothesis_ready",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Ver cómo suena tu propuesta en mensajes reales de WhatsApp, correo, redes, objeciones y video corto hace tangible la estrategia y permite ajustar el tono antes de hablar con un solo cliente.",
+      "optionalQuestionId": "q12",
+      "invalidatesOnChange": [
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s12_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S12-001",
+          "R-S12-002",
+          "R-S01-002",
+          "R-P11-006",
+          "R-GOV-001",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K01",
+          "K02",
+          "K07"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "incomingWa": "Hola, vi el seminuevo [modelo]. ¿Sigue disponible y pueden revisar mi auto para toma a cuenta?",
+        "emailSubj": "Resumen de tu prueba y condiciones pendientes de avalúo",
+        "socialHook": "¿Vas a probar un auto y dejar el tuyo a cuenta? Confirma la versión y pregunta qué se define solo después del avalúo.",
+        "objectionQuestion": "¿Qué cargos están confirmados y cuáles dependen del avalúo o del financiamiento?",
+        "objectionWhy": "La respuesta permite comparar el desembolso sin tratar como definitivo un avalúo, una tasa o un cargo aún pendiente.",
+        "waFollow": {
+          "buyer": "Sí, sería para uso familiar y tengo un sedán 2020 que quisiera dejar a cuenta con financiamiento.",
+          "default": "Hola, [nombre]. Quedó pendiente aclarar [concepto] después de tu prueba. Te comparto el desglose validado y marco qué sigue sujeto a avalúo o financiamiento. ¿Te va bien retomarlo el día que acordamos?",
+          "formal": "Agradecemos su consulta. Confirmamos disponibilidad en el segmento indicado y manejamos esquema de toma a cuenta previa inspección física. Podemos reservar una cita puntual de 30 minutos mañana a las 11:00 am o 5:00 pm para prueba de manejo y valoración orientativa."
+        },
+        "socialArtwork": {
+          "kicker": "COMPRA CLARA · SIN RODEOS",
+          "headline": "3 datos que vale confirmar antes de tu prueba de manejo.",
+          "steps": [
+            [
+              "01",
+              "Unidad real"
+            ],
+            [
+              "02",
+              "Garantía clara"
+            ],
+            [
+              "03",
+              "Cita 30 min"
+            ]
+          ],
+          "footer": "Grupo Automotriz Cumbre Flotillas · Guía del sector",
+          "disclaimer": "Borrador gráfico ilustrativo · Revisar antes de publicar"
+        },
+        "adScript": {
+          "title": "Guion breve de mensaje o video (30 s) · Borrador revisable",
+          "beats": [
+            {
+              "timeLabel": "0–4s",
+              "beatLabel": "Apertura",
+              "text": "¿Estás comparando un auto y piensas entregar el tuyo a cuenta?"
+            },
+            {
+              "timeLabel": "5–15s",
+              "beatLabel": "Ayuda útil",
+              "text": "Antes de salir, confirma qué versión puedes probar y cuándo te reciben."
+            },
+            {
+              "timeLabel": "16–24s",
+              "beatLabel": "Cómo operamos",
+              "text": "Pide un desglose y distingue qué importe solo se confirma después de la inspección."
+            },
+            {
+              "timeLabel": "25–30s",
+              "beatLabel": "Siguiente paso",
+              "text": "Escríbenos con el modelo que buscas y revisamos disponibilidad y opciones de cita."
+            }
+          ]
+        },
+        "tones": {
+          "base": [
+            "B2C · WhatsApp: dime qué versión buscas y reviso disponibilidad. Si quieres entregar tu auto a cuenta, te explico qué llevar para el avalúo.",
+            "B2C · Correo: te envío el resumen de la prueba con los cargos confirmados y los conceptos pendientes para que puedas revisarlos en casa.",
+            "B2B · Correo a Compras: adjunto el comparativo por lote. Antes de cerrar la propuesta, confirmen kilometraje, equipamiento y ventana de reemplazo.",
+            "B2B · Seguimiento a Logística: estas ventanas de taller son tentativas. ¿Qué días dejan cobertura suficiente para confirmar cupo con recepción?"
+          ],
+          "direct": [
+            "Gracias por escribir a Grupo Automotriz Cumbre Flotillas. Gracias por confirmarlo. Te confirmo que tenemos opciones en ese segmento y sí evaluamos toma a cuenta sujeta a inspección física transparente. Compártenos ese dato y confirmamos siguiente paso hoy.",
+            "Hola,\n\nResumen directo de Grupo Automotriz Cumbre Flotillas: Gracias por visitar Grupo Automotriz Cumbre Flotillas y probar la unidad. Para que puedas revisarlo con calma y sin letras pequeñas, aquí tienes los puntos clave de la versión que viste, alcance de garantía y requisitos básicos en caso de avanzar con financiamiento o toma a cuenta.\n\nRespóndenos con tu prioridad para confirmar alcance.",
+            "Tres comprobaciones sencillas antes de agendar prueba de manejo:\n1. Confirmar que la versión exacta está físicamente disponible ese día.\n2. Pedir por escrito qué cubre la garantía y qué trámites se cotizan aparte.\n3. Saber de antemano qué documentos agilizan el avalúo si entregas tu auto a cuenta.\n\nEscríbenos a Grupo Automotriz Cumbre Flotillas para recibir la guía.",
+            "Totalmente válido. Antes de agendar tu prueba de manejo te compartimos por escrito el desglose orientativo de la unidad, qué incluye la garantía y qué conceptos externos (como seguro o trámites locales) se confirman según tu forma de pago, sin cargos ocultos.."
+          ],
+          "warm": [
+            "¡Hola! Qué gusto saludarte en Grupo Automotriz Cumbre Flotillas. Gracias por confirmarlo. Te confirmo que tenemos opciones en ese segmento y sí evaluamos toma a cuenta sujeta a inspección física transparente. Podemos agendar una visita breve de 30 minutos para prueba de manejo y pre-revisión de tu sedán mañana a las 11:00 am o a las 5:00 pm; antes de venir te mando qué documentos conviene traer. ¿Cuál horario prefieres?",
+            "Hola,\n\nQué bueno que nos escribiste a Grupo Automotriz Cumbre Flotillas. Gracias por visitar Grupo Automotriz Cumbre Flotillas y probar la unidad. Para que puedas revisarlo con calma y sin letras pequeñas, aquí tienes los puntos clave de la versión que viste, alcance de garantía y requisitos básicos en caso de avanzar con financiamiento o toma a cuenta.\n\nRecuerda que cualquier condición financiera definitiva se confirma tras la evaluación formal de la entidad correspondiente. Responde este correo si prefieres aclarar algún punto antes de tu decisión.",
+            "Un consejo práctico desde Grupo Automotriz Cumbre Flotillas: Tres comprobaciones sencillas antes de agendar prueba de manejo:\n1. Confirmar que la versión exacta está físicamente disponible ese día.\n2. Pedir por escrito qué cubre la garantía y qué trámites se cotizan aparte.\n3. Saber de antemano qué documentos agilizan el avalúo si entregas tu auto a cuenta.\n\nEscríbenos a Grupo Automotriz Cumbre Flotillas para confirmar disponibilidad real antes de venir.",
+            "Totalmente comprensible tu duda: totalmente válido. Antes de agendar tu prueba de manejo te compartimos por escrito el desglose orientativo de la unidad, qué incluye la garantía y qué conceptos externos (como seguro o trámites locales) se confirman según tu forma de pago, sin cargos ocultos."
+          ],
+          "formal": [
+            "Agradecemos su consulta. Confirmamos disponibilidad en el segmento indicado y manejamos esquema de toma a cuenta previa inspección física. Podemos reservar una cita puntual de 30 minutos mañana a las 11:00 am o 5:00 pm para prueba de manejo y valoración orientativa.",
+            "Estimado(a),\n\nAgradecemos su contacto con Grupo Automotriz Cumbre Flotillas. Gracias por visitar Grupo Automotriz Cumbre Flotillas y probar la unidad. Para que puedas revisarlo con calma y sin letras pequeñas, aquí tienes los puntos clave de la versión que viste, alcance de garantía y requisitos básicos en caso de avanzar con financiamiento o toma a cuenta.\n\nRecuerda que cualquier condición financiera definitiva se confirma tras la evaluación formal de la entidad correspondiente. Responde este correo si prefieres aclarar algún punto antes de tu decisión.",
+            "Criterio práctico de Grupo Automotriz Cumbre Flotillas:\nTres comprobaciones sencillas antes de agendar prueba de manejo:\n1. Confirmar que la versión exacta está físicamente disponible ese día.\n2. Pedir por escrito qué cubre la garantía y qué trámites se cotizan aparte.\n3. Saber de antemano qué documentos agilizan el avalúo si entregas tu auto a cuenta.\n\nEscríbenos a Grupo Automotriz Cumbre Flotillas para confirmar disponibilidad real antes de venir.",
+            "Su inquietud es completamente válida. Totalmente válido. Antes de agendar tu prueba de manejo te compartimos por escrito el desglose orientativo de la unidad, qué incluye la garantía y qué conceptos externos (como seguro o trámites locales) se confirman según tu forma de pago, sin cargos ocultos."
+          ]
+        },
+        "activeToneKey": "base",
+        "draftStatus": "unsent_drafts_require_review"
+      }
+    },
+    {
+      "id": "s13",
+      "order": 13,
+      "title": "Hoja de ruta y prueba mínima de 12 meses",
+      "summary": "Secuencia por etapas con prueba mínima de 30 días, criterio de validación con evidencia y evolución futura hacia Nivel 3.",
+      "provenanceLabel": "Hoja de ruta 12 meses y prueba mínima de 30 días · Sin fechas garantizadas",
+      "evidenceSufficiency": {
+        "outcome": "supported_personalized_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Sustentado en tu perfil comercial declarado, canales activos, freno operativo y ficha sectorial verificada.",
+        "basis": {
+          "evidence": "declared_business_plus_curated_sector",
+          "sufficiency": "sufficient",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Antes de invertir fuerte en campañas o cambios amplios, conviene correr una prueba acotada de 30 días sobre la hipótesis más rentable, con una señal clara que indique si se escala, se ajusta o se descarta.",
+      "optionalQuestionId": "q13",
+      "invalidatesOnChange": [
+        "s13"
+      ],
+      "claimIds": [
+        "clm_s13_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S13-001",
+          "R-S13-002",
+          "R-P11-007",
+          "R-GOV-003",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K04",
+          "K08",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "stages": [
+          {
+            "stage": "stage_1",
+            "label": "Prueba mínima de 30 días",
+            "horizon": "Propuesta · Primeros 30 días",
+            "focus": "Identificar particular o flotilla desde el primer contacto",
+            "deliverable": "Pregunta de entrada, reglas de asignación y registro separado por carril.",
+            "kpi": "Clasificación correcta al primer contacto sobre solicitudes cuyo carril se verificó, por cohorte.",
+            "note": "Medir durante el piloto si el carril asignado coincide con la necesidad confirmada; revisar los errores antes de ampliar la captación."
+          },
+          {
+            "stage": "stage_2",
+            "label": "Consolidar y segunda palanca",
+            "horizon": "Propuesta · Días 31–60",
+            "focus": "Dar seguimiento B2C a lo que quedó sin resolver",
+            "deliverable": "Ficha de condiciones y plantilla de seguimiento posprueba con responsable y fecha.",
+            "kpi": "B2C: pruebas asistidas sobre citas confirmadas.",
+            "note": "En B2C, comparar citas asistidas con confirmadas y registrar por qué no se realizó la visita, cuando se conozca el motivo."
+          },
+          {
+            "stage": "stage_3",
+            "label": "Ampliar y tercera palanca",
+            "horizon": "Propuesta · Días 61–90",
+            "focus": "Pilotear continuidad de taller y renovación en una flotilla",
+            "deliverable": "Calendario B2B por unidad con citas confirmadas y fecha de revisión de renovación.",
+            "kpi": "B2C: ventas dentro de 30 días sobre pruebas con 30 días completos de observación.",
+            "note": "En B2C, medir cierres de pruebas que ya cumplieron su ventana de 30 días y revisar las objeciones abiertas."
+          },
+          {
+            "stage": "stage_4",
+            "label": "Ritmo operativo a 6 meses",
+            "horizon": "Propuesta · Meses 4–6",
+            "focus": "Fortalecer recurrencia/retención y retirar piezas sin señal",
+            "deliverable": "Auditoría trimestral de activos con efecto compuesto",
+            "kpi": "B2B: propuestas con siguiente hito acordado sobre propuestas enviadas.",
+            "note": "En B2B, revisar dónde se detiene la propuesta: validación de uso, disponibilidad, aprobación o fecha de entrega."
+          },
+          {
+            "stage": "stage_5",
+            "label": "Evolución 12 meses (Nivel 3 futuro)",
+            "horizon": "Propuesta · Meses 7–12 (no bloqueante)",
+            "focus": "Inteligencia operativa autorizada y expansión selectiva",
+            "deliverable": "Revisión estratégica periódica sobre métricas reales del CRM",
+            "kpi": "B2B: unidades atendidas sobre unidades con servicio previsto; cuentas renovadas sobre cuentas con renovación prevista.",
+            "note": "En B2B, revisar taller y renovación solo sobre unidades y cuentas elegibles durante el periodo observado."
+          }
+        ],
+        "selectedCadence": null,
+        "compoundingAuditNote": "Al día 30, revisar conteos, pendientes y calidad del registro por separado. No interpretar una renovación aún no exigible como pérdida ni sumar cierres B2C y B2B en una tasa."
+      }
+    },
+    {
+      "id": "s14",
+      "order": 14,
+      "title": "Condiciones reales de preparación y planes",
+      "summary": "Transparencia total sobre qué requiere activar tu cuenta real antes del trial de 14 días, sin compromisos ocultos ni automatizaciones encendidas.",
+      "provenanceLabel": "Condiciones reales de preparación · Base Growth y propuesta futura Scale",
+      "evidenceSufficiency": {
+        "outcome": "supported_personalized_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Sustentado en condiciones reales de preparación y las 5 compuertas previas al trial.",
+        "basis": {
+          "evidence": "policy_facts",
+          "sufficiency": "sufficient",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Ya tienes el mapa completo para decidir con calma. Si quieres avanzar, no necesitas llenar más formularios estratégicos: pasamos a preparar tu cuenta real con permisos claros y llamada de arranque antes de que corra tu prueba de 14 días.",
+      "optionalQuestionId": null,
+      "invalidatesOnChange": [
+        "s14"
+      ],
+      "claimIds": [
+        "clm_s14_fact"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S14-001",
+          "R-P11-008",
+          "R-GOV-005",
+          "R-P11-009",
+          "R-P11-011"
+        ],
+        "sourceIds": [
+          "K01",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "growthFeatures": [
+          "Diagnóstico Vivo completo de 14 secciones (Nivel 1 inteligencia sectorial → Nivel 2 personalizado)",
+          "Personalización opcional antes de contratar (sin preguntas obligatorias nuevas)",
+          "Consulta privada de tu diagnóstico en plataforma",
+          "Configuración operativa guiada únicamente para módulos verificados"
+        ],
+        "scaleFeatures": [
+          "Todo lo incluido en Growth",
+          "Nivel 3: inteligencia operativa con métricas autorizadas del negocio (propuesta futura poslanzamiento)",
+          "Memoria viva privada y revisiones estratégicas periódicas (propuesta)"
+        ],
+        "scaleProposalNote": "La inteligencia operativa Nivel 3 en Scale es una evolución futura poslanzamiento fuera de la ruta crítica, sujeta a validación técnica y comercial.",
+        "closingTitle": "Tu diagnóstico ya te muestra el siguiente paso más claro.",
+        "closingBody": "No necesitas llenar otro cuestionario estratégico para avanzar. La preparación real verifica identidad, permisos, módulos confirmados y la llamada obligatoria de arranque antes de iniciar tu prueba de 14 días.",
+        "primaryCta": "Preparar mi cuenta",
+        "secondaryCta": "Descargar PDF editorial",
+        "preTrialGates": [
+          "Identidad y propietario verificados; país, moneda y zona horaria confirmados.",
+          "Plan confirmado, consentimiento explícito y módulos operativos seleccionados.",
+          "Permisos y conexiones por canal; reglas de calendario si aplica.",
+          "Estado técnico Functional Ready comprobado con evidencia.",
+          "Llamada obligatoria de arranque satisfactoria, autorización comercial y mecanismo de suscripción certificado."
+        ]
+      }
+    }
+  ],
+  "economicScenario": {
+    "formulaVersion": "scenario-v2-editable",
+    "computedBy": "deterministic_code",
+    "currency": "MXN",
+    "ticketCurrency": "MXN",
+    "period": "monthly",
+    "cohortScope": "Un solo segmento aislado (únicamente B2C) — nunca mezclar cohortes B2C y B2B",
+    "segmentIsolationRequired": true,
+    "activeSegment": "B2C",
+    "inputs": {
+      "monthlyLeads": 100,
+      "ticket": 10000,
+      "conversionPct": 10,
+      "upliftPp": 2,
+      "grossMarginBand": null
+    },
+    "computed": {
+      "effectiveUpliftPp": 2,
+      "simulatedConversionPct": 12,
+      "clampedAtCeiling": false,
+      "baseSalesMonthly": 10,
+      "additionalSalesMonthly": 2,
+      "baseRevenueMonthly": 100000,
+      "incrementalRevenueMonthly": 20000,
+      "incrementalRevenueAnnualized": 240000,
+      "grossContributionMonthly": null
+    },
+    "disclaimer": "Escenario matemático editable calculado por código —no es dato medido de tu empresa, utilidad neta, ahorro de costos, garantía ni ROI. Supone volumen, capacidad y ticket constantes.",
+    "invalidPrintNotice": "Escenario económico no calculado: existen valores fuera de rango. Corrige los campos o restablece el ejemplo antes de exportar.",
+    "status": "illustrative"
+  },
+  "snapshotReferenceMapping": {
+    "clientVisible": false,
+    "snapshotRefId": "snapref-automotive-retail-and-fleet",
+    "availabilityAssumed": false,
+    "installed": false,
+    "certified": false,
+    "p0CapabilityStatus": "not_run_in_commercial_subaccount",
+    "matriz220FamilyRefs": [
+      "Fam1_Captacion_Forms",
+      "Fam2_CRM_Pipelines",
+      "Fam2_CRM_Calendars",
+      "Fam3_Marketing_FollowUp",
+      "Fam5_Clientes_PostSale"
+    ],
+    "proposedPipelinesCount": 2,
+    "proposedCustomFields": [
+      "segmento_particular_o_flotilla",
+      "modelo_interes",
+      "requiere_financiamiento",
+      "auto_a_cuenta",
+      "unidades_flotilla",
+      "fecha_proximo_servicio"
+    ],
+    "proposedHumanHandoffTriggers": [
+      "Negociacion de toma a cuenta o avaluo fisico",
+      "Solicitud de condiciones de credito/arrendamiento",
+      "Licitacion o flotilla de 3+ unidades"
+    ]
+  },
+  "enrichment": {
+    "appliedAnswers": [],
+    "availableQuestions": {
+      "q1": {
+        "sectionId": "s01",
+        "prompt": "¿Cuál de estas prioridades destraba primero mayor valor en tu operación?",
+        "options": [
+          "Separar desde el primer contacto compradores particulares ",
+          "Ordenar seguimiento de pruebas de manejo y cotizaciones ab",
+          "Amarrar retención de flotillas con taller prioritario y ca",
+          "Validar las tres en 14 días"
+        ],
+        "effects": [
+          "Enfoca hoja de ruta y activos en: Separar desde el primer contacto compradores particulares (B2C) de flotillas corporativas (B2B)",
+          "Enfoca hoja de ruta y activos en: Ordenar seguimiento de pruebas de manejo y cotizaciones abiertas sin persecución",
+          "Enfoca hoja de ruta y activos en: Amarrar retención de flotillas con taller prioritario y calendario de renovación por unidades",
+          "Arranca con prueba mínima de 30 días en Prioridad #1 antes de ampliar."
+        ],
+        "invalidatesSections": [
+          "s01",
+          "s05",
+          "s11",
+          "s13"
+        ]
+      },
+      "q2": {
+        "sectionId": "s02",
+        "prompt": "¿Qué tan precisa te parece esta lectura de sector y comprador?",
+        "options": [
+          "Muy acertada — describe bien a nuestros compradores",
+          "Casi exacta — afinar subsegmento",
+          "Atendemos otro perfil de comprador"
+        ],
+        "effects": [
+          "Confirma hipótesis sectoriales y de comprador como línea base.",
+          "Anota ajuste fino de subsegmento para Nivel 2.",
+          "Señala cambio de perfil de comprador antes de activar."
+        ],
+        "invalidatesSections": [
+          "s02",
+          "s03",
+          "s04",
+          "s12"
+        ]
+      },
+      "q3": {
+        "sectionId": "s03",
+        "prompt": "¿Esta tensión de decisión coincide con tus últimas 5 conversaciones de venta?",
+        "options": [
+          "Sí — es justo lo que escuchamos",
+          "Pesa más la duda de precio/condiciones",
+          "Pesa más el retraso de decisión/confianza"
+        ],
+        "effects": [
+          "Valida el retrato actual frente a conversaciones reales.",
+          "Refuerza activos de transparencia de precio y valor.",
+          "Refuerza primer paso seguro y seguimiento con pruebas."
+        ],
+        "invalidatesSections": [
+          "s03",
+          "s04",
+          "s12"
+        ]
+      },
+      "q4": {
+        "sectionId": "s04",
+        "prompt": "¿Cuál de estas comprobaciones frena más tus cierres hoy?",
+        "options": [
+          "Confirmación rápida de disponibilidad y ficha de versi",
+          "Resumen escrito de conceptos incluidos, garantía y req",
+          "Agenda puntual de 30 minutos con asesor nombrado y uni",
+          "Guía clara de primer servicio, citas de taller y canal"
+        ],
+        "effects": [
+          "Prioriza construir primero este activo de prueba: Confirmación rápida de disponibilidad y ficha de versión/garantía antes de acudir a piso",
+          "Prioriza construir primero este activo de prueba: Resumen escrito de conceptos incluidos, garantía y requisitos de compra/financiamiento",
+          "Prioriza construir primero este activo de prueba: Agenda puntual de 30 minutos con asesor nombrado y unidad preparada",
+          "Prioriza construir primero este activo de prueba: Guía clara de primer servicio, citas de taller y canales de atención posventa"
+        ],
+        "invalidatesSections": [
+          "s04",
+          "s07",
+          "s10",
+          "s12"
+        ]
+      },
+      "q5": {
+        "sectionId": "s05",
+        "prompt": "¿En cuál momento semanal pierdes hoy más tiempo comercial?",
+        "options": [
+          "Enrutamiento Retail B2C vs Flotillas B2B",
+          "Seguimiento pos-prueba de manejo y cotizaciones",
+          "Taller prioritario de flotillas y renovaciones B2B",
+          "Cuidado de capacidad y revisión semanal con evidenci"
+        ],
+        "effects": [
+          "Prioriza simplificar primero: Enrutamiento Retail B2C vs Flotillas B2B",
+          "Prioriza simplificar primero: Seguimiento pos-prueba de manejo y cotizaciones",
+          "Prioriza simplificar primero: Taller prioritario de flotillas y renovaciones B2B",
+          "Prioriza simplificar primero: Cuidado de capacidad y revisión semanal con evidencia"
+        ],
+        "invalidatesSections": [
+          "s05",
+          "s06",
+          "s11"
+        ]
+      },
+      "q6": {
+        "sectionId": "s06",
+        "prompt": "¿Qué límite de seguimiento encaja mejor con tu operación?",
+        "options": [
+          "Aprobación humana estricta antes de enviar nada",
+          "Solo recordatorios con permiso + cotización humana",
+          "Solo tareas internas primero sin envíos externos"
+        ],
+        "effects": [
+          "Mantiene todo contacto externo disparado por humanos.",
+          "Mantiene diseño de recordatorios con permiso y traspaso humano.",
+          "Acota la propuesta inicial a tareas internas de seguimiento."
+        ],
+        "invalidatesSections": [
+          "s06",
+          "s09",
+          "s11",
+          "s13"
+        ]
+      },
+      "q7": {
+        "sectionId": "s07",
+        "prompt": "¿Tu operación actual puede sostener de forma constante este primer paso seguro?",
+        "options": [
+          "Sí — viable tal como está",
+          "Sí — con cupo semanal acotado",
+          "Prefiero ajustar alcance antes"
+        ],
+        "effects": [
+          "Confirma el primer paso para borradores de comunicación.",
+          "Agrega tope semanal explícito de capacidad a la oferta.",
+          "Marca el primer paso para ajuste fino con el titular."
+        ],
+        "invalidatesSections": [
+          "s07",
+          "s12"
+        ]
+      },
+      "q9": {
+        "sectionId": "s09",
+        "prompt": "¿Cómo registras hoy tus consultas y seguimientos?",
+        "options": [
+          "Solo chats y memoria",
+          "Hojas de cálculo / libreta",
+          "CRM actual que queremos auditar primero"
+        ],
+        "effects": [
+          "Arrancar con pipeline central ligero antes de automatizar.",
+          "Migrar oportunidades abiertas ordenadamente sin perder historial.",
+          "Auditar costos, permisos y brechas del CRM actual antes de sustituir nada."
+        ],
+        "invalidatesSections": [
+          "s09",
+          "s11"
+        ]
+      },
+      "q10": {
+        "sectionId": "s10",
+        "prompt": "¿Qué fuente de demanda es más realista sostener los próximos 30 días?",
+        "options": [
+          "Exprimir consultas actuales y base previa primero",
+          "Prospección acotada / alianzas referenciales",
+          "Un solo canal enfocado de contenido o búsqueda"
+        ],
+        "effects": [
+          "Enfoca S10/S11 en conversión y recuperación antes de pauta.",
+          "Enfoca S10/S11 en kit de prospección/alianzas dentro de capacidad.",
+          "Enfoca S10/S11 en 1 pieza sostenible semanal en un solo canal."
+        ],
+        "invalidatesSections": [
+          "s10",
+          "s11",
+          "s12"
+        ]
+      },
+      "q11": {
+        "sectionId": "s11",
+        "prompt": "¿Qué activo comercial quieres priorizar primero?",
+        "options": [
+          "Enrutador Retail/Flotillas + propuesta comparativa de co",
+          "Secuencia consultiva pos-prueba de manejo y ficha transp",
+          "Programa de taller prioritario para flotillas y seguimie",
+          "Seguir el orden sugerido"
+        ],
+        "effects": [
+          "Sincroniza el foco activo con: Enrutador Retail/Flotillas + propuesta comparativa de costo total para flotilla B2B",
+          "Sincroniza el foco activo con: Secuencia consultiva pos-prueba de manejo y ficha transparente de condiciones",
+          "Sincroniza el foco activo con: Programa de taller prioritario para flotillas y seguimiento de renovación B2B",
+          "Conserva la secuencia recomendada de activos."
+        ],
+        "invalidatesSections": [
+          "s01",
+          "s05",
+          "s11",
+          "s13"
+        ]
+      },
+      "q12": {
+        "sectionId": "s12",
+        "prompt": "¿Qué tono de comunicación representa mejor a tu negocio?",
+        "options": [
+          "Directo y breve",
+          "Cercano y cálido",
+          "Formal y ejecutivo",
+          "Base equilibrado"
+        ],
+        "effects": [
+          "Cambia los borradores al tono Directo.",
+          "Cambia los borradores al tono Cercano.",
+          "Cambia los borradores al tono Formal.",
+          "Mantiene el tono Base equilibrado."
+        ],
+        "invalidatesSections": [
+          "s12"
+        ]
+      },
+      "q13": {
+        "sectionId": "s13",
+        "prompt": "¿Qué ritmo de revisión puede sostener realmente tu equipo?",
+        "options": [
+          "Semanal de 15 minutos",
+          "Quincenal de 30 minutos",
+          "Mensual de 45 minutos"
+        ],
+        "effects": [
+          "Fija revisión ligera semanal de ejecución.",
+          "Fija revisión quincenal de hitos.",
+          "Fija revisión estratégica mensual."
+        ],
+        "invalidatesSections": [
+          "s13"
+        ]
+      }
+    }
+  },
+  "preparation": {
+    "allowedWithoutEnrichment": true,
+    "status": "not_started",
+    "ctaLabel": "Preparar mi cuenta",
+    "pendingOperationalFields": [
+      "owner_identity_verified",
+      "country_currency_timezone_confirmed",
+      "plan_and_explicit_consent",
+      "channel_permissions_and_connections",
+      "functional_ready_and_kickoff_call"
+    ],
+    "gates": [
+      "Identidad y propietario verificados; país, moneda y zona horaria confirmados.",
+      "Plan confirmado, consentimiento explícito y módulos operativos seleccionados.",
+      "Permisos y conexiones por canal; reglas de calendario si aplica.",
+      "Estado técnico Functional Ready comprobado con evidencia.",
+      "Llamada obligatoria de arranque satisfactoria, autorización comercial y mecanismo de suscripción certificado."
+    ]
+  },
+  "futureAdvisoryOpportunities": {
+    "status": "conceptual_post_launch_only",
+    "blocksLaunch": false,
+    "autoSellEnabled": false,
+    "items": [
+      {
+        "opportunityId": "adv-dual-track-design",
+        "serviceCategory": "process_optimization",
+        "needSignal": "Dos carriles B2C y B2B simultáneos que requieren embudos, gobierno y métricas separados.",
+        "requiresOwnerConsent": true,
+        "pricingApproved": false
+      }
+    ]
+  },
+  "internalTrace": {
+    "clientVisible": false,
+    "rulesApplied": [
+      "R-P11-001",
+      "R-P11-004",
+      "R-S01-001",
+      "R-S01-002",
+      "R-S01-003",
+      "R-GOV-001",
+      "R-GOV-002",
+      "R-GOV-003",
+      "R-P11-009",
+      "R-P11-010",
+      "R-P11-011",
+      "R-S02-001",
+      "R-S02-003",
+      "R-S02-002",
+      "R-S03-001",
+      "R-S05-003",
+      "R-S04-001",
+      "R-P11-006",
+      "R-S05-001",
+      "R-S05-002",
+      "R-P11-005",
+      "R-S06-001",
+      "R-S06-002",
+      "R-P11-008",
+      "R-S07-001",
+      "R-S07-002",
+      "R-S08-001",
+      "R-S08-002",
+      "R-S09-001",
+      "R-S10-001",
+      "R-S10-002",
+      "R-S11-001",
+      "R-S12-001",
+      "R-S12-002",
+      "R-S13-001",
+      "R-S13-002",
+      "R-P11-007",
+      "R-S14-001",
+      "R-GOV-005",
+      "R-GOV-004"
+    ],
+    "sourcesReferenced": [
+      "K01",
+      "K04",
+      "K06",
+      "K08",
+      "AITOS",
+      "K02",
+      "K03",
+      "K07",
+      "K05"
+    ],
+    "nonIndependentSourcesNote": "K03 synthesizes K04 + K05 and is never counted as independent empirical evidence. K07 is treated strictly as preliminary hypothesis.",
+    "sanitizationApplied": false,
+    "securityFlags": []
+  }
+}

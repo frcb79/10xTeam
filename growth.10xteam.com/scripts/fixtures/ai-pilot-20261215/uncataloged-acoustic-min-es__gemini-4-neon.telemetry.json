@@ -1,0 +1,100 @@
+{
+  "model": "gemini-4-neon",
+  "caseId": "uncataloged-acoustic-min-es",
+  "callId": "gemini-4-neon-uncataloged-acoustic-min-es-v2",
+  "finishReason": "STOP",
+  "rawUsage": {
+    "promptTokenCount": 4153,
+    "candidatesTokenCount": 2075,
+    "totalTokenCount": 10012,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4153
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2075
+      }
+    ],
+    "thoughtsTokenCount": 3784,
+    "serviceTier": "standard"
+  },
+  "standardCostUSD": 0.100344,
+  "reserveRateCostUSD": 0.100344,
+  "latencyMs": 40935,
+  "bridgeTelemetry": {
+    "clientVisible": false,
+    "aiExecutionStatus": "ai_success_full_active_coverage",
+    "liveNetworkCalls": 1,
+    "aiCallsMade": 1,
+    "latencyMs": 40971,
+    "bypassedLLM": false,
+    "bypassReason": null,
+    "fallbackTriggered": false,
+    "rejectionStage": null,
+    "fallbackReason": null,
+    "criticalFailuresBlocked": [],
+    "activeSectionIdsRequested": [
+      "s01",
+      "s06",
+      "s11",
+      "s13"
+    ],
+    "mutatedSectionIds": [
+      "s01",
+      "s06",
+      "s11",
+      "s13"
+    ],
+    "preservedBaselineSectionIds": [],
+    "generationMode": "batched_ai_assisted",
+    "modelUsed": "google:gemini-4-neon",
+    "usage": {
+      "inputTokens": 4153,
+      "outputTokens": 5859,
+      "costUSD": 0.100344,
+      "costMXNEst": 2.0069
+    }
+  },
+  "editorialAudit": {
+    "group": "direct",
+    "id": "uncataloged-acoustic-min-es-gemini-4-neon-v2",
+    "businessName": "Taller Acústico Senda",
+    "locale": "es",
+    "intelligenceLevel": "level_1_sector_intelligence",
+    "diagnosticSufficiencyOutcome": "strategic_questions_with_purpose",
+    "hybridDiagnostic": true,
+    "withheldSectionsCount": 9,
+    "initialVisibleQuestionsCount": 4,
+    "totalLibraryQuestionsCount": 28,
+    "sectorId": "uncataloged_custom_fabrication",
+    "commercialModelKey": "uncataloged_bespoke_project_fabrication",
+    "classificationProvenance": "uncataloged_archetype_hypothesis",
+    "totalScore": 14,
+    "maxScore": 14,
+    "automatedPreScreenStatus": "PRE_SCREEN_PASS",
+    "humanReviewStatus": "pending_independent_human_review",
+    "antiTemplateMetrics": {
+      "maxCrossIndustry4GramJaccard": 0,
+      "closestDifferentIndustryPeer": null,
+      "maxIntraDoc5GramJaccard": 0,
+      "worstIntraDocPair": null,
+      "duplicateLongSentencesAcrossSections": 0,
+      "sectorOpportunityCoveragePct": 100,
+      "strongOrHonestlyWithheldSectionsOutOf14": 14
+    },
+    "dimensions": {
+      "specificity": 2,
+      "practicalUtility": 2,
+      "researchDepthAndGrounding": 2,
+      "clarityAndTone": 2,
+      "originalityAndDiscovery": 2,
+      "economicPriority": 2,
+      "executionFeasibility": 2
+    },
+    "criticalFailures": []
+  }
+}

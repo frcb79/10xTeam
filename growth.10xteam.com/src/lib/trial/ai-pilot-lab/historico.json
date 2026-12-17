@@ -1,0 +1,16 @@
+{
+  "unit": "microUSD",
+  "originalLedgerSHA256": "6fde9ebe0355e12c17188b0d6ddc1146dd8cf91497b2b59bf458b970853fac4f",
+  "editorialAccepted": 3038498,
+  "rejectedMatrix": 111984,
+  "matrixTotal": 3150482,
+  "duplicateGeneratorInCombos": 50828,
+  "canaryOutsideMatrix": 12567,
+  "refreshOutsideMatrix": 615,
+  "calculated": 3112836,
+  "risk": 39285,
+  "exposure": 3152121,
+  "originalCap": 3250000,
+  "providerInvoiceReconciled": false,
+  "historicalRows": 57
+}

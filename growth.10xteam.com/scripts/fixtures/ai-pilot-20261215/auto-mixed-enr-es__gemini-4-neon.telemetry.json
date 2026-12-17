@@ -1,0 +1,116 @@
+{
+  "model": "gemini-4-neon",
+  "caseId": "auto-mixed-enr-es",
+  "callId": "gemini-4-neon-auto-mixed-enr-es-v2",
+  "finishReason": "STOP",
+  "rawUsage": {
+    "promptTokenCount": 9294,
+    "candidatesTokenCount": 5180,
+    "totalTokenCount": 16265,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 9294
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5180
+      }
+    ],
+    "thoughtsTokenCount": 1791,
+    "serviceTier": "standard"
+  },
+  "standardCostUSD": 0.132447,
+  "reserveRateCostUSD": 0.132447,
+  "latencyMs": 55338,
+  "bridgeTelemetry": {
+    "clientVisible": false,
+    "aiExecutionStatus": "ai_success_full_active_coverage",
+    "liveNetworkCalls": 1,
+    "aiCallsMade": 1,
+    "latencyMs": 55383,
+    "bypassedLLM": false,
+    "bypassReason": null,
+    "fallbackTriggered": false,
+    "rejectionStage": null,
+    "fallbackReason": null,
+    "criticalFailuresBlocked": [],
+    "activeSectionIdsRequested": [
+      "s01",
+      "s02",
+      "s03",
+      "s04",
+      "s05",
+      "s06",
+      "s07",
+      "s09",
+      "s10",
+      "s11",
+      "s12",
+      "s13"
+    ],
+    "mutatedSectionIds": [
+      "s01",
+      "s02",
+      "s03",
+      "s04",
+      "s05",
+      "s06",
+      "s07",
+      "s09",
+      "s10",
+      "s11",
+      "s12",
+      "s13"
+    ],
+    "preservedBaselineSectionIds": [],
+    "generationMode": "batched_ai_assisted",
+    "modelUsed": "google:gemini-4-neon",
+    "usage": {
+      "inputTokens": 9294,
+      "outputTokens": 6971,
+      "costUSD": 0.132447,
+      "costMXNEst": 2.6489
+    }
+  },
+  "editorialAudit": {
+    "group": "direct",
+    "id": "auto-mixed-enr-es-gemini-4-neon-v2",
+    "businessName": "Grupo Automotriz Cumbre Flotillas",
+    "locale": "es",
+    "intelligenceLevel": "level_2_personalized_declared",
+    "diagnosticSufficiencyOutcome": "supported_personalized_recommendation",
+    "hybridDiagnostic": true,
+    "withheldSectionsCount": 0,
+    "initialVisibleQuestionsCount": 2,
+    "totalLibraryQuestionsCount": 21,
+    "sectorId": "automotive_dealership",
+    "commercialModelKey": "automotive_mixed_retail_and_fleet",
+    "classificationProvenance": "declared_catalog_match",
+    "totalScore": 14,
+    "maxScore": 14,
+    "automatedPreScreenStatus": "PRE_SCREEN_PASS",
+    "humanReviewStatus": "pending_independent_human_review",
+    "antiTemplateMetrics": {
+      "maxCrossIndustry4GramJaccard": 0,
+      "closestDifferentIndustryPeer": null,
+      "maxIntraDoc5GramJaccard": 0.003,
+      "worstIntraDocPair": "s01<->s09",
+      "duplicateLongSentencesAcrossSections": 0,
+      "sectorOpportunityCoveragePct": 100,
+      "strongOrHonestlyWithheldSectionsOutOf14": 14
+    },
+    "dimensions": {
+      "specificity": 2,
+      "practicalUtility": 2,
+      "researchDepthAndGrounding": 2,
+      "clarityAndTone": 2,
+      "originalityAndDiscovery": 2,
+      "economicPriority": 2,
+      "executionFeasibility": 2
+    },
+    "criticalFailures": []
+  }
+}

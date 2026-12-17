@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState} from "react";
 import {usePathname,useRouter,useSearchParams} from "next/navigation";
 import type {WizardState} from "@/types/wizard.types";
-import {StrategyPreviewPanel} from "@/components/wizard/StrategyPreviewPanel";
+import {StrategyPreviewPanel,type StrategyReviewBridgeSummary} from "@/components/wizard/StrategyPreviewPanel";
 import {HybridPreviewPanel,INITIAL_HYBRID_SESSION,type HybridBootstrapPayload,type LiftedHybridSession} from "@/components/wizard/HybridPreviewPanel";
 import {createProgressClient,sendCommercialProgress,wizardProgressSnapshot,wizardRecoveryState,verifiedRecoveryEmail} from "@/lib/trial/commercial-progress-client.mjs";
 import {verifiedRegistration} from '@/lib/trial/registration-profile.mjs';
@@ -42,6 +42,7 @@ export function useAdmissionProgress(enabled:boolean,state:WizardState,applyReco
 export function AdmissionProgressBoundary({admission,state,reopen,hybridPreviewLab=false,children}:{admission:View;state:WizardState;reopen:()=>void;hybridPreviewLab?:boolean;children:React.ReactNode}){
  const pathname=usePathname(),router=useRouter(),query=useSearchParams().toString();
  const [hybridSession,setHybridSession]=useState<LiftedHybridSession>(INITIAL_HYBRID_SESSION);
+ const [strategySummary,setStrategySummary]=useState<StrategyReviewBridgeSummary>({reviewed:false,revision:0,requiredChannels:[],sharedSocialIdentity:false});
  const ownerScope=admission.context?.email??null;
  const activeHybridSession=hybridSession.ownerScope===ownerScope?hybridSession:{...INITIAL_HYBRID_SESSION,ownerScope};
  const updateHybridSession=(updater:(prev:LiftedHybridSession)=>LiftedHybridSession)=>{
@@ -55,8 +56,8 @@ export function AdmissionProgressBoundary({admission,state,reopen,hybridPreviewL
  const failed=['blocked','conflict'].includes(admission.phase),saved=admission.phase==='ready'&&admission.currentKey!==null&&admission.savedKey===admission.currentKey,final=state.status==='processing'||state.status==='complete';
  const onTarget=target!==null&&pathname===target.split('?')[0]&&query===target.slice(target.indexOf('?')+1);
  useEffect(()=>{if(saved&&!final&&target&&!onTarget)router.replace(target,{scroll:false});},[saved,final,target,onTarget,router]);
- if(saved&&!final&&onTarget)return <><p role="status" className="mx-auto max-w-6xl px-5 pt-2 text-xs text-emerald-300">{t("Sesión y progreso sincronizados","Session and progress synchronized")}</p>{hybridPreviewLab&&admission.context&&admission.version!==null?<HybridPreviewPanel lang={admission.context.lang} sourceVersion={admission.version} currentStep={state.currentStep} completedSteps={state.completedSteps} mode="progressive" bootstrap={admission.hybridBootstrap} session={activeHybridSession} onSessionChange={updateHybridSession}/>:null}{children}</>;
- if(saved&&final&&admission.context)return <><StrategyPreviewPanel lang={admission.context.lang} ticketCurrency={state.answers.step2?.ticketCurrency??"MXN"} reopen={reopen}/>{hybridPreviewLab&&admission.version!==null?<HybridPreviewPanel lang={admission.context.lang} sourceVersion={admission.version} currentStep={6} completedSteps={state.completedSteps} mode="final" bootstrap={admission.hybridBootstrap} session={activeHybridSession} onSessionChange={updateHybridSession}/>:null}</>;
+ if(saved&&!final&&onTarget)return <><p role="status" className="mx-auto max-w-6xl px-5 pt-2 text-xs text-emerald-300">{t("Sesión y progreso sincronizados","Session and progress synchronized")}</p>{hybridPreviewLab&&admission.context&&admission.version!==null?<HybridPreviewPanel lang={admission.context.lang} sourceVersion={admission.version} currentStep={state.currentStep} completedSteps={state.completedSteps} mode="progressive" requestedPlan={admission.context.plan} bootstrap={admission.hybridBootstrap} session={activeHybridSession} onSessionChange={updateHybridSession}/>:null}{children}</>;
+ if(saved&&final&&admission.context)return <><StrategyPreviewPanel lang={admission.context.lang} ticketCurrency={state.answers.step2?.ticketCurrency??"MXN"} reopen={reopen} onReviewSummaryChange={setStrategySummary}/>{hybridPreviewLab&&admission.version!==null?<HybridPreviewPanel lang={admission.context.lang} sourceVersion={admission.version} currentStep={6} completedSteps={state.completedSteps} mode="final" requestedPlan={admission.context.plan} strategySummary={strategySummary} bootstrap={admission.hybridBootstrap} session={activeHybridSession} onSessionChange={updateHybridSession}/>:null}</>;
  const registration=admission.phase==='registration';
  return <section className="mx-auto max-w-2xl p-8 text-stone-100" aria-live="polite">
   <h1 className="text-xl font-semibold">{registration?t("Verifica tu correo para continuar","Verify your email to continue"):failed?t("No se pudo confirmar el progreso","Progress could not be confirmed"):!saved?t("Confirmando tu progreso","Confirming your progress"):final?t("Respuestas guardadas","Answers saved"):t("Recuperando tu etapa","Restoring your step")}</h1>

@@ -3,6 +3,7 @@
 // Zero DB calls, zero network calls, zero browser storage, zero persistent digests returned to browser.
 import { createHmac } from 'node:crypto';
 import { renderDiagnosticMarkdown } from './motor/04-motor-y-ejemplos/engine/render-markdown.mjs';
+import { toSanitizedV041ViewModel } from './v041-adapter.mjs';
 
 const HEX_64 = /^[0-9a-f]{64}$/;
 const OPTIONAL_ENUMS = {
@@ -218,7 +219,12 @@ export function buildSixElementOpportunities(diagnostic, opportunities, intake, 
   return (opportunities || []).map((opp, idx) => {
     const esKey = titleEnToEs[opp.title] ?? opp.title;
     const meta = locale === 'en' && Object.hasOwn(metaEnByEs, esKey) ? metaEnByEs[esKey] : byTitleEs.get(esKey);
-    const matchingPrio = priorities[idx] ?? priorities[0] ?? null;
+    const orderedIds = Array.isArray(diagnostic.focusState?.orderedPriorityIds)
+      ? diagnostic.focusState.orderedPriorityIds
+      : priorities.map((p) => p.id);
+    const prioById = new Map(priorities.map((p) => [p.id, p]));
+    const matchedId = orderedIds[idx] ?? orderedIds[0];
+    const matchingPrio = (matchedId && prioById.get(matchedId)) || null;
     const discoveryBase =
       (Array.isArray(s01?.novelDiscoveries) && s01.novelDiscoveries[idx]) ||
       (Array.isArray(s01?.novelDiscoveries) && s01.novelDiscoveries[0]) ||
@@ -231,7 +237,13 @@ export function buildSixElementOpportunities(diagnostic, opportunities, intake, 
           'Ordenar atención, seguimiento y capacidad operativa antes de ampliar volumen de demanda.',
           'Organize service handling, follow-up, and operating capacity before expanding demand volume.'
         )
-      : matchingPrio?.rationale ||
+      : (opp.dependencies && opp.indicator
+          ? tr(
+              locale,
+              'Priorizar esta capacidad sobre el recorrido confirmado y validar requisitos previos antes de activar.',
+              'Prioritize this capability on the confirmed journey and validate prerequisites before activation.'
+            )
+          : matchingPrio?.rationale) ||
         tr(
           locale,
           'Estructurar captación, seguimiento y control comercial sobre etapas explícitas validadas contigo.',
@@ -239,11 +251,13 @@ export function buildSixElementOpportunities(diagnostic, opportunities, intake, 
         );
 
     const kpiText =
+      opp.indicator ||
       meta?.indicator ||
       matchingPrio?.indicator ||
       tr(locale, 'Oportunidades con próxima acción acordada / solicitudes registradas', 'Opportunities with agreed next action / logged inquiries');
 
     const prepText =
+      opp.dependencies ||
       meta?.dependencies ||
       tr(
         locale,
@@ -252,9 +266,11 @@ export function buildSixElementOpportunities(diagnostic, opportunities, intake, 
       );
 
     return {
+      ...(opp.key ? { key: opp.key } : {}),
       title: opp.title,
       status: 'proposal_to_validate',
       active: false,
+      ...(opp.condition ? { condition: opp.condition } : {}),
       ...(opp.capacityCaution ? { capacityCaution: true } : {}),
       sixElements: {
         discovery: discoveryBase,
@@ -375,12 +391,20 @@ function summarizeSectionPayload(section, locale) {
   }
 }
 
-export function projectFullDiagnosticCandidate(diagnostic, intake, opportunities, matrixRows, sourceVersion) {
+export function projectFullDiagnosticCandidate(
+  diagnostic,
+  intake,
+  opportunities,
+  matrixRows,
+  sourceVersion,
+  { requestedPlan = '', aiMeta = null } = {}
+) {
   const locale = intake.locale === 'en' ? 'en' : 'es';
   const bc = diagnostic.businessContext;
   const s14 = diagnostic.sections?.find((s) => s.id === 's14')?.payload;
   const rawMarkdown = renderDiagnosticMarkdown(diagnostic);
   const safeMarkdown = redactInternalRefs(rawMarkdown);
+  const v041 = toSanitizedV041ViewModel(diagnostic, { sourceVersion, requestedPlan });
 
   const sections = (diagnostic.sections || []).map((sec, i) => {
     const summarized = summarizeSectionPayload(sec, locale);
@@ -403,12 +427,42 @@ export function projectFullDiagnosticCandidate(diagnostic, intake, opportunities
     satisfied: false,
   }));
 
+  const aiUsed = aiMeta?.aiUsed === true && diagnostic.generationMode === 'batched_ai_assisted';
+  const fallbackUsed = Boolean(aiMeta?.fallbackUsed);
+  const aiExecution = {
+    commercialExecutionEnabled: Boolean(aiMeta?.commercialExecutionEnabled),
+    executionOutcome: aiMeta?.executionOutcome ?? 'commercial_ai_disabled_by_default',
+    generationMode: diagnostic.generationMode || 'local_deterministic_compositional',
+    fallbackUsed,
+    modelAssignedByPlan: false,
+    candidateApprovalStatus: aiMeta?.candidateApprovalStatus ?? 'pending_final_owner_approval',
+  };
+
+  const rendererDeltaNotice = aiUsed
+    ? tr(
+        locale,
+        'Salida híbrida asistida por IA sobre motor P1.1 en componentes React V0.4.1, validada contra dv-output/1.1, D1–D12 y guardrails (propuesta inactiva; sin controles LAB ni activación; PDF de servidor pendiente).',
+        'AI-assisted hybrid output on the P1.1 engine rendered in V0.4.1 React components, validated against dv-output/1.1, D1–D12 and guardrails (inactive proposal; no LAB controls or activation; server PDF pending).'
+      )
+    : fallbackUsed
+      ? tr(
+          locale,
+          'Respaldo determinista local activado automáticamente con motor P1.1 en componentes React V0.4.1 sin bloquear el Wizard (sin controles LAB ni activación; PDF de servidor pendiente).',
+          'Local deterministic fallback automatically activated with the P1.1 engine in V0.4.1 React components without blocking the Wizard (no LAB controls or activation; server PDF pending).'
+        )
+      : tr(
+          locale,
+          'Salida determinista local generada con motor P1.1 en componentes React V0.4.1 (sin IA pagada, sin controles LAB ni activación; PDF de servidor pendiente).',
+          'Local deterministic output generated by the P1.1 engine rendered in V0.4.1 React components (no paid AI, no LAB controls, no activation; server PDF pending).'
+        );
+
   return {
     sourceVersion,
     mode: 'offline_lab',
-    status: 'full_candidate_deterministic',
+    status: aiUsed ? 'full_candidate_ai_assisted' : 'full_candidate_deterministic',
     contractStatus: 'candidate_not_frozen',
-    aiUsed: false,
+    aiUsed,
+    aiExecution,
     saved: false,
     flags: {
       operationalPreparationStarted: false,
@@ -431,12 +485,9 @@ export function projectFullDiagnosticCandidate(diagnostic, intake, opportunities
     sectionCount: sections.length,
     sections,
     preTrialGates,
+    v041,
     markdown: safeMarkdown,
-    rendererDeltaNotice: tr(
-      locale,
-      'Salida determinista local generada con motor P1.1 y renderizador Markdown original (sin IA pagada ni activación). La vista visual V0.4.1 independiente requiere adaptador de contrato dedicado y no está congelada ni montada.',
-      'Local deterministic output generated by the P1.1 engine and original Markdown renderer (no paid AI or activation). The standalone V0.4.1 visual renderer requires a dedicated contract adapter and is neither frozen nor mounted.'
-    ),
+    rendererDeltaNotice,
     notice: tr(
       locale,
       'Borrador determinista candidato de 14 secciones; propuesta inactiva sujeta a certificación, elegibilidad de plan y 5 gates pretrial. No se activa ningún servicio.',

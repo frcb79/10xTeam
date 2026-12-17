@@ -1,0 +1,2734 @@
+{
+  "schemaVersion": "dv-output/1.1",
+  "diagnosticId": "dv_753f1b7304e7cd52",
+  "revision": 1,
+  "inputVersion": 1,
+  "locale": "es",
+  "status": "preliminary",
+  "intelligenceLevel": "level_1_sector_intelligence",
+  "certaintyLevel": "exploratory_sector_hypothesis",
+  "generationMode": "batched_ai_assisted",
+  "engineMaturityNotice": "Generación híbrida de piloto controlado (openai:gpt-6.1-terra) validada contra dv-output/1.1 y D1–D12; pendiente evaluación editorial humana ciega.",
+  "generatedAt": "2026-12-09T13:00:00-06:00",
+  "versions": {
+    "rulesCatalogVersion": "1.1.0",
+    "sectorCatalogVersion": "1.1.0",
+    "snapshotRefVersion": "1.1.0",
+    "copyTemplateVersion": "1.1.0",
+    "formulaVersion": "scenario-v2-editable",
+    "modelVersion": "openai:gpt-6.1-terra"
+  },
+  "gateSeparation": {
+    "wizardSixStepGateSatisfied": false,
+    "operationalPreparationStarted": false,
+    "functionalReady": false,
+    "trialStarted": false,
+    "automationsActive": false,
+    "mandatoryPreTrialGatesCount": 5
+  },
+  "levelProgression": {
+    "currentLevel": "level_1",
+    "nextUnlockSummary": "Confirma el giro inferido y completa comprador, canales o preguntas opcionales para pasar a Nivel 2 personalizado.",
+    "level3FutureStatus": "future_post_launch_out_of_critical_path"
+  },
+  "diagnosticSufficiency": {
+    "outcome": "sector_hypothesis_recommendation",
+    "hybridDiagnostic": true,
+    "sectionOutcomeCounts": {
+      "supported_personalized_recommendation": 1,
+      "sector_hypothesis_recommendation": 10,
+      "strategic_questions_with_purpose": 3,
+      "clarification_requested_contradiction": 0,
+      "human_consultative_escalation": 0
+    },
+    "withheldSectionsCount": 2,
+    "credibilityPrincipleNote": "La credibilidad tiene prioridad absoluta sobre la completitud: las recomendaciones se retienen cuando falta evidencia o hay contradicciones, priorizando solo las 3–5 preguntas de mayor impacto al inicio —jamás relleno genérico ni porcentajes de confianza inventados.",
+    "decisionBasis": {
+      "evidenceStatus": "minimal_offer_curated_sector",
+      "sufficiencyStatus": "partial_hybrid_sufficiency",
+      "coherenceStatus": "internally_coherent",
+      "relevanceStatus": "verified_business_model_fit",
+      "inventedConfidencePctUsed": false
+    },
+    "initialPriorityQuestions": [
+      {
+        "priorityRank": 1,
+        "questionId": "sq_s01_line",
+        "primarySectionId": "s01",
+        "dimension": "profitability",
+        "question": "Dentro de «Mantenimiento y calibración de máquinas profesionales…», ¿qué producto o servicio específico deja hoy mayor margen bruto y menor desgaste operativo?",
+        "whatItUnlocks": "Identifica el verdadero núcleo rentable del negocio para priorizar donde realmente hay retorno y no solo volumen.",
+        "unlocksSections": [
+          "s01",
+          "s02",
+          "s04",
+          "s07",
+          "s08",
+          "s10",
+          "s11",
+          "s12"
+        ],
+        "priorityReason": "missing_critical_anchor + profitability_leverage",
+        "avoidsAnsweredField": "unit_economics_margin"
+      },
+      {
+        "priorityRank": 2,
+        "questionId": "sq_s08_unit",
+        "primarySectionId": "s08",
+        "dimension": "profitability",
+        "question": "Para UN solo segmento aislado, ¿cuántas consultas calificadas, ventas cerradas y ticket promedio tienes en un mes normal?",
+        "whatItUnlocks": "Sustituye el ejemplo ilustrativo por tus números reales en tu moneda de cobro sin mezclar cohortes.",
+        "unlocksSections": [
+          "s08",
+          "s13"
+        ],
+        "priorityReason": "missing_critical_anchor + profitability_leverage",
+        "avoidsAnsweredField": "cohort_baseline_numbers"
+      },
+      {
+        "priorityRank": 3,
+        "questionId": "sq_s05_hand",
+        "primarySectionId": "s05",
+        "dimension": "capacity",
+        "question": "¿Cómo registras y das seguimiento hoy a cada consulta desde el primer contacto hasta el cierre (chats, hojas o CRM)?",
+        "whatItUnlocks": "Muestra dónde se enfrían oportunidades cada semana y asegura proponer hábitos compatibles con tu operación real.",
+        "unlocksSections": [
+          "s05",
+          "s06",
+          "s09"
+        ],
+        "priorityReason": "missing_critical_anchor + unlocks_2_pending_sections + execution_capacity_guardrail",
+        "avoidsAnsweredField": "answers.handling"
+      }
+    ],
+    "questionGovernance": {
+      "maxInitialVisibleQuestions": 5,
+      "initialVisibleQuestionsCount": 3,
+      "totalLibraryQuestionsCount": 28,
+      "deferredLibraryCount": 25,
+      "progressiveUnlockEnabled": true,
+      "questionsAreMandatory": false,
+      "demonstrationPurposeNote": "Estas 3–5 preguntas estratégicas no son obligatorias: demuestran cómo analizaríamos tu negocio. Nunca añaden una etapa obligatoria; puedes conocer nuestra capacidad consultiva sin completar el Wizard, completar el Wizard para un diagnóstico personalizado o realizar una reunión donde nosotros capturemos la información.",
+      "prioritizationCriteria": [
+        "dependencies",
+        "missing_critical_info",
+        "profitability",
+        "sections_unlocked"
+      ],
+      "internalQuestionLibrary": {
+        "clientVisible": false,
+        "deferredQuestions": [
+          {
+            "libraryRank": 1,
+            "questionId": "sq_s02_prof",
+            "primarySectionId": "s02",
+            "dimension": "opportunity",
+            "question": "¿Quién aprueba y paga realmente: personas particulares (B2C), empresas (B2B) o dos segmentos distintos?",
+            "whatItUnlocks": "Separa dinámicas de compra B2C y B2B para no mezclar embudos, guiones ni criterios de calificación.",
+            "unlocksSections": [
+              "s02",
+              "s03",
+              "s06",
+              "s08",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "answers.buyer.profile"
+          },
+          {
+            "libraryRank": 2,
+            "questionId": "sq_s05_ch",
+            "primarySectionId": "s05",
+            "dimension": "cause",
+            "question": "¿Por cuáles 1 o 2 canales llegan hoy tus solicitudes más rentables?",
+            "whatItUnlocks": "Enfoca el orden semanal en las fuentes que ya generan negocio antes de abrir canales nuevos.",
+            "unlocksSections": [
+              "s05",
+              "s06",
+              "s10"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "answers.channels"
+          },
+          {
+            "libraryRank": 3,
+            "questionId": "sq_s01_ind",
+            "primarySectionId": "s01",
+            "dimension": "priority",
+            "question": "¿Qué giro o problema específico concentra la mayoría de tus ventas repetibles?",
+            "whatItUnlocks": "Elimina la ambigüedad sectorial para ajustar detonadores, objeciones y canales a tu mercado real.",
+            "unlocksSections": [
+              "s01",
+              "s02",
+              "s03",
+              "s04",
+              "s07",
+              "s10",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "answers.offer.industry"
+          },
+          {
+            "libraryRank": 4,
+            "questionId": "sq_s03_trig",
+            "primarySectionId": "s03",
+            "dimension": "cause",
+            "question": "En tus últimas 5 ventas cerradas, ¿qué evento concreto hizo que el comprador dejara de postergar y decidiera contratar?",
+            "whatItUnlocks": "Sustituye supuestos teóricos por el detonador real que convierte interés tibio en urgencia de compra.",
+            "unlocksSections": [
+              "s03",
+              "s04",
+              "s10",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "answers.motivation"
+          },
+          {
+            "libraryRank": 5,
+            "questionId": "sq_s02_badfit",
+            "primarySectionId": "s02",
+            "dimension": "profitability",
+            "question": "¿Qué tipo de solicitud te quita hoy más horas de cotización pero casi nunca cierra o deja muy poco margen?",
+            "whatItUnlocks": "Permite diseñar filtros objetivos de encaje que protegen tu tiempo comercial.",
+            "unlocksSections": [
+              "s02",
+              "s05",
+              "s11"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "anti_icp_reality"
+          },
+          {
+            "libraryRank": 6,
+            "questionId": "sq_s08_margin",
+            "primarySectionId": "s08",
+            "dimension": "profitability",
+            "question": "¿En qué banda aproximada de margen bruto (tras costos directos de entrega) opera esa línea?",
+            "whatItUnlocks": "Evita impulsar ventas que deterioren flujo de caja o no paguen su costo comercial.",
+            "unlocksSections": [
+              "s08",
+              "s10"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "gross_margin_band"
+          },
+          {
+            "libraryRank": 7,
+            "questionId": "sq_s05_time",
+            "primarySectionId": "s05",
+            "dimension": "capacity",
+            "question": "¿Qué tarea comercial repetitiva consume hoy más horas cada semana (cotizar, perseguir respuestas o llamadas sin encaje)?",
+            "whatItUnlocks": "Identifica el paso mecánico exacto que conviene simplificar primero sin perder trato humano.",
+            "unlocksSections": [
+              "s05",
+              "s09",
+              "s11"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "weekly_time_leak"
+          },
+          {
+            "libraryRank": 8,
+            "questionId": "sq_s06_rep",
+            "primarySectionId": "s06",
+            "dimension": "profitability",
+            "question": "¿Tus clientes actuales vuelven a comprar, renuevan o recomiendan, y cada cuánto tiempo aproximadamente?",
+            "whatItUnlocks": "Define si tu mayor palanca económica está en recurrencia/reposición o en referidos y compras complementarias.",
+            "unlocksSections": [
+              "s06",
+              "s10",
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "repeat_cycle_truth"
+          },
+          {
+            "libraryRank": 9,
+            "questionId": "sq_s07_step",
+            "primarySectionId": "s07",
+            "dimension": "profitability",
+            "question": "¿Qué primer paso pequeño y acotado (revisión, muestra o diagnóstico) puede probar un cliente cauteloso sin afectar tu margen?",
+            "whatItUnlocks": "Diseña una oferta de entrada segura que acelera confianza y protege la rentabilidad.",
+            "unlocksSections": [
+              "s07",
+              "s11",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "low_risk_entry_step"
+          },
+          {
+            "libraryRank": 10,
+            "questionId": "sq_s01_cap",
+            "primarySectionId": "s01",
+            "dimension": "capacity",
+            "question": "¿Cuántos clientes o proyectos nuevos puede entregar realmente tu operación al mes sin degradar calidad?",
+            "whatItUnlocks": "Evita recomendar campañas o metas de captación que superen tu capacidad real de entrega.",
+            "unlocksSections": [
+              "s05",
+              "s10",
+              "s11",
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "delivery_capacity"
+          },
+          {
+            "libraryRank": 11,
+            "questionId": "sq_s09_tools",
+            "primarySectionId": "s09",
+            "dimension": "capacity",
+            "question": "¿Qué herramientas, hojas o software ya paga y usa activamente tu equipo cada semana?",
+            "whatItUnlocks": "Evita recomendar herramientas duplicadas o inventar ahorros antes de auditar lo que ya funciona.",
+            "unlocksSections": [
+              "s09",
+              "s11"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "current_stack_reality"
+          },
+          {
+            "libraryRank": 12,
+            "questionId": "sq_s09_own",
+            "primarySectionId": "s09",
+            "dimension": "capacity",
+            "question": "¿Quién en tu equipo podría actualizar el seguimiento diariamente sin frenar la entrega operativa?",
+            "whatItUnlocks": "Asegura que los módulos propuestos sean sostenibles en la práctica.",
+            "unlocksSections": [
+              "s09",
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "crm_owner_capacity"
+          },
+          {
+            "libraryRank": 13,
+            "questionId": "sq_s11_cap",
+            "primarySectionId": "s11",
+            "dimension": "capacity",
+            "question": "¿Qué pieza comercial concreta podría revisar tu equipo y usar frente a clientes en los próximos 7 días?",
+            "whatItUnlocks": "Alinea los entregables a tu velocidad real de ejecución.",
+            "unlocksSections": [
+              "s11",
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "asset_execution_speed"
+          },
+          {
+            "libraryRank": 14,
+            "questionId": "sq_s13_cad",
+            "primarySectionId": "s13",
+            "dimension": "capacity",
+            "question": "¿Puede el titular dedicar 15–30 minutos semanales a revisar conteos reales durante el piloto de 30 días?",
+            "whatItUnlocks": "Confirma disciplina mínima de ejecución antes de planear hitos a 60 y 90 días.",
+            "unlocksSections": [
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "review_cadence_capacity"
+          },
+          {
+            "libraryRank": 15,
+            "questionId": "sq_s02_role",
+            "primarySectionId": "s02",
+            "dimension": "cause",
+            "question": "Cuando una oportunidad se detiene antes de cerrar, ¿qué persona o área adicional suele frenar la autorización?",
+            "whatItUnlocks": "Revela decisores ocultos o influenciadores clave para preparar pruebas que destraben el cierre.",
+            "unlocksSections": [
+              "s02",
+              "s03",
+              "s04",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "decision_committee"
+          },
+          {
+            "libraryRank": 16,
+            "questionId": "sq_s03_fear",
+            "primarySectionId": "s03",
+            "dimension": "consequence",
+            "question": "¿Qué consecuencia concreta teme sufrir tu cliente si elige al proveedor equivocado?",
+            "whatItUnlocks": "Descubre el riesgo real que tu primer paso y tus mensajes deben neutralizar antes de cotizar.",
+            "unlocksSections": [
+              "s03",
+              "s04",
+              "s07",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "primary_buyer_fear"
+          },
+          {
+            "libraryRank": 17,
+            "questionId": "sq_s04_obj",
+            "primarySectionId": "s04",
+            "dimension": "cause",
+            "question": "¿Cuál es la duda o reclamo más frecuente que frena a tus prospectos justo antes de aceptar una cotización o cita?",
+            "whatItUnlocks": "Permite crear un activo de prueba puntual que desarme la objeción real en vez de folletos genéricos.",
+            "unlocksSections": [
+              "s04",
+              "s07",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "primary_objection"
+          },
+          {
+            "libraryRank": 18,
+            "questionId": "sq_s04_proof",
+            "primarySectionId": "s04",
+            "dimension": "opportunity",
+            "question": "¿Qué evidencia comprobable de tu trabajo (muestra, reporte técnico, garantía escrita o proceso) genera confianza más rápido hoy?",
+            "whatItUnlocks": "Ancla la persuasión en pruebas reales verificables y elimina adjetivos vacíos.",
+            "unlocksSections": [
+              "s04",
+              "s07",
+              "s11"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "verifiable_proof_asset"
+          },
+          {
+            "libraryRank": 19,
+            "questionId": "sq_s06_cycle",
+            "primarySectionId": "s06",
+            "dimension": "consequence",
+            "question": "¿Cuántos días pasan normalmente entre la primera consulta y el cierre, y en qué paso se enfrían más prospectos?",
+            "whatItUnlocks": "Ajusta el ritmo de seguimiento y traspaso humano a tu ciclo comercial real en vez de imponer plazos genéricos.",
+            "unlocksSections": [
+              "s06",
+              "s11",
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "sales_cycle_dropoff"
+          },
+          {
+            "libraryRank": 20,
+            "questionId": "sq_s07_diff",
+            "primarySectionId": "s07",
+            "dimension": "opportunity",
+            "question": "¿Qué paso concreto de tu operación cumples mejor que el promedio y el cliente puede comprobar por sí mismo?",
+            "whatItUnlocks": "Construye un diferenciador creíble basado en hechos verificables y no en superlativos vacíos.",
+            "unlocksSections": [
+              "s07",
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "operational_differentiator"
+          },
+          {
+            "libraryRank": 21,
+            "questionId": "sq_s10_ally",
+            "primarySectionId": "s10",
+            "dimension": "opportunity",
+            "question": "¿Qué negocios o profesionales no competidores atienden a tu mismo comprador justo antes de que te necesite?",
+            "whatItUnlocks": "Descubre alianzas referenciales de alta confianza que suelen superar a la publicidad fría.",
+            "unlocksSections": [
+              "s10",
+              "s11"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "referral_allies"
+          },
+          {
+            "libraryRank": 22,
+            "questionId": "sq_s11_goal",
+            "primarySectionId": "s11",
+            "dimension": "priority",
+            "question": "En los próximos 30 días, ¿qué te genera mayor impacto económico: cerrar consultas abiertas, reactivar clientes previos o atraer nuevos?",
+            "whatItUnlocks": "Define el único activo comercial prioritario a construir primero sin saturar al equipo.",
+            "unlocksSections": [
+              "s11",
+              "s13"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "answers.goal"
+          },
+          {
+            "libraryRank": 23,
+            "questionId": "sq_s12_words",
+            "primarySectionId": "s12",
+            "dimension": "cause",
+            "question": "¿Con qué palabras exactas describen tus mejores clientes el problema que les resolviste?",
+            "whatItUnlocks": "Permite redactar mensajes auténticos en el lenguaje real del comprador en lugar de textos genéricos.",
+            "unlocksSections": [
+              "s12"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "verbatim_buyer_language"
+          },
+          {
+            "libraryRank": 24,
+            "questionId": "sq_s12_reg",
+            "primarySectionId": "s12",
+            "dimension": "consequence",
+            "question": "¿Existen normas sectoriales, permisos o límites de garantía que debamos respetar en toda comunicación pública?",
+            "whatItUnlocks": "Evita borradores que incumplan regulación local o comprometan legalmente al negocio.",
+            "unlocksSections": [
+              "s12",
+              "s07"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "regulatory_copy_bounds"
+          },
+          {
+            "libraryRank": 25,
+            "questionId": "sq_s13_obs",
+            "primarySectionId": "s13",
+            "dimension": "priority",
+            "question": "Si solo pudieras destrabar UN cuello de botella en 30 días, ¿cuál aliviaría más tu ingreso o tu carga operativa?",
+            "whatItUnlocks": "Fija la prueba mínima de 30 días sobre la restricción con mayor impacto económico.",
+            "unlocksSections": [
+              "s13",
+              "s01"
+            ],
+            "unlockStage": "progressive_after_initial_3_to_5",
+            "avoidsAnsweredField": "answers.obstacle"
+          }
+        ]
+      }
+    },
+    "commercialAlternatives": [
+      {
+        "alternativeId": "explore_consultative_capability",
+        "label": "Conocer nuestra capacidad consultiva sin completar el Wizard",
+        "description": "Conoce cómo analizamos tu sector, compradores y prioridades comerciales sin llenar formularios ni responder preguntas obligatorias (sin activar trial ni automatizaciones).",
+        "requiresCompletingQuestions": false,
+        "activatesTrialOrAutomation": false
+      },
+      {
+        "alternativeId": "complete_wizard_personalized",
+        "label": "Completar el Wizard para obtener tu diagnóstico personalizado",
+        "description": "Completa opcionalmente los 7 grupos base o responde 3–5 datos prioritarios de forma progresiva para personalizar recomendaciones a tu modelo comercial (nunca obligatorio).",
+        "requiresCompletingQuestions": false,
+        "activatesTrialOrAutomation": false
+      },
+      {
+        "alternativeId": "assisted_discovery_meeting",
+        "label": "Realizar una reunión donde un especialista de 10xteam capture la información por ti",
+        "description": "Conversa directamente con un especialista de 10xteam que realiza el levantamiento consultivo, aclara tensiones y captura la información por ti sin llenar formularios (sin activar trial ni automatizaciones).",
+        "requiresCompletingQuestions": false,
+        "activatesTrialOrAutomation": false
+      }
+    ]
+  },
+  "businessContext": {
+    "businessName": "Taller Bruma",
+    "buyerProfile": "unknown",
+    "commercialModelKey": "field_preventive_maintenance_b2b",
+    "industryDisplay": "Mantenimiento y calibración de máquinas profesionales de café espresso (hipótesis inferida — confirmar)",
+    "sectorId": "commercial_coffee_equipment_service",
+    "classificationProvenance": "inferred_from_offer_hypothesis",
+    "offerSufficiency": {
+      "sufficient": true,
+      "reasonCode": "offer_identifiable",
+      "matchedSignals": [
+        "mantenimiento",
+        "calibracion",
+        "maquinas",
+        "cafe",
+        "espresso"
+      ]
+    },
+    "researchStatus": "curated_verified_sources",
+    "publicCompanyInfoStatus": "not_queried",
+    "websiteProvided": false,
+    "segments": [],
+    "contradictionsDetected": []
+  },
+  "facts": [
+    {
+      "id": "fact_business_name",
+      "key": "businessName",
+      "label": "Nombre del negocio",
+      "value": "Taller Bruma",
+      "status": "declared",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_offer",
+      "key": "answers.offer.description",
+      "label": "Oferta declarada",
+      "value": "Mantenimiento y calibración de máquinas profesionales de café espresso",
+      "status": "declared",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_industry",
+      "key": "answers.offer.industry",
+      "label": "Industria declarada",
+      "value": null,
+      "status": "unknown",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_buyer_profile",
+      "key": "answers.buyer.profile",
+      "label": "Perfil de comprador",
+      "value": "unknown",
+      "status": "unknown",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_goal",
+      "key": "answers.goal",
+      "label": "Objetivo comercial",
+      "value": "unknown",
+      "status": "unknown",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_obstacle",
+      "key": "answers.obstacle",
+      "label": "Principal freno",
+      "value": "unknown",
+      "status": "unknown",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_channels",
+      "key": "answers.channels",
+      "label": "Canales activos",
+      "value": null,
+      "status": "unknown",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_handling",
+      "key": "answers.handling",
+      "label": "Atención actual",
+      "value": "unknown",
+      "status": "unknown",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    },
+    {
+      "id": "fact_website",
+      "key": "websiteUrl",
+      "label": "Sitio web público",
+      "value": null,
+      "status": "unknown",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "recordedAt": "2026-12-09T13:00:00-06:00"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_input_01",
+      "kind": "input",
+      "sourceRef": "User Intake dv-intake/0.1 (Taller Bruma)",
+      "retrievedAt": "2026-12-09T13:00:00-06:00",
+      "region": "user_declared",
+      "summary": "Respuestas directas declaradas en los 7 grupos base (web opcional, sin preguntas obligatorias nuevas).",
+      "url": null
+    },
+    {
+      "id": "ev_sector_01",
+      "kind": "sector",
+      "sourceRef": "Specialty Coffee Association (SCA) · Coffee & Water Quality Standards",
+      "retrievedAt": "2026-12-09",
+      "region": "MX / LATAM / US (directional SCA water & extraction technical standards; confirm local electrical/plumbing warranties and parts sourcing)",
+      "summary": "Technical reference establishing that water mineral balance, temperature stability, and pressure calibration govern espresso extraction quality and boiler scale prevention.",
+      "url": "https://sca.coffee/research/coffee-standards"
+    }
+  ],
+  "claims": [
+    {
+      "id": "clm_s01_fact",
+      "sectionId": "s01",
+      "text": "Taller Bruma declaró la oferta: Mantenimiento y calibración de máquinas profesionales de café espresso.",
+      "category": "fact",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": null,
+      "scope": "Taller Bruma",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-GOV-002"
+      ]
+    },
+    {
+      "id": "clm_s01_sector",
+      "sectionId": "s01",
+      "text": "Referencia técnica internacional orientativa de la Specialty Coffee Association (SCA) sobre calidad de agua, sarro y calibración de extracción. No verifica tarifas locales, disponibilidad de refacciones ni base instalada real de tu taller.",
+      "category": "sector_context",
+      "evidenceIds": [
+        "ev_sector_01"
+      ],
+      "premise": "Sector inferido desde la oferta como hipótesis pendiente de confirmación del titular.",
+      "scope": "MX / LATAM / US (directional SCA water & extraction technical standards; confirm local electrical/plumbing warranties and parts sourcing)",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-P11-002"
+      ]
+    },
+    {
+      "id": "clm_s01_rec",
+      "sectionId": "s01",
+      "text": "En mantenimiento y calibración de máquinas profesionales de café espresso, el crecimiento rentable se construye ordenando máquina instalada o sucursal bajo póliza preventiva y no mediante acciones dispersas. Incluso con datos iniciales mínimos, correr una prueba acotada de 30 días sobre la primera palanca destraba foco comercial antes de ampliar presupuesto.",
+      "category": "hypothesis",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Hipótesis consultiva de trabajo por validar en conversaciones reales.",
+      "scope": "Taller Bruma",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-P11-001",
+        "R-S01-001"
+      ]
+    },
+    {
+      "id": "clm_s02_hyp",
+      "sectionId": "s02",
+      "text": "Falla repentina en barra (pérdida de presión, vapor débil, fugas en empaques de grupo o bomba dañada) durante horas pico. Apertura de una sucursal nueva, compra de equipo seminuevo o reclamos recurrentes por sabor amargo/inestable por falta de calibración y filtración.",
+      "category": "hypothesis",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Las dimensiones del comprador requieren validación en las próximas 5–10 consultas.",
+      "scope": "commercial_coffee_equipment_service",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S02-001",
+        "R-S02-003"
+      ]
+    },
+    {
+      "id": "clm_s03_hyp",
+      "sectionId": "s03",
+      "text": "«Si la máquina espresso se detiene el sábado por la mañana, pierdo ventas durante horas y ningún técnico de emergencia llega a tiempo ni me explica cómo evitar la siguiente falla.»",
+      "category": "hypothesis",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Hipótesis ilustrativa de tensión de compra — no es entrevista grabada.",
+      "scope": "commercial_coffee_equipment_service",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S03-001"
+      ]
+    },
+    {
+      "id": "clm_s04_rec",
+      "sectionId": "s04",
+      "text": "Mostrar qué mediciones concretas se verifican en la máquina demuestra oficio técnico inmediato.",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Una señal aislada nunca prueba certeza de compra.",
+      "scope": "Taller Bruma",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S04-001",
+        "R-P11-006"
+      ]
+    },
+    {
+      "id": "clm_s05_rec",
+      "sectionId": "s05",
+      "text": "Ficha breve de 4 datos (tipo de máquina, grupos, síntoma y si usa filtro de agua) que clasifica urgencia correctiva frente a candidato de póliza.",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Flujo propuesto inactivo hasta aprobación; respeta capacidad real.",
+      "scope": "Taller Bruma",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S05-001",
+        "R-P11-005"
+      ]
+    },
+    {
+      "id": "clm_s06_rec",
+      "sectionId": "s06",
+      "text": "Registra la cuenta, marca/modelo, número de grupos, zona y etiqueta de urgencia correctiva.",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Recorrido propuesto únicamente — cero automatizaciones activas.",
+      "scope": "Taller Bruma",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S06-001",
+        "R-P11-008"
+      ]
+    },
+    {
+      "id": "clm_s07_hyp",
+      "sectionId": "s07",
+      "text": "Mantenimiento preventivo, calibración documentada y bitácora por máquina instalada orientada a continuidad de barra para cafeterías, restaurantes y hoteles —con alcance y condiciones claras antes de intervenir el equipo.",
+      "category": "hypothesis",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Candidato a diferenciador basado estrictamente en hechos verificables de ejecución.",
+      "scope": "Taller Bruma",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S07-001",
+        "R-P11-006"
+      ]
+    },
+    {
+      "id": "clm_s08_scn",
+      "sectionId": "s08",
+      "text": "Escenario matemático editable calculado determinísticamente por código para una cohorte aislada.",
+      "category": "scenario",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Matemática ilustrativa únicamente — no pronóstico, utilidad ni ROI.",
+      "scope": "single_isolated_cohort",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S08-001",
+        "R-S08-002"
+      ]
+    },
+    {
+      "id": "clm_s09_rec",
+      "sectionId": "s09",
+      "text": "Separar emergencias en barra de propuestas recurrentes trimestrales/semestrales por sucursal.",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Gasto actual de software desconocido; cero ahorros inventados; referencias de Snapshot no certificadas.",
+      "scope": "Taller Bruma",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S09-001",
+        "R-P11-008"
+      ]
+    },
+    {
+      "id": "clm_s10_rec",
+      "sectionId": "s10",
+      "text": "Ficha rápida de atención correctiva: 3 datos del equipo para diagnosticar sin rodeos y saber qué cubre la visita inicial.",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Las proporciones 3 % / 17 % / 20 % / 60 % son solo referencia ilustrativa de planeación.",
+      "scope": "commercial_coffee_equipment_service",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S10-001",
+        "R-P11-004"
+      ]
+    },
+    {
+      "id": "clm_s11_rec",
+      "sectionId": "s11",
+      "text": "Propuesta modular de póliza preventiva por máquina instalada",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Activo propuesto — no generado ni activo.",
+      "scope": "Taller Bruma",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S11-001",
+        "R-P11-008"
+      ]
+    },
+    {
+      "id": "clm_s12_rec",
+      "sectionId": "s12",
+      "text": "Cómo evitar paros de barra en fin de semana: revisión preventiva y calibración de espresso",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Borradores editables de muestra — no enviados ni publicados.",
+      "scope": "Taller Bruma",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S12-001",
+        "R-P11-006"
+      ]
+    },
+    {
+      "id": "clm_s13_rec",
+      "sectionId": "s13",
+      "text": "Prueba mínima de 30 días sobre Prioridad #1 antes de ampliar alcance.",
+      "category": "recommendation",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": "Hitos propuestos sin fechas ni resultados garantizados.",
+      "scope": "Taller Bruma",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S13-001",
+        "R-P11-007"
+      ]
+    },
+    {
+      "id": "clm_s14_fact",
+      "sectionId": "s14",
+      "text": "Cinco compuertas operativas obligatorias preceden cualquier activación del trial de 14 días.",
+      "category": "fact",
+      "evidenceIds": [
+        "ev_input_01"
+      ],
+      "premise": null,
+      "scope": "10xteam_commercial_policy",
+      "date": "2026-12-09T13:00:00-06:00",
+      "internalRuleIds": [
+        "R-S14-001",
+        "R-GOV-005"
+      ]
+    }
+  ],
+  "priorities": [
+    {
+      "id": "prio-01",
+      "title": "Probar una propuesta preventiva por equipo",
+      "rationale": "La recurrencia puede ser viable, pero aún se desconocen demanda, capacidad y frecuencia apropiada.",
+      "action": "Definir alcance, exclusiones y precio de una revisión; contrastar una propuesta de seguimiento con compradores reales.",
+      "deliverable": "Propuesta preventiva adaptable por equipo.",
+      "indicator": "Propuestas aceptadas frente a presentadas.",
+      "basisIds": [
+        "fact_offer",
+        "clm_s01_rec"
+      ],
+      "internalRuleIds": [
+        "R-P11-001",
+        "R-S01-001",
+        "R-P11-004"
+      ]
+    },
+    {
+      "id": "prio-02",
+      "title": "Comprobar si existe una base reactivable",
+      "rationale": "El seguimiento solo es viable si hay historial utilizable, permiso de contacto y capacidad para atender respuestas.",
+      "action": "Revisar registros disponibles y contactar manualmente a clientes autorizados con una referencia cierta a su equipo.",
+      "deliverable": "Registro de historial, permisos y próximos contactos.",
+      "indicator": "Contactos autorizados que agendan revisión.",
+      "basisIds": [
+        "fact_obstacle",
+        "clm_s06_rec"
+      ],
+      "internalRuleIds": [
+        "R-S06-002",
+        "R-P11-006"
+      ]
+    },
+    {
+      "id": "prio-03",
+      "title": "Validar prospección local limitada",
+      "rationale": "Cafeterías y otros negocios con barra son compradores posibles, no confirmados; la zona real sigue pendiente.",
+      "action": "Confirmar cobertura y agenda; seleccionar unas pocas cuentas cercanas y consultar su necesidad sin prometer plazos.",
+      "deliverable": "Lista local breve y guion de consulta.",
+      "indicator": "Cuentas contactadas que solicitan diagnóstico.",
+      "basisIds": [
+        "fact_channels",
+        "clm_s10_rec"
+      ],
+      "internalRuleIds": [
+        "R-S01-005",
+        "R-P11-005"
+      ]
+    }
+  ],
+  "focusState": {
+    "activePriorityId": "prio-01",
+    "focusIdx": 0,
+    "userPicked": false,
+    "focusToWeek": [
+      0,
+      1,
+      2
+    ],
+    "focusToKit": [
+      0,
+      1,
+      2
+    ],
+    "kitOptToFocus": [
+      0,
+      1,
+      2
+    ],
+    "syncedWeekIdx": 0,
+    "syncedKitIdx": 0,
+    "orderedPriorityIds": [
+      "prio-01",
+      "prio-02",
+      "prio-03"
+    ]
+  },
+  "sections": [
+    {
+      "id": "s01",
+      "order": 1,
+      "title": "Resumen ejecutivo y prioridades",
+      "summary": "Lectura consultiva directa de tu sector, hallazgos poco evidentes, procedencia clara y tres prioridades ordenadas por impacto y viabilidad.",
+      "provenanceLabel": "Nivel 1 · Inteligencia sectorial (info mínima) · Sector inferido como hipótesis",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Basado en inteligencia sectorial verificada; confirmar estas hipótesis del giro frente a tus conversaciones reales.",
+        "basis": {
+          "evidence": "offer_plus_curated_sector_card",
+          "sufficiency": "sector_hypothesis_ready",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s01_line",
+            "dimension": "profitability",
+            "question": "Dentro de «Mantenimiento y calibración de máquinas profesionales…», ¿qué producto o servicio específico deja hoy mayor margen bruto y menor desgaste operativo?",
+            "whatItUnlocks": "Identifica el verdadero núcleo rentable del negocio para priorizar donde realmente hay retorno y no solo volumen.",
+            "avoidsAnsweredField": "unit_economics_margin"
+          }
+        ],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Como no seleccionaste una industria específica, identificamos el giro más cercano a partir de tu descripción de oferta y lo dejamos marcado como hipótesis hasta que tú lo confirmes o ajustes.",
+      "optionalQuestionId": "q1",
+      "invalidatesOnChange": [
+        "s01",
+        "s05",
+        "s11",
+        "s13"
+      ],
+      "claimIds": [
+        "clm_s01_fact",
+        "clm_s01_rec",
+        "clm_s01_sector"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-P11-001",
+          "R-P11-002",
+          "R-P11-004",
+          "R-S01-001",
+          "R-S01-002",
+          "R-GOV-001",
+          "R-GOV-002",
+          "R-GOV-003",
+          "R-P11-009",
+          "R-P11-010",
+          "R-P11-011"
+        ],
+        "sourceIds": [
+          "K01",
+          "K04",
+          "K06",
+          "K08",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "heroHeadlines": [
+          [
+            "Estructurar pólizas recurrentes de mantenimiento ",
+            "preventivo por equipo y sucursal"
+          ],
+          [
+            "Activar recordatorios de calibración y ",
+            "recuperación de clientes anteriores"
+          ],
+          [
+            "Prospectar cafeterías, restaurantes y cadenas agrupados ",
+            "por zona y tipo de equipo"
+          ]
+        ],
+        "heroFlows": [
+          [
+            "Falla o consulta",
+            "Alcance claro",
+            "Oferta de póliza"
+          ],
+          [
+            "Triaje técnico",
+            "Entrega y bitácora",
+            "Recordatorio útil"
+          ],
+          [
+            "Alcance claro",
+            "Recordatorio útil",
+            "Traspaso humano"
+          ]
+        ],
+        "lead": "Taller Bruma declara mantenimiento y calibración de máquinas profesionales de espresso. El perfil de comprador y la operación comercial aún deben confirmarse.",
+        "thesis": "Una hipótesis a probar es ofrecer mantenimiento programado por equipo a negocios con barra de café, sin asumir que hoy dependes de urgencias ni que existe capacidad disponible.",
+        "declaredSummary": [
+          {
+            "label": "Oferta",
+            "value": "Mantenimiento y calibración de máquinas profesionales de café espresso"
+          },
+          {
+            "label": "Clasificación sectorial",
+            "value": "Mantenimiento y calibración de máquinas profesionales de café espresso (hipótesis inferida — confirmar)"
+          },
+          {
+            "label": "Comprador",
+            "value": "No declarado aún (por confirmar)"
+          },
+          {
+            "label": "Motivación",
+            "value": "No declarado aún (por confirmar)"
+          },
+          {
+            "label": "Canales",
+            "value": "No declarado aún (por confirmar)"
+          },
+          {
+            "label": "Atención actual",
+            "value": "No declarado aún (por confirmar)"
+          }
+        ],
+        "sectorBrief": "Referencia técnica internacional orientativa de la Specialty Coffee Association (SCA) sobre calidad de agua, sarro y calibración de extracción. No verifica tarifas locales, disponibilidad de refacciones ni base instalada real de tu taller.",
+        "publicCompanyNote": "Sin sitio web proporcionado; información pública de la empresa no consultada. Cero hechos externos de la empresa inventados.",
+        "novelDiscoveries": [
+          "Una visita puntual podría abrir una conversación sobre mantenimiento programado, si el cliente valora la prevención y el equipo lo requiere.",
+          "El historial por máquina podría facilitar recomendaciones pertinentes; primero hay que comprobar si Taller Bruma conserva datos de servicios anteriores.",
+          "Agrupar visitas por zona podría hacer viable el seguimiento preventivo, sujeto a cobertura, desplazamientos y capacidad reales."
+        ],
+        "sectorStrategicBlocks": {
+          "segmentationAxis": "Validar segmentos por tipo de cliente, ubicación, equipo y necesidad: urgencia, calibración o prevención programada.",
+          "recurrenceLevers": [
+            "Probar una propuesta preventiva por equipo, con frecuencia definida tras revisar uso, fabricante y estado.",
+            "Si existe una base de clientes y hay permiso de contacto, ofrecer una revisión según el historial disponible."
+          ]
+        },
+        "clarificationGuide": {
+          "reason": "Giro inferido como hipótesis de trabajo a partir de tu oferta (industria no seleccionada).",
+          "questionsToConfirm": [
+            "Inferimos el giro «Mantenimiento y calibración de máquinas profesionales de café espresso» a partir de tu oferta; ¿refleja con precisión tu negocio principal?",
+            "¿Cuál de las palancas sectoriales propuestas (recurrencia, reactivación de clientes previos o segmentación por tipo de cliente/equipo) ya operas o ves más viable probar primero?",
+            "¿Cuál es tu capacidad operativa semanal real y tu canal principal de contacto para personalizar Nivel 2?"
+          ]
+        },
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s01_line",
+            "dimension": "profitability",
+            "question": "Dentro de «Mantenimiento y calibración de máquinas profesionales…», ¿qué producto o servicio específico deja hoy mayor margen bruto y menor desgaste operativo?",
+            "whatItUnlocks": "Identifica el verdadero núcleo rentable del negocio para priorizar donde realmente hay retorno y no solo volumen.",
+            "avoidsAnsweredField": "unit_economics_margin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02",
+      "order": 2,
+      "title": "Mapa del comprador ideal en 5 capas",
+      "summary": "Qué detona la compra, quién autoriza, qué frena la decisión, cómo compara y cómo evalúa valor en tu rubro.",
+      "provenanceLabel": "Nivel 1 · Inteligencia sectorial (info mínima) · Hipótesis por validar",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Basado en inteligencia sectorial verificada; confirmar estas hipótesis del giro frente a tus conversaciones reales.",
+        "basis": {
+          "evidence": "offer_plus_curated_sector_card",
+          "sufficiency": "sector_hypothesis_ready",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Entender qué detona la búsqueda, quién decide, qué frena la compra, cómo compara y cómo evalúa el precio te permite hablar con precisión en vez de enviar mensajes genéricos.",
+      "optionalQuestionId": "q2",
+      "invalidatesOnChange": [
+        "s02",
+        "s03",
+        "s04",
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s02_hyp"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S02-001",
+          "R-S02-003",
+          "R-P11-004",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K02",
+          "K06",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "layers": [
+          {
+            "index": 1,
+            "name": "Situacional",
+            "subtitle": "Qué detona la búsqueda",
+            "text": "Una falla, una extracción inconsistente o la apertura de una barra podrían motivar la búsqueda; validar cuáles son los detonantes reales.",
+            "chips": [
+              "Falla repentina en barra (pérdida ",
+              "Hipótesis sectorial"
+            ],
+            "provenanceTag": "hypothesis"
+          },
+          {
+            "index": 2,
+            "name": "Descriptiva",
+            "subtitle": "Autoridad de decisión e influenciadores",
+            "text": "El comprador no está identificado. En cafeterías, explorar si decide el dueño, el gerente o alguien responsable de la barra.",
+            "chips": [
+              "Perfil por confirmar",
+              "Mapa de autoridad"
+            ],
+            "provenanceTag": "hypothesis"
+          },
+          {
+            "index": 3,
+            "name": "Psicográfica",
+            "subtitle": "Criterio de valor y percepción de riesgo",
+            "text": "La claridad del diagnóstico, el alcance y las piezas excluidas podrían influir en la elección; comprobarlo en conversaciones.",
+            "chips": [
+              "Percepción de riesgo",
+              "Hipótesis a validar"
+            ],
+            "provenanceTag": "hypothesis"
+          },
+          {
+            "index": 4,
+            "name": "Conductual",
+            "subtitle": "Cómo investiga y compara",
+            "text": "Los canales y hábitos de comparación son desconocidos. Preguntar cómo encuentran y evalúan actualmente a un técnico.",
+            "chips": [
+              "Canales y evaluación",
+              "partial_validate"
+            ],
+            "provenanceTag": "partial_validate"
+          },
+          {
+            "index": 5,
+            "name": "Económica",
+            "subtitle": "Unidad económica y criterio de pago",
+            "text": "La recurrencia por equipo es una hipótesis comercial; confirmar precios, frecuencia viable, costos y condiciones antes de proyectar ingresos.",
+            "chips": [
+              "Hipótesis económica",
+              "Ticket real TBD"
+            ],
+            "provenanceTag": "hypothesis"
+          }
+        ],
+        "antiIcpPolicy": "Descartar solicitudes fuera de cobertura, competencia técnica o capacidad disponible; no filtrar por atributos personales protegidos.",
+        "highRiskSignals": [
+          "Respetar garantías vigentes de fabricantes/distribuidores antes de intervenir equipos nuevos.",
+          "No prometer certificaciones oficiales de marcas específicas ni refacciones originales si no existe autorización o stock comprobable."
+        ],
+        "segmentBreakdown": null
+      }
+    },
+    {
+      "id": "s03",
+      "order": 3,
+      "title": "Retrato de tu comprador real",
+      "summary": "La tensión concreta que vive quien decide contratarte (o dos retratos aislados si atiendes empresas y particulares).",
+      "provenanceLabel": "Tensión de decisión ilustrativa · Hipótesis por validar con clientes reales",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Basado en inteligencia sectorial verificada; confirmar estas hipótesis del giro frente a tus conversaciones reales.",
+        "basis": {
+          "evidence": "offer_plus_curated_sector_card",
+          "sufficiency": "sector_hypothesis_ready",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Las ventas se destraban cuando respondes a la duda real que hace que tu comprador postergue, no cuando repites características generales de tu producto.",
+      "optionalQuestionId": "q3",
+      "invalidatesOnChange": [
+        "s03",
+        "s04",
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s03_hyp"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S03-001",
+          "R-S05-003",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K01",
+          "K02"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "personas": [
+          {
+            "id": "per-commerci-01",
+            "segmentKind": "single",
+            "name": "Comprador principal — Mantenimiento y calibración de máquinas profesionales de café espresso",
+            "role": "Dueño de cafetería independiente, gerente de alimentos y bebidas en restaurante/hotel o jefe de mantenimiento de cadena con varias sucursales.",
+            "thought": "Hipótesis: «Necesito que la máquina funcione sin interrumpir el servicio, pero no sé qué revisión necesita».",
+            "seek": "Busca una explicación clara, atención viable para su zona y condiciones antes de autorizar trabajos.",
+            "worry": "Podría temer cargos inesperados, una reparación innecesaria o una parada prolongada de la barra.",
+            "postpone": "Podría aplazar una revisión mientras el equipo funciona; confirmar si esto ocurre y por qué.",
+            "trust": "Una ficha del equipo, mediciones pertinentes y alcance escrito podrían ayudarle a evaluar al taller.",
+            "help": "Acordar un diagnóstico y explicar hallazgos antes de recomendar reparación o mantenimiento futuro.",
+            "isHypothesis": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04",
+      "order": 4,
+      "title": "Convicciones y pruebas que destraban el cierre",
+      "summary": "Las cuatro comprobaciones concretas que tu comprador necesita verificar antes de comprometerse y qué activo resuelve cada duda.",
+      "provenanceLabel": "Hitos de prueba · Recomendación propuesta",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Basado en inteligencia sectorial verificada; confirmar estas hipótesis del giro frente a tus conversaciones reales.",
+        "basis": {
+          "evidence": "offer_plus_curated_sector_card",
+          "sufficiency": "sector_hypothesis_ready",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Antes de decidir, tu comprador necesita comprobar tres o cuatro cosas concretas sobre el problema, tu proceso y las condiciones. Darle material útil que aclare cada duda acorta la fricción.",
+      "optionalQuestionId": "q4",
+      "invalidatesOnChange": [
+        "s04",
+        "s07",
+        "s10",
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s04_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S04-001",
+          "R-P11-006",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K04",
+          "K03",
+          "K07"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "beliefs": [
+          {
+            "id": "bel-01",
+            "belief": "El taller sabe evaluar mi máquina.",
+            "asset": "Ficha de inspección adaptada al equipo.",
+            "argument": "Documentar las comprobaciones realmente realizadas permite explicar el diagnóstico sin afirmar resultados anticipados.",
+            "signal": "Comparte marca y modelo del equipo.",
+            "isolatedSignalNote": "Una señal aislada no prueba certeza de compra."
+          },
+          {
+            "id": "bel-02",
+            "belief": "La revisión preventiva puede ser pertinente.",
+            "asset": "Ejemplo de informe técnico anonimizado, si existe.",
+            "argument": "Un hallazgo documentado puede ayudar a explicar qué revisar y cuándo, sin prometer que se evitarán fallas.",
+            "signal": "Pregunta por una revisión programada.",
+            "isolatedSignalNote": "Una señal aislada no prueba certeza de compra."
+          },
+          {
+            "id": "bel-03",
+            "belief": "Entiendo qué estoy autorizando.",
+            "asset": "Presupuesto con alcance y exclusiones.",
+            "argument": "Separar diagnóstico, mano de obra y piezas sujetas a aprobación facilita comparar condiciones.",
+            "signal": "Solicita o acepta el presupuesto.",
+            "isolatedSignalNote": "Una señal aislada no prueba certeza de compra."
+          },
+          {
+            "id": "bel-04",
+            "belief": "El seguimiento será realizable.",
+            "asset": "Bitácora y fecha tentativa de revisión.",
+            "argument": "Una fecha acordada según uso y capacidad muestra cómo se gestionaría el seguimiento, sin prometer urgencias.",
+            "signal": "Acepta recibir un recordatorio.",
+            "isolatedSignalNote": "Una señal aislada no prueba certeza de compra."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05",
+      "order": 5,
+      "title": "Tu semana operativa: hoy vs propuesta",
+      "summary": "Dónde se fuga tiempo comercial cada semana, qué parte mecánica conviene ordenar y qué decisiones deben seguir siendo humanas.",
+      "provenanceLabel": "Propuesta semanal acotada a capacidad · No activa",
+      "evidenceSufficiency": {
+        "outcome": "strategic_questions_with_purpose",
+        "recommendationWithheld": true,
+        "rationale": "Aún no declaraste cómo atiendes hoy ni tus canales activos: responde las preguntas operativas prioritarias antes de recetar hábitos o herramientas internas.",
+        "basis": {
+          "evidence": "sector_card_without_internal_ops",
+          "sufficiency": "questions_needed_for_internal_ops",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s05_hand",
+            "dimension": "capacity",
+            "question": "¿Cómo registras y das seguimiento hoy a cada consulta desde el primer contacto hasta el cierre (chats, hojas o CRM)?",
+            "whatItUnlocks": "Muestra dónde se enfrían oportunidades cada semana y asegura proponer hábitos compatibles con tu operación real.",
+            "avoidsAnsweredField": "answers.handling"
+          }
+        ],
+        "deferredByPriorityQuestions": [
+          "sq_s05_hand"
+        ]
+      },
+      "whyRecommendedBusiness": "La credibilidad de tu diagnóstico vale más que llenar espacio. Donde existe base sólida te damos recomendaciones concretas; donde faltan datos clave o hay contradicciones preferimos detenernos y hacer las preguntas estratégicas exactas.",
+      "optionalQuestionId": "q5",
+      "invalidatesOnChange": [
+        "s05",
+        "s06",
+        "s11"
+      ],
+      "claimIds": [
+        "clm_s05_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S05-001",
+          "R-S05-002",
+          "R-P11-005",
+          "R-P11-009",
+          "R-P11-010"
+        ],
+        "sourceIds": [
+          "K01",
+          "K08",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "weekItems": [
+          {
+            "id": "wk-01",
+            "title": "Diagnóstico técnico de entrada y segmentación de equipo",
+            "beforeManual": "Cada urgencia llega por chat o llamada sin registrar marca, número de grupos, sistema de filtración ni historial del equipo.",
+            "afterProposed": "Ficha breve de 4 datos (tipo de máquina, grupos, síntoma y si usa filtro de agua) que clasifica urgencia correctiva frente a candidato de póliza.",
+            "status": "proposed_inactive",
+            "keepHumanNote": "El diagnóstico mecánico, presupuesto de refacciones y atención de barra detenida siempre requieren criterio técnico humano."
+          },
+          {
+            "id": "wk-02",
+            "title": "Recordatorios de mantenimiento y recuperación de base previa",
+            "beforeManual": "Tras entregar una reparación, no existe fecha programada para volver a revisar empaques, sarro o calibración; el cliente solo reaparece cuando el equipo se detiene.",
+            "afterProposed": "Cada máquina atendida queda con fecha tentativa de próximo mantenimiento y recordatorio consentido 15 días antes.",
+            "status": "proposed_inactive",
+            "keepHumanNote": "La revisión de cuentas inactivas multi-sucursal y la conversación de renovación se atienden de forma personal."
+          },
+          {
+            "id": "wk-03",
+            "title": "Prospección local y rentabilidad por instalación",
+            "beforeManual": "Los nuevos clientes llegan únicamente por recomendación esporádica y en zonas dispersas que consumen horas de traslado.",
+            "afterProposed": "Bloque semanal acotado de acercamiento a cafeterías y tostadores cercanos agrupados por ruta y tipo de equipo.",
+            "status": "proposed_inactive",
+            "keepHumanNote": "Las visitas en sitio, evaluación de alianzas con tostadores y acuerdos con cadenas son 100 % humanos."
+          },
+          {
+            "id": "wk-04",
+            "title": "Cuidado de capacidad y revisión semanal con evidencia",
+            "beforeManual": "Las decisiones comerciales dependen de intuición y se pierden cuando se carga el trabajo operativo.",
+            "afterProposed": "Revisión semanal de 15 minutos midiendo «porcentaje de clientes correctivos que migran a póliza preventiva recurrente» dentro de tu capacidad real.",
+            "status": "proposed_inactive",
+            "keepHumanNote": "Al ser servicio técnico en sitio, el límite real está en las horas disponibles por técnico y los traslados: agrupar visitas preventivas por zona y horario fuera de pico protege rentabilidad."
+          }
+        ],
+        "withheldNotice": "Aún no declaraste cómo atiendes hoy ni tus canales activos: responde las preguntas operativas prioritarias antes de recetar hábitos o herramientas internas.",
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s05_hand",
+            "dimension": "capacity",
+            "question": "¿Cómo registras y das seguimiento hoy a cada consulta desde el primer contacto hasta el cierre (chats, hojas o CRM)?",
+            "whatItUnlocks": "Muestra dónde se enfrían oportunidades cada semana y asegura proponer hábitos compatibles con tu operación real.",
+            "avoidsAnsweredField": "answers.handling"
+          }
+        ],
+        "deferredByPriorityQuestions": [
+          "sq_s05_hand"
+        ]
+      }
+    },
+    {
+      "id": "s06",
+      "order": 6,
+      "title": "Recorrido comercial y retención en 7 etapas",
+      "summary": "Paso a paso desde el primer contacto hasta el cierre, seguimiento posventa o recurrencia y traspaso humano con contexto completo.",
+      "provenanceLabel": "Recorrido y retención propuestos · Cero automatizaciones activas",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Basado en inteligencia sectorial verificada; confirmar estas hipótesis del giro frente a tus conversaciones reales.",
+        "basis": {
+          "evidence": "offer_plus_curated_sector_card",
+          "sufficiency": "sector_hypothesis_ready",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Un buen seguimiento no persigue con frases vacías ('¿ya decidió?'): acompaña cada etapa aportando algo útil y avisa a tu equipo con el historial completo cuando el comprador muestra interés real.",
+      "optionalQuestionId": "q6",
+      "invalidatesOnChange": [
+        "s06",
+        "s09",
+        "s11",
+        "s13"
+      ],
+      "claimIds": [
+        "clm_s06_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S06-001",
+          "R-S06-002",
+          "R-S05-002",
+          "R-P11-008",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K04",
+          "K01",
+          "K03",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "scenes": [
+          {
+            "stepNum": 1,
+            "shortTitle": "Falla o consulta",
+            "status": "Propuesta · Etapa 1",
+            "buyer": "Una persona responsable de una barra consulta por una falla.",
+            "buyerQuote": "«¿Revisan máquinas profesionales de espresso?»",
+            "systemProposed": "Registrar contacto, zona, síntoma y equipo en una ficha manual.",
+            "teamVisibility": "La persona que atiende ve si la solicitud encaja en cobertura."
+          },
+          {
+            "stepNum": 2,
+            "shortTitle": "Triaje técnico",
+            "status": "Propuesta · Etapa 2",
+            "buyer": "Comparte marca, modelo y disponibilidad si los conoce.",
+            "buyerQuote": "«Es esta máquina y empezó a gotear».",
+            "systemProposed": "Pedir foto y antecedentes solo cuando ayuden a preparar la visita.",
+            "teamVisibility": "Quedan visibles datos pendientes y posibles necesidades de revisión."
+          },
+          {
+            "stepNum": 3,
+            "shortTitle": "Alcance claro",
+            "status": "Propuesta · Etapa 3",
+            "buyer": "Pregunta cuánto costaría una primera visita.",
+            "buyerQuote": "«¿Qué incluye la revisión inicial?»",
+            "systemProposed": "Enviar condiciones reales de diagnóstico y aclarar cómo se autorizarían trabajos adicionales.",
+            "teamVisibility": "El alcance acordado queda registrado antes del desplazamiento."
+          },
+          {
+            "stepNum": 4,
+            "shortTitle": "Entrega y bitácora",
+            "status": "Propuesta · Etapa 4",
+            "buyer": "Recibe la evaluación del equipo en sitio.",
+            "buyerQuote": "«¿Qué encontraron y qué recomiendan?»",
+            "systemProposed": "Anotar hallazgos comprobados y solicitar autorización antes de intervenir fuera del alcance.",
+            "teamVisibility": "La ficha conserva mediciones y trabajos efectivamente realizados."
+          },
+          {
+            "stepNum": 5,
+            "shortTitle": "Oferta de póliza",
+            "status": "Propuesta · Etapa 5",
+            "buyer": "Considera si conviene programar otra revisión.",
+            "buyerQuote": "«¿Cuándo tendría sentido revisarla de nuevo?»",
+            "systemProposed": "Proponer una fecha según estado, uso y recomendaciones aplicables, sin garantizar ausencia de fallas.",
+            "teamVisibility": "La fecha y su fundamento quedan asociados al equipo."
+          },
+          {
+            "stepNum": 6,
+            "shortTitle": "Recordatorio útil",
+            "status": "Propuesta · Etapa 6",
+            "buyer": "Acepta o rechaza un futuro recordatorio.",
+            "buyerQuote": "«Pueden escribirme cuando se acerque la fecha».",
+            "systemProposed": "Registrar el permiso y crear un recordatorio manual en la fecha acordada.",
+            "teamVisibility": "Se distingue a quién contactar y qué se acordó."
+          },
+          {
+            "stepNum": 7,
+            "shortTitle": "Traspaso humano",
+            "status": "Propuesta · Etapa 7",
+            "buyer": "Consulta por varios equipos o ubicaciones.",
+            "buyerQuote": "«También tenemos máquinas en otro local».",
+            "systemProposed": "Revisar inventario, cobertura y agenda antes de presentar una propuesta personalizada.",
+            "teamVisibility": "La persona responsable decide si puede asumir el alcance."
+          }
+        ],
+        "printSummary": [
+          {
+            "stepNum": 1,
+            "title": "Falla o consulta",
+            "summary": "Registrar contacto, zona, síntoma y equipo en una ficha manual."
+          },
+          {
+            "stepNum": 2,
+            "title": "Triaje técnico",
+            "summary": "Pedir foto y antecedentes solo cuando ayuden a preparar la visita."
+          },
+          {
+            "stepNum": 3,
+            "title": "Alcance claro",
+            "summary": "Enviar condiciones reales de diagnóstico y aclarar cómo se autorizarían trabajos adicionales."
+          },
+          {
+            "stepNum": 4,
+            "title": "Entrega y bitácora",
+            "summary": "Anotar hallazgos comprobados y solicitar autorización antes de intervenir fuera del alcance."
+          },
+          {
+            "stepNum": 5,
+            "title": "Oferta de póliza",
+            "summary": "Proponer una fecha según estado, uso y recomendaciones aplicables, sin garantizar ausencia de fallas."
+          },
+          {
+            "stepNum": 6,
+            "title": "Recordatorio útil",
+            "summary": "Registrar el permiso y crear un recordatorio manual en la fecha acordada."
+          },
+          {
+            "stepNum": 7,
+            "title": "Traspaso humano",
+            "summary": "Revisar inventario, cobertura y agenda antes de presentar una propuesta personalizada."
+          }
+        ],
+        "handoffContrast": {
+          "avoidGeneric": "Evitar un mensaje masivo que presuponga fallas o fechas de cambio sin revisar el historial.",
+          "proposedContextual": "«Hola [nombre], revisamos [equipo] el [fecha]. Acordamos consultar su estado en este período. ¿Te gustaría revisar opciones y disponibilidad?» Usar solo datos confirmados y contacto autorizado."
+        },
+        "dualTrackNote": null
+      }
+    },
+    {
+      "id": "s07",
+      "order": 7,
+      "title": "Diferenciador demostrable y primer paso seguro",
+      "summary": "Cómo destacar por hechos verificables de tu entrega —sin adjetivos vacíos— y qué oferta de entrada reduce fricción al decidir.",
+      "provenanceLabel": "Diferenciador verificable candidato · Transparencia de valor y condiciones",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Basado en inteligencia sectorial verificada; confirmar estas hipótesis del giro frente a tus conversaciones reales.",
+        "basis": {
+          "evidence": "offer_plus_curated_sector_card",
+          "sufficiency": "sector_hypothesis_ready",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Cuando un cliente pide descuento inmediato, muchas veces no cuestiona el valor real sino la incertidumbre de qué está incluido o qué costos sorpresa podrían aparecer. Aclarar alcance, condiciones y valor total protege tu margen mejor que bajar precios a ciegas.",
+      "optionalQuestionId": "q7",
+      "invalidatesOnChange": [
+        "s07",
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s07_hyp"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S07-001",
+          "R-S07-002",
+          "R-P11-006",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K02",
+          "K01",
+          "K07"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "statement": "Probar una propuesta de mantenimiento y calibración con diagnóstico claro y seguimiento por equipo, orientada a negocios con barra de café si se confirma que son compradores adecuados.",
+        "checks": [
+          {
+            "title": "Alcance comprobable",
+            "guidance": "Definir qué se revisa en cada equipo y registrar únicamente mediciones y trabajos realizados."
+          },
+          {
+            "title": "Condiciones explícitas",
+            "guidance": "Acordar precio de diagnóstico, exclusiones y autorización de piezas antes de intervenir."
+          },
+          {
+            "title": "Capacidad real",
+            "guidance": "Confirmar zona, agenda y competencias antes de ofrecer plazos o cobertura a varias sucursales."
+          }
+        ],
+        "lowRiskFirstStep": "Ofrecer una revisión diagnóstica con alcance y precio acordados; decidir cualquier mantenimiento posterior tras conocer el estado del equipo."
+      }
+    },
+    {
+      "id": "s08",
+      "order": 8,
+      "title": "Escenario económico editable",
+      "summary": "Calculadora determinista editable para explorar sensibilidad por cohorte aislada y moneda real, sin cifras inventadas ni promesas.",
+      "provenanceLabel": "Escenario económico editable · Calculado por código · Cohorte aislada",
+      "evidenceSufficiency": {
+        "outcome": "strategic_questions_with_purpose",
+        "recommendationWithheld": false,
+        "rationale": "Calculadora determinista editable sobre datos ilustrativos hasta ingresar una cohorte mensual real aislada y tu moneda.",
+        "basis": {
+          "evidence": "illustrative_math_inputs",
+          "sufficiency": "editable_pending_real_cohort",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s08_unit",
+            "dimension": "profitability",
+            "question": "Para UN solo segmento aislado, ¿cuántas consultas calificadas, ventas cerradas y ticket promedio tienes en un mes normal?",
+            "whatItUnlocks": "Sustituye el ejemplo ilustrativo por tus números reales en tu moneda de cobro sin mezclar cohortes.",
+            "avoidsAnsweredField": "cohort_baseline_numbers"
+          }
+        ],
+        "deferredByPriorityQuestions": [
+          "sq_s01_line",
+          "sq_s08_unit"
+        ]
+      },
+      "whyRecommendedBusiness": "En lugar de promesas infladas, un simulador transparente sobre una misma cohorte te permite ingresar tus números reales y ver cuánto vale mejorar algunos puntos la conversión antes de invertir.",
+      "optionalQuestionId": null,
+      "invalidatesOnChange": [
+        "s08"
+      ],
+      "claimIds": [
+        "clm_s08_scn"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S08-001",
+          "R-S08-002",
+          "R-P11-004",
+          "R-P11-009",
+          "R-P11-010"
+        ],
+        "sourceIds": [
+          "AITOS",
+          "K05",
+          "K08"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "baselineGuide": [
+          "Cuenta consultas calificadas de un mes completo para UN solo segmento o cohorte.",
+          "Cuenta ventas cerradas provenientes exactamente de esa misma cohorte (no solo citas o cotizaciones).",
+          "Ingresa tu ticket promedio real en tu moneda de cobro y banda opcional de margen bruto."
+        ],
+        "mixedSegmentWarning": null,
+        "strategicQuestions": [
+          {
+            "questionId": "sq_s08_unit",
+            "dimension": "profitability",
+            "question": "Para UN solo segmento aislado, ¿cuántas consultas calificadas, ventas cerradas y ticket promedio tienes en un mes normal?",
+            "whatItUnlocks": "Sustituye el ejemplo ilustrativo por tus números reales en tu moneda de cobro sin mezclar cohortes.",
+            "avoidsAnsweredField": "cohort_baseline_numbers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s09",
+      "order": 9,
+      "title": "Arquitectura funcional y módulos propuestos",
+      "summary": "Qué piezas operativas necesita tu modelo (pipeline, campos sectoriales, recordatorios, control de base) sin asumir herramientas ni ahorros.",
+      "provenanceLabel": "Módulos funcionales propuestos · Costo actual desconocido · Cero Snapshots certificados asumidos",
+      "evidenceSufficiency": {
+        "outcome": "strategic_questions_with_purpose",
+        "recommendationWithheld": true,
+        "rationale": "Recomendación retenida por credibilidad sin agregarte más preguntas ahora: responder las preguntas iniciales prioritarias (#3) desbloqueará esta sección progresivamente.",
+        "basis": {
+          "evidence": "sector_card_without_internal_ops",
+          "sufficiency": "questions_needed_for_internal_ops",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": [
+          "sq_s05_hand"
+        ]
+      },
+      "whyRecommendedBusiness": "La credibilidad de tu diagnóstico vale más que llenar espacio. Donde existe base sólida te damos recomendaciones concretas; donde faltan datos clave o hay contradicciones preferimos detenernos y hacer las preguntas estratégicas exactas.",
+      "optionalQuestionId": "q9",
+      "invalidatesOnChange": [
+        "s09",
+        "s11"
+      ],
+      "claimIds": [
+        "clm_s09_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S09-001",
+          "R-P11-008",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K01",
+          "K04",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "modules": [
+          {
+            "id": "stk-01",
+            "name": "Embudo doble: correctivo urgente y pólizas preventivas",
+            "role": "Separar emergencias en barra de propuestas recurrentes trimestrales/semestrales por sucursal.",
+            "auditCriterion": "Revisar cómo anotas hoy visitas y fechas (libreta, chats, hojas) antes de sustituir nada."
+          },
+          {
+            "id": "stk-02",
+            "name": "Ficha técnica por máquina instalada y sucursal",
+            "role": "Guardar marca, grupos, molinos, tipo de filtro de agua y fecha del último mantenimiento.",
+            "auditCriterion": "Definir solo 5–6 campos prácticos que el técnico pueda llenar en dos minutos tras la visita."
+          },
+          {
+            "id": "stk-03",
+            "name": "Calendario de recordatorios de calibración y filtros",
+            "role": "Disparar tareas con permiso para reactivar clientes previos antes de que vuelvan a sufrir un paro.",
+            "auditCriterion": "Confirmar siempre consentimiento del contacto y respetar horarios fuera de pico de barra."
+          },
+          {
+            "id": "stk-04",
+            "name": "Registro de rentabilidad y recurrencia por instalación",
+            "role": "Comparar ingresos por cliente/sucursal, tiempo de traslado y recurrencia de pólizas frente a urgencias.",
+            "auditCriterion": "Medir primero 30–60 días reales sin suponer márgenes."
+          }
+        ],
+        "costDisclaimer": "No suponemos qué software pagas hoy ni inventamos ahorros, y ningún Snapshot se asume instalado ni certificado. Conservar, conectar o configurar solo tras auditar costos, permisos y verificación técnica.",
+        "withheldNotice": "Recomendación retenida por credibilidad sin agregarte más preguntas ahora: responder las preguntas iniciales prioritarias (#3) desbloqueará esta sección progresivamente.",
+        "deferredByPriorityQuestions": [
+          "sq_s05_hand"
+        ]
+      }
+    },
+    {
+      "id": "s10",
+      "order": 10,
+      "title": "Fuentes de demanda y contenido por madurez",
+      "summary": "Cómo atraer y educar tanto a quien busca hoy como a cuentas futuras o dormidas en tu sector, sin dispersar canales.",
+      "provenanceLabel": "Mapa ilustrativo de madurez y demanda sectorial · Propuesto",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Basado en inteligencia sectorial verificada; confirmar estas hipótesis del giro frente a tus conversaciones reales.",
+        "basis": {
+          "evidence": "offer_plus_curated_sector_card",
+          "sufficiency": "sector_hypothesis_ready",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Solo una parte pequeña de tus posibles compradores está lista para cotizar hoy; la mayoría está comparando opciones o apenas reconociendo el problema. Preparar una pieza útil para cada momento evita depender solo de quien busca de urgencia.",
+      "optionalQuestionId": "q10",
+      "invalidatesOnChange": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s10_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S10-001",
+          "R-S10-002",
+          "R-P11-004",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K05",
+          "K04",
+          "K06"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "readinessStages": [
+          {
+            "stageKey": "ready_now",
+            "illustrativePct": 3,
+            "label": "Necesita atención ahora",
+            "angle": "Triaje inicial",
+            "concreteAssetIdea": "Ficha breve para recoger síntoma, marca, modelo y ubicación antes de confirmar disponibilidad."
+          },
+          {
+            "stageKey": "comparing",
+            "illustrativePct": 17,
+            "label": "Compara alternativas",
+            "angle": "Alcance transparente",
+            "concreteAssetIdea": "Plantilla de diagnóstico con condiciones, exclusiones y autorización de trabajos adicionales."
+          },
+          {
+            "stageKey": "problem_aware",
+            "illustrativePct": 20,
+            "label": "Nota cambios en barra",
+            "angle": "Observación útil",
+            "concreteAssetIdea": "Lista de síntomas que justifican consultar a un técnico, sin atribuirles una causa anticipada."
+          },
+          {
+            "stageKey": "early_awareness",
+            "illustrativePct": 60,
+            "label": "Explora prevención",
+            "angle": "Plan según equipo",
+            "concreteAssetIdea": "Ejemplo de seguimiento por máquina con frecuencia sujeta a uso, estado y recomendaciones aplicables."
+          }
+        ],
+        "demandChannelsNote": "Los canales actuales son desconocidos. Si se confirma el perfil empresarial, probar contacto directo local y referencias pertinentes en una escala compatible con la agenda.",
+        "illustrativeDisclaimer": "El reparto 3 % / 17 % / 20 % / 60 % es una referencia ilustrativa de planeación, no una medición de tu mercado local."
+      }
+    },
+    {
+      "id": "s11",
+      "order": 11,
+      "title": "Activos comerciales propuestos",
+      "summary": "Cinco piezas concretas de tu industria listas para priorizar —del diagnóstico de entrada al sistema de reactivación o recurrencia.",
+      "provenanceLabel": "Activos comerciales propuestos · Diseño inactivo",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Basado en inteligencia sectorial verificada; confirmar estas hipótesis del giro frente a tus conversaciones reales.",
+        "basis": {
+          "evidence": "offer_plus_curated_sector_card",
+          "sufficiency": "sector_hypothesis_ready",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Construir todo a la vez paraliza al equipo. Elegir primero el activo que destraba tu cuello de botella principal permite validar impacto rápido antes de sumar piezas secundarias.",
+      "optionalQuestionId": "q11",
+      "invalidatesOnChange": [
+        "s01",
+        "s05",
+        "s11",
+        "s13"
+      ],
+      "claimIds": [
+        "clm_s11_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S11-001",
+          "R-P11-005",
+          "R-P11-008",
+          "R-GOV-003",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K04",
+          "K05",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "deliverables": [
+          {
+            "id": "kit-01",
+            "title": "Propuesta preventiva por equipo",
+            "bottleneckSolved": "Permite contrastar interés en visitas programadas con alcance y frecuencia ajustables.",
+            "alignedPriorityId": "prio-01",
+            "status": "proposed_inactive"
+          },
+          {
+            "id": "kit-02",
+            "title": "Registro de seguimiento autorizado",
+            "bottleneckSolved": "Ordena fechas y permisos de contacto si existe historial de clientes disponible.",
+            "alignedPriorityId": "prio-02",
+            "status": "proposed_inactive"
+          },
+          {
+            "id": "kit-03",
+            "title": "Lista acotada de cuentas por zona",
+            "bottleneckSolved": "Facilita probar prospección local sin comprometer más visitas de las que caben en agenda.",
+            "alignedPriorityId": "prio-03",
+            "status": "proposed_inactive"
+          },
+          {
+            "id": "kit-04",
+            "title": "Ficha de diagnóstico por máquina",
+            "bottleneckSolved": "Documenta síntomas, comprobaciones y condiciones para explicar cada recomendación.",
+            "alignedPriorityId": null,
+            "status": "proposed_inactive"
+          },
+          {
+            "id": "kit-05",
+            "title": "Tablero sencillo de prueba comercial",
+            "bottleneckSolved": "Reúne contactos, respuestas y servicios acordados para decidir qué hipótesis sostener.",
+            "alignedPriorityId": null,
+            "status": "proposed_inactive"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s12",
+      "order": 12,
+      "title": "Borradores reales de comunicación",
+      "summary": "Ejemplos concretos de mensajes, correo, publicación, manejo de objeción y guion adaptados a tu sector; borradores revisables, no enviados.",
+      "provenanceLabel": "Borradores de muestra editables · No enviados ni publicados",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Basado en inteligencia sectorial verificada; confirmar estas hipótesis del giro frente a tus conversaciones reales.",
+        "basis": {
+          "evidence": "offer_plus_curated_sector_card",
+          "sufficiency": "sector_hypothesis_ready",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Ver cómo suena tu propuesta en mensajes reales de WhatsApp, correo, redes, objeciones y video corto hace tangible la estrategia y permite ajustar el tono antes de hablar con un solo cliente.",
+      "optionalQuestionId": "q12",
+      "invalidatesOnChange": [
+        "s12"
+      ],
+      "claimIds": [
+        "clm_s12_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S12-001",
+          "R-S12-002",
+          "R-S01-002",
+          "R-P11-006",
+          "R-GOV-001",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K01",
+          "K02",
+          "K07"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "incomingWa": "Hola, tenemos una máquina espresso profesional con una fuga. ¿Pueden revisarla?",
+        "emailSubj": "Consulta sobre el mantenimiento de tu máquina espresso",
+        "socialHook": "¿Notas cambios en la extracción o una fuga? Una revisión puede ayudar a identificar la causa.",
+        "objectionQuestion": "¿Tiene sentido revisar la máquina si todavía funciona?",
+        "objectionWhy": "La pregunta permite entender qué valora el cliente y explicar la revisión sin prometer que evitará fallas.",
+        "waFollow": {
+          "buyer": "Sí, es una 2 grupos en cafetería de colonia Roma, atendemos unas 180 tazas al día y no le hemos cambiado filtro de agua en 10 meses.",
+          "default": "Gracias por escribir. ¿Me compartes la marca, el modelo, tu zona y qué síntoma observas? Con esos datos revisamos cobertura y disponibilidad y te explicamos las condiciones de diagnóstico.",
+          "formal": "Agradecemos la información técnica. Con el volumen indicado y el tiempo transcurrido en el sistema de filtración conviene inspeccionar sellos de grupo, presión y sarro para prevenir un paro operativo. Ponemos a su disposición ventana de diagnóstico mañana a las 7:30 am o jueves temprano, junto con el detalle escrito de alcance."
+        },
+        "socialArtwork": {
+          "kicker": "CONTINUIDAD DE BARRA · PREVENTIVO",
+          "headline": "3 revisiones que evitan un paro de espresso en hora pico.",
+          "steps": [
+            [
+              "01",
+              "Sellos y presión"
+            ],
+            [
+              "02",
+              "Filtro y sarro"
+            ],
+            [
+              "03",
+              "Póliza fija"
+            ]
+          ],
+          "footer": "Taller Bruma · Guía del sector",
+          "disclaimer": "Borrador gráfico ilustrativo · Revisar antes de publicar"
+        },
+        "adScript": {
+          "title": "Guion breve de mensaje o video (30 s) · Borrador revisable",
+          "beats": [
+            {
+              "timeLabel": "0–4s",
+              "beatLabel": "Apertura",
+              "text": "Una fuga o un cambio de extracción merece atención."
+            },
+            {
+              "timeLabel": "5–15s",
+              "beatLabel": "Criterio técnico",
+              "text": "La causa debe comprobarse antes de recomendar una reparación."
+            },
+            {
+              "timeLabel": "16–24s",
+              "beatLabel": "Proceso claro",
+              "text": "Taller Bruma ofrece mantenimiento y calibración de máquinas profesionales de espresso."
+            },
+            {
+              "timeLabel": "25–30s",
+              "beatLabel": "Siguiente paso",
+              "text": "Escríbenos con el modelo y tu zona para consultar condiciones y disponibilidad."
+            }
+          ]
+        },
+        "tones": {
+          "base": [
+            "Hola, gracias por contactar a Taller Bruma. Cuéntanos el modelo, tu zona y qué ocurre con la máquina para revisar cómo podemos ayudarte.",
+            "Hola, ¿quién se encarga del mantenimiento de la máquina espresso en tu negocio? Si te interesa, podemos compartirte las condiciones de una revisión diagnóstica.",
+            "Una fuga o una extracción irregular puede tener distintas causas. Antes de cambiar piezas, conviene identificar el síntoma y revisar el equipo.",
+            "Entiendo que prefieras esperar. Si te sirve, podemos explicar qué cubriría una revisión y su precio; después decides si deseas agendarla."
+          ],
+          "direct": [
+            "Gracias por escribir a Taller Bruma. Gracias por los datos; con ese volumen y 10 meses sin cambio de filtro es muy probable que necesitemos revisar empaques de grupo, ducha y acumulación de sarro antes de que detenga tu barra. Podemos agendar revisión diagnóstica mañana a las 7:30 am antes de tu pico o el jueves temprano, y te comparto primero el alcance por escrito. Compártenos ese dato y confirmamos siguiente paso hoy.",
+            "Hola,\n\nResumen directo de Taller Bruma: Muchas cafeterías y restaurantes nos llaman cuando la máquina espresso ya detuvo el servicio en pleno sábado. Casi siempre las señales aparecen semanas antes en empaques fatigados, pérdida de presión o filtros de agua saturados.\n\nRespóndenos con tu prioridad para confirmar alcance.",
+            "Tres revisiones simples que reducen paros inesperados en barra comercial:\n1. Verificar sellos y duchas antes de que aparezca fuga bajo presión.\n2. Controlar la saturación del filtro de agua para frenar sarro en caldera.\n3. Calibrar presión y temperatura con calendario fijo en vez de esperar una emergencia.\n\nEscríbenos a Taller Bruma para recibir la guía.",
+            "Tiene sentido cuidar el gasto cuando la barra está operando. Justo por eso documentamos el estado real de empaques, presión y sarro antes de recomendar cualquier cambio: una revisión preventiva planeada dura menos de dos horas fuera de pico y ayuda a reducir el riesgo de un paro en sábado cuando se concentra tu venta.."
+          ],
+          "warm": [
+            "¡Hola! Qué gusto saludarte en Taller Bruma. Gracias por los datos; con ese volumen y 10 meses sin cambio de filtro es muy probable que necesitemos revisar empaques de grupo, ducha y acumulación de sarro antes de que detenga tu barra. Podemos agendar revisión diagnóstica mañana a las 7:30 am antes de tu pico o el jueves temprano, y te comparto primero el alcance por escrito. ¿Qué horario te acomoda?",
+            "Hola,\n\nQué bueno que nos escribiste a Taller Bruma. Muchas cafeterías y restaurantes nos llaman cuando la máquina espresso ya detuvo el servicio en pleno sábado. Casi siempre las señales aparecen semanas antes en empaques fatigados, pérdida de presión o filtros de agua saturados.\n\nEn Taller Bruma trabajamos con un reporte técnico de 6 puntos por equipo para que sepas exactamente qué requiere atención hoy y qué puede programarse en una póliza preventiva trimestral o semestral sin frenar tu venta.\n\nSi quieres revisar el estado actual de tu barra, respóndeme con la marca/grupos de tu equipo y tu zona para proponerte una ventana fuera de horario pico.",
+            "Un consejo práctico desde Taller Bruma: Tres revisiones simples que reducen paros inesperados en barra comercial:\n1. Verificar sellos y duchas antes de que aparezca fuga bajo presión.\n2. Controlar la saturación del filtro de agua para frenar sarro en caldera.\n3. Calibrar presión y temperatura con calendario fijo en vez de esperar una emergencia.\n\nEscríbenos a Taller Bruma si quieres nuestro checklist de inspección preventiva en 6 puntos.",
+            "Totalmente comprensible tu duda: tiene sentido cuidar el gasto cuando la barra está operando. Justo por eso documentamos el estado real de empaques, presión y sarro antes de recomendar cualquier cambio: una revisión preventiva planeada dura menos de dos horas fuera de pico y ayuda a reducir el riesgo de un paro en sábado cuando se concentra tu venta."
+          ],
+          "formal": [
+            "Agradecemos la información técnica. Con el volumen indicado y el tiempo transcurrido en el sistema de filtración conviene inspeccionar sellos de grupo, presión y sarro para prevenir un paro operativo. Ponemos a su disposición ventana de diagnóstico mañana a las 7:30 am o jueves temprano, junto con el detalle escrito de alcance.",
+            "Estimado(a),\n\nAgradecemos su contacto con Taller Bruma. Muchas cafeterías y restaurantes nos llaman cuando la máquina espresso ya detuvo el servicio en pleno sábado. Casi siempre las señales aparecen semanas antes en empaques fatigados, pérdida de presión o filtros de agua saturados.\n\nEn Taller Bruma trabajamos con un reporte técnico de 6 puntos por equipo para que sepas exactamente qué requiere atención hoy y qué puede programarse en una póliza preventiva trimestral o semestral sin frenar tu venta.\n\nSi quieres revisar el estado actual de tu barra, respóndeme con la marca/grupos de tu equipo y tu zona para proponerte una ventana fuera de horario pico.",
+            "Criterio práctico de Taller Bruma:\nTres revisiones simples que reducen paros inesperados en barra comercial:\n1. Verificar sellos y duchas antes de que aparezca fuga bajo presión.\n2. Controlar la saturación del filtro de agua para frenar sarro en caldera.\n3. Calibrar presión y temperatura con calendario fijo en vez de esperar una emergencia.\n\nEscríbenos a Taller Bruma si quieres nuestro checklist de inspección preventiva en 6 puntos.",
+            "Su inquietud es completamente válida. Tiene sentido cuidar el gasto cuando la barra está operando. Justo por eso documentamos el estado real de empaques, presión y sarro antes de recomendar cualquier cambio: una revisión preventiva planeada dura menos de dos horas fuera de pico y ayuda a reducir el riesgo de un paro en sábado cuando se concentra tu venta."
+          ]
+        },
+        "activeToneKey": "base",
+        "draftStatus": "unsent_drafts_require_review"
+      }
+    },
+    {
+      "id": "s13",
+      "order": 13,
+      "title": "Hoja de ruta y prueba mínima de 12 meses",
+      "summary": "Secuencia por etapas con prueba mínima de 30 días, criterio de validación con evidencia y evolución futura hacia Nivel 3.",
+      "provenanceLabel": "Hoja de ruta 12 meses y prueba mínima de 30 días · Sin fechas garantizadas",
+      "evidenceSufficiency": {
+        "outcome": "sector_hypothesis_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Basado en inteligencia sectorial verificada; confirmar estas hipótesis del giro frente a tus conversaciones reales.",
+        "basis": {
+          "evidence": "offer_plus_curated_sector_card",
+          "sufficiency": "sector_hypothesis_ready",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Antes de invertir fuerte en campañas o cambios amplios, conviene correr una prueba acotada de 30 días sobre la hipótesis más rentable, con una señal clara que indique si se escala, se ajusta o se descarta.",
+      "optionalQuestionId": "q13",
+      "invalidatesOnChange": [
+        "s13"
+      ],
+      "claimIds": [
+        "clm_s13_rec"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S13-001",
+          "R-S13-002",
+          "R-P11-007",
+          "R-GOV-003",
+          "R-P11-009"
+        ],
+        "sourceIds": [
+          "K04",
+          "K08",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "stages": [
+          {
+            "stage": "stage_1",
+            "label": "Prueba mínima de 30 días",
+            "horizon": "Propuesta · Primeros 30 días",
+            "focus": "Probar una propuesta preventiva por equipo",
+            "deliverable": "Propuesta preventiva adaptable por equipo.",
+            "kpi": "Conversaciones que confirman perfil y necesidad.",
+            "note": "Confirmar comprador, cobertura, capacidad y servicios actuales antes de elegir cuentas para la prueba."
+          },
+          {
+            "stage": "stage_2",
+            "label": "Consolidar y segunda palanca",
+            "horizon": "Propuesta · Días 31–60",
+            "focus": "Comprobar si existe una base reactivable",
+            "deliverable": "Registro de historial, permisos y próximos contactos.",
+            "kpi": "Propuestas preventivas aceptadas frente a presentadas.",
+            "note": "Presentar una propuesta preventiva a contactos pertinentes y registrar preguntas y objeciones."
+          },
+          {
+            "stage": "stage_3",
+            "label": "Ampliar y tercera palanca",
+            "horizon": "Propuesta · Días 61–90",
+            "focus": "Validar prospección local limitada",
+            "deliverable": "Lista local breve y guion de consulta.",
+            "kpi": "Contactos autorizados que agendan una revisión.",
+            "note": "Si hay historial y permiso, probar recordatorios manuales basados en fechas y trabajos comprobados."
+          },
+          {
+            "stage": "stage_4",
+            "label": "Ritmo operativo a 6 meses",
+            "horizon": "Propuesta · Meses 4–6",
+            "focus": "Fortalecer recurrencia/retención y retirar piezas sin señal",
+            "deliverable": "Auditoría trimestral de activos con efecto compuesto",
+            "kpi": "Prospectos contactados que solicitan diagnóstico.",
+            "note": "Explorar prospectos cercanos solo dentro de la capacidad disponible y registrar respuesta y desplazamiento."
+          },
+          {
+            "stage": "stage_5",
+            "label": "Evolución 12 meses (Nivel 3 futuro)",
+            "horizon": "Propuesta · Meses 7–12 (no bloqueante)",
+            "focus": "Inteligencia operativa autorizada y expansión selectiva",
+            "deliverable": "Revisión estratégica periódica sobre métricas reales del CRM",
+            "kpi": "Servicios repetidos y tiempo de desplazamiento registrado.",
+            "note": "Revisar resultados y decidir si mantener, ajustar o descartar cada práctica antes de ampliarla."
+          }
+        ],
+        "selectedCadence": null,
+        "compoundingAuditNote": "Tras la prueba, revisar los conteos y comentarios disponibles; actualizar fichas y propuesta solo con aprendizajes comprobados."
+      }
+    },
+    {
+      "id": "s14",
+      "order": 14,
+      "title": "Condiciones reales de preparación y planes",
+      "summary": "Transparencia total sobre qué requiere activar tu cuenta real antes del trial de 14 días, sin compromisos ocultos ni automatizaciones encendidas.",
+      "provenanceLabel": "Condiciones reales de preparación · Base Growth y propuesta futura Scale",
+      "evidenceSufficiency": {
+        "outcome": "supported_personalized_recommendation",
+        "recommendationWithheld": false,
+        "rationale": "Sustentado en condiciones reales de preparación y las 5 compuertas previas al trial.",
+        "basis": {
+          "evidence": "policy_facts",
+          "sufficiency": "sufficient",
+          "coherence": "coherent",
+          "relevance": "high"
+        },
+        "strategicQuestions": [],
+        "deferredByPriorityQuestions": []
+      },
+      "whyRecommendedBusiness": "Ya tienes el mapa completo para decidir con calma. Si quieres avanzar, no necesitas llenar más formularios estratégicos: pasamos a preparar tu cuenta real con permisos claros y llamada de arranque antes de que corra tu prueba de 14 días.",
+      "optionalQuestionId": null,
+      "invalidatesOnChange": [
+        "s14"
+      ],
+      "claimIds": [
+        "clm_s14_fact"
+      ],
+      "internalTrace": {
+        "clientVisible": false,
+        "ruleIds": [
+          "R-S14-001",
+          "R-P11-008",
+          "R-GOV-005",
+          "R-P11-009",
+          "R-P11-011"
+        ],
+        "sourceIds": [
+          "K01",
+          "AITOS"
+        ],
+        "ruleVersion": "1.1.0"
+      },
+      "payload": {
+        "growthFeatures": [
+          "Diagnóstico Vivo completo de 14 secciones (Nivel 1 inteligencia sectorial → Nivel 2 personalizado)",
+          "Personalización opcional antes de contratar (sin preguntas obligatorias nuevas)",
+          "Consulta privada de tu diagnóstico en plataforma",
+          "Configuración operativa guiada únicamente para módulos verificados"
+        ],
+        "scaleFeatures": [
+          "Todo lo incluido en Growth",
+          "Nivel 3: inteligencia operativa con métricas autorizadas del negocio (propuesta futura poslanzamiento)",
+          "Memoria viva privada y revisiones estratégicas periódicas (propuesta)"
+        ],
+        "scaleProposalNote": "La inteligencia operativa Nivel 3 en Scale es una evolución futura poslanzamiento fuera de la ruta crítica, sujeta a validación técnica y comercial.",
+        "closingTitle": "Tu diagnóstico ya te muestra el siguiente paso más claro.",
+        "closingBody": "No necesitas llenar otro cuestionario estratégico para avanzar. La preparación real verifica identidad, permisos, módulos confirmados y la llamada obligatoria de arranque antes de iniciar tu prueba de 14 días.",
+        "primaryCta": "Preparar mi cuenta",
+        "secondaryCta": "Descargar PDF editorial",
+        "preTrialGates": [
+          "Identidad y propietario verificados; país, moneda y zona horaria confirmados.",
+          "Plan confirmado, consentimiento explícito y módulos operativos seleccionados.",
+          "Permisos y conexiones por canal; reglas de calendario si aplica.",
+          "Estado técnico Functional Ready comprobado con evidencia.",
+          "Llamada obligatoria de arranque satisfactoria, autorización comercial y mecanismo de suscripción certificado."
+        ]
+      }
+    }
+  ],
+  "economicScenario": {
+    "formulaVersion": "scenario-v2-editable",
+    "computedBy": "deterministic_code",
+    "currency": "MXN",
+    "ticketCurrency": "MXN",
+    "period": "monthly",
+    "cohortScope": "Misma cohorte mensual (consultas a ventas cerradas) y misma moneda",
+    "segmentIsolationRequired": false,
+    "activeSegment": "single",
+    "inputs": {
+      "monthlyLeads": 100,
+      "ticket": 10000,
+      "conversionPct": 10,
+      "upliftPp": 2,
+      "grossMarginBand": null
+    },
+    "computed": {
+      "effectiveUpliftPp": 2,
+      "simulatedConversionPct": 12,
+      "clampedAtCeiling": false,
+      "baseSalesMonthly": 10,
+      "additionalSalesMonthly": 2,
+      "baseRevenueMonthly": 100000,
+      "incrementalRevenueMonthly": 20000,
+      "incrementalRevenueAnnualized": 240000,
+      "grossContributionMonthly": null
+    },
+    "disclaimer": "Escenario matemático editable calculado por código —no es dato medido de tu empresa, utilidad neta, ahorro de costos, garantía ni ROI. Supone volumen, capacidad y ticket constantes.",
+    "invalidPrintNotice": "Escenario económico no calculado: existen valores fuera de rango. Corrige los campos o restablece el ejemplo antes de exportar.",
+    "status": "illustrative"
+  },
+  "snapshotReferenceMapping": {
+    "clientVisible": false,
+    "snapshotRefId": "snapref-field-preventive-service-b2b",
+    "availabilityAssumed": false,
+    "installed": false,
+    "certified": false,
+    "p0CapabilityStatus": "not_run_in_commercial_subaccount",
+    "matriz220FamilyRefs": [
+      "Fam2_CRM_Pipelines",
+      "Fam2_CRM_CustomFields",
+      "Fam1_Captacion_Forms",
+      "Fam3_Marketing_Reminders",
+      "Fam5_Clientes_Retention"
+    ],
+    "proposedPipelinesCount": 2,
+    "proposedCustomFields": [
+      "tipo_equipo_espresso",
+      "cantidad_grupos",
+      "usa_filtracion_agua",
+      "sucursales_activas",
+      "fecha_ultimo_mantenimiento",
+      "frecuencia_preventiva_dias"
+    ],
+    "proposedHumanHandoffTriggers": [
+      "Falla critica con barra detenida",
+      "Cotizacion de refacciones mayores o equipo nuevo",
+      "Negociacion de contrato multi-sucursal"
+    ]
+  },
+  "enrichment": {
+    "appliedAnswers": [],
+    "availableQuestions": {
+      "q1": {
+        "sectionId": "s01",
+        "prompt": "¿Cuál de estas prioridades destraba primero mayor valor en tu operación?",
+        "options": [
+          "Estructurar pólizas recurrentes de mantenimiento preventiv",
+          "Activar recordatorios de calibración y recuperación de cli",
+          "Prospectar cafeterías, restaurantes y cadenas agrupados po",
+          "Validar las tres en 14 días"
+        ],
+        "effects": [
+          "Enfoca hoja de ruta y activos en: Estructurar pólizas recurrentes de mantenimiento preventivo por equipo y sucursal",
+          "Enfoca hoja de ruta y activos en: Activar recordatorios de calibración y recuperación de clientes anteriores",
+          "Enfoca hoja de ruta y activos en: Prospectar cafeterías, restaurantes y cadenas agrupados por zona y tipo de equipo",
+          "Arranca con prueba mínima de 30 días en Prioridad #1 antes de ampliar."
+        ],
+        "invalidatesSections": [
+          "s01",
+          "s05",
+          "s11",
+          "s13"
+        ]
+      },
+      "q2": {
+        "sectionId": "s02",
+        "prompt": "¿Qué tan precisa te parece esta lectura de sector y comprador?",
+        "options": [
+          "Muy acertada — describe bien a nuestros compradores",
+          "Casi exacta — afinar subsegmento",
+          "Atendemos otro perfil de comprador"
+        ],
+        "effects": [
+          "Confirma hipótesis sectoriales y de comprador como línea base.",
+          "Anota ajuste fino de subsegmento para Nivel 2.",
+          "Señala cambio de perfil de comprador antes de activar."
+        ],
+        "invalidatesSections": [
+          "s02",
+          "s03",
+          "s04",
+          "s12"
+        ]
+      },
+      "q3": {
+        "sectionId": "s03",
+        "prompt": "¿Esta tensión de decisión coincide con tus últimas 5 conversaciones de venta?",
+        "options": [
+          "Sí — es justo lo que escuchamos",
+          "Pesa más la duda de precio/condiciones",
+          "Pesa más el retraso de decisión/confianza"
+        ],
+        "effects": [
+          "Valida el retrato actual frente a conversaciones reales.",
+          "Refuerza activos de transparencia de precio y valor.",
+          "Refuerza primer paso seguro y seguimiento con pruebas."
+        ],
+        "invalidatesSections": [
+          "s03",
+          "s04",
+          "s12"
+        ]
+      },
+      "q4": {
+        "sectionId": "s04",
+        "prompt": "¿Cuál de estas comprobaciones frena más tus cierres hoy?",
+        "options": [
+          "Checklist de inspección técnica en 6 puntos (presión, ",
+          "Guía visual de señales tempranas de sarro, desgaste de",
+          "Tabla clara de alcance por visita correctiva frente a ",
+          "Bitácora técnica por máquina instalada con historial d"
+        ],
+        "effects": [
+          "Prioriza construir primero este activo de prueba: Checklist de inspección técnica en 6 puntos (presión, temperatura, grupos, sellos, vapor y filtración)",
+          "Prioriza construir primero este activo de prueba: Guía visual de señales tempranas de sarro, desgaste de empaques y caída de presión",
+          "Prioriza construir primero este activo de prueba: Tabla clara de alcance por visita correctiva frente a póliza preventiva (qué incluye y qué refacciones se cotizan aparte)",
+          "Prioriza construir primero este activo de prueba: Bitácora técnica por máquina instalada con historial de calibraciones y ventanas acordadas de atención"
+        ],
+        "invalidatesSections": [
+          "s04",
+          "s07",
+          "s10",
+          "s12"
+        ]
+      },
+      "q5": {
+        "sectionId": "s05",
+        "prompt": "¿En cuál momento semanal pierdes hoy más tiempo comercial?",
+        "options": [
+          "Diagnóstico técnico de entrada y segmentación de equ",
+          "Recordatorios de mantenimiento y recuperación de bas",
+          "Prospección local y rentabilidad por instalación",
+          "Cuidado de capacidad y revisión semanal con evidenci"
+        ],
+        "effects": [
+          "Prioriza simplificar primero: Diagnóstico técnico de entrada y segmentación de equipo",
+          "Prioriza simplificar primero: Recordatorios de mantenimiento y recuperación de base previa",
+          "Prioriza simplificar primero: Prospección local y rentabilidad por instalación",
+          "Prioriza simplificar primero: Cuidado de capacidad y revisión semanal con evidencia"
+        ],
+        "invalidatesSections": [
+          "s05",
+          "s06",
+          "s11"
+        ]
+      },
+      "q6": {
+        "sectionId": "s06",
+        "prompt": "¿Qué límite de seguimiento encaja mejor con tu operación?",
+        "options": [
+          "Aprobación humana estricta antes de enviar nada",
+          "Solo recordatorios con permiso + cotización humana",
+          "Solo tareas internas primero sin envíos externos"
+        ],
+        "effects": [
+          "Mantiene todo contacto externo disparado por humanos.",
+          "Mantiene diseño de recordatorios con permiso y traspaso humano.",
+          "Acota la propuesta inicial a tareas internas de seguimiento."
+        ],
+        "invalidatesSections": [
+          "s06",
+          "s09",
+          "s11",
+          "s13"
+        ]
+      },
+      "q7": {
+        "sectionId": "s07",
+        "prompt": "¿Tu operación actual puede sostener de forma constante este primer paso seguro?",
+        "options": [
+          "Sí — viable tal como está",
+          "Sí — con cupo semanal acotado",
+          "Prefiero ajustar alcance antes"
+        ],
+        "effects": [
+          "Confirma el primer paso para borradores de comunicación.",
+          "Agrega tope semanal explícito de capacidad a la oferta.",
+          "Marca el primer paso para ajuste fino con el titular."
+        ],
+        "invalidatesSections": [
+          "s07",
+          "s12"
+        ]
+      },
+      "q9": {
+        "sectionId": "s09",
+        "prompt": "¿Cómo registras hoy tus consultas y seguimientos?",
+        "options": [
+          "Solo chats y memoria",
+          "Hojas de cálculo / libreta",
+          "CRM actual que queremos auditar primero"
+        ],
+        "effects": [
+          "Arrancar con pipeline central ligero antes de automatizar.",
+          "Migrar oportunidades abiertas ordenadamente sin perder historial.",
+          "Auditar costos, permisos y brechas del CRM actual antes de sustituir nada."
+        ],
+        "invalidatesSections": [
+          "s09",
+          "s11"
+        ]
+      },
+      "q10": {
+        "sectionId": "s10",
+        "prompt": "¿Qué fuente de demanda es más realista sostener los próximos 30 días?",
+        "options": [
+          "Exprimir consultas actuales y base previa primero",
+          "Prospección acotada / alianzas referenciales",
+          "Un solo canal enfocado de contenido o búsqueda"
+        ],
+        "effects": [
+          "Enfoca S10/S11 en conversión y recuperación antes de pauta.",
+          "Enfoca S10/S11 en kit de prospección/alianzas dentro de capacidad.",
+          "Enfoca S10/S11 en 1 pieza sostenible semanal en un solo canal."
+        ],
+        "invalidatesSections": [
+          "s10",
+          "s11",
+          "s12"
+        ]
+      },
+      "q11": {
+        "sectionId": "s11",
+        "prompt": "¿Qué activo comercial quieres priorizar primero?",
+        "options": [
+          "Propuesta modular de póliza preventiva por máquina insta",
+          "Calendario de recordatorios preventivos y campaña de rec",
+          "Lista geolocalizada de 30 cuentas objetivo y guion de ac",
+          "Seguir el orden sugerido"
+        ],
+        "effects": [
+          "Sincroniza el foco activo con: Propuesta modular de póliza preventiva por máquina instalada",
+          "Sincroniza el foco activo con: Calendario de recordatorios preventivos y campaña de recuperación de base previa",
+          "Sincroniza el foco activo con: Lista geolocalizada de 30 cuentas objetivo y guion de acercamiento consultivo",
+          "Conserva la secuencia recomendada de activos."
+        ],
+        "invalidatesSections": [
+          "s01",
+          "s05",
+          "s11",
+          "s13"
+        ]
+      },
+      "q12": {
+        "sectionId": "s12",
+        "prompt": "¿Qué tono de comunicación representa mejor a tu negocio?",
+        "options": [
+          "Directo y breve",
+          "Cercano y cálido",
+          "Formal y ejecutivo",
+          "Base equilibrado"
+        ],
+        "effects": [
+          "Cambia los borradores al tono Directo.",
+          "Cambia los borradores al tono Cercano.",
+          "Cambia los borradores al tono Formal.",
+          "Mantiene el tono Base equilibrado."
+        ],
+        "invalidatesSections": [
+          "s12"
+        ]
+      },
+      "q13": {
+        "sectionId": "s13",
+        "prompt": "¿Qué ritmo de revisión puede sostener realmente tu equipo?",
+        "options": [
+          "Semanal de 15 minutos",
+          "Quincenal de 30 minutos",
+          "Mensual de 45 minutos"
+        ],
+        "effects": [
+          "Fija revisión ligera semanal de ejecución.",
+          "Fija revisión quincenal de hitos.",
+          "Fija revisión estratégica mensual."
+        ],
+        "invalidatesSections": [
+          "s13"
+        ]
+      }
+    }
+  },
+  "preparation": {
+    "allowedWithoutEnrichment": true,
+    "status": "not_started",
+    "ctaLabel": "Preparar mi cuenta",
+    "pendingOperationalFields": [
+      "owner_identity_verified",
+      "country_currency_timezone_confirmed",
+      "plan_and_explicit_consent",
+      "channel_permissions_and_connections",
+      "functional_ready_and_kickoff_call"
+    ],
+    "gates": [
+      "Identidad y propietario verificados; país, moneda y zona horaria confirmados.",
+      "Plan confirmado, consentimiento explícito y módulos operativos seleccionados.",
+      "Permisos y conexiones por canal; reglas de calendario si aplica.",
+      "Estado técnico Functional Ready comprobado con evidencia.",
+      "Llamada obligatoria de arranque satisfactoria, autorización comercial y mecanismo de suscripción certificado."
+    ]
+  },
+  "futureAdvisoryOpportunities": {
+    "status": "conceptual_post_launch_only",
+    "blocksLaunch": false,
+    "autoSellEnabled": false,
+    "items": [
+      {
+        "opportunityId": "adv-30d-evidence-review",
+        "serviceCategory": "strategic_review",
+        "needSignal": "Revisión estratégica opcional posactivación cuando la prueba mínima de 30 días arroje cifras base reales.",
+        "requiresOwnerConsent": true,
+        "pricingApproved": false
+      }
+    ]
+  },
+  "internalTrace": {
+    "clientVisible": false,
+    "rulesApplied": [
+      "R-P11-001",
+      "R-P11-002",
+      "R-P11-004",
+      "R-S01-001",
+      "R-S01-002",
+      "R-GOV-001",
+      "R-GOV-002",
+      "R-GOV-003",
+      "R-P11-009",
+      "R-P11-010",
+      "R-P11-011",
+      "R-S02-001",
+      "R-S02-003",
+      "R-S03-001",
+      "R-S05-003",
+      "R-S04-001",
+      "R-P11-006",
+      "R-S05-001",
+      "R-S05-002",
+      "R-P11-005",
+      "R-S06-001",
+      "R-S06-002",
+      "R-P11-008",
+      "R-S07-001",
+      "R-S07-002",
+      "R-S08-001",
+      "R-S08-002",
+      "R-S09-001",
+      "R-S10-001",
+      "R-S10-002",
+      "R-S11-001",
+      "R-S12-001",
+      "R-S12-002",
+      "R-S13-001",
+      "R-S13-002",
+      "R-P11-007",
+      "R-S14-001",
+      "R-GOV-005",
+      "R-GOV-004"
+    ],
+    "sourcesReferenced": [
+      "K01",
+      "K04",
+      "K06",
+      "K08",
+      "AITOS",
+      "K02",
+      "K03",
+      "K07",
+      "K05"
+    ],
+    "nonIndependentSourcesNote": "K03 synthesizes K04 + K05 and is never counted as independent empirical evidence. K07 is treated strictly as preliminary hypothesis.",
+    "sanitizationApplied": false,
+    "securityFlags": []
+  }
+}

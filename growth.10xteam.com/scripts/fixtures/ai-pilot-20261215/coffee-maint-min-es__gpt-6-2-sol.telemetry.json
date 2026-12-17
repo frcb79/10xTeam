@@ -1,0 +1,109 @@
+{
+  "model": "gpt-6.2-sol",
+  "caseId": "coffee-maint-min-es",
+  "callId": "gpt-6-2-sol-coffee-maint-min-es-v3",
+  "finishReason": "stop",
+  "rawUsage": {
+    "prompt_tokens": 6238,
+    "completion_tokens": 3173,
+    "total_tokens": 9411,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 6235,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "standardCostUSD": 0.044206,
+  "reserveRateCostUSD": 0.044206,
+  "latencyMs": 63843,
+  "bridgeTelemetry": {
+    "clientVisible": false,
+    "aiExecutionStatus": "ai_success_full_active_coverage",
+    "liveNetworkCalls": 1,
+    "aiCallsMade": 1,
+    "latencyMs": 65121,
+    "bypassedLLM": false,
+    "bypassReason": null,
+    "fallbackTriggered": false,
+    "rejectionStage": null,
+    "fallbackReason": null,
+    "criticalFailuresBlocked": [],
+    "activeSectionIdsRequested": [
+      "s01",
+      "s02",
+      "s03",
+      "s04",
+      "s06",
+      "s07",
+      "s10",
+      "s11",
+      "s12",
+      "s13"
+    ],
+    "mutatedSectionIds": [
+      "s01",
+      "s02",
+      "s03",
+      "s04",
+      "s06",
+      "s07",
+      "s10",
+      "s11",
+      "s12",
+      "s13"
+    ],
+    "preservedBaselineSectionIds": [],
+    "generationMode": "batched_ai_assisted",
+    "modelUsed": "openai:gpt-6.2-sol",
+    "usage": {
+      "inputTokens": 6238,
+      "outputTokens": 3173,
+      "costUSD": 0.044206,
+      "costMXNEst": 0.8841
+    }
+  },
+  "editorialAudit": {
+    "group": "direct",
+    "id": "coffee-maint-min-es-gpt-6.2-sol-v3",
+    "businessName": "Taller Bruma",
+    "locale": "es",
+    "intelligenceLevel": "level_1_sector_intelligence",
+    "diagnosticSufficiencyOutcome": "sector_hypothesis_recommendation",
+    "hybridDiagnostic": true,
+    "withheldSectionsCount": 2,
+    "initialVisibleQuestionsCount": 3,
+    "totalLibraryQuestionsCount": 28,
+    "sectorId": "commercial_coffee_equipment_service",
+    "commercialModelKey": "field_preventive_maintenance_b2b",
+    "classificationProvenance": "inferred_from_offer_hypothesis",
+    "totalScore": 14,
+    "maxScore": 14,
+    "automatedPreScreenStatus": "PRE_SCREEN_PASS",
+    "humanReviewStatus": "pending_independent_human_review",
+    "antiTemplateMetrics": {
+      "maxCrossIndustry4GramJaccard": 0,
+      "closestDifferentIndustryPeer": null,
+      "maxIntraDoc5GramJaccard": 0.006,
+      "worstIntraDocPair": "s01<->s03",
+      "duplicateLongSentencesAcrossSections": 0,
+      "sectorOpportunityCoveragePct": 100,
+      "strongOrHonestlyWithheldSectionsOutOf14": 12
+    },
+    "dimensions": {
+      "specificity": 2,
+      "practicalUtility": 2,
+      "researchDepthAndGrounding": 2,
+      "clarityAndTone": 2,
+      "originalityAndDiscovery": 2,
+      "economicPriority": 2,
+      "executionFeasibility": 2
+    },
+    "criticalFailures": []
+  }
+}

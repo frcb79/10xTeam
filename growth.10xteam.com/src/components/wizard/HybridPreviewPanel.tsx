@@ -2,6 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { WizardStep } from "@/types/wizard.types";
+import { DiagnosticoVivoV041, type V041ViewModel } from "@/components/wizard/DiagnosticoVivoV041";
+import {
+  CommercialPreparationPanel,
+  type PreparationDraftResponse,
+} from "@/components/wizard/CommercialPreparationPanel";
+import type { StrategyReviewBridgeSummary } from "@/components/wizard/StrategyPreviewPanel";
 
 export type ConfirmableField = {
   id: string;
@@ -81,12 +87,25 @@ export type FullCandidateSection = {
   highlights: string[];
 };
 
+export type EnrichmentStateDescriptor = {
+  status: "disabled" | "available" | "running" | "completed" | "fallback" | "cancelled" | "superseded" | "failed_timeout";
+  eligible: boolean;
+  jobId: string | null;
+  sourceVersion: number;
+  contextRevision: number;
+  inputFingerprint?: string;
+  recovered?: boolean;
+  reason?: string;
+  fallbackReason?: string;
+};
+
 export type FullCandidateResponse = {
   sourceVersion: number;
   mode: "offline_lab";
-  status: "needs_minimum" | "full_candidate_deterministic";
+  status: "needs_minimum" | "full_candidate_deterministic" | "full_candidate_ai_assisted";
   contractStatus: "candidate_not_frozen";
-  aiUsed: false;
+  aiUsed: boolean;
+  enrichment?: EnrichmentStateDescriptor;
   saved: false;
   flags: OperationalFlags;
   businessSummary?: {
@@ -104,6 +123,7 @@ export type FullCandidateResponse = {
   sectionCount: number;
   sections: FullCandidateSection[];
   preTrialGates: Array<{ index: number; label: string; satisfied: false }>;
+  v041?: V041ViewModel;
   markdown: string;
   rendererDeltaNotice?: string;
   orientation?: string;
@@ -123,7 +143,21 @@ export type PublicPersistedContext = {
   offerOrBuyerChanged?: boolean;
 };
 
-// M1 server-authenticated bootstrap payload (whitelisted fields + reconciled context; zero persistent HMAC digests).
+export type PersistedPreparationPriorities = {
+  found?: boolean;
+  sourceVersion: number;
+  contextRevision: number;
+  priorityRevision: number;
+  selectedKeys: string[];
+  deferredModules: string[];
+  capabilityIds: string[];
+  requestedPlan: string;
+  stale: boolean;
+  executionAllowed: false;
+  ghlProvisioned: false;
+};
+
+// M1 server-authenticated bootstrap payload (whitelisted fields + reconciled context + persisted priorities; zero persistent HMAC digests).
 export type HybridBootstrapPayload = {
   sourceVersion: number;
   fields: ConfirmableField[];
@@ -131,6 +165,8 @@ export type HybridBootstrapPayload = {
   revision: number | null;
   syncStatus?: "ok" | "hybrid_recovery_unavailable";
   persistedContext?: PublicPersistedContext;
+  prioritiesPersistenceStatus?: "memory_only_migration_pending" | "server_persisted_candidate";
+  persistedPriorities?: PersistedPreparationPriorities;
 };
 
 // Lifted in-memory session state (strictly React memory; zero browser storage / zero persistent HMAC digests).
@@ -147,6 +183,9 @@ export type LiftedHybridSession = {
   fullCandidate: FullCandidateResponse | null;
   persistenceStatus: "memory_only_migration_pending" | "server_persisted_candidate";
   contextRevision: number;
+  prioritiesPersistenceStatus: "memory_only_migration_pending" | "server_persisted_candidate";
+  priorityRevision: number;
+  persistedPriorities: PersistedPreparationPriorities | null;
   syncDegraded: boolean;
   lastSavedSignature: string | null;
   saveNotice: "saved" | "not_saved_error" | null;
@@ -166,6 +205,9 @@ export const INITIAL_HYBRID_SESSION: LiftedHybridSession = {
   fullCandidate: null,
   persistenceStatus: "memory_only_migration_pending",
   contextRevision: 0,
+  prioritiesPersistenceStatus: "memory_only_migration_pending",
+  priorityRevision: 0,
+  persistedPriorities: null,
   syncDegraded: false,
   lastSavedSignature: null,
   saveNotice: null,
@@ -178,6 +220,8 @@ type Props = {
   currentStep: WizardStep;
   completedSteps: WizardStep[];
   mode?: "progressive" | "final";
+  requestedPlan?: string;
+  strategySummary?: StrategyReviewBridgeSummary;
   bootstrap?: HybridBootstrapPayload | null;
   session: LiftedHybridSession;
   onSessionChange: (updater: (prev: LiftedHybridSession) => LiftedHybridSession) => void;
@@ -248,6 +292,15 @@ function applyFieldsPayload(
     typeof data.revision === "number" && Number.isSafeInteger(data.revision)
       ? data.revision
       : prev.contextRevision;
+  const nextPrioritiesStatus =
+    data.prioritiesPersistenceStatus === "server_persisted_candidate"
+      ? "server_persisted_candidate"
+      : prev.prioritiesPersistenceStatus;
+  const nextPersistedPriorities = data.persistedPriorities ?? prev.persistedPriorities;
+  const nextPriorityRevision =
+    data.persistedPriorities && Number.isSafeInteger(data.persistedPriorities.priorityRevision)
+      ? data.persistedPriorities.priorityRevision
+      : prev.priorityRevision;
 
   // Draft save/recover succeeded at versionAtStart, but secondary hybrid_context recovery degraded:
   // Keep confirmed draft version, do NOT claim draft rollback, and require explicit refresh before saving hybrid context.
@@ -260,6 +313,9 @@ function applyFieldsPayload(
       fullCandidate: null,
       persistenceStatus: nextStatus,
       contextRevision: prev.contextRevision,
+      prioritiesPersistenceStatus: nextPrioritiesStatus,
+      priorityRevision: nextPriorityRevision,
+      persistedPriorities: nextPersistedPriorities,
       syncDegraded: true,
       saveNotice: null,
     };
@@ -298,6 +354,9 @@ function applyFieldsPayload(
         unchanged && prev.fullCandidate?.sourceVersion === versionAtStart ? prev.fullCandidate : null,
       persistenceStatus: "server_persisted_candidate",
       contextRevision: nextRevision,
+      prioritiesPersistenceStatus: nextPrioritiesStatus,
+      priorityRevision: nextPriorityRevision,
+      persistedPriorities: nextPersistedPriorities,
       syncDegraded: false,
       lastSavedSignature: savedSig,
       saveNotice: nextRevision > 0 && unchanged ? "saved" : null,
@@ -359,6 +418,9 @@ function applyFieldsPayload(
       unchanged && prev.fullCandidate?.sourceVersion === versionAtStart ? prev.fullCandidate : null,
     persistenceStatus: nextStatus,
     contextRevision: nextRevision,
+    prioritiesPersistenceStatus: nextPrioritiesStatus,
+    priorityRevision: nextPriorityRevision,
+    persistedPriorities: nextPersistedPriorities,
     syncDegraded: false,
     saveNotice: nextStatus === "server_persisted_candidate" && nextRevision > 0 && unchanged ? prev.saveNotice : null,
   };
@@ -370,6 +432,8 @@ export function HybridPreviewPanel({
   currentStep,
   completedSteps,
   mode = "progressive",
+  requestedPlan = "",
+  strategySummary,
   bootstrap = null,
   session,
   onSessionChange,
@@ -383,10 +447,35 @@ export function HybridPreviewPanel({
   const [errorCode, setErrorCode] = useState<string | null>(null);
   const [earlyExitOpen, setEarlyExitOpen] = useState(false);
   const [showMarkdown, setShowMarkdown] = useState(false);
+  const [prepOpen, setPrepOpen] = useState(false);
+  const [prepDraft, setPrepDraft] = useState<PreparationDraftResponse | null>(null);
+  const [prepError, setPrepError] = useState<string | null>(null);
+  const [selectedOppKeys, setSelectedOppKeys] = useState<string[]>([]);
+  const [deferredModules, setDeferredModules] = useState<string[]>([]);
+  const [prioritiesDirty, setPrioritiesDirty] = useState(false);
+  const [savingPriorities, setSavingPriorities] = useState(false);
+  const [enrichmentLocalStatus, setEnrichmentLocalStatus] = useState<
+    EnrichmentStateDescriptor["status"] | null
+  >(null);
+  const [enrichmentError, setEnrichmentError] = useState<string | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
   const inFlightRef = useRef(false);
   const versionRef = useRef(sourceVersion);
+  const enrichmentAbortRef = useRef<AbortController | null>(null);
+  const enrichmentPollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const enrichmentRunActiveRef = useRef(false);
+  const enrichmentCancellingRef = useRef(false);
+
+  function stopEnrichmentTasks() {
+    if (enrichmentPollTimerRef.current) {
+      clearTimeout(enrichmentPollTimerRef.current);
+      enrichmentPollTimerRef.current = null;
+    }
+    enrichmentAbortRef.current?.abort();
+    enrichmentAbortRef.current = null;
+    enrichmentRunActiveRef.current = false;
+  }
 
   useEffect(() => {
     if (versionRef.current !== sourceVersion) {
@@ -394,10 +483,27 @@ export function HybridPreviewPanel({
       abortRef.current?.abort();
       abortRef.current = null;
       inFlightRef.current = false;
+      stopEnrichmentTasks();
       setBusy(false);
       setErrorCode(null);
+      setPrepDraft(null);
+      setPrepError(null);
+      setPrioritiesDirty(false);
+      setEnrichmentLocalStatus(null);
+      setEnrichmentError(null);
+      if (!session.persistedPriorities) {
+        setSelectedOppKeys([]);
+      }
     }
-  }, [sourceVersion]);
+  }, [sourceVersion, session.persistedPriorities]);
+
+  // P0-5 hydration: restore server-persisted commercial preparation priorities on load/reload.
+  useEffect(() => {
+    if (session.persistedPriorities && !prioritiesDirty) {
+      setSelectedOppKeys([...session.persistedPriorities.selectedKeys]);
+      setDeferredModules([...session.persistedPriorities.deferredModules]);
+    }
+  }, [session.persistedPriorities, prioritiesDirty]);
 
   // M1 hydration: populate confirmable fields and server-reconciled context from the already-authenticated
   // admission-progress response without triggering an extra /api/wizard/partial-preview { action: "fields" } call.
@@ -409,7 +515,11 @@ export function HybridPreviewPanel({
       (session.loadedVersion !== sourceVersion ||
         session.fields === null ||
         (bootstrap.persistenceStatus === "server_persisted_candidate" &&
-          session.persistenceStatus !== "server_persisted_candidate"))
+          session.persistenceStatus !== "server_persisted_candidate") ||
+        (bootstrap.prioritiesPersistenceStatus === "server_persisted_candidate" &&
+          session.prioritiesPersistenceStatus !== "server_persisted_candidate") ||
+        (bootstrap.persistedPriorities &&
+          bootstrap.persistedPriorities.priorityRevision !== session.priorityRevision))
     ) {
       onSessionChange((prev) => applyFieldsPayload(prev, bootstrap, sourceVersion));
     }
@@ -419,6 +529,7 @@ export function HybridPreviewPanel({
   useEffect(() => {
     return () => {
       abortRef.current?.abort();
+      stopEnrichmentTasks();
     };
   }, []);
 
@@ -494,6 +605,9 @@ export function HybridPreviewPanel({
   }
 
   function toggleField(id: string) {
+    stopEnrichmentTasks();
+    setEnrichmentLocalStatus(null);
+    setEnrichmentError(null);
     onSessionChange((prev) => {
       const exists = prev.confirmed.includes(id);
       const nextConfirmed = exists
@@ -520,6 +634,9 @@ export function HybridPreviewPanel({
 
   function toggleAllFields() {
     if (!session.fields || !session.fields.length) return;
+    stopEnrichmentTasks();
+    setEnrichmentLocalStatus(null);
+    setEnrichmentError(null);
     onSessionChange((prev) => {
       if (!prev.fields || !prev.fields.length) return prev;
       if (prev.confirmed.length === prev.fields.length) {
@@ -603,7 +720,7 @@ export function HybridPreviewPanel({
         !fc ||
         fc.sourceVersion !== versionAtStart ||
         fc.saved !== false ||
-        fc.aiUsed !== false ||
+        typeof fc.aiUsed !== "boolean" ||
         !fc.flags ||
         Object.values(fc.flags).some((v) => v !== false)
       ) {
@@ -613,6 +730,10 @@ export function HybridPreviewPanel({
     }
     const nextSig = buildContextSignature(versionAtStart, confirmedSnapshot, nextOptional);
     setPendingOptional({});
+    if (opts.includeFullCandidate || opts.includePreview) {
+      setEnrichmentLocalStatus(null);
+      setEnrichmentError(null);
+    }
     onSessionChange((prev) => ({
       ...prev,
       appliedOptional: nextOptional,
@@ -707,17 +828,310 @@ export function HybridPreviewPanel({
     if (
       data.sourceVersion !== versionAtStart ||
       data.saved !== false ||
-      data.aiUsed !== false ||
+      typeof data.aiUsed !== "boolean" ||
       !data.flags ||
       Object.values(data.flags).some((v) => v !== false)
     ) {
       setErrorCode("preview_unavailable");
       return;
     }
+    setEnrichmentLocalStatus(null);
+    setEnrichmentError(null);
     onSessionChange((prev) => ({
       ...prev,
       fullCandidate: data as FullCandidateResponse,
     }));
+  }
+
+  function isValidFullCandidatePayload(fc: unknown, expectedVersion: number): fc is FullCandidateResponse {
+    if (!fc || typeof fc !== "object") return false;
+    const c = fc as Record<string, unknown>;
+    return (
+      c.sourceVersion === expectedVersion &&
+      c.saved === false &&
+      typeof c.aiUsed === "boolean" &&
+      Boolean(c.flags) &&
+      typeof c.flags === "object" &&
+      !Object.values(c.flags as Record<string, unknown>).some((v) => v !== false)
+    );
+  }
+
+  // P0-2: Strictly non-blocking decoupled AI enrichment (`enrichment_run`).
+  // Never sets `busy` or blocks Wizard navigation, deterministic 14-section reading, or Preparation!
+  async function runEnrichment() {
+    const fc = session.fullCandidate;
+    if (!fc || fc.sourceVersion !== sourceVersion || enrichmentRunActiveRef.current) return;
+    if (enrichmentPollTimerRef.current) {
+      clearTimeout(enrichmentPollTimerRef.current);
+      enrichmentPollTimerRef.current = null;
+    }
+    enrichmentRunActiveRef.current = true;
+    enrichmentCancellingRef.current = false;
+    setEnrichmentError(null);
+    setEnrichmentLocalStatus("running");
+
+    const versionAtStart = sourceVersion;
+    const ctxRev =
+      session.persistenceStatus === "server_persisted_candidate" ? session.contextRevision : 0;
+    const controller = new AbortController();
+    enrichmentAbortRef.current = controller;
+
+    try {
+      const response = await fetch("/api/wizard/partial-preview", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "enrichment_run",
+          sourceVersion: versionAtStart,
+          contextRevision: ctxRev,
+          confirmed: session.confirmed,
+          ...(Object.keys(session.appliedOptional).length > 0
+            ? { optionalAnswers: session.appliedOptional }
+            : {}),
+          ...(versionAtStart === 0 ? { locale: lang } : {}),
+        }),
+        signal: controller.signal,
+      });
+      const data = await response.json().catch(() => ({ error: "preview_unavailable" }));
+      if (controller.signal.aborted || versionRef.current !== versionAtStart || enrichmentCancellingRef.current) {
+        return;
+      }
+      if (!response.ok) {
+        setEnrichmentError(typeof data?.error === "string" ? data.error : "preview_unavailable");
+        setEnrichmentLocalStatus("fallback");
+        return;
+      }
+      if (data.status === "completed" && isValidFullCandidatePayload(data.fullCandidate, versionAtStart) && data.fullCandidate.aiUsed === true) {
+        setEnrichmentLocalStatus("completed");
+        onSessionChange((prev) => ({
+          ...prev,
+          fullCandidate: data.fullCandidate as FullCandidateResponse,
+        }));
+        return;
+      }
+      if (data.status === "running") {
+        setEnrichmentLocalStatus("running");
+        onSessionChange((prev) => {
+          if (!prev.fullCandidate || prev.fullCandidate.sourceVersion !== versionAtStart) return prev;
+          return {
+            ...prev,
+            fullCandidate: {
+              ...prev.fullCandidate,
+              enrichment: {
+                ...(prev.fullCandidate.enrichment ?? {
+                  status: "running",
+                  eligible: false,
+                  jobId: typeof data.jobId === "string" ? data.jobId : null,
+                  sourceVersion: versionAtStart,
+                  contextRevision: ctxRev,
+                }),
+                status: "running",
+                eligible: false,
+                jobId: typeof data.jobId === "string" ? data.jobId : prev.fullCandidate.enrichment?.jobId ?? null,
+              },
+            },
+          };
+        });
+        return;
+      }
+      const nextStatus = (
+        ["fallback", "failed_timeout", "cancelled", "superseded", "disabled"].includes(data.status)
+          ? data.status
+          : "fallback"
+      ) as EnrichmentStateDescriptor["status"];
+      setEnrichmentLocalStatus(nextStatus);
+      if (isValidFullCandidatePayload(data.fullCandidate, versionAtStart)) {
+        onSessionChange((prev) => ({
+          ...prev,
+          fullCandidate: data.fullCandidate as FullCandidateResponse,
+        }));
+      } else {
+        onSessionChange((prev) => {
+          if (!prev.fullCandidate || prev.fullCandidate.sourceVersion !== versionAtStart) return prev;
+          return {
+            ...prev,
+            fullCandidate: {
+              ...prev.fullCandidate,
+              enrichment: {
+                ...(prev.fullCandidate.enrichment ?? {
+                  status: nextStatus,
+                  eligible: false,
+                  jobId: typeof data.jobId === "string" ? data.jobId : null,
+                  sourceVersion: versionAtStart,
+                  contextRevision: ctxRev,
+                }),
+                status: nextStatus,
+                eligible: false,
+                fallbackReason: typeof data.fallbackReason === "string" ? data.fallbackReason : undefined,
+              },
+            },
+          };
+        });
+      }
+    } catch (err) {
+      if ((err as { name?: string })?.name === "AbortError" || enrichmentCancellingRef.current) return;
+      setEnrichmentError("preview_unavailable");
+      setEnrichmentLocalStatus("fallback");
+    } finally {
+      if (enrichmentAbortRef.current === controller) {
+        enrichmentAbortRef.current = null;
+        enrichmentRunActiveRef.current = false;
+      }
+    }
+  }
+
+  // P0-2: Non-blocking reload & concurrent-tab recovery via `enrichment_status` polling.
+  // Runs ONLY when a server job is already `running` and this tab does not hold the active `enrichment_run` fetch.
+  const serverEnrichmentStatus =
+    session.fullCandidate && session.fullCandidate.sourceVersion === sourceVersion
+      ? session.fullCandidate.enrichment?.status ?? null
+      : null;
+
+  useEffect(() => {
+    if (
+      serverEnrichmentStatus !== "running" ||
+      enrichmentRunActiveRef.current ||
+      enrichmentCancellingRef.current ||
+      !session.fullCandidate ||
+      session.fullCandidate.sourceVersion !== sourceVersion
+    ) {
+      return;
+    }
+
+    let cancelled = false;
+    const versionAtStart = sourceVersion;
+    const ctxRev =
+      session.persistenceStatus === "server_persisted_candidate" ? session.contextRevision : 0;
+    const confirmedSnap = [...session.confirmed];
+    const optionalSnap = { ...session.appliedOptional };
+
+    async function pollOnce() {
+      if (cancelled || versionRef.current !== versionAtStart || enrichmentCancellingRef.current) return;
+      try {
+        const response = await fetch("/api/wizard/partial-preview", {
+          method: "POST",
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "enrichment_status",
+            sourceVersion: versionAtStart,
+            contextRevision: ctxRev,
+            confirmed: confirmedSnap,
+            ...(Object.keys(optionalSnap).length > 0 ? { optionalAnswers: optionalSnap } : {}),
+            ...(versionAtStart === 0 ? { locale: lang } : {}),
+          }),
+        });
+        const data = await response.json().catch(() => null);
+        if (cancelled || versionRef.current !== versionAtStart || enrichmentCancellingRef.current || !response.ok || !data) {
+          return;
+        }
+        if (
+          data.status === "completed" &&
+          isValidFullCandidatePayload(data.fullCandidate, versionAtStart) &&
+          data.fullCandidate.aiUsed === true
+        ) {
+          setEnrichmentLocalStatus("completed");
+          onSessionChange((prev) => ({
+            ...prev,
+            fullCandidate: data.fullCandidate as FullCandidateResponse,
+          }));
+          return;
+        }
+        if (data.status === "running") {
+          enrichmentPollTimerRef.current = setTimeout(() => void pollOnce(), 2500);
+          return;
+        }
+        const terminal = (
+          ["fallback", "failed_timeout", "cancelled", "superseded", "disabled"].includes(data.status)
+            ? data.status
+            : "fallback"
+        ) as EnrichmentStateDescriptor["status"];
+        setEnrichmentLocalStatus(terminal);
+        onSessionChange((prev) => {
+          if (!prev.fullCandidate || prev.fullCandidate.sourceVersion !== versionAtStart) return prev;
+          return {
+            ...prev,
+            fullCandidate: {
+              ...prev.fullCandidate,
+              enrichment: {
+                ...(prev.fullCandidate.enrichment ?? {
+                  status: terminal,
+                  eligible: false,
+                  jobId: typeof data.jobId === "string" ? data.jobId : null,
+                  sourceVersion: versionAtStart,
+                  contextRevision: ctxRev,
+                }),
+                status: terminal,
+                eligible: false,
+                fallbackReason: typeof data.fallbackReason === "string" ? data.fallbackReason : undefined,
+              },
+            },
+          };
+        });
+      } catch {
+        if (!cancelled && versionRef.current === versionAtStart && !enrichmentCancellingRef.current) {
+          enrichmentPollTimerRef.current = setTimeout(() => void pollOnce(), 3000);
+        }
+      }
+    }
+
+    enrichmentPollTimerRef.current = setTimeout(() => void pollOnce(), 2000);
+    return () => {
+      cancelled = true;
+      if (enrichmentPollTimerRef.current) {
+        clearTimeout(enrichmentPollTimerRef.current);
+        enrichmentPollTimerRef.current = null;
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [serverEnrichmentStatus, sourceVersion, session.contextRevision]);
+
+  // P0-2: Non-blocking logical cancellation (`enrichment_cancel`).
+  async function cancelEnrichment() {
+    const jobId =
+      session.fullCandidate && session.fullCandidate.sourceVersion === sourceVersion
+        ? session.fullCandidate.enrichment?.jobId ?? null
+        : null;
+    enrichmentCancellingRef.current = true;
+    stopEnrichmentTasks();
+    setEnrichmentLocalStatus("cancelled");
+    setEnrichmentError(null);
+    onSessionChange((prev) => {
+      if (!prev.fullCandidate || prev.fullCandidate.sourceVersion !== sourceVersion) return prev;
+      return {
+        ...prev,
+        fullCandidate: {
+          ...prev.fullCandidate,
+          enrichment: {
+            ...(prev.fullCandidate.enrichment ?? {
+              status: "cancelled",
+              eligible: false,
+              jobId,
+              sourceVersion,
+              contextRevision: prev.contextRevision,
+            }),
+            status: "cancelled",
+            eligible: false,
+            fallbackReason: "cancelled_by_user",
+          },
+        },
+      };
+    });
+    if (!jobId) return;
+    try {
+      await fetch("/api/wizard/partial-preview", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "enrichment_cancel", jobId }),
+      });
+    } catch {
+      // Logical cancel already applied in UI; server job lease/fencing prevents stale commits.
+    }
   }
 
   async function handleApplyOptional() {
@@ -728,6 +1142,171 @@ export function HybridPreviewPanel({
   async function handleResetOptional() {
     setPendingOptional({});
     await runPreview({});
+  }
+
+  async function runPreparationDraft(
+    nextSelectedKeys: string[] = selectedOppKeys,
+    nextDeferred: string[] = deferredModules
+  ) {
+    if (session.loadedVersion !== sourceVersion) {
+      setPrepError("session_conflict");
+      return;
+    }
+    setPrepOpen(true);
+    setPrepError(null);
+    const versionAtStart = sourceVersion;
+    const validPlan = requestedPlan === "growth" || requestedPlan === "scale" ? requestedPlan : "";
+    const selectionRev =
+      session.persistenceStatus === "server_persisted_candidate" ? session.contextRevision : 0;
+    const payload: Record<string, unknown> = {
+      action: "prepare_draft",
+      sourceVersion: versionAtStart,
+      selectionRevision: selectionRev,
+      confirmed: session.confirmed,
+      ...(Object.keys(session.appliedOptional).length > 0
+        ? { optionalAnswers: session.appliedOptional }
+        : {}),
+      selectedKeys: nextSelectedKeys,
+      requestedPlan: validPlan,
+      requiredChannels: strategySummary?.requiredChannels ?? [],
+      deferredModules: nextDeferred,
+      sharedSocialIdentity: strategySummary?.sharedSocialIdentity === true,
+      ...(versionAtStart === 0 ? { locale: lang } : {}),
+    };
+    const data = await requestEndpoint(payload, versionAtStart);
+    if (!data) {
+      setPrepDraft(null);
+      setPrepError("preview_unavailable");
+      return;
+    }
+    if (
+      data.sourceVersion !== versionAtStart ||
+      data.saved !== false ||
+      data.executionAllowed !== false ||
+      data.activationAllowed !== false ||
+      data.trialStarted !== false ||
+      data.aiUsed !== false
+    ) {
+      setPrepDraft(null);
+      setPrepError("preview_unavailable");
+      return;
+    }
+    setPrepDraft(data as PreparationDraftResponse);
+    if (data.prioritiesPersistenceStatus === "server_persisted_candidate" || data.persistedPriorities) {
+      onSessionChange((prev) => ({
+        ...prev,
+        prioritiesPersistenceStatus:
+          data.prioritiesPersistenceStatus === "server_persisted_candidate"
+            ? "server_persisted_candidate"
+            : prev.prioritiesPersistenceStatus,
+        persistedPriorities: (data.persistedPriorities as PersistedPreparationPriorities | undefined) ?? prev.persistedPriorities,
+        priorityRevision:
+          data.persistedPriorities && Number.isSafeInteger(data.persistedPriorities.priorityRevision)
+            ? (data.persistedPriorities.priorityRevision as number)
+            : prev.priorityRevision,
+      }));
+    }
+    setTimeout(() => {
+      document.getElementById("growth-commercial-preparation")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+  }
+
+  // P0-5: Persist customer-selected commercial priorities to verified session (reuses existing admission DB architecture).
+  async function savePreparationPriorities(
+    nextSelectedKeys: string[] = selectedOppKeys,
+    nextDeferred: string[] = deferredModules
+  ) {
+    if (session.loadedVersion !== sourceVersion) {
+      setPrepError("session_conflict");
+      return;
+    }
+    setSavingPriorities(true);
+    setPrepError(null);
+    const versionAtStart = sourceVersion;
+    const validPlan = requestedPlan === "growth" || requestedPlan === "scale" ? requestedPlan : "";
+    const selectionRev =
+      session.persistenceStatus === "server_persisted_candidate" ? session.contextRevision : 0;
+    try {
+      const data = await requestEndpoint(
+        {
+          action: "save_preparation_priorities",
+          sourceVersion: versionAtStart,
+          selectionRevision: selectionRev,
+          expectedPriorityRevision: session.priorityRevision,
+          confirmed: session.confirmed,
+          ...(Object.keys(session.appliedOptional).length > 0
+            ? { optionalAnswers: session.appliedOptional }
+            : {}),
+          selectedKeys: nextSelectedKeys,
+          requestedPlan: validPlan,
+          requiredChannels: strategySummary?.requiredChannels ?? [],
+          deferredModules: nextDeferred,
+          sharedSocialIdentity: strategySummary?.sharedSocialIdentity === true,
+          ...(versionAtStart === 0 ? { locale: lang } : {}),
+        },
+        versionAtStart
+      );
+      if (!data) {
+        setPrepError("preview_unavailable");
+        return;
+      }
+      if (
+        data.saved !== true ||
+        data.sourceVersion !== versionAtStart ||
+        data.executionAllowed !== false ||
+        data.activationAllowed !== false ||
+        data.trialStarted !== false ||
+        data.ghlProvisioned !== false ||
+        data.aiUsed !== false ||
+        !Number.isSafeInteger(data.priorityRevision) ||
+        data.priorityRevision < 1
+      ) {
+        setPrepError("preview_unavailable");
+        return;
+      }
+      setPrepDraft(data as PreparationDraftResponse);
+      setPrioritiesDirty(false);
+      onSessionChange((prev) => ({
+        ...prev,
+        prioritiesPersistenceStatus: "server_persisted_candidate",
+        priorityRevision: data.priorityRevision as number,
+        persistedPriorities: (data.persistedPriorities as PersistedPreparationPriorities | undefined) ?? {
+          found: true,
+          sourceVersion: versionAtStart,
+          contextRevision: selectionRev,
+          priorityRevision: data.priorityRevision as number,
+          selectedKeys: nextSelectedKeys,
+          deferredModules: nextDeferred,
+          capabilityIds: Array.isArray(data.capabilityChecks)
+            ? (data.capabilityChecks as Array<{ id: string }>).map((c) => c.id)
+            : [],
+          requestedPlan: validPlan,
+          stale: false,
+          executionAllowed: false,
+          ghlProvisioned: false,
+        },
+      }));
+    } finally {
+      setSavingPriorities(false);
+    }
+  }
+
+  function handleTogglePrepOpp(key: string) {
+    setPrioritiesDirty(true);
+    setSelectedOppKeys((prev) => {
+      if (prev.includes(key)) return prev.filter((k) => k !== key);
+      if (prev.length >= 3) return prev;
+      return [...prev, key];
+    });
+  }
+
+  function handleToggleDeferModule(moduleId: string) {
+    setPrioritiesDirty(true);
+    const nextDeferred = deferredModules.includes(moduleId)
+      ? deferredModules.filter((id) => id !== moduleId)
+      : [...deferredModules, moduleId];
+    setDeferredModules(nextDeferred);
+    void runPreparationDraft(selectedOppKeys, nextDeferred);
   }
 
   function renderError(code: string) {
@@ -821,6 +1400,29 @@ export function HybridPreviewPanel({
     session.fullCandidate && session.fullCandidate.sourceVersion === sourceVersion
       ? session.fullCandidate
       : null;
+  const effectiveEnrichmentStatus: EnrichmentStateDescriptor["status"] | null =
+    currentFull?.aiUsed === true
+      ? "completed"
+      : enrichmentLocalStatus ?? currentFull?.enrichment?.status ?? null;
+  const currentCtxRevForPrep =
+    session.persistenceStatus === "server_persisted_candidate" ? session.contextRevision : 0;
+  const savedPP = session.persistedPriorities;
+  const prioritiesSavedCurrent = Boolean(
+    savedPP &&
+      savedPP.priorityRevision > 0 &&
+      !savedPP.stale &&
+      savedPP.sourceVersion === sourceVersion &&
+      savedPP.contextRevision === currentCtxRevForPrep &&
+      JSON.stringify([...savedPP.selectedKeys].sort()) === JSON.stringify([...selectedOppKeys].sort()) &&
+      JSON.stringify([...savedPP.deferredModules].sort()) === JSON.stringify([...deferredModules].sort())
+  );
+  const prioritiesStale = Boolean(
+    savedPP &&
+      savedPP.priorityRevision > 0 &&
+      (savedPP.stale ||
+        savedPP.sourceVersion !== sourceVersion ||
+        savedPP.contextRevision !== currentCtxRevForPrep)
+  );
 
   return (
     <aside
@@ -1323,6 +1925,17 @@ export function HybridPreviewPanel({
                   </div>
                 ) : null}
 
+                <div className="growth-hybrid-actions-row">
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => void runPreparationDraft(selectedOppKeys, deferredModules)}
+                    className="growth-hybrid-btn-secondary"
+                  >
+                    {t("Preparar mi cuenta (borrador sin activación)", "Prepare my account (inactive draft)")}
+                  </button>
+                </div>
+
                 <div className="growth-hybrid-safety-footer">
                   <p>{currentPreview.notice}</p>
                   <p>
@@ -1342,53 +1955,158 @@ export function HybridPreviewPanel({
             ) : null}
 
             {currentFull ? (
-              <div className="growth-hybrid-full-candidate" aria-live="polite">
+              <div className="growth-hybrid-full-candidate" aria-live="polite" data-full-status={currentFull.status}>
                 <div className="growth-hybrid-scope-banner" role="status">
                   <p>
                     <strong>
-                      {t(
-                        `Salida determinista local de ${currentFull.sectionCount} secciones (sin IA pagada · contrato candidato no congelado).`,
-                        `Local deterministic ${currentFull.sectionCount}-section output (no paid AI · candidate contract not frozen).`
-                      )}
+                      {currentFull.aiUsed
+                        ? t(
+                            `Diagnóstico asistido por IA validado (${currentFull.sectionCount} secciones · guardrails aprobados · contrato candidato no congelado).`,
+                            `Validated AI-assisted diagnostic (${currentFull.sectionCount} sections · guardrails passed · candidate contract not frozen).`
+                          )
+                        : t(
+                            `Salida determinista local de ${currentFull.sectionCount} secciones (sin IA pagada · contrato candidato no congelado).`,
+                            `Local deterministic ${currentFull.sectionCount}-section output (no paid AI · candidate contract not frozen).`
+                          )}
                     </strong>{" "}
                     {currentFull.rendererDeltaNotice}
                   </p>
                 </div>
 
-                {currentFull.status === "full_candidate_deterministic" ? (
-                  <>
-                    <div className="growth-hybrid-section">
-                      <h3 className="growth-hybrid-h3">
-                        {t(
-                          `Las ${currentFull.sectionCount} secciones del diagnóstico determinista (propuesta inactiva)`,
-                          `All ${currentFull.sectionCount} deterministic diagnostic sections (inactive proposal)`
-                        )}
-                      </h3>
-                      <ol className="growth-hybrid-sec-list">
-                        {currentFull.sections.map((sec) => (
-                          <li key={sec.id} className="growth-hybrid-sec-item">
-                            <div className="growth-hybrid-opp-head">
-                              <h4 className="growth-hybrid-h4">
-                                {String(sec.index).padStart(2, "0")}. {sec.title}
-                              </h4>
-                              <span className="growth-hybrid-pill-neutral">
-                                {sec.recommendationWithheld
-                                  ? t("Retenida sin relleno", "Withheld without filler")
-                                  : sec.provenanceLabel || sec.evidenceOutcome}
-                              </span>
-                            </div>
-                            {sec.summary ? <p className="growth-hybrid-opp-example">{sec.summary}</p> : null}
-                            {sec.highlights.length > 0 ? (
-                              <ul className="growth-hybrid-highlights">
-                                {sec.highlights.map((h, i) => (
-                                  <li key={`${sec.id}-h-${i}`}>{h}</li>
-                                ))}
-                              </ul>
-                            ) : null}
-                          </li>
-                        ))}
-                      </ol>
+                {/* P0-2: Non-blocking decoupled AI enrichment strip (hidden when commercial AI is OFF by default) */}
+                {effectiveEnrichmentStatus && effectiveEnrichmentStatus !== "disabled" ? (
+                  <div
+                    role="status"
+                    data-ai-enrichment-bar="true"
+                    data-enrichment-status={effectiveEnrichmentStatus}
+                    style={{
+                      marginBottom: 12,
+                      padding: "10px 14px",
+                      borderRadius: 10,
+                      border:
+                        effectiveEnrichmentStatus === "completed"
+                          ? "1px solid #B2E6CE"
+                          : effectiveEnrichmentStatus === "running"
+                            ? "1px solid #D4C8FF"
+                            : "1px solid #E2E7F0",
+                      background:
+                        effectiveEnrichmentStatus === "completed"
+                          ? "#EAF8F1"
+                          : effectiveEnrichmentStatus === "running"
+                            ? "#F6F4FF"
+                            : "#FAFBFD",
+                      display: "flex",
+                      flexWrap: "wrap",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: 10,
+                      fontSize: 13,
+                      color: "#0B0D12",
+                    }}
+                  >
+                    <span>
+                      {effectiveEnrichmentStatus === "available"
+                        ? t(
+                            "Enriquecimiento IA opcional disponible: ya puedes leer tu diagnóstico completo o preparar tu cuenta mientras la IA redacta la versión asistida (35–65 s habituales).",
+                            "Optional AI enrichment available: you can read your full diagnostic or prepare your account while AI drafts the assisted version (typically 35–65s)."
+                          )
+                        : effectiveEnrichmentStatus === "running"
+                          ? t(
+                              "Enriqueciendo diagnóstico con IA en segundo plano (35–65 s habituales). Puedes navegar el Wizard, revisar las 14 secciones o preparar tu cuenta sin esperar.",
+                              "Enriching diagnostic with AI in the background (typically 35–65s). You can navigate the Wizard, read all 14 sections, or prepare your account without waiting."
+                            )
+                          : effectiveEnrichmentStatus === "completed"
+                            ? t(
+                                "Enriquecimiento IA completado y validado con guardrails. Se actualizaron las 14 secciones sin activar servicios.",
+                                "AI enrichment completed and validated by guardrails. All 14 sections updated without activating services."
+                              )
+                            : effectiveEnrichmentStatus === "failed_timeout"
+                              ? t(
+                                  "El enriquecimiento IA superó el tiempo límite; conservas el diagnóstico determinista completo de 14 secciones sin reintentos pagados automáticos.",
+                                  "AI enrichment exceeded the time limit; your complete 14-section deterministic diagnostic remains active with zero automatic paid retries."
+                                )
+                              : effectiveEnrichmentStatus === "cancelled"
+                                ? t(
+                                    "Enriquecimiento IA cancelado; conservas el diagnóstico determinista completo de 14 secciones.",
+                                    "AI enrichment cancelled; your complete 14-section deterministic diagnostic remains intact."
+                                  )
+                                : effectiveEnrichmentStatus === "superseded"
+                                  ? t(
+                                      "Tus respuestas o confirmaciones cambiaron mientras corría la IA; descartamos la salida obsoleta y conservas el diagnóstico determinista vigente.",
+                                      "Your answers or confirmations changed while AI was running; we discarded the stale output and kept your current deterministic diagnostic."
+                                    )
+                                  : t(
+                                      `Respaldo determinista activo: no se aplicó el enriquecimiento IA${enrichmentError ? ` (${enrichmentError})` : ""}. Conservas el diagnóstico completo de 14 secciones.`,
+                                      `Deterministic fallback active: AI enrichment was not applied${enrichmentError ? ` (${enrichmentError})` : ""}. Your complete 14-section diagnostic remains active.`
+                                    )}
+                    </span>
+                    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                      {effectiveEnrichmentStatus === "available" ? (
+                        <button
+                          type="button"
+                          data-enrichment-run="true"
+                          onClick={() => void runEnrichment()}
+                          className="growth-hybrid-btn-primary"
+                        >
+                          {t("Enriquecer diagnóstico con IA", "Enrich diagnostic with AI")}
+                        </button>
+                      ) : null}
+                      {effectiveEnrichmentStatus === "running" ? (
+                        <button
+                          type="button"
+                          data-enrichment-cancel="true"
+                          onClick={() => void cancelEnrichment()}
+                          className="growth-hybrid-btn-secondary"
+                        >
+                          {t("Cancelar enriquecimiento IA", "Cancel AI enrichment")}
+                        </button>
+                      ) : null}
                     </div>
+                  </div>
+                ) : null}
+
+                {currentFull.status === "full_candidate_deterministic" ||
+                currentFull.status === "full_candidate_ai_assisted" ? (
+                  <>
+                    {currentFull.v041 ? (
+                      <DiagnosticoVivoV041
+                        model={currentFull.v041}
+                        onOpenPreparation={() => void runPreparationDraft(selectedOppKeys, deferredModules)}
+                      />
+                    ) : (
+                      <div className="growth-hybrid-section">
+                        <h3 className="growth-hybrid-h3">
+                          {t(
+                            `Las ${currentFull.sectionCount} secciones del diagnóstico determinista (propuesta inactiva)`,
+                            `All ${currentFull.sectionCount} deterministic diagnostic sections (inactive proposal)`
+                          )}
+                        </h3>
+                        <ol className="growth-hybrid-sec-list">
+                          {currentFull.sections.map((sec) => (
+                            <li key={sec.id} className="growth-hybrid-sec-item">
+                              <div className="growth-hybrid-opp-head">
+                                <h4 className="growth-hybrid-h4">
+                                  {String(sec.index).padStart(2, "0")}. {sec.title}
+                                </h4>
+                                <span className="growth-hybrid-pill-neutral">
+                                  {sec.recommendationWithheld
+                                    ? t("Retenida sin relleno", "Withheld without filler")
+                                    : sec.provenanceLabel || sec.evidenceOutcome}
+                                </span>
+                              </div>
+                              {sec.summary ? <p className="growth-hybrid-opp-example">{sec.summary}</p> : null}
+                              {sec.highlights.length > 0 ? (
+                                <ul className="growth-hybrid-highlights">
+                                  {sec.highlights.map((h, i) => (
+                                    <li key={`${sec.id}-h-${i}`}>{h}</li>
+                                  ))}
+                                </ul>
+                              ) : null}
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    )}
 
                     {currentFull.preTrialGates.length > 0 ? (
                       <div className="growth-hybrid-section">
@@ -1411,6 +2129,14 @@ export function HybridPreviewPanel({
                     <div className="growth-hybrid-actions-row">
                       <button
                         type="button"
+                        disabled={busy}
+                        onClick={() => void runPreparationDraft(selectedOppKeys, deferredModules)}
+                        className="growth-hybrid-btn-primary"
+                      >
+                        {t("Preparar mi cuenta (borrador sin activación)", "Prepare my account (inactive draft)")}
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => setShowMarkdown((v) => !v)}
                         className="growth-hybrid-btn-secondary"
                       >
@@ -1430,13 +2156,43 @@ export function HybridPreviewPanel({
                 <div className="growth-hybrid-safety-footer">
                   <p>{currentFull.notice}</p>
                   <p>
-                    {t(
-                      "Estado operativo verificado: preparación operativa no iniciada · listo funcional = no · trial iniciado = no · automatizaciones activas = no · IA pagada = no.",
-                      "Verified operational state: operational preparation not started · functional ready = no · trial started = no · automations active = no · paid AI = no."
-                    )}
+                    {currentFull.aiUsed
+                      ? t(
+                          "Estado operativo verificado: preparación operativa no iniciada · listo funcional = no · trial iniciado = no · automatizaciones activas = no · enriquecimiento IA validado = sí.",
+                          "Verified operational state: operational preparation not started · functional ready = no · trial started = no · automations active = no · validated AI enrichment = yes."
+                        )
+                      : t(
+                          "Estado operativo verificado: preparación operativa no iniciada · listo funcional = no · trial iniciado = no · automatizaciones activas = no · IA pagada = no.",
+                          "Verified operational state: operational preparation not started · functional ready = no · trial started = no · automations active = no · paid AI = no."
+                        )}
                   </p>
                 </div>
               </div>
+            ) : null}
+
+            {prepOpen ? (
+              <CommercialPreparationPanel
+                lang={lang}
+                draft={prepDraft && prepDraft.sourceVersion === sourceVersion ? prepDraft : null}
+                busy={busy}
+                errorCode={prepError}
+                selectedKeys={selectedOppKeys}
+                deferredModules={deferredModules}
+                strategyReviewed={strategySummary?.reviewed === true}
+                strategyRevision={strategySummary?.revision ?? 0}
+                prioritiesPersistenceEnabled={
+                  session.prioritiesPersistenceStatus === "server_persisted_candidate"
+                }
+                priorityRevision={session.priorityRevision}
+                prioritiesSaved={prioritiesSavedCurrent}
+                prioritiesStale={prioritiesStale}
+                savingPriorities={savingPriorities}
+                onToggleOpportunity={handleTogglePrepOpp}
+                onToggleDeferModule={handleToggleDeferModule}
+                onRefreshDraft={(keys, deferred) => void runPreparationDraft(keys, deferred)}
+                onSavePriorities={(keys, deferred) => void savePreparationPriorities(keys, deferred)}
+                onClose={() => setPrepOpen(false)}
+              />
             ) : null}
 
             {earlyExitOpen ? (

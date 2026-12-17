@@ -1,0 +1,1158 @@
+{
+  "schemaVersion": "growth-archetype-proposals/0.1",
+  "status": "candidate_not_integrated",
+  "source": "Matriz de certificación 20261206 + snapshot reference layer 1.1.0 + S3 local patch",
+  "archetypes": {
+    "snapref-field-preventive-service-b2b": [
+      "commercial_coffee_equipment_service"
+    ],
+    "snapref-automotive-retail-and-fleet": [
+      "automotive_dealership"
+    ],
+    "snapref-credit-brokerage-b2b": [
+      "b2b_credit_brokerage"
+    ],
+    "snapref-b2b-consulting-firm": [
+      "b2b_advisory_consulting_firm",
+      "independent_commercial_consulting"
+    ],
+    "snapref-clinic-healthcare-dual": [
+      "preventive_and_occupational_clinic",
+      "dentistry_implants_rehab"
+    ],
+    "snapref-ecommerce-lifecycle": [
+      "ecommerce_consumable_repeat",
+      "ecommerce_high_ticket_durable"
+    ],
+    "snapref-b2b-industrial-rfq": [
+      "industrial_corrugated_packaging"
+    ],
+    "snapref-education-dual-track": [
+      "language_education_hybrid"
+    ],
+    "snapref-uncataloged-lean-core": [
+      "uncataloged_archetype"
+    ]
+  },
+  "capabilities": {
+    "V11-F010": {
+      "id": "V11-F010",
+      "name": "Constructor visual y páginas de captación",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F015": {
+      "id": "V11-F015",
+      "name": "Formularios multipaso y encuestas de calificación",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F016": {
+      "id": "V11-F016",
+      "name": "Campos personalizados, lógica condicional y envío al CRM",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F021": {
+      "id": "V11-F021",
+      "name": "Captura de contacto y asignación automática a asesor",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F022": {
+      "id": "V11-F022",
+      "name": "Perfiles de contacto, etiquetas y listas inteligentes",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F024": {
+      "id": "V11-F024",
+      "name": "Empresas y cuentas B2B vinculadas a contactos",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F030": {
+      "id": "V11-F030",
+      "name": "Embudos comerciales con etapas y valor monetario",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F032": {
+      "id": "V11-F032",
+      "name": "Múltiples pipelines por línea de negocio o sucursal",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F033": {
+      "id": "V11-F033",
+      "name": "Disponibilidad, reservas online y agenda de equipo",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F034": {
+      "id": "V11-F034",
+      "name": "Confirmaciones, reprogramación y cobros compatibles",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F039": {
+      "id": "V11-F039",
+      "name": "Bloqueo por conflictos, privacidad de eventos externos y alertas de desconexión",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F042": {
+      "id": "V11-F042",
+      "name": "Generación automática de enlaces Zoom para citas",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F044": {
+      "id": "V11-F044",
+      "name": "Catálogo de servicios, duración, personal y salas",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F046": {
+      "id": "V11-F046",
+      "name": "Plantillas, cotizaciones PDF y datos desde el CRM",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F057": {
+      "id": "V11-F057",
+      "name": "Tareas CRM con responsables y fechas límite",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F058": {
+      "id": "V11-F058",
+      "name": "Notas internas, menciones y colaboración en ficha",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F060": {
+      "id": "V11-F060",
+      "name": "Web chat, correo electrónico y SMS en bandeja*",
+      "growth": "✓ *",
+      "scale": "✓ *",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F062": {
+      "id": "V11-F062",
+      "name": "Historial unificado y asignación de conversaciones",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F064": {
+      "id": "V11-F064",
+      "name": "Editor visual de email con bloques y edición de texto en línea",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F065": {
+      "id": "V11-F065",
+      "name": "Campos dinámicos, personalización y valores alternativos (fallbacks)",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F070": {
+      "id": "V11-F070",
+      "name": "Programación de campañas*",
+      "growth": "✓ *",
+      "scale": "✓ *",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F073": {
+      "id": "V11-F073",
+      "name": "Centro de preferencias de suscripción y baja por categoría",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F088": {
+      "id": "V11-F088",
+      "name": "Solicitudes de reseña y monitoreo de opiniones",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F098": {
+      "id": "V11-F098",
+      "name": "Disparadores por eventos, condiciones y esperas",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F099": {
+      "id": "V11-F099",
+      "name": "Seguimientos, notificaciones y actualización CRM",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F100": {
+      "id": "V11-F100",
+      "name": "Disparadores por fechas clave (cumpleaños, renovaciones, vencimientos)",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F105": {
+      "id": "V11-F105",
+      "name": "Respuestas automáticas con base de conocimiento*",
+      "growth": "✓ *",
+      "scale": "✓ *",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F106": {
+      "id": "V11-F106",
+      "name": "Calificación, agendamiento y escalamiento a humano*",
+      "growth": "✓ *",
+      "scale": "✓ *",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F107": {
+      "id": "V11-F107",
+      "name": "Enrutamiento inteligente por intención y contexto*",
+      "growth": "✓ *",
+      "scale": "✓ *",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F124": {
+      "id": "V11-F124",
+      "name": "Creación de cursos, lecciones y accesos de pago",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F125": {
+      "id": "V11-F125",
+      "name": "Contenido para alumnos y seguimiento de avance",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F126": {
+      "id": "V11-F126",
+      "name": "Liberación progresiva (drip) y niveles de membresía",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F129": {
+      "id": "V11-F129",
+      "name": "Páginas de registro, modalidad y recordatorios",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F130": {
+      "id": "V11-F130",
+      "name": "Seguimiento de asistentes, registro CRM y venta",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F133": {
+      "id": "V11-F133",
+      "name": "Acceso centralizado a documentos, facturas y cursos",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F140": {
+      "id": "V11-F140",
+      "name": "Control de existencias, imágenes y gestión de catálogo*",
+      "growth": "— Complemento · por validar*",
+      "scale": "Por validar*",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F141": {
+      "id": "V11-F141",
+      "name": "Carrito de compras, checkout y pagos en línea*",
+      "growth": "— Complemento · por validar*",
+      "scale": "Por validar*",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F142": {
+      "id": "V11-F142",
+      "name": "Gestión de pedidos, estados y experiencia poscompra*",
+      "growth": "— Complemento · por validar*",
+      "scale": "Por validar*",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F146": {
+      "id": "V11-F146",
+      "name": "Sincronización de contactos, pedidos, transacciones e historial con tiendas externas*",
+      "growth": "— Complemento · por validar*",
+      "scale": "Por validar*",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F147": {
+      "id": "V11-F147",
+      "name": "Recuperación automática de carritos abandonados*",
+      "growth": "— Complemento · por validar*",
+      "scale": "Por validar*",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F149": {
+      "id": "V11-F149",
+      "name": "Ofertas complementarias (upsells) en carrito y checkout*",
+      "growth": "— Complemento · por validar*",
+      "scale": "Por validar*",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F150": {
+      "id": "V11-F150",
+      "name": "Tableros nativos de ventas, embudos y actividad",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F152": {
+      "id": "V11-F152",
+      "name": "Métricas por asesor, embudo y velocidad de respuesta",
+      "growth": "✓",
+      "scale": "✓",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F182": {
+      "id": "V11-F182",
+      "name": "Órdenes de trabajo, presupuestos y asignación técnica*",
+      "growth": "Opcional*",
+      "scale": "Elegible*",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F183": {
+      "id": "V11-F183",
+      "name": "Visitas, rutas compatibles, checklists y tiempos*",
+      "growth": "Opcional*",
+      "scale": "Elegible*",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F184": {
+      "id": "V11-F184",
+      "name": "Facturación interna y cobro al terminar servicio*",
+      "growth": "Opcional*",
+      "scale": "Elegible*",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    },
+    "V11-F197": {
+      "id": "V11-F197",
+      "name": "Prospección premium (auditorías y enriquecimiento externo)*",
+      "growth": "Opcional*",
+      "scale": "Opcional*",
+      "certification": [
+        "not_run",
+        "not_run",
+        "not_run",
+        "not_run"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "ref": "snapref-credit-brokerage-b2b",
+      "key": "qualification",
+      "title": {
+        "es": "Calificación de solicitudes",
+        "en": "Application qualification"
+      },
+      "action": {
+        "es": "Landing de crédito empresarial y formulario de criterios básicos; asignar asesor.",
+        "en": "Business financing landing and basic qualification form; assign an advisor."
+      },
+      "dependency": {
+        "es": "Criterios de financieras verificados; sin datos financieros sensibles en formularios generales.",
+        "en": "Verified lender criteria; no sensitive financial data in general forms."
+      },
+      "kpi": {
+        "es": "Solicitudes calificadas / recibidas",
+        "en": "Qualified / received applications"
+      },
+      "ids": [
+        "V11-F010",
+        "V11-F015",
+        "V11-F016",
+        "V11-F021",
+        "V11-F024",
+        "V11-F030"
+      ],
+      "profile": "any",
+      "demand": true,
+      "condition": null
+    },
+    {
+      "ref": "snapref-credit-brokerage-b2b",
+      "key": "followup",
+      "title": {
+        "es": "Seguimiento de expediente",
+        "en": "Application follow-up"
+      },
+      "action": {
+        "es": "Etapas, responsables y próxima acción; enlace al expediente seguro externo.",
+        "en": "Stages, owners and next action; link to secure external file."
+      },
+      "dependency": {
+        "es": "Autorización de contacto; no prometer aprobación ni almacenar documentos sensibles en CRM genérico.",
+        "en": "Contact permission; no approval promise or sensitive documents in general CRM."
+      },
+      "kpi": {
+        "es": "Expedientes con próxima acción / abiertos",
+        "en": "Applications with next action / open"
+      },
+      "ids": [
+        "V11-F030",
+        "V11-F057",
+        "V11-F058",
+        "V11-F098",
+        "V11-F099",
+        "V11-F152"
+      ],
+      "profile": "any",
+      "demand": false,
+      "condition": null
+    },
+    {
+      "ref": "snapref-credit-brokerage-b2b",
+      "key": "renewal",
+      "title": {
+        "es": "Renovaciones de cartera",
+        "en": "Portfolio renewal"
+      },
+      "action": {
+        "es": "Crear recordatorio de revisión y contacto humano cuando corresponda.",
+        "en": "Schedule review reminder and human contact when appropriate."
+      },
+      "dependency": {
+        "es": "Vencimiento y elegibilidad confirmados; no aprobación automática.",
+        "en": "Verified maturity and eligibility; no automatic approval."
+      },
+      "kpi": {
+        "es": "Clientes elegibles revisados / elegibles",
+        "en": "Eligible clients reviewed / eligible"
+      },
+      "ids": [
+        "V11-F022",
+        "V11-F057",
+        "V11-F100",
+        "V11-F064",
+        "V11-F073"
+      ],
+      "profile": "any",
+      "demand": false,
+      "condition": null
+    },
+    {
+      "ref": "snapref-b2b-consulting-firm",
+      "key": "discovery",
+      "title": {
+        "es": "Citas de descubrimiento",
+        "en": "Discovery bookings"
+      },
+      "action": {
+        "es": "Landing con casos autorizados, filtro de encaje y agenda de consultor.",
+        "en": "Landing with permissioned case studies, fit filter and consultant calendar."
+      },
+      "dependency": {
+        "es": "Capacidad de atención y pruebas comerciales reales.",
+        "en": "Available consulting capacity and real proof."
+      },
+      "kpi": {
+        "es": "Citas calificadas / consultas",
+        "en": "Qualified bookings / inquiries"
+      },
+      "ids": [
+        "V11-F010",
+        "V11-F015",
+        "V11-F033",
+        "V11-F039",
+        "V11-F042"
+      ],
+      "profile": "any",
+      "demand": true,
+      "condition": null
+    },
+    {
+      "ref": "snapref-b2b-consulting-firm",
+      "key": "proposal",
+      "title": {
+        "es": "Seguimiento de propuestas",
+        "en": "Proposal follow-up"
+      },
+      "action": {
+        "es": "Pipeline por proyecto, propuesta validada y tareas por decisor.",
+        "en": "Project pipeline, validated proposal and stakeholder tasks."
+      },
+      "dependency": {
+        "es": "Alcance, precio y autoridad de decisión confirmados.",
+        "en": "Confirmed scope, pricing and buying authority."
+      },
+      "kpi": {
+        "es": "Propuestas con siguiente paso / enviadas",
+        "en": "Proposals with next step / sent"
+      },
+      "ids": [
+        "V11-F024",
+        "V11-F030",
+        "V11-F046",
+        "V11-F057",
+        "V11-F099"
+      ],
+      "profile": "any",
+      "demand": false,
+      "condition": null
+    },
+    {
+      "ref": "snapref-b2b-consulting-firm",
+      "key": "expansion",
+      "title": {
+        "es": "Continuidad de clientes",
+        "en": "Client continuity"
+      },
+      "action": {
+        "es": "Programar revisiones de resultados y propuestas complementarias.",
+        "en": "Schedule outcome reviews and complementary proposals."
+      },
+      "dependency": {
+        "es": "Resultados medidos y permiso de contacto.",
+        "en": "Measured outcomes and contact permission."
+      },
+      "kpi": {
+        "es": "Revisiones realizadas / acordadas",
+        "en": "Reviews completed / agreed"
+      },
+      "ids": [
+        "V11-F022",
+        "V11-F100",
+        "V11-F064",
+        "V11-F073",
+        "V11-F150"
+      ],
+      "profile": "any",
+      "demand": false,
+      "condition": null
+    },
+    {
+      "ref": "snapref-clinic-healthcare-dual",
+      "key": "appointment",
+      "title": {
+        "es": "Agenda y asistencia",
+        "en": "Appointment attendance"
+      },
+      "action": {
+        "es": "Agenda por servicio, confirmación y tareas de atención.",
+        "en": "Service calendar, confirmations and staff tasks."
+      },
+      "dependency": {
+        "es": "Consentimiento, horarios; sólo datos administrativos mínimos, sin expedientes clínicos.",
+        "en": "Consent, availability; administrative data only, no clinical records."
+      },
+      "kpi": {
+        "es": "Citas asistidas / reservadas",
+        "en": "Attended / booked appointments"
+      },
+      "ids": [
+        "V11-F033",
+        "V11-F034",
+        "V11-F039",
+        "V11-F044",
+        "V11-F057",
+        "V11-F099"
+      ],
+      "profile": "consumer",
+      "demand": false,
+      "condition": null
+    },
+    {
+      "ref": "snapref-clinic-healthcare-dual",
+      "key": "corporate",
+      "title": {
+        "es": "Seguimiento de convenios",
+        "en": "Corporate agreement follow-up"
+      },
+      "action": {
+        "es": "Pipeline de convenios, contactos autorizados y revisión de renovación.",
+        "en": "Agreement pipeline, authorized contacts and renewal review."
+      },
+      "dependency": {
+        "es": "Empresa y decisor confirmados; sin diagnósticos ni información clínica.",
+        "en": "Confirmed company and decision maker; no diagnoses or clinical data."
+      },
+      "kpi": {
+        "es": "Convenios con próxima acción / abiertos",
+        "en": "Agreements with next action / open"
+      },
+      "ids": [
+        "V11-F024",
+        "V11-F030",
+        "V11-F046",
+        "V11-F057",
+        "V11-F100"
+      ],
+      "profile": "business",
+      "demand": false,
+      "condition": null
+    },
+    {
+      "ref": "snapref-clinic-healthcare-dual",
+      "key": "service",
+      "title": {
+        "es": "Atención administrativa",
+        "en": "Administrative service"
+      },
+      "action": {
+        "es": "Bandeja y escalamiento humano de dudas sobre horarios y servicios; no consejo médico.",
+        "en": "Inbox and human escalation for hours and service inquiries; no medical advice."
+      },
+      "dependency": {
+        "es": "Canal autorizado; IA sólo para información administrativa validada.",
+        "en": "Permissioned channel; AI only for verified administrative information."
+      },
+      "kpi": {
+        "es": "Tiempo de primera respuesta administrativa",
+        "en": "Administrative first response time"
+      },
+      "ids": [
+        "V11-F060",
+        "V11-F062",
+        "V11-F105",
+        "V11-F106",
+        "V11-F107"
+      ],
+      "profile": "any",
+      "demand": false,
+      "condition": "channel_ai"
+    },
+    {
+      "ref": "snapref-ecommerce-lifecycle",
+      "key": "orders",
+      "title": {
+        "es": "Seguimiento de compradores",
+        "en": "Buyer follow-up"
+      },
+      "action": {
+        "es": "Segmentar consultas y compradores a partir de información autorizada; organizar dudas de entrega.",
+        "en": "Segment permissioned buyer data and organize delivery inquiries."
+      },
+      "dependency": {
+        "es": "Fuente de pedidos validada; no asumir sincronización con tienda.",
+        "en": "Verified order source; do not assume store sync."
+      },
+      "kpi": {
+        "es": "Consultas atendidas / recibidas",
+        "en": "Answered / received inquiries"
+      },
+      "ids": [
+        "V11-F022",
+        "V11-F062",
+        "V11-F057",
+        "V11-F099"
+      ],
+      "profile": "any",
+      "demand": false,
+      "condition": null
+    },
+    {
+      "ref": "snapref-ecommerce-lifecycle",
+      "key": "lifecycle",
+      "title": {
+        "es": "Recompra o accesorios",
+        "en": "Repeat purchase or accessories"
+      },
+      "action": {
+        "es": "Campaña según ciclo real de consumo o necesidades complementarias, con baja disponible.",
+        "en": "Campaign based on actual replenishment cycle or complementary needs, with opt-out."
+      },
+      "dependency": {
+        "es": "Consentimiento, historial y ciclo confirmados; no asumir recompra de bienes duraderos.",
+        "en": "Consent, history and cycle verified; do not assume durable goods replenishment."
+      },
+      "kpi": {
+        "es": "Compras de clientes elegibles / elegibles",
+        "en": "Purchases by eligible customers / eligible"
+      },
+      "ids": [
+        "V11-F064",
+        "V11-F065",
+        "V11-F070",
+        "V11-F073",
+        "V11-F100"
+      ],
+      "profile": "any",
+      "demand": false,
+      "condition": null
+    },
+    {
+      "ref": "snapref-ecommerce-lifecycle",
+      "key": "checkout",
+      "title": {
+        "es": "Tienda y recuperación de carrito",
+        "en": "Store and cart recovery"
+      },
+      "action": {
+        "es": "Evaluar conexión de tienda, catálogo, checkout y recuperación de carritos; no activar.",
+        "en": "Evaluate store connection, catalog, checkout and cart recovery; do not activate."
+      },
+      "dependency": {
+        "es": "Complemento por validar, país, pasarela, derechos y consentimiento; no asumir disponibilidad.",
+        "en": "Add-on pending validation, country, payment gateway, rights and consent; no availability assumption."
+      },
+      "kpi": {
+        "es": "Carritos recuperados / elegibles",
+        "en": "Recovered / eligible carts"
+      },
+      "ids": [
+        "V11-F140",
+        "V11-F141",
+        "V11-F142",
+        "V11-F146",
+        "V11-F147",
+        "V11-F149"
+      ],
+      "profile": "any",
+      "demand": false,
+      "condition": "commerce_addon"
+    },
+    {
+      "ref": "snapref-b2b-industrial-rfq",
+      "key": "rfq",
+      "title": {
+        "es": "Calificación de cotizaciones RFQ",
+        "en": "RFQ qualification"
+      },
+      "action": {
+        "es": "Formulario técnico de requisitos mínimos y pipeline de cotizaciones.",
+        "en": "Technical requirements form and quotation pipeline."
+      },
+      "dependency": {
+        "es": "Especificaciones y capacidad verificadas por responsable técnico.",
+        "en": "Specifications and capacity verified by technical owner."
+      },
+      "kpi": {
+        "es": "RFQ completas / recibidas",
+        "en": "Complete / received RFQs"
+      },
+      "ids": [
+        "V11-F015",
+        "V11-F016",
+        "V11-F024",
+        "V11-F030",
+        "V11-F046"
+      ],
+      "profile": "any",
+      "demand": true,
+      "condition": null
+    },
+    {
+      "ref": "snapref-b2b-industrial-rfq",
+      "key": "followup",
+      "title": {
+        "es": "Seguimiento técnico-comercial",
+        "en": "Technical sales follow-up"
+      },
+      "action": {
+        "es": "Organizar muestra, propuesta y tareas de revisión con compras.",
+        "en": "Organize samples, proposals and review tasks with procurement."
+      },
+      "dependency": {
+        "es": "Precio, plazos y especificaciones aprobados; no automatizar compromiso de entrega.",
+        "en": "Approved price, lead time and specifications; no automatic delivery commitment."
+      },
+      "kpi": {
+        "es": "Cotizaciones con próximo paso / enviadas",
+        "en": "Quotes with next step / sent"
+      },
+      "ids": [
+        "V11-F024",
+        "V11-F030",
+        "V11-F046",
+        "V11-F057",
+        "V11-F099",
+        "V11-F152"
+      ],
+      "profile": "any",
+      "demand": false,
+      "condition": null
+    },
+    {
+      "ref": "snapref-b2b-industrial-rfq",
+      "key": "reorder",
+      "title": {
+        "es": "Revisión de reposición",
+        "en": "Reorder review"
+      },
+      "action": {
+        "es": "Recordar al ejecutivo revisar reposición de cuentas activas.",
+        "en": "Remind account owner to review replenishment."
+      },
+      "dependency": {
+        "es": "Frecuencia histórica y autorización de contacto verificadas.",
+        "en": "Verified purchase cycle and contact permission."
+      },
+      "kpi": {
+        "es": "Cuentas revisadas / elegibles",
+        "en": "Accounts reviewed / eligible"
+      },
+      "ids": [
+        "V11-F022",
+        "V11-F024",
+        "V11-F100",
+        "V11-F057",
+        "V11-F150"
+      ],
+      "profile": "any",
+      "demand": false,
+      "condition": null
+    },
+    {
+      "ref": "snapref-education-dual-track",
+      "key": "enrollment",
+      "title": {
+        "es": "Inscripciones particulares",
+        "en": "Individual enrollment"
+      },
+      "action": {
+        "es": "Formulario de interés, agenda de orientación y seguimiento de inscripción.",
+        "en": "Interest form, orientation calendar and enrollment follow-up."
+      },
+      "dependency": {
+        "es": "Horarios, cupo y requisitos confirmados; no captar datos innecesarios de menores.",
+        "en": "Verified availability and entry requirements; avoid unnecessary minor data."
+      },
+      "kpi": {
+        "es": "Inscripciones / consultas calificadas",
+        "en": "Enrollments / qualified inquiries"
+      },
+      "ids": [
+        "V11-F010",
+        "V11-F015",
+        "V11-F033",
+        "V11-F044",
+        "V11-F030",
+        "V11-F099"
+      ],
+      "profile": "consumer",
+      "demand": true,
+      "condition": null
+    },
+    {
+      "ref": "snapref-education-dual-track",
+      "key": "corporate",
+      "title": {
+        "es": "Capacitación empresarial",
+        "en": "Corporate training"
+      },
+      "action": {
+        "es": "Pipeline para RH, propuesta por grupo y revisión de continuidad.",
+        "en": "HR pipeline, group proposal and continuity review."
+      },
+      "dependency": {
+        "es": "Perfil empresarial confirmado; alcance y capacidad aprobados.",
+        "en": "Confirmed business segment; approved scope and capacity."
+      },
+      "kpi": {
+        "es": "Propuestas con siguiente paso / enviadas",
+        "en": "Proposals with next step / sent"
+      },
+      "ids": [
+        "V11-F024",
+        "V11-F030",
+        "V11-F046",
+        "V11-F057",
+        "V11-F100"
+      ],
+      "profile": "business",
+      "demand": false,
+      "condition": null
+    },
+    {
+      "ref": "snapref-education-dual-track",
+      "key": "continuity",
+      "title": {
+        "es": "Continuidad de alumnos",
+        "en": "Learner continuity"
+      },
+      "action": {
+        "es": "Evaluar área de cursos, acceso progresivo y seguimiento de asistencia.",
+        "en": "Evaluate course area, staged access and attendance follow-up."
+      },
+      "dependency": {
+        "es": "Oferta educativa y permisos de acceso confirmados; sin prometer certificación oficial.",
+        "en": "Confirmed learning offer and access permissions; no official credential promise."
+      },
+      "kpi": {
+        "es": "Alumnos activos / inscritos",
+        "en": "Active / enrolled learners"
+      },
+      "ids": [
+        "V11-F124",
+        "V11-F125",
+        "V11-F126",
+        "V11-F129",
+        "V11-F130",
+        "V11-F133"
+      ],
+      "profile": "any",
+      "demand": false,
+      "condition": "learning_delivery"
+    }
+  ],
+  "coverage": {
+    "previousUnique": 27,
+    "additionalUnique": 20,
+    "combinedUnique": 47,
+    "catalogTotal": 220,
+    "certified": 0
+  }
+}
