@@ -44,6 +44,8 @@ function earlyModal(){
 export async function renderCommercialPage(request:Request,page:Page){
  const url=new URL(request.url),lang=url.searchParams.get("lang")==="en"?"en":"es";
  let html=await readFile(path.join(process.cwd(),"commercial-views",page+".html"),"utf8");
+ // Only Growth contains the approved bilingual plan-card fragment. Select before URL normalization.
+ if(page==="growth")html=html.replace(/<!--growth-cards:es-->([\s\S]*?)<!--\/growth-cards:es--><template id="growth-cards-en">([\s\S]*?)<\/template>/,(_match,es:string,en:string)=>lang==="en"?en:es);
  // Keep approved templates intact; remove review-only notices and align launch availability.
  html=html.replace(/<div class="review">Vista de revisión comercial[^<]*<\/div>/g,"").replace(/<p class="preview-note">Vista de revisión cromática local[^<]*<\/p>/g,"");
  html=html.replaceAll("Acceso inmediato al completar el Wizard","Acceso cuando tu cuenta esté lista");
@@ -74,6 +76,7 @@ export async function renderCommercialPage(request:Request,page:Page){
  html=html.replace('<div class="tx-fomo"><div class="tx-fomo-count">','<div class="tx-fomo"><span class="campaign-progress-label">Progreso de campaña</span><div class="tx-fomo-count">');
  const previewNote = process.env.VERCEL_ENV !== "production" ? '<p class="ea-stage-note" style="color:#a4e7cc">'+(lang==="en"?"Preview: no lead data is saved or billing activated.":"Preview: no se guardan prospectos ni se activa ningún cobro.")+'</p>' : "";
  html=html.replace("</head>",EARLY_ACCESS_STYLES+STYLE+"</head>").replace("</body>",earlyModal().replace('<form class="ea-form"',previewNote+'<form class="ea-form"')+"</body>");
+ if(page==="growth"&&lang==="en")html=html.replace("Ejemplos sujetos a la configuración de cada plan","Examples depend on each plan's configuration");
  if(lang==="en")html=localizeCommercialScripts(html);
  html=localizeGrowthHtml(html,lang);
  // Native localization currently defaults canonical and switch links to home; make them page-aware.
