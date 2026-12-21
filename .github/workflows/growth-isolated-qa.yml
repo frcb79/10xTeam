@@ -222,3 +222,108 @@ jobs:
           retention-days: 3
           compression-level: 0
           if-no-files-found: warn
+  parity-pg17-node24-z1-z6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: qa
+          POSTGRES_PASSWORD: qa-only-synthetic
+          POSTGRES_DB: growth_qa
+        ports:
+          - "15433:5432"
+        options: >-
+          --health-cmd "pg_isready -U qa -d growth_qa"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      CI: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+      PGHOST: 127.0.0.1
+      PGPORT: "15433"
+      PGUSER: qa
+      PGPASSWORD: qa-only-synthetic
+      PGDATABASE: growth_qa
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24.x"
+      - name: Fetch pinned PR1 baseline schema & browser/PGlite runner
+        run: |
+          git fetch --no-tags --depth=1 origin fb621c77b87d93278a24bab317e76882958829fc
+          git worktree add --detach /tmp/growth-browser fb621c77b87d93278a24bab317e76882958829fc
+          npm ci --prefix /tmp/growth-browser/growth.10xteam.com --ignore-scripts --no-audit --no-fund
+          node /tmp/growth-browser/growth.10xteam.com/node_modules/playwright/cli.js install chromium
+      - name: Z1/Z2 PostgreSQL 17 parity — exact 10xteam baseline, precheck, versioned migrations 01..08, postcheck, concurrency, non-destructive rollback & re-grant
+        run: |
+          set -euo pipefail
+          test "$PGHOST" = 127.0.0.1
+          test "$PGDATABASE" = growth_qa
+          psql -X -v ON_ERROR_STOP=1 -c 'select version()'
+          psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/setup.sql
+          baseline=/tmp/growth-browser/growth.10xteam.com
+          for f in "$baseline"/docs/project/migrations/*.sql; do psql -X -v ON_ERROR_STOP=1 -1 -f "$f"; done
+          for f in 20261107134052_secure_existing_api.sql 20261109173128_intelligent_onboarding.sql 20261110202912_lab_synthetic_form_route_isolation.sql; do
+            psql -X -v ON_ERROR_STOP=1 -1 -f "$baseline/supabase/migrations/$f"
+          done
+          psql -X -v ON_ERROR_STOP=1 -c "create unique index contact_leads_growth_early_access_email_uidx on public.contact_leads(lower(btrim(email))) where source='growth_contact' and service_type='growth_early_access';"
+          psql -X -v ON_ERROR_STOP=1 -1 -f qa/growth-admission-ci/ops-z1/00-parity-baseline-extras.sql
+          psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/ops-z1/01-precheck-read-only.sql
+          for f in growth.10xteam.com/supabase/migrations/2026122101000*.sql; do
+            psql -X -v ON_ERROR_STOP=1 -1 -f "$f"
+          done
+          psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/ops-z1/02-postcheck-read-only.sql
+          test "$(psql -X -qAt -v ON_ERROR_STOP=1 -c "select count(*) from public.onboarding_sessions where draft ? 'historical' and ((plan->>'version' in ('hist-1','hist-2')) or (plan is null and guest_hash = repeat('9',64)));")" = "3"
+          psql -X -v ON_ERROR_STOP=1 -c "delete from public.onboarding_sessions where draft ? 'historical';"
+          psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/checks.sql
+          bash qa/growth-admission-ci/concurrency.sh
+          psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/strategy-review-checks.sql
+          bash qa/growth-admission-ci/strategy-review-concurrency.sh
+          psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/hybrid-context-checks.sql
+          bash qa/growth-admission-ci/hybrid-context-concurrency.sh
+          psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/ai-budget-ledger-checks.sql
+          bash qa/growth-admission-ci/ai-budget-ledger-concurrency.sh
+          psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/ai-enrichment-jobs-checks.sql
+          bash qa/growth-admission-ci/ai-enrichment-jobs-concurrency.sh
+          psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/preparation-priorities-checks.sql
+          bash qa/growth-admission-ci/preparation-priorities-concurrency.sh
+          psql -X -v ON_ERROR_STOP=1 -1 -f qa/growth-admission-ci/ops-z1/03-rollback-non-destructive.sql
+          test "$(psql -X -qAt -v ON_ERROR_STOP=1 -c "select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname like 'growth_%' and has_function_privilege('service_role', p.oid, 'EXECUTE')")" = "0"
+          psql -X -v ON_ERROR_STOP=1 -1 -f qa/growth-admission-ci/ops-z1/04-regrant-after-non-destructive-rollback.sql
+          psql -X -v ON_ERROR_STOP=1 -f qa/growth-admission-ci/ops-z1/02-postcheck-read-only.sql
+      - name: Install locked application dependencies on Node 24.x (no package upgrades)
+        working-directory: growth.10xteam.com
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Z1/Z2/Z4/Z6 Typecheck, Next.js 16.2.6 build, HMAC rotation & after() contingency tests on Node 24.x
+        working-directory: growth.10xteam.com
+        env:
+          QA_PGLITE_PATH: /tmp/growth-browser/growth.10xteam.com/node_modules/@electric-sql/pglite/dist/index.js
+          QA_BASELINE_GIT_DIR: /tmp/growth-browser
+        run: |
+          npx tsc --noEmit
+          npm run build
+          node --test scripts/qa-z1-z4-migrations-and-hmac.test.mjs scripts/qa-z6-after-contingency.test.mjs
+      - name: Z3/Z5 Real browser TCP disconnect, real HTTP synthetic AI (35s/65s/95s) & SQL 08 E2E (3 commercial AI locks OFF)
+        working-directory: growth.10xteam.com
+        env:
+          QA_BROWSER_PACKAGE: /tmp/growth-browser/growth.10xteam.com/package.json
+          QA_PGLITE_PATH: /tmp/growth-browser/growth.10xteam.com/node_modules/@electric-sql/pglite/dist/index.js
+          QA_BASELINE_GIT_DIR: /tmp/growth-browser
+          QA_REAL_CLOCK_TIMEOUT: "true"
+          QA_EVIDENCE_OUT: ${{ runner.temp }}/aut-z1-evidence.json
+        run: node scripts/qa-z3-z5-real-disconnect-e2e.mjs
+      - name: Upload sanitized AUT-Z1 parity evidence (synthetic only)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: growth-aut-z1-parity-evidence
+          path: ${{ runner.temp }}/aut-z1-evidence.json
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: warn

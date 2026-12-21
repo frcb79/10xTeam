@@ -13,6 +13,11 @@ import plan from './plan.json' with { type: 'json' };
 import { ALLOWED_PILOT_MODELS, HISTORICAL_REFERENCE_MODELS } from './budget-guard.mjs';
 import { buildCandidateFromRequest } from './preflight.mjs';
 import { auditAiDiagnosticResponse } from './response-guardrails.mjs';
+import {
+  DEFAULT_SYNTHETIC_POLICY_KEY,
+  resolveSyntheticHostedHarnessConfig,
+  signSyntheticRequest,
+} from './synthetic-hosted-harness.mjs';
 import { generateDiagnosticV11 } from '../hybrid-preview/motor/04-motor-y-ejemplos/engine/prototype-engine-v1.1.mjs';
 import { generateDiagnosticWithAIBridge } from '../hybrid-preview/motor/04-motor-y-ejemplos/engine/ai-provider-bridge-local.mjs';
 
@@ -266,14 +271,37 @@ export function createIsolatedLabTransport({
   businessScopeHash = null,
   tenantScopeHash = null,
   deferredFinalize = false,
+  syntheticHarness = null,
 }) {
   if (!ALLOWED_PILOT_MODELS.includes(model)) throw new Error('model_denied');
   if (!['canary', 'diagnostic'].includes(kind)) throw new Error('kind_denied');
   if (!['lab_synthetic', 'commercial'].includes(executionContext)) throw new Error('execution_context_denied');
   const resolvedScopeHash = businessScopeHash ?? tenantScopeHash;
+  const activeSynthetic =
+    syntheticHarness?.enabled === true
+      ? resolveSyntheticHostedHarnessConfig(env)
+      : { enabled: false };
+  if (syntheticHarness?.enabled === true && (!activeSynthetic.enabled || executionContext !== 'lab_synthetic')) {
+    throw new Error('synthetic_harness_denied');
+  }
   if (executionContext === 'lab_synthetic') {
-    if (!SYNTHETIC_CASE_ALLOWLIST.has(caseId)) throw new Error('synthetic_case_required');
-    if (env.VERCEL_ENV === 'production') throw new Error('production_blocked');
+    if (activeSynthetic.enabled) {
+      if (typeof caseId !== 'string' || !/^[a-z0-9_-]{4,80}$/i.test(caseId)) {
+        throw new Error('sanitized_case_ref_required');
+      }
+      if (typeof resolvedScopeHash !== 'string' || !/^[0-9a-f]{64}$/.test(resolvedScopeHash)) {
+        throw new Error('business_scope_required');
+      }
+      if (!ledger || ledger.distributedTransactionalControl !== true) {
+        throw new Error('distributed_transactional_reservation_missing');
+      }
+      if (ledger.policyKey !== DEFAULT_SYNTHETIC_POLICY_KEY) {
+        throw new Error('synthetic_policy_key_mismatch');
+      }
+    } else {
+      if (!SYNTHETIC_CASE_ALLOWLIST.has(caseId)) throw new Error('synthetic_case_required');
+      if (env.VERCEL_ENV === 'production') throw new Error('production_blocked');
+    }
   } else {
     if (typeof caseId !== 'string' || !/^[a-z0-9_-]{4,80}$/i.test(caseId)) {
       throw new Error('sanitized_case_ref_required');
@@ -307,14 +335,21 @@ export function createIsolatedLabTransport({
     getLastRawContent: () => lastRawContent,
     getAttemptedNetworkCalls: () => liveNetworkAttempts,
     async generateWithAI(request) {
+      const liveSynthetic = activeSynthetic.enabled ? resolveSyntheticHostedHarnessConfig(env) : { enabled: false };
       if (executionContext === 'lab_synthetic') {
-        if (env.GROWTH_AI_PILOT_LAB_ENABLED !== 'true') {
-          throw Object.assign(new Error('lab_transport_disabled'), { rejectionStage: 'disabled_by_default' });
-        }
-        if (ownerBudgetAuthorized !== true) {
-          throw Object.assign(new Error('owner_budget_authorization_required'), {
-            rejectionStage: 'budget_authorization_missing',
-          });
+        if (activeSynthetic.enabled) {
+          if (!liveSynthetic.enabled) {
+            throw Object.assign(new Error('synthetic_harness_denied'), { rejectionStage: 'disabled_by_default' });
+          }
+        } else {
+          if (env.GROWTH_AI_PILOT_LAB_ENABLED !== 'true') {
+            throw Object.assign(new Error('lab_transport_disabled'), { rejectionStage: 'disabled_by_default' });
+          }
+          if (ownerBudgetAuthorized !== true) {
+            throw Object.assign(new Error('owner_budget_authorization_required'), {
+              rejectionStage: 'budget_authorization_missing',
+            });
+          }
         }
       } else {
         if (env.GROWTH_AI_COMMERCIAL_ENABLED !== 'true') {
@@ -329,15 +364,16 @@ export function createIsolatedLabTransport({
         }
       }
 
-      const apiKey =
-        executionContext === 'commercial'
+      const apiKey = liveSynthetic.enabled
+        ? null
+        : executionContext === 'commercial'
           ? provider === 'openai'
             ? env.GROWTH_AI_OPENAI_API_KEY || env.GROWTH_LAB_OPENAI_API_KEY
             : env.GROWTH_AI_GEMINI_API_KEY || env.GROWTH_LAB_GEMINI_API_KEY
           : provider === 'openai'
             ? env.GROWTH_LAB_OPENAI_API_KEY
             : env.GROWTH_LAB_GEMINI_API_KEY;
-      if (!apiKey) {
+      if (!liveSynthetic.enabled && !apiKey) {
         throw Object.assign(new Error(executionContext === 'commercial' ? 'missing_provider_key' : 'missing_lab_key'), {
           rejectionStage: executionContext === 'commercial' ? 'missing_provider_key' : 'missing_lab_key',
         });
@@ -363,8 +399,20 @@ export function createIsolatedLabTransport({
         })
       );
 
-      const headers =
-        provider === 'openai'
+      const targetEndpoint = liveSynthetic.enabled ? liveSynthetic.endpointUrl : candidate.endpoint;
+      const headers = liveSynthetic.enabled
+        ? {
+            'Content-Type': 'application/json',
+            'X-10x-Synthetic-Model': model,
+            'X-10x-Synthetic-Provider': provider,
+            'X-10x-Synthetic-Idempotency': callId,
+            'X-10x-Synthetic-Auth': signSyntheticRequest({
+              authKey: liveSynthetic.authKey,
+              model,
+              idempotencyKey: callId,
+            }),
+          }
+        : provider === 'openai'
           ? {
               'Content-Type': 'application/json',
               Authorization: `Bearer ${apiKey}`,
@@ -377,7 +425,7 @@ export function createIsolatedLabTransport({
       let rawBodyText;
       liveNetworkAttempts += 1;
       try {
-        const res = await fetcher(candidate.endpoint, {
+        const res = await fetcher(targetEndpoint, {
           method: 'POST',
           headers,
           body: JSON.stringify(candidate.body),
@@ -470,18 +518,23 @@ export async function runLabDiagnosticWithFallback({
   idempotencyKey = null,
   businessScopeHash = null,
   tenantScopeHash = null,
+  syntheticHarness = null,
 }) {
   const isCommercial = executionContext === 'commercial';
+  const activeSynthetic =
+    !isCommercial && syntheticHarness?.enabled === true
+      ? resolveSyntheticHostedHarnessConfig(env)
+      : { enabled: false };
   const effectiveTimeoutMs =
     typeof timeoutMs === 'number' && Number.isFinite(timeoutMs) && timeoutMs > 0
-      ? isCommercial
+      ? isCommercial || activeSynthetic.enabled
         ? Math.min(timeoutMs, MAX_COMMERCIAL_TIMEOUT_MS)
         : timeoutMs
-      : isCommercial
+      : isCommercial || activeSynthetic.enabled
         ? resolveCommercialTimeoutMs(env)
         : DEFAULT_TIMEOUT_MS;
   const resolvedScopeHash = businessScopeHash ?? tenantScopeHash;
-  const cfg = isCommercial ? resolveServerAiConfig(env) : resolveLabProviderConfig(env);
+  const cfg = isCommercial || activeSynthetic.enabled ? resolveServerAiConfig(env) : resolveLabProviderConfig(env);
   const commercialCheck = assertCommercialReservationCapability(ledger);
 
   const deterministicFallback = (executionOutcome, fallbackReason, extraMeta = {}) => {
@@ -534,6 +587,16 @@ export async function runLabDiagnosticWithFallback({
     if (!cfg.hasProviderKey) {
       return deterministicFallback('disabled_deterministic_fallback', 'missing_provider_key');
     }
+  } else if (activeSynthetic.enabled) {
+    if (!cfg.valid) {
+      return deterministicFallback('disabled_deterministic_fallback', cfg.reason);
+    }
+    if (!ledger || ledger.distributedTransactionalControl !== true) {
+      return deterministicFallback('disabled_deterministic_fallback', 'distributed_transactional_reservation_missing');
+    }
+    if (ledger.policyKey !== DEFAULT_SYNTHETIC_POLICY_KEY) {
+      return deterministicFallback('disabled_deterministic_fallback', 'synthetic_policy_key_mismatch');
+    }
   } else {
     // LAB synthetic mode: disabled by default, invalid/unconfigured model, missing LAB key, or non-authorized -> $0 fallback!
     if (
@@ -568,12 +631,13 @@ export async function runLabDiagnosticWithFallback({
       fetcher,
       timeoutMs: effectiveTimeoutMs,
       maxResponseBytes,
-      ownerBudgetAuthorized: isCommercial ? true : ownerBudgetAuthorized,
+      ownerBudgetAuthorized: isCommercial || activeSynthetic.enabled ? true : ownerBudgetAuthorized,
       idempotencyKey,
       executionContext,
       businessScopeHash: resolvedScopeHash,
       tenantScopeHash: resolvedScopeHash,
       deferredFinalize: true,
+      syntheticHarness: activeSynthetic.enabled ? activeSynthetic : null,
     });
   } catch (err) {
     return deterministicFallback('fallback_before_network', String(err?.message || err), {
@@ -636,7 +700,11 @@ export async function runLabDiagnosticWithFallback({
       output: bridged.output,
       bridgeTelemetry: bridged.bridgeTelemetry,
       meta: {
-        executionOutcome: isCommercial ? 'commercial_ai_accepted' : 'lab_ai_accepted',
+        executionOutcome: isCommercial
+          ? 'commercial_ai_accepted'
+          : activeSynthetic.enabled
+            ? 'lab_synthetic_accepted'
+            : 'lab_ai_accepted',
         configuredProvider: cfg.configuredProvider,
         configuredModel: cfg.configuredModel,
         primaryCandidateModel: PRIMARY_CANDIDATE_MODEL,

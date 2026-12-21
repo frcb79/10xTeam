@@ -22,6 +22,10 @@ import {
   MIN_ENRICHMENT_LEASE_SECONDS,
   MAX_ENRICHMENT_LEASE_SECONDS,
 } from '../ai-pilot-lab/enrichment-job-store.mjs';
+import {
+  DEFAULT_SYNTHETIC_POLICY_KEY,
+  resolveSyntheticHostedHarnessConfig,
+} from '../ai-pilot-lab/synthetic-hosted-harness.mjs';
 import intakeSchema from './motor/03-contrato-salida/intake.schema.ref.json' with { type: 'json' };
 import outputSchema from './motor/03-contrato-salida/output.schema.v1.1.json' with { type: 'json' };
 import matrix from './capability-matrix.json' with { type: 'json' };
@@ -212,18 +216,30 @@ export async function createFullDiagnosticCandidateWithAI(
  if(validateSchema(intakeSchema,projected.intake).length)problem(400,'invalid_confirmation');
 
  const serverCfg=resolveServerAiConfig(env);
+ const synthCfg=resolveSyntheticHostedHarnessConfig(env);
  const storeCap=assertCommercialReservationCapability(budgetStore);
  const hasDurableEnrichment=isDurableEnrichmentStore(enrichmentStore);
  const hasValidScope=typeof businessScopeHash==='string'&&/^[0-9a-f]{64}$/.test(businessScopeHash);
  const inputFingerprint=computeDiagnosticInputFingerprint({version:r.version,locale,ids,adaptive,intake:projected.intake});
 
- const enrichmentReady=
+ const commercialReady=
   serverCfg.commercialExecutionEnabled&&
   storeCap.commercialExecutionAllowed&&
   hasDurableEnrichment&&
   hasValidScope&&
   serverCfg.valid&&
   serverCfg.hasProviderKey;
+
+ const syntheticReady=
+  !commercialReady&&
+  synthCfg.enabled&&
+  Boolean(budgetStore?.distributedTransactionalControl===true)&&
+  budgetStore?.policyKey===DEFAULT_SYNTHETIC_POLICY_KEY&&
+  hasDurableEnrichment&&
+  hasValidScope&&
+  serverCfg.valid;
+
+ const enrichmentReady=commercialReady||syntheticReady;
 
  const disabledReason=!serverCfg.commercialExecutionEnabled
   ?'commercial_ai_disabled_by_default'
@@ -283,7 +299,7 @@ export async function createFullDiagnosticCandidateWithAI(
   requestedPlan:r.plan??'',
   aiMeta:{
    aiUsed:false,
-   commercialExecutionEnabled:enrichmentReady,
+   commercialExecutionEnabled:commercialReady,
    executionOutcome:enrichmentReady?'deterministic_ready_enrichment_decoupled':disabledReason,
    fallbackUsed:enrichmentStatus==='fallback'||enrichmentStatus==='failed_timeout',
    candidateApprovalStatus:serverCfg.candidateApprovalStatus,
@@ -342,11 +358,29 @@ export async function runDecoupledDiagnosticEnrichment(
  if(validateSchema(intakeSchema,projected.intake).length)problem(400,'invalid_confirmation');
 
  const serverCfg=resolveServerAiConfig(env);
+ const synthCfg=resolveSyntheticHostedHarnessConfig(env);
  const storeCap=assertCommercialReservationCapability(budgetStore);
  const hasDurableEnrichment=isDurableEnrichmentStore(enrichmentStore);
  const hasValidScope=typeof businessScopeHash==='string'&&/^[0-9a-f]{64}$/.test(businessScopeHash);
 
- if(!serverCfg.commercialExecutionEnabled||!storeCap.commercialExecutionAllowed||!hasDurableEnrichment||!hasValidScope||!serverCfg.valid||!serverCfg.hasProviderKey){
+ const commercialReady=
+  serverCfg.commercialExecutionEnabled&&
+  storeCap.commercialExecutionAllowed&&
+  hasDurableEnrichment&&
+  hasValidScope&&
+  serverCfg.valid&&
+  serverCfg.hasProviderKey;
+
+ const syntheticReady=
+  !commercialReady&&
+  synthCfg.enabled&&
+  Boolean(budgetStore?.distributedTransactionalControl===true)&&
+  budgetStore?.policyKey===DEFAULT_SYNTHETIC_POLICY_KEY&&
+  hasDurableEnrichment&&
+  hasValidScope&&
+  serverCfg.valid;
+
+ if(!commercialReady&&!syntheticReady){
   const reason=!serverCfg.commercialExecutionEnabled
    ?'commercial_ai_disabled_by_default'
    :!storeCap.commercialExecutionAllowed
@@ -386,7 +420,7 @@ export async function runDecoupledDiagnosticEnrichment(
     requestedPlan:r.plan??'',
     aiMeta:{
      aiUsed:false,
-     commercialExecutionEnabled:true,
+     commercialExecutionEnabled:commercialReady,
      executionOutcome:outcome,
      fallbackUsed:true,
      candidateApprovalStatus:serverCfg.candidateApprovalStatus,
@@ -441,7 +475,8 @@ export async function runDecoupledDiagnosticEnrichment(
    env,
    fetcher,
    timeoutMs:boundedTimeoutMs,
-   executionContext:'commercial',
+   executionContext:syntheticReady?'lab_synthetic':'commercial',
+   syntheticHarness:syntheticReady?synthCfg:null,
    idempotencyKey:jobId,
    businessScopeHash,
   });
@@ -468,8 +503,9 @@ export async function runDecoupledDiagnosticEnrichment(
   }
  }
 
+ const expectedAcceptedOutcome=syntheticReady?'lab_synthetic_accepted':'commercial_ai_accepted';
  const accepted=
-  aiRes?.meta?.executionOutcome==='commercial_ai_accepted'&&
+  aiRes?.meta?.executionOutcome===expectedAcceptedOutcome&&
   aiRes.output&&
   aiRes.output.generationMode==='batched_ai_assisted'&&
   validateSchema(outputSchema,aiRes.output).length===0;
@@ -509,8 +545,8 @@ export async function runDecoupledDiagnosticEnrichment(
     requestedPlan:r.plan??'',
     aiMeta:{
      aiUsed:true,
-     commercialExecutionEnabled:true,
-     executionOutcome:'commercial_ai_accepted',
+     commercialExecutionEnabled:commercialReady,
+     executionOutcome:expectedAcceptedOutcome,
      fallbackUsed:false,
      candidateApprovalStatus:aiRes.meta.candidateApprovalStatus,
     },
@@ -792,12 +828,19 @@ export function createPartialHandler({enabled,readCookie,service,aiOptions}={}){
  const resolveAiOpts=async(svc,token,contextRevision=0,{forCancel=false}={})=>{
   const raw=typeof aiOptions==='function'?aiOptions({service:svc}):(aiOptions||{});
   const cfg=resolveServerAiConfig(raw?.env||{});
+  const synthCfg=resolveSyntheticHostedHarnessConfig(raw?.env||{});
   const budgetCap=assertCommercialReservationCapability(raw?.budgetStore);
   const durableEnrich=isDurableEnrichmentStore(raw?.enrichmentStore);
   const commercialActive=cfg.commercialExecutionEnabled&&budgetCap.commercialExecutionAllowed&&durableEnrich;
+  const syntheticActive=
+   !commercialActive&&
+   synthCfg.enabled&&
+   Boolean(raw?.budgetStore?.distributedTransactionalControl===true)&&
+   raw?.budgetStore?.policyKey===DEFAULT_SYNTHETIC_POLICY_KEY&&
+   durableEnrich;
   const needsScope=forCancel
-   ?(cfg.commercialExecutionEnabled&&durableEnrich)
-   :commercialActive;
+   ?((cfg.commercialExecutionEnabled||synthCfg.enabled)&&durableEnrich)
+   :(commercialActive||syntheticActive);
   const scoped=needsScope
    ?await resolveServerBusinessScope(svc?.draft,token,raw)
    :{businessScopeHash:null,sessionHash:null};

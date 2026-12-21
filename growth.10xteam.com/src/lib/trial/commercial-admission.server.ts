@@ -8,6 +8,7 @@ import { createCommercialOtp } from "./commercial-admission-otp.mjs";
 import { progressLabEnabled } from "./commercial-progress-http.mjs";
 import { createPostgresBudgetStore } from "./ai-pilot-lab/postgres-budget-store.mjs";
 import { createPostgresEnrichmentJobStore } from "./ai-pilot-lab/enrichment-job-store.mjs";
+import { resolveSyntheticHostedHarnessConfig } from "./ai-pilot-lab/synthetic-hosted-harness.mjs";
 
 export function admissionService(){
  if(!progressLabEnabled(process.env))throw new Error("admission_disabled");
@@ -30,9 +31,12 @@ export function admissionService(){
  const commercialAiServerUnlocked=
   process.env.GROWTH_AI_COMMERCIAL_ENABLED==="true"&&
   process.env.GROWTH_AI_PG_BUDGET_MIGRATION_CERTIFIED==="true";
+ const syntheticHarness=resolveSyntheticHostedHarnessConfig(process.env);
  const aiBudgetStore=createPostgresBudgetStore({
   rpc,
-  policyKey:process.env.GROWTH_AI_BUDGET_POLICY_KEY||"default_commercial",
+  policyKey:syntheticHarness.enabled
+   ?syntheticHarness.policyKey
+   :(process.env.GROWTH_AI_BUDGET_POLICY_KEY||"default_commercial"),
   commercialExecutionAllowed:commercialAiServerUnlocked,
  });
  const aiEnrichmentStore=createPostgresEnrichmentJobStore({rpc});
