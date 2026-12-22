@@ -308,7 +308,7 @@ jobs:
         run: |
           npx tsc --noEmit
           npm run build
-          node --test scripts/qa-z1-z4-migrations-and-hmac.test.mjs scripts/qa-z6-after-contingency.test.mjs
+          node --test scripts/qa-z1-z4-migrations-and-hmac.test.mjs scripts/qa-z6-after-contingency.test.mjs scripts/qa-z3-enrichment-polling.test.mjs
       - name: Z3/Z5 Real browser TCP disconnect, real HTTP synthetic AI (35s/65s/95s) & SQL 08 E2E (3 commercial AI locks OFF)
         working-directory: growth.10xteam.com
         env:

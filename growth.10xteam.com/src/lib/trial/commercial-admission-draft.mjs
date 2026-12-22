@@ -169,6 +169,19 @@ export function createAdmissionDraft({rpc,reserve,hybridContextKey='',enablePrep
    if(a===null)fail(401,'registration_required');
    if(!a||!uuid.test(a.leadId??''))unavailable();
    return {businessScopeHash:deriveStableBusinessScopeHash(a.leadId),sessionHash:h};
+  },
+  // Internal server-only post-AI revision fencing read for an ALREADY-budgeted `enrichment_run` request:
+  // validates active non-revoked session and reads live (sourceVersion, contextRevision) without double-charging
+  // SQL 01's `recover` rate-limit bucket inside the same single HTTP request.
+  async readCurrentRevision(token){
+   const h=hash(token),a=await call('growth_resolve_admission',{p_session_hash:h});
+   if(a===null)fail(401,'registration_required');
+   if(!a||!uuid.test(a.leadId??'')||!normalize(a.email)||!['growth','scale',''].includes(a.plan)||!['growth','scale','multi','solo','neutral'].includes(a.intent))unavailable();
+   const r=accepted(await action(h,'recover_progress'));
+   const progress=parseRecoveredProgress(r,a);
+   if(!hasHybridKey)return {sourceVersion:progress.version,contextRevision:0};
+   const stored=await recoverHybridStored(h,progress.version);
+   return {sourceVersion:progress.version,contextRevision:stored?.revision??0};
   }
  };
 }

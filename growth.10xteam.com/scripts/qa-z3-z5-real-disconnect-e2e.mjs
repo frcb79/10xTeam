@@ -261,7 +261,7 @@ async function pgServiceRpc(name, args) {
 // =========================================================================
 const SYNTH_AUTH_KEY = randomBytes(32).toString('hex');
 const aiState = {
-  mode: 'sol_ok', // sol_ok | neon_hold | stall_timeout | http_502 | redirect_302 | malformed_json | oversize_600kb | guardrail_violation
+  mode: 'sol_ok', // sol_ok | neon_hold | d2b_hold | manual_hold | stall_timeout | http_502 | redirect_302 | malformed_json | oversize_600kb | guardrail_violation
   delayMs: REAL_CLOCK ? 35_000 : 2500,
   calls: [],
   pendingReleases: [],
@@ -342,6 +342,18 @@ const synthAiServer = http.createServer(async (req, res) => {
       } else {
         aiState.pendingReleases.push(resolve);
       }
+    });
+  } else if (aiState.mode === 'd2b_hold') {
+    await new Promise((resolve) => {
+      if (REAL_CLOCK) {
+        setTimeout(resolve, 22_000);
+      } else {
+        aiState.pendingReleases.push(resolve);
+      }
+    });
+  } else if (aiState.mode === 'manual_hold') {
+    await new Promise((resolve) => {
+      aiState.pendingReleases.push(resolve);
     });
   } else {
     await new Promise((resolve) => setTimeout(resolve, aiState.delayMs));
@@ -441,7 +453,7 @@ const budgetKey = randomBytes(32).toString('hex');
 const hybridKey = randomBytes(32).toString('hex');
 let syntheticHarnessEnabledOnGateway = true;
 let activeModelOnGateway = 'gpt-6.2-sol';
-let activeTimeoutMsOnGateway = REAL_CLOCK ? 95_000 : 5_000;
+let activeTimeoutMsOnGateway = REAL_CLOCK ? 95_000 : 25_000;
 
 const reserveFn = createAdmissionBudget({ rpc: pgServiceRpc, key: budgetKey });
 const otpService = createCommercialOtp({
@@ -498,7 +510,13 @@ const gatewayStats = {
   enrichmentCancelCalls: 0,
   prioritiesSaveCalls: 0,
   clientDisconnectsObserved: 0,
+  injected429Count: 0,
+  injected503Count: 0,
 };
+
+// Controlled transient status-poll fault queue for real Chromium D2b (429 + Retry-After + 503 recovery & idempotency)
+const statusPollFaultQueue = [];
+const statusPollTimestamps = [];
 
 let gatewayOrigin = '';
 const gatewayServer = http.createServer(async (req, res) => {
@@ -521,7 +539,32 @@ const gatewayServer = http.createServer(async (req, res) => {
     if (urlPath === '/api/wizard/partial-preview') {
       gatewayStats.partialCalls += 1;
       if (parsed.action === 'enrichment_run') gatewayStats.enrichmentRunCalls += 1;
-      if (parsed.action === 'enrichment_status') gatewayStats.enrichmentStatusCalls += 1;
+      if (parsed.action === 'enrichment_status') {
+        gatewayStats.enrichmentStatusCalls += 1;
+        statusPollTimestamps.push(Date.now());
+        if (statusPollFaultQueue.length > 0) {
+          const fault = statusPollFaultQueue.shift();
+          if (fault.status === 429) {
+            gatewayStats.injected429Count += 1;
+            res.writeHead(429, {
+              'Content-Type': 'application/json',
+              'Cache-Control': 'private, no-store',
+              'Retry-After': String(fault.retryAfterSeconds),
+            });
+            res.end(JSON.stringify({ error: 'too_many_requests' }));
+            return;
+          }
+          if (fault.status === 503) {
+            gatewayStats.injected503Count += 1;
+            res.writeHead(503, {
+              'Content-Type': 'application/json',
+              'Cache-Control': 'private, no-store',
+            });
+            res.end(JSON.stringify({ error: 'preview_unavailable' }));
+            return;
+          }
+        }
+      }
       if (parsed.action === 'enrichment_cancel') gatewayStats.enrichmentCancelCalls += 1;
       if (parsed.action === 'save_preparation_priorities') gatewayStats.prioritiesSaveCalls += 1;
     }
@@ -581,6 +624,8 @@ const gatewayServer = http.createServer(async (req, res) => {
     }
     if (!res.writableEnded && !res.destroyed) {
       const outHeaders = { 'Content-Type': webRes.headers.get('content-type') || 'application/json' };
+      const retryAfter = webRes.headers.get('retry-after');
+      if (retryAfter) outHeaders['Retry-After'] = retryAfter;
       const setCookies = webRes.headers.getSetCookie?.() || [];
       if (setCookies.length) outHeaders['Set-Cookie'] = setCookies;
       res.writeHead(webRes.status, outHeaders);
@@ -653,6 +698,7 @@ try {
     const r = await context.request.post(`${gatewayOrigin}${apiPath}`, {
       headers: { Origin: gatewayOrigin, 'Content-Type': 'application/json' },
       data: body,
+      timeout: 150_000,
     });
     return { status: r.status(), json: await r.json() };
   }
@@ -895,11 +941,21 @@ try {
     assert.equal(gatewayStats.enrichmentRunCalls - runCallsBeforeD2, 1, 'Reconnect MUST NOT fire duplicate enrichment_run');
 
     // Now release the held Neon HTTP response -> server commits durably to PostgreSQL -> new tab polls enrichment_status & upgrades!
+    const statusCallsBeforeD2 = gatewayStats.enrichmentStatusCalls;
     if (!REAL_CLOCK) aiState.releaseAll();
-    await page2.locator('[data-full-status="full_candidate_ai_assisted"]').waitFor({ timeout: REAL_CLOCK ? 75_000 : 20_000 });
+    await page2.locator('[data-full-status="full_candidate_ai_assisted"]').waitFor({ timeout: REAL_CLOCK ? 95_000 : 20_000 });
     await page2.locator('[data-enrichment-status="completed"]').waitFor({ timeout: 10_000 });
     assert.equal(aiState.calls.length - callsBeforeD2, 1, 'D2 must execute strictly 1 synthetic provider call across hard TCP disconnect');
     assert.equal(pageErrors2.length, 0);
+
+    // AUT-Z3 invariant: verify untouched SQL 01 `recover` bucket (15/600s) was NEVER exhausted during 65s Neon disconnect recovery!
+    const d2BudgetRow = await withPg(() =>
+      db.query("SELECT coalesce(max(used), 0)::int AS max_used FROM growth_admission_private.budget WHERE operation = 'recover' AND kind = 'secondary'")
+    );
+    const d2RecoverMaxUsed = d2BudgetRow.rows[0].max_used;
+    const d2StatusPolls = gatewayStats.enrichmentStatusCalls - statusCallsBeforeD2;
+    assert.ok(d2RecoverMaxUsed <= 11, `D2 65s recovery must stay comfortably below SQL 01 15/600s cap (used=${d2RecoverMaxUsed})`);
+    assert.ok(d2StatusPolls <= 6, `D2 adaptive polling must stay <= 6 status polls (polls=${d2StatusPolls})`);
 
     evidence.scenarios.D2_real_tcp_disconnect = {
       status: 'PASS',
@@ -907,32 +963,129 @@ try {
       clientDisconnectsObservedByGateway: gatewayStats.clientDisconnectsObserved,
       syntheticAiCalls: aiState.calls.length - callsBeforeD2,
       enrichmentRunCalls: gatewayStats.enrichmentRunCalls - runCallsBeforeD2,
+      enrichmentStatusPolls: d2StatusPolls,
+      sql01RecoverBucketMaxUsedOutOf15: d2RecoverMaxUsed,
       recoveredInFreshBrowserContext: true,
     };
-    console.log('PASS D2: Real hard browser TCP disconnect mid-flight (Neon) recovered in brand-new BrowserContext with 1 provider call');
+    console.log(`PASS D2: Real hard browser TCP disconnect mid-flight (Neon) recovered in brand-new BrowserContext with 1 provider call (polls=${d2StatusPolls}, SQL01 recover=${d2RecoverMaxUsed}/15)`);
+
+    // =========================================================================
+    // D2b (AUT-Z3): REAL CHROMIUM HTTP 429 + Retry-After + TRANSIENT 503 RECOVERY & IDEMPOTENCY!
+    // =========================================================================
+    {
+      await withPg(() => db.exec('DELETE FROM growth_admission_private.budget;'));
+      await withPg(() =>
+        db.exec(`
+          UPDATE growth_admission_private.ai_budget_policies
+          SET global_cap_micro_usd = 5000000, per_business_cap_micro_usd = 5000000
+          WHERE policy_key = '${DEFAULT_SYNTHETIC_POLICY_KEY}';
+        `)
+      );
+      const saveD2b = await apiPostInContext(ctx2, '/api/wizard/partial-preview', {
+        action: 'save_context',
+        sourceVersion: 1,
+        revision: 1,
+        confirmed: ['step2.businessName', 'step2.oneLiner', 'step2.icpType'],
+        optionalAnswers: { goal: 'retention' },
+      });
+      assert.equal(saveD2b.status, 200);
+      assert.equal(saveD2b.json.revision, 2);
+
+      // Start enrichment job on server, hold it while browser reloads and hits 429 (Retry-After) then 503!
+      aiState.mode = 'd2b_hold';
+      activeModelOnGateway = 'gemini-4-neon';
+      const callsBeforeD2b = aiState.calls.length;
+      const runsBeforeD2b = gatewayStats.enrichmentRunCalls;
+      const d2bRunPromise = apiPostInContext(ctx2, '/api/wizard/partial-preview', {
+        action: 'enrichment_run',
+        sourceVersion: 1,
+        contextRevision: 2,
+        confirmed: ['step2.businessName', 'step2.oneLiner', 'step2.icpType'],
+        optionalAnswers: { goal: 'retention' },
+      });
+      await waitUntil(() => aiState.calls.length >= callsBeforeD2b + 1, 'D2b_provider_call');
+
+      const retryAfterSec = REAL_CLOCK ? 6 : 3;
+      statusPollTimestamps.length = 0;
+      statusPollFaultQueue.push({ status: 429, retryAfterSeconds: retryAfterSec }, { status: 503 });
+
+      await page2.reload();
+      await page2.getByRole('status').filter({ hasText: 'Sesión y progreso sincronizados' }).waitFor({ timeout: 20_000 });
+      await page2.getByRole('button', { name: 'Ver soluciones Growth OS' }).click();
+      await page2.getByRole('button', { name: /Ver borrador completo de 14 secciones/i }).click();
+      await page2.locator('[data-enrichment-status="running"]').waitFor({ timeout: 15_000 });
+
+      // Browser receives injected 429 + Retry-After -> MUST display backoff_429 state without abandoning!
+      await page2.locator('[data-enrichment-poll-state="backoff_429"]').waitFor({ timeout: 15_000 });
+      // After Retry-After elapses, browser retries and receives injected 503 -> MUST enter backoff_transient!
+      await page2.locator('[data-enrichment-poll-state="backoff_transient"]').waitFor({ timeout: 20_000 });
+
+      // Verify browser strictly respected Retry-After between poll #1 (429) and poll #2 (503)!
+      assert.ok(statusPollTimestamps.length >= 2, 'Expected at least 2 status polls after 429');
+      const observedRetryGapMs = statusPollTimestamps[1] - statusPollTimestamps[0];
+      assert.ok(
+        observedRetryGapMs >= retryAfterSec * 1000 - 300,
+        `Browser must honor Retry-After (${retryAfterSec}s), observed gap=${observedRetryGapMs}ms`
+      );
+
+      // Release server Neon job -> next bounded backoff poll recovers completed diagnostic with 0 duplicates!
+      if (!REAL_CLOCK) aiState.releaseAll();
+      const d2bRes = await d2bRunPromise;
+      assert.equal(d2bRes.status, 200);
+      assert.equal(d2bRes.json.status, 'completed', `D2b enrichment_run must complete cleanly, got ${JSON.stringify(d2bRes.json)}`);
+      await page2.locator('[data-full-status="full_candidate_ai_assisted"]').waitFor({ timeout: REAL_CLOCK ? 90_000 : 25_000 });
+      await page2.locator('[data-enrichment-status="completed"]').waitFor({ timeout: 10_000 });
+      assert.equal(aiState.calls.length - callsBeforeD2b, 1, 'D2b 429+503 recovery must invoke AI provider strictly once');
+      assert.equal(gatewayStats.enrichmentRunCalls - runsBeforeD2b, 1, 'D2b 429+503 recovery must NEVER duplicate enrichment_run');
+
+      // Restore tight cap ($0.42) on lab_synthetic_qa so D3 (~$0.28 reserve after D2+D2b ~$0.08) runs real timeout and D3b is blocked pre-network by SQL 06!
+      await withPg(() =>
+        db.exec(`
+          UPDATE growth_admission_private.ai_budget_policies
+          SET global_cap_micro_usd = 1500000, per_business_cap_micro_usd = 420000
+          WHERE policy_key = '${DEFAULT_SYNTHETIC_POLICY_KEY}';
+        `)
+      );
+
+      evidence.scenarios.D2b_429_retry_after_and_503_recovery = {
+        status: 'PASS',
+        retryAfterSecondsSent: retryAfterSec,
+        observedRetryGapMs,
+        injected429Handled: true,
+        injected503Handled: true,
+        syntheticAiCalls: 1,
+        enrichmentRunCalls: 1,
+        recoveredCompleted: true,
+      };
+      console.log(`PASS D2b: Real Chromium HTTP 429 (Retry-After=${retryAfterSec}s, observed=${observedRetryGapMs}ms) + 503 transient backoff recovered with 1 provider call & 0 duplicates`);
+    }
+
+    // Reset ephemeral SQL 01 rolling window before distinct scenarios D3..D4 (D2 itself ran 100% untouched under SQL 01!)
+    await withPg(() => db.exec('DELETE FROM growth_admission_private.budget;'));
 
     // =========================================================================
     // D3, D4, D5, D6, D7: Real HTTP Timeout, P0-3 DB Revision Race, Guardrails/502/Malformed/Oversize, Concurrency/Caps & Triple-Lock OFF
     // =========================================================================
-    // Advance hybrid context r1 -> r2 for clean job_id on Tenant C for D3 (Real AbortSignal.timeout!)
-    const ctxR2 = await apiPostInContext(ctx2, '/api/wizard/partial-preview', {
+    // Advance hybrid context r2 -> r3 for clean job_id on Tenant C for D3 (Real AbortSignal.timeout!)
+    const ctxR3 = await apiPostInContext(ctx2, '/api/wizard/partial-preview', {
       action: 'save_context',
       sourceVersion: 1,
-      revision: 1,
+      revision: 2,
       confirmed: ['step2.businessName', 'step2.oneLiner', 'step2.icpType'],
       optionalAnswers: { goal: 'leads' },
     });
-    assert.equal(ctxR2.status, 200);
-    assert.equal(ctxR2.json.revision, 2);
+    assert.equal(ctxR3.status, 200);
+    assert.equal(ctxR3.json.revision, 3);
 
     // D3: Real HTTP stall > AbortSignal.timeout
+    activeTimeoutMsOnGateway = REAL_CLOCK ? 95_000 : 5_000;
     aiState.mode = 'stall_timeout';
     activeModelOnGateway = 'gpt-6.2-sol';
     const callsBeforeD3 = aiState.calls.length;
     const d3Res = await apiPostInContext(ctx2, '/api/wizard/partial-preview', {
       action: 'enrichment_run',
       sourceVersion: 1,
-      contextRevision: 2,
+      contextRevision: 3,
       confirmed: ['step2.businessName', 'step2.oneLiner', 'step2.icpType'],
       optionalAnswers: { goal: 'leads' },
     });
@@ -953,22 +1106,22 @@ try {
     console.log('PASS D3: Real AbortSignal.timeout -> failed_timeout + at_risk + 0 retries');
 
     // D3b: Verify SQL 06 per_business_cap hard denial blocks network call cleanly on exclusive `lab_synthetic_qa` policy (0 HTTP calls)!
-    // Tenant C already exhausted `lab_synthetic_qa`'s $0.35 per-business cap via D2 + D3 `at_risk`.
+    // Tenant C already exhausted `lab_synthetic_qa`'s $0.35 per-business cap via D2 + D2b + D3 `at_risk`.
     const saveCap = await apiPostInContext(ctx2, '/api/wizard/partial-preview', {
       action: 'save_context',
       sourceVersion: 1,
-      revision: 2,
+      revision: 3,
       confirmed: ['step2.businessName', 'step2.oneLiner', 'step2.icpType'],
       optionalAnswers: { goal: 'sales', obstacle: 'followup' },
     });
     assert.equal(saveCap.status, 200);
-    assert.equal(saveCap.json.revision, 3);
+    assert.equal(saveCap.json.revision, 4);
     activeModelOnGateway = 'gpt-6.2-sol';
     const beforeCapCalls = aiState.calls.length;
     const capRes = await apiPostInContext(ctx2, '/api/wizard/partial-preview', {
       action: 'enrichment_run',
       sourceVersion: 1,
-      contextRevision: 3,
+      contextRevision: 4,
       confirmed: ['step2.businessName', 'step2.oneLiner', 'step2.icpType'],
       optionalAnswers: { goal: 'sales', obstacle: 'followup' },
     });
@@ -977,9 +1130,7 @@ try {
     assert.equal(capRes.json.fallbackUsed, true);
     assert.equal(aiState.calls.length, beforeCapCalls, 'SQL 06 per-business cap must block BEFORE any HTTP call');
 
-    // D4: Real P0-3 transactional DB revision race (edit context r4 -> r5 while r4 enrichment is in flight!)
-    // Raise ONLY the ephemeral test DB's `lab_synthetic_qa` caps (still exclusively `lab_synthetic_qa` & `commercial_execution_enabled=false`)
-    // so Tenant C can proceed through D4..D6 without creating any non-`lab_synthetic_qa` policy key.
+    // D4: Real P0-3 transactional DB revision race (edit context r5 -> r6 while r5 enrichment is in flight!)
     await withPg(() =>
       db.exec(`
         UPDATE growth_admission_private.ai_budget_policies
@@ -988,35 +1139,35 @@ try {
       `)
     );
 
-    const ctxR4 = await apiPostInContext(ctx2, '/api/wizard/partial-preview', {
-      action: 'save_context',
-      sourceVersion: 1,
-      revision: 3,
-      confirmed: ['step2.businessName', 'step2.oneLiner', 'step2.icpType'],
-      optionalAnswers: { goal: 'appointments' },
-    });
-    assert.equal(ctxR4.json.revision, 4);
-    aiState.mode = 'neon_hold';
-    activeModelOnGateway = 'gemini-4-neon';
-    const callsBeforeD4 = aiState.calls.length;
-    const d4Promise = apiPostInContext(ctx2, '/api/wizard/partial-preview', {
-      action: 'enrichment_run',
-      sourceVersion: 1,
-      contextRevision: 4,
-      confirmed: ['step2.businessName', 'step2.oneLiner', 'step2.icpType'],
-      optionalAnswers: { goal: 'appointments' },
-    });
-    await waitUntil(() => aiState.calls.length >= callsBeforeD4 + 1, 'D4_provider_call');
-
-    // Mutate real DB hybrid_context to r5 mid-flight!
     const ctxR5 = await apiPostInContext(ctx2, '/api/wizard/partial-preview', {
       action: 'save_context',
       sourceVersion: 1,
       revision: 4,
       confirmed: ['step2.businessName', 'step2.oneLiner', 'step2.icpType'],
-      optionalAnswers: { goal: 'retention' },
+      optionalAnswers: { goal: 'appointments' },
     });
     assert.equal(ctxR5.json.revision, 5);
+    aiState.mode = 'manual_hold';
+    activeModelOnGateway = 'gemini-4-neon';
+    const callsBeforeD4 = aiState.calls.length;
+    const d4Promise = apiPostInContext(ctx2, '/api/wizard/partial-preview', {
+      action: 'enrichment_run',
+      sourceVersion: 1,
+      contextRevision: 5,
+      confirmed: ['step2.businessName', 'step2.oneLiner', 'step2.icpType'],
+      optionalAnswers: { goal: 'appointments' },
+    });
+    await waitUntil(() => aiState.calls.length >= callsBeforeD4 + 1, 'D4_provider_call');
+
+    // Mutate real DB hybrid_context to r6 mid-flight!
+    const ctxR6 = await apiPostInContext(ctx2, '/api/wizard/partial-preview', {
+      action: 'save_context',
+      sourceVersion: 1,
+      revision: 5,
+      confirmed: ['step2.businessName', 'step2.oneLiner', 'step2.icpType'],
+      optionalAnswers: { goal: 'retention' },
+    });
+    assert.equal(ctxR6.json.revision, 6);
     aiState.releaseAll();
     const d4Res = await d4Promise;
     assert.equal(d4Res.json.applied, false);
@@ -1035,7 +1186,7 @@ try {
       { mode: 'oversize_600kb', optGoal: 'sales', optObs: undefined, expectBudget: 'at_risk' },
       { mode: 'guardrail_violation', optGoal: 'leads', optObs: undefined, expectBudget: 'rejected_billed' },
     ];
-    let curRev = 5;
+    let curRev = 6;
     const d5Results = {};
     for (const item of d5Modes) {
       const optAnswers = item.optObs ? { goal: item.optGoal, obstacle: item.optObs } : { goal: item.optGoal };
@@ -1086,7 +1237,7 @@ try {
       optionalAnswers: { goal: 'retention', obstacle: 'followup' },
     });
     curRev = saveD6.json.revision;
-    aiState.mode = 'neon_hold';
+    aiState.mode = 'manual_hold';
     const beforeD6 = aiState.calls.length;
     const reqBodyD6 = {
       action: 'enrichment_run',

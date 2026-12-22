@@ -8,6 +8,11 @@ import {
   type PreparationDraftResponse,
 } from "@/components/wizard/CommercialPreparationPanel";
 import type { StrategyReviewBridgeSummary } from "@/components/wizard/StrategyPreviewPanel";
+import {
+  createEnrichmentPollingLoop,
+  DEFAULT_ENRICHMENT_POLL_POLICY,
+  type EnrichmentPollUiState,
+} from "@/lib/trial/hybrid-preview/enrichment-polling.mjs";
 
 export type ConfirmableField = {
   id: string;
@@ -458,19 +463,21 @@ export function HybridPreviewPanel({
     EnrichmentStateDescriptor["status"] | null
   >(null);
   const [enrichmentError, setEnrichmentError] = useState<string | null>(null);
+  const [enrichmentPollState, setEnrichmentPollState] = useState<EnrichmentPollUiState>("idle");
+  const [enrichmentPollReason, setEnrichmentPollReason] = useState<string | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
   const inFlightRef = useRef(false);
   const versionRef = useRef(sourceVersion);
   const enrichmentAbortRef = useRef<AbortController | null>(null);
-  const enrichmentPollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const enrichmentPollLoopRef = useRef<ReturnType<typeof createEnrichmentPollingLoop> | null>(null);
   const enrichmentRunActiveRef = useRef(false);
   const enrichmentCancellingRef = useRef(false);
 
   function stopEnrichmentTasks() {
-    if (enrichmentPollTimerRef.current) {
-      clearTimeout(enrichmentPollTimerRef.current);
-      enrichmentPollTimerRef.current = null;
+    if (enrichmentPollLoopRef.current) {
+      enrichmentPollLoopRef.current.stop();
+      enrichmentPollLoopRef.current = null;
     }
     enrichmentAbortRef.current?.abort();
     enrichmentAbortRef.current = null;
@@ -491,6 +498,8 @@ export function HybridPreviewPanel({
       setPrioritiesDirty(false);
       setEnrichmentLocalStatus(null);
       setEnrichmentError(null);
+      setEnrichmentPollState("idle");
+      setEnrichmentPollReason(null);
       if (!session.persistedPriorities) {
         setSelectedOppKeys([]);
       }
@@ -733,6 +742,8 @@ export function HybridPreviewPanel({
     if (opts.includeFullCandidate || opts.includePreview) {
       setEnrichmentLocalStatus(null);
       setEnrichmentError(null);
+      setEnrichmentPollState("idle");
+      setEnrichmentPollReason(null);
     }
     onSessionChange((prev) => ({
       ...prev,
@@ -837,6 +848,8 @@ export function HybridPreviewPanel({
     }
     setEnrichmentLocalStatus(null);
     setEnrichmentError(null);
+    setEnrichmentPollState("idle");
+    setEnrichmentPollReason(null);
     onSessionChange((prev) => ({
       ...prev,
       fullCandidate: data as FullCandidateResponse,
@@ -861,13 +874,15 @@ export function HybridPreviewPanel({
   async function runEnrichment() {
     const fc = session.fullCandidate;
     if (!fc || fc.sourceVersion !== sourceVersion || enrichmentRunActiveRef.current) return;
-    if (enrichmentPollTimerRef.current) {
-      clearTimeout(enrichmentPollTimerRef.current);
-      enrichmentPollTimerRef.current = null;
+    if (enrichmentPollLoopRef.current) {
+      enrichmentPollLoopRef.current.stop();
+      enrichmentPollLoopRef.current = null;
     }
     enrichmentRunActiveRef.current = true;
     enrichmentCancellingRef.current = false;
     setEnrichmentError(null);
+    setEnrichmentPollState("idle");
+    setEnrichmentPollReason(null);
     setEnrichmentLocalStatus("running");
 
     const versionAtStart = sourceVersion;
@@ -899,12 +914,58 @@ export function HybridPreviewPanel({
         return;
       }
       if (!response.ok) {
-        setEnrichmentError(typeof data?.error === "string" ? data.error : "preview_unavailable");
+        const code = typeof data?.error === "string" ? data.error : "preview_unavailable";
+        if (response.status === 401) {
+          setEnrichmentError(code);
+          setEnrichmentPollState("session_required");
+          setEnrichmentPollReason(code);
+          setEnrichmentLocalStatus("fallback");
+          return;
+        }
+        if (response.status === 409) {
+          setEnrichmentError(code);
+          setEnrichmentPollState("resync_required");
+          setEnrichmentPollReason(code);
+          setEnrichmentLocalStatus("fallback");
+          return;
+        }
+        if (response.status >= 500) {
+          // Gateway/server timeout or transient 5xx after request was sent: hand off cleanly to read-only
+          // `enrichment_status` adaptive polling without ever issuing a duplicate `enrichment_run`.
+          enrichmentRunActiveRef.current = false;
+          setEnrichmentPollState("backoff_transient");
+          setEnrichmentPollReason(code);
+          setEnrichmentLocalStatus("running");
+          onSessionChange((prev) => {
+            if (!prev.fullCandidate || prev.fullCandidate.sourceVersion !== versionAtStart) return prev;
+            return {
+              ...prev,
+              fullCandidate: {
+                ...prev.fullCandidate,
+                enrichment: {
+                  ...(prev.fullCandidate.enrichment ?? {
+                    status: "running",
+                    eligible: false,
+                    jobId: null,
+                    sourceVersion: versionAtStart,
+                    contextRevision: ctxRev,
+                  }),
+                  status: "running",
+                  eligible: false,
+                },
+              },
+            };
+          });
+          return;
+        }
+        setEnrichmentError(code);
         setEnrichmentLocalStatus("fallback");
         return;
       }
       if (data.status === "completed" && isValidFullCandidatePayload(data.fullCandidate, versionAtStart) && data.fullCandidate.aiUsed === true) {
         setEnrichmentLocalStatus("completed");
+        setEnrichmentPollState("completed");
+        setEnrichmentPollReason(null);
         onSessionChange((prev) => ({
           ...prev,
           fullCandidate: data.fullCandidate as FullCandidateResponse,
@@ -912,7 +973,10 @@ export function HybridPreviewPanel({
         return;
       }
       if (data.status === "running") {
+        enrichmentRunActiveRef.current = false;
         setEnrichmentLocalStatus("running");
+        setEnrichmentPollState("polling");
+        setEnrichmentPollReason(null);
         onSessionChange((prev) => {
           if (!prev.fullCandidate || prev.fullCandidate.sourceVersion !== versionAtStart) return prev;
           return {
@@ -942,6 +1006,8 @@ export function HybridPreviewPanel({
           : "fallback"
       ) as EnrichmentStateDescriptor["status"];
       setEnrichmentLocalStatus(nextStatus);
+      setEnrichmentPollState("terminal");
+      setEnrichmentPollReason(typeof data.fallbackReason === "string" ? data.fallbackReason : null);
       if (isValidFullCandidatePayload(data.fullCandidate, versionAtStart)) {
         onSessionChange((prev) => ({
           ...prev,
@@ -972,8 +1038,32 @@ export function HybridPreviewPanel({
       }
     } catch (err) {
       if ((err as { name?: string })?.name === "AbortError" || enrichmentCancellingRef.current) return;
-      setEnrichmentError("preview_unavailable");
-      setEnrichmentLocalStatus("fallback");
+      // Transient network drop mid-flight: hand off to read-only `enrichment_status` adaptive polling
+      // so the in-flight server job can still be recovered cleanly with 0 duplicate `enrichment_run` calls.
+      enrichmentRunActiveRef.current = false;
+      setEnrichmentPollState("backoff_transient");
+      setEnrichmentPollReason("network_error");
+      setEnrichmentLocalStatus("running");
+      onSessionChange((prev) => {
+        if (!prev.fullCandidate || prev.fullCandidate.sourceVersion !== versionAtStart) return prev;
+        return {
+          ...prev,
+          fullCandidate: {
+            ...prev.fullCandidate,
+            enrichment: {
+              ...(prev.fullCandidate.enrichment ?? {
+                status: "running",
+                eligible: false,
+                jobId: null,
+                sourceVersion: versionAtStart,
+                contextRevision: ctxRev,
+              }),
+              status: "running",
+              eligible: false,
+            },
+          },
+        };
+      });
     } finally {
       if (enrichmentAbortRef.current === controller) {
         enrichmentAbortRef.current = null;
@@ -982,8 +1072,9 @@ export function HybridPreviewPanel({
     }
   }
 
-  // P0-2: Non-blocking reload & concurrent-tab recovery via `enrichment_status` polling.
-  // Runs ONLY when a server job is already `running` and this tab does not hold the active `enrichment_run` fetch.
+  // P0-2 / AUT-Z3: Non-blocking reload, disconnect & concurrent-tab recovery via adaptive, bounded `enrichment_status` polling.
+  // Respects SQL 01 `recover` budget (<= 7 polls across 120s), honors HTTP 429 + `Retry-After`, handles transient 5xx/network
+  // drops with exponential backoff, stops cleanly on 401/409, and never duplicates `enrichment_run` or waits indefinitely.
   const serverEnrichmentStatus =
     session.fullCandidate && session.fullCandidate.sourceVersion === sourceVersion
       ? session.fullCandidate.enrichment?.status ?? null
@@ -1007,9 +1098,12 @@ export function HybridPreviewPanel({
     const confirmedSnap = [...session.confirmed];
     const optionalSnap = { ...session.appliedOptional };
 
-    async function pollOnce() {
-      if (cancelled || versionRef.current !== versionAtStart || enrichmentCancellingRef.current) return;
-      try {
+    const loop = createEnrichmentPollingLoop({
+      policy: DEFAULT_ENRICHMENT_POLL_POLICY,
+      pollFn: async () => {
+        if (cancelled || versionRef.current !== versionAtStart || enrichmentCancellingRef.current) {
+          return { httpStatus: 200, data: { status: "cancelled" } };
+        }
         const response = await fetch("/api/wizard/partial-preview", {
           method: "POST",
           credentials: "same-origin",
@@ -1025,65 +1119,81 @@ export function HybridPreviewPanel({
           }),
         });
         const data = await response.json().catch(() => null);
-        if (cancelled || versionRef.current !== versionAtStart || enrichmentCancellingRef.current || !response.ok || !data) {
-          return;
-        }
-        if (
-          data.status === "completed" &&
-          isValidFullCandidatePayload(data.fullCandidate, versionAtStart) &&
-          data.fullCandidate.aiUsed === true
-        ) {
+        const isValidCompletedCandidate = Boolean(
+          response.ok &&
+            data &&
+            data.status === "completed" &&
+            isValidFullCandidatePayload(data.fullCandidate, versionAtStart) &&
+            data.fullCandidate.aiUsed === true
+        );
+        return {
+          httpStatus: response.status,
+          retryAfter: response.headers.get("retry-after"),
+          data,
+          isValidCompletedCandidate,
+        };
+      },
+      onTransition: (transition) => {
+        if (cancelled || versionRef.current !== versionAtStart || enrichmentCancellingRef.current) return;
+        setEnrichmentPollState(transition.nextState.uiState);
+        setEnrichmentPollReason(transition.reason ?? null);
+
+        if (transition.action === "complete" && transition.fullCandidate) {
           setEnrichmentLocalStatus("completed");
+          setEnrichmentError(null);
           onSessionChange((prev) => ({
             ...prev,
-            fullCandidate: data.fullCandidate as FullCandidateResponse,
+            fullCandidate: transition.fullCandidate as FullCandidateResponse,
           }));
           return;
         }
-        if (data.status === "running") {
-          enrichmentPollTimerRef.current = setTimeout(() => void pollOnce(), 2500);
-          return;
-        }
-        const terminal = (
-          ["fallback", "failed_timeout", "cancelled", "superseded", "disabled"].includes(data.status)
-            ? data.status
-            : "fallback"
-        ) as EnrichmentStateDescriptor["status"];
-        setEnrichmentLocalStatus(terminal);
-        onSessionChange((prev) => {
-          if (!prev.fullCandidate || prev.fullCandidate.sourceVersion !== versionAtStart) return prev;
-          return {
-            ...prev,
-            fullCandidate: {
-              ...prev.fullCandidate,
-              enrichment: {
-                ...(prev.fullCandidate.enrichment ?? {
+        if (transition.action === "terminal") {
+          const terminal = transition.terminalStatus as EnrichmentStateDescriptor["status"];
+          setEnrichmentLocalStatus(terminal);
+          onSessionChange((prev) => {
+            if (!prev.fullCandidate || prev.fullCandidate.sourceVersion !== versionAtStart) return prev;
+            return {
+              ...prev,
+              fullCandidate: {
+                ...prev.fullCandidate,
+                enrichment: {
+                  ...(prev.fullCandidate.enrichment ?? {
+                    status: terminal,
+                    eligible: false,
+                    jobId: transition.jobId ?? null,
+                    sourceVersion: versionAtStart,
+                    contextRevision: ctxRev,
+                  }),
                   status: terminal,
                   eligible: false,
-                  jobId: typeof data.jobId === "string" ? data.jobId : null,
-                  sourceVersion: versionAtStart,
-                  contextRevision: ctxRev,
-                }),
-                status: terminal,
-                eligible: false,
-                fallbackReason: typeof data.fallbackReason === "string" ? data.fallbackReason : undefined,
+                  fallbackReason: transition.fallbackReason ?? undefined,
+                },
               },
-            },
-          };
-        });
-      } catch {
-        if (!cancelled && versionRef.current === versionAtStart && !enrichmentCancellingRef.current) {
-          enrichmentPollTimerRef.current = setTimeout(() => void pollOnce(), 3000);
+            };
+          });
         }
-      }
+      },
+    });
+
+    enrichmentPollLoopRef.current = loop;
+    setEnrichmentPollState((prev) => (prev === "backoff_transient" ? prev : "polling"));
+    loop.start();
+
+    const handleOnline = () => {
+      if (!cancelled) loop.notifyOnline();
+    };
+    if (typeof window !== "undefined") {
+      window.addEventListener("online", handleOnline);
     }
 
-    enrichmentPollTimerRef.current = setTimeout(() => void pollOnce(), 2000);
     return () => {
       cancelled = true;
-      if (enrichmentPollTimerRef.current) {
-        clearTimeout(enrichmentPollTimerRef.current);
-        enrichmentPollTimerRef.current = null;
+      if (typeof window !== "undefined") {
+        window.removeEventListener("online", handleOnline);
+      }
+      loop.stop();
+      if (enrichmentPollLoopRef.current === loop) {
+        enrichmentPollLoopRef.current = null;
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1979,6 +2089,7 @@ export function HybridPreviewPanel({
                     role="status"
                     data-ai-enrichment-bar="true"
                     data-enrichment-status={effectiveEnrichmentStatus}
+                    data-enrichment-poll-state={enrichmentPollState}
                     style={{
                       marginBottom: 12,
                       padding: "10px 14px",
@@ -2011,10 +2122,35 @@ export function HybridPreviewPanel({
                             "Optional AI enrichment available: you can read your full diagnostic or prepare your account while AI drafts the assisted version (typically 35–65s)."
                           )
                         : effectiveEnrichmentStatus === "running"
-                          ? t(
-                              "Enriqueciendo diagnóstico con IA en segundo plano (35–65 s habituales). Puedes navegar el Wizard, revisar las 14 secciones o preparar tu cuenta sin esperar.",
-                              "Enriching diagnostic with AI in the background (typically 35–65s). You can navigate the Wizard, read all 14 sections, or prepare your account without waiting."
-                            )
+                          ? enrichmentPollState === "backoff_429"
+                            ? t(
+                                "El diagnóstico IA continúa ejecutándose en segundo plano; respetando pausa temporal de consultas antes de comprobar de nuevo automáticamente (sin duplicar la solicitud).",
+                                "AI diagnostic is still running in the background; respecting a brief rate-limit pause before checking again automatically (no duplicate request)."
+                              )
+                            : enrichmentPollState === "backoff_transient"
+                              ? t(
+                                  "Reconectando para comprobar el estado del diagnóstico IA en segundo plano; conservas las 14 secciones deterministas sin duplicar la generación.",
+                                  "Reconnecting to check the background AI diagnostic status; all 14 deterministic sections remain available with no duplicate generation."
+                                )
+                              : enrichmentPollState === "paused_manual"
+                                ? t(
+                                    "El diagnóstico IA podría seguir procesándose en segundo plano. Conservas las 14 secciones deterministas y puedes comprobar el estado manualmente sin duplicar la solicitud.",
+                                    "AI diagnostic may still be finishing in the background. All 14 deterministic sections remain active and you can check status manually without duplicating the request."
+                                  )
+                                : enrichmentPollState === "session_required"
+                                  ? t(
+                                      "Tu sesión verificada expiró o se actualizó en otra pestaña. Reingresa con código OTP para recuperar tu diagnóstico sin perder progreso.",
+                                      "Your verified session expired or changed in another tab. Re-verify via OTP to recover your diagnostic without losing progress."
+                                    )
+                                  : enrichmentPollState === "resync_required"
+                                    ? t(
+                                        "Tus respuestas cambiaron en otra pestaña mientras corría la IA. Actualiza los campos guardados para sincronizar tu diagnóstico vigente.",
+                                        "Your answers changed in another tab while AI was running. Refresh saved fields to sync your current diagnostic."
+                                      )
+                                    : t(
+                                        "Enriqueciendo diagnóstico con IA en segundo plano (35–65 s habituales). Puedes navegar el Wizard, revisar las 14 secciones o preparar tu cuenta sin esperar.",
+                                        "Enriching diagnostic with AI in the background (typically 35–65s). You can navigate the Wizard, read all 14 sections, or prepare your account without waiting."
+                                      )
                           : effectiveEnrichmentStatus === "completed"
                             ? t(
                                 "Enriquecimiento IA completado y validado con guardrails. Se actualizaron las 14 secciones sin activar servicios.",
@@ -2049,6 +2185,21 @@ export function HybridPreviewPanel({
                           className="growth-hybrid-btn-primary"
                         >
                           {t("Enriquecer diagnóstico con IA", "Enrich diagnostic with AI")}
+                        </button>
+                      ) : null}
+                      {effectiveEnrichmentStatus === "running" && enrichmentPollState === "paused_manual" ? (
+                        <button
+                          type="button"
+                          data-enrichment-check-status="true"
+                          onClick={() => {
+                            if (enrichmentPollLoopRef.current?.triggerManualCheck()) {
+                              setEnrichmentPollState("polling");
+                              setEnrichmentPollReason(null);
+                            }
+                          }}
+                          className="growth-hybrid-btn-secondary"
+                        >
+                          {t("Comprobar estado", "Check status")}
                         </button>
                       ) : null}
                       {effectiveEnrichmentStatus === "running" ? (

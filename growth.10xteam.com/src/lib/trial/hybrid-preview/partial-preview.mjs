@@ -795,7 +795,7 @@ export function buildHybridBootstrapPayload(progress, hybrid){
 }
 // HTTP boundary based on existing admission route, with a separate opt-in flag.
 export function createPartialHandler({enabled,readCookie,service,aiOptions}={}){
- const reply=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store','Vary':'Cookie'}});
+ const reply=(body,status=200,extraHeaders={})=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store','Vary':'Cookie',...extraHeaders}});
  const resolveServerBusinessScope=async(draft,token,rawAi)=>{
   const explicitHash=typeof rawAi?.businessScopeHash==='string'&&/^[0-9a-f]{64}$/.test(rawAi.businessScopeHash)?rawAi.businessScopeHash:null;
   const explicitSession=typeof rawAi?.sessionHash==='string'&&/^[0-9a-f]{64}$/.test(rawAi.sessionHash)?rawAi.sessionHash:null;
@@ -906,6 +906,9 @@ export function createPartialHandler({enabled,readCookie,service,aiOptions}={}){
     return reply(await runDecoupledDiagnosticEnrichment(progress,input,{
      ...aiOpts,
      recoverCurrentRevision:async()=>{
+      if(typeof draft.readCurrentRevision==='function'){
+       return await draft.readCurrentRevision(token);
+      }
       const fresh=await recoverContext(draft,token);
       return {sourceVersion:fresh.progress.version,contextRevision:fresh.contextRevision};
      },
@@ -1003,6 +1006,6 @@ export function createPartialHandler({enabled,readCookie,service,aiOptions}={}){
     return reply(out);
    }
    return reply({error:'invalid_body'},400);
-  }catch(e){const allowed={400:['invalid_confirmation','invalid_answers'],401:['registration_required'],409:['session_conflict','context_mismatch'],429:['too_many_requests'],501:['persistence_not_enabled']};if(allowed[e?.status]?.includes(e?.message))return reply({error:e.message},e.status);return reply({error:'preview_unavailable'},503);}
+  }catch(e){const allowed={400:['invalid_confirmation','invalid_answers'],401:['registration_required'],409:['session_conflict','context_mismatch'],429:['too_many_requests'],501:['persistence_not_enabled']};if(allowed[e?.status]?.includes(e?.message)){const extraHeaders=e?.status===429?{'Retry-After':String(Math.max(15,Math.min(60,600-(Math.floor(Date.now()/1000)%600))))}:{};return reply({error:e.message},e.status,extraHeaders);}return reply({error:'preview_unavailable'},503);}
  };
 }
