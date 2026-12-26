@@ -59,6 +59,20 @@ async function deliver(options = {}) {
   return { status: response.status, receipts };
 }
 
+test("official signingKeys contains exclusively 2026-12 and retires the previous key", () => {
+  const expectedNewSpki =
+    "MCowBQYDK2VwAyEAzhX2Zu2n99HuGVhwjXS13e9gkypdaI/p6YN8XLpFLOY=";
+  const retiredSpki =
+    "MCowBQYDK2VwAyEAi2HR1srL4o18O8BRa7gVJY7G7bupbN3H9AwJrHCDiOg=";
+  assert.equal(signingKeys.length, 1);
+  assert.equal(signingKeys[0].name, "2026-12");
+  const activeSpki = signingKeys[0].key
+    .export({ type: "spki", format: "der" })
+    .toString("base64");
+  assert.equal(activeSpki, expectedNewSpki);
+  assert.notEqual(activeSpki, retiredSpki);
+});
+
 for (const [name, key] of [
   ["previous", previous],
   ["new", current],

@@ -6,18 +6,12 @@ import {
 } from "node:crypto";
 
 // https://marketplace.gohighlevel.com/docs/webhook/WebhookIntegrationGuide/
+// Previous key retired in SEC-02A after A4-POST certified `2026-12` (2026-12-26T00:34:42Z).
 export const signingKeys = [
   {
     name: "2026-12",
     key: publicKey(
       "MCowBQYDK2VwAyEAzhX2Zu2n99HuGVhwjXS13e9gkypdaI/p6YN8XLpFLOY=",
-    ),
-  },
-  // Retire after HighLevel completes the 2026-12-21 07:30 UTC rotation.
-  {
-    name: "previous",
-    key: publicKey(
-      "MCowBQYDK2VwAyEAi2HR1srL4o18O8BRa7gVJY7G7bupbN3H9AwJrHCDiOg=",
     ),
   },
 ] as const;
